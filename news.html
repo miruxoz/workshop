@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 뉴스</title>
+  <link rel="stylesheet" href="css/site.css?v=1129b">
+  <link rel="stylesheet" href="kyonya/kyonya-news.css?v=1129b">
+  <style>
+    .text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+    .nw-g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 14px; align-items: start; }
+    .nw-g > * { min-width: 0; }
+    @media (max-width: 760px) { .nw-g { grid-template-columns: 1fr; } }
+    .nw-help { font-size: 11px; line-height: 1.7; color: #666; }
+    .nw-help code { background: var(--blue-pale); padding: 0 4px; border-radius: 3px; }
+    .nw-prev { max-height: 620px; overflow: auto; background: #fafafa; border: 1px solid var(--line); padding: 10px; }
+    .nw-got { font-size: 11px; line-height: 1.7; color: #2f6b45; background: #f0faf3; border: 1px dashed #9fd8b0; padding: 5px 8px; }
+    .nw-got:empty { display: none; }
+    .nw-pick { display: flex; flex-direction: column; gap: 3px; }
+    .nw-pick:empty { display: none; }
+    .nw-pk { display: block; padding: 3px 8px; font: 12px/1.5 Mona12; cursor: pointer; background: #fff; border: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nw-pk.on { background: var(--pink-bg); }
+    .nw-pk b { color: #2e9a5b; font-weight: normal; }
+    /* 📒 기사 장부 */
+    .lg-tabs { display: flex; gap: 3px; flex-wrap: wrap; border-bottom: 3px double var(--line); }
+    .lg-tab { font-family: var(--title-font); font-size: 11px; padding: 3px 9px; cursor: pointer; background: #fff; border: 1px solid var(--line); border-bottom: 0; }
+    .lg-tab.on { background: var(--pink-bg); }
+    .lg-tab small { color: var(--pink); }
+    .lg-sync { margin-left: auto; font-size: 10px; color: var(--ink-soft); }
+    .nl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .nl-it { display: flex; gap: 8px; background: #fff; border: 1px solid var(--line); box-shadow: 3px 3px 0 var(--blue-bg); }
+    .nl-main { flex: 1; min-width: 0; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; }
+    .nl-top { display: flex; gap: 5px; align-items: center; font-size: 10px; color: var(--ink-soft); }
+    .nl-cat { font: 10px Mona12; padding: 0 6px; border-radius: 8px; color: #fff; background: #8fa9c4; }
+    .nl-cat.sp { background: #5fa86f; } .nl-cat.en { background: #e584ac; } .nl-cat.lf { background: #e0a64a; }
+    .nl-title { font: 12px/1.5 Mona12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nl-ch { font-size: 11px; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nl-btns { flex: none; width: 92px; display: flex; flex-direction: column; gap: 3px; padding: 6px; border-left: 1px dotted var(--line); }
+    .nl-btns .btn { min-width: 0; font-size: 11px; padding: 3px 4px; }
+    .ooc-cats { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+    .ooc-cats .btn.on { background: var(--pink); color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
+    <p>📰 にゃにゃニュース ♪ 기사를 붙이면 포털 뉴스 모양으로, 401ch 스레로도 바로 넘겨요</p>
+  </header>
+
+  <nav class="menu"></nav>
+
+  <main class="main">
+    <div class="nw-g">
+      <!-- 왼쪽: 붙여넣기 -->
+      <section class="win">
+        <div class="win-t pink"><span>✏️ AI가 쓴 기사 붙여넣기</span><button class="btn mini white" id="nwClear">비우기</button></div>
+        <div class="win-b">
+          <textarea class="tx big" id="nwIn" placeholder="AI 답변(코드블록 안 글)을 그대로 붙여넣으세요&#10;&#10;[뉴스]&#10;[분야] スポーツ&#10;[신문사] 東都スポーツ&#10;[제목] 【悲報】…&#10;…"></textarea>
+          <div class="nw-got" id="nwGot"></div>
+          <button class="btn pink" id="nwRec">📒 장부에 기록</button>
+          <div class="nw-help">
+            · <b>로그를 통째로</b> 붙여도 돼요 · <code>[뉴스]</code>로 시작하는 답변만 골라내요<br>
+            · 붙여넣으면 기사가 <b>장부에 자동으로</b> 들어가요 (같은 제목이면 갱신)
+          </div>
+        </div>
+      </section>
+
+      <!-- 오른쪽: 미리보기 -->
+      <section class="win">
+        <div class="win-t"><span>👀 미리보기 <small>(블로그 にゃにゃニュース에 올라갈 모습)</small></span></div>
+        <div class="win-b">
+          <div class="nw-prev" id="nwPrev"><div class="empty">왼쪽에 기사를 붙여넣어 주세요 (｀・ω・´)</div></div>
+          <div class="nw-pick" id="nwPick"></div>
+          <div class="row">
+            <button class="btn pink" id="nwPost">📋 게시용 복사</button>
+            <button class="btn white" id="nwTitle">📋 글 제목 복사</button>
+            <button class="btn white" id="nwTo2ch">📺 이 기사로 401ch 스레</button>
+          </div>
+          <div class="nw-help">
+            · <b>게시용 복사</b> → 티스토리 글쓰기 <b>HTML 모드</b>에 붙여넣기 · 카테고리는 にゃにゃニュース의 분야에 맞게<br>
+            · <b>글 제목</b>은 기사 날짜로 <code>{2/3} 【悲報】기사 제목</code> 모양 · 날짜는 홈 달력에 나와요<br>
+            · 2ch의 「원문 기사 보러가기」는 이 <b>글 제목으로 검색</b>해서 찾아와요 · 제목을 바꾸지 말고 올려 주세요<br>
+            · <b>📺 이 기사로 401ch 스레</b> → 2ch 페이지로 가서 원문 기사가 들어간 OOC를 바로 만들어요
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 📒 기사 장부 -->
+    <section class="win">
+      <div class="win-t pink"><span>📒 기사 장부</span><span class="lg-sync" id="nlSync"></span></div>
+      <div class="win-b">
+        <div class="lg-tabs" id="nlTabs"></div>
+        <ul class="nl" id="nlList"></ul>
+        <div class="nw-help">· 최근 기사 제목은 OOC에 자동으로 들어가서 같은 기사가 또 나오지 않게 해요</div>
+      </div>
+    </section>
+
+    <!-- 💌 OOC -->
+    <section class="win">
+      <div class="win-t"><span>💌 AI에게 보낼 OOC</span><button class="btn mini white" id="oocCopy">📋 복사</button></div>
+      <div class="win-b">
+        <div class="ooc-cats" id="oocCats"></div>
+        <textarea class="tx code" id="oocOut" rows="9"></textarea>
+        <div class="nw-help">분야를 고르면 괄호가 채워져요 (최근 기사 3개도 같이) · OOC 규칙은 <code>data/news-ooc.js</code> 에서 고쳐요</div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">장부는 이 브라우저 + 💾 내 비공개 깃허브 보관함(news/ledger.json)에 저장돼요 ♡</footer>
+</div>
+
+<script src="js/common.js?v=1129b"></script>
+<script src="js/vault.js"></script>
+<script src="data/news-ooc.js?v=1129b"></script>
+<script src="kyonya/kyonya-news.js?v=1129b"></script>
+<script src="js/news-page.js?v=1129b"></script>
+</body>
+</html>

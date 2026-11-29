@@ -192,27 +192,84 @@
 
   /* ---------- 💌 OOC ---------- */
   const catLabel = id => (catOf(id) || {}).label || '';
-  function fillOoc(v, mode) {
+  /* 📰 뉴스 페이지에서 넘어온 원문 기사 { news, thread } */
+  let handoff = store.json('2ch.handoff', null);
+  function drawNews() {
+    const b = $('c2News');
+    b.innerHTML = handoff ? `📰 원문 기사 <b>${esc(handoff.news)}</b>${handoff.thread ? `<br>📺 추천 스레 제목 <b>${esc(handoff.thread)}</b>` : ''} <button class="btn mini white" id="c2NewsX">✕ 빼기</button>` : '';
+  }
+  /* 🎴 사건 카드 */
+  const EVS = window.CH2_EVENTS || [];
+  let evPick = store.json('2ch.evPick', []), evUsed = store.json('2ch.evUsed', []);
+  const evSave = () => { store.setJson('2ch.evPick', evPick); store.setJson('2ch.evUsed', evUsed); };
+  function drawEv() {
+    $('evList').innerHTML = EVS.map(([n, d]) => `<span class="ev-c${evPick.includes(n) ? ' on' : ''}${evUsed.includes(n) ? ' used' : ''}" data-ev="${esc(n)}" title="${esc(d)}">${esc(n)}</span>`).join('');
+    const left = EVS.filter(([n]) => !evUsed.includes(n)).length;
+    $('evInfo').textContent = (evPick.length ? `고른 카드 ${evPick.length}장 · ` : '안 고르면 평범한 스레 · ') + `안 쓴 카드 ${left}/${EVS.length}`;
+  }
+  let lastV = {}, lastMode = '';
+  function fillOoc(v, mode, quiet) {
+    lastV = v || {}; lastMode = mode || '';
     // 고른 카테고리 설명 한 줄만 (안 골랐으면 전부)
     const D = window.CH2_CAT_DESC || {}, cid = (CATS.find(c => c.label === v.cat) || {}).id;
     const guide = (cid && D[cid] ? [cid] : CATS.map(c => c.id).filter(id => D[id]))
       .map(id => '-' + catLabel(id).replace(/\(.*\)/, '') + ': ' + D[id]).join('\n');
-    $('oocOut').value = (window.CH2_OOC || '')
+    const news = handoff ? handoff.news + (handoff.thread ? ' / 스레 제목은 「' + handoff.thread + '」' : '') : '';
+    const event = evPick.map(n => { const e = EVS.find(x => x[0] === n); return e ? e[0] + ' — ' + e[1] : n; }).join(' / ');
+    $('oocOut').value = (window.CH2_OOC || '').split('\n')
+      .filter(l => !(/^@news\s/.test(l) && !news) && !(/^@event\s/.test(l) && !event))
+      .map(l => l.replace(/^@(news|event)\s+/, '')).join('\n')
       .replace('{catguide}', guide)
+      .replace('{news}', news).replace('{event}', event)
       .replace('{cat}', v.cat || '').replace('{title}', v.title || '')
       .replace('{last}', v.last === 0 || v.last ? String(v.last) : '').replace('{summary}', v.summary || '');
     $('oocMode').textContent = mode ? '· ' + mode : '';
     store.set('2ch.ooc', $('oocOut').value); store.set('2ch.oocMode', $('oocMode').textContent);
-    if (mode) $('oocOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    store.setJson('2ch.oocV', lastV);
+    if (mode && !quiet) $('oocOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+  const refill = () => fillOoc(lastV, lastMode, true);
+  $('evList').addEventListener('click', e => {
+    const c = e.target.closest('[data-ev]'); if (!c) return;
+    const n = c.dataset.ev; evPick = evPick.includes(n) ? evPick.filter(x => x !== n) : [...evPick, n];
+    evSave(); drawEv(); refill();
+  });
+  $('evRand').addEventListener('click', () => {
+    const pool = EVS.map(e => e[0]).filter(n => !evUsed.includes(n) && !evPick.includes(n));
+    if (!pool.length) return toast('안 쓴 카드가 없어요 · ♻ 로 사용 표시를 풀어 주세요');
+    const n = pool[Math.floor(Math.random() * pool.length)];
+    evPick = [...evPick, n]; evSave(); drawEv(); refill(); toast('🎲 「' + n + '」 뽑았어요!');
+  });
+  $('evClear').addEventListener('click', () => { evPick = []; evSave(); drawEv(); refill(); });
+  $('evReset').addEventListener('click', async () => {
+    if (!evUsed.length) return toast('사용 표시된 카드가 없어요');
+    if (!(await Modal.confirm('사용함 표시를 전부 풀까요?', { ok: '풀기', cancel: '그만' }))) return;
+    evUsed = []; evSave(); drawEv();
+  });
+  $('c2News').addEventListener('click', e => {
+    if (!e.target.closest('#c2NewsX')) return;
+    handoff = null; store.remove('2ch.handoff'); drawNews(); refill();
+  });
   $('oocOut').addEventListener('input', () => store.set('2ch.ooc', $('oocOut').value));
-  $('oocCopy').addEventListener('click', async () => toast(await copyText($('oocOut').value) ? '📋 OOC 복사했어요 ♡' : '복사 실패…'));
+  $('oocCopy').addEventListener('click', async () => {
+    const ok = await copyText($('oocOut').value);
+    if (ok && evPick.length) { evUsed = [...new Set([...evUsed, ...evPick])]; evPick = []; evSave(); drawEv(); }   // 고른 카드는 「사용함」으로
+    toast(ok ? '📋 OOC 복사했어요 ♡' : '복사 실패…');
+  });
 
   /* ---------- 시작 ---------- */
   inEl.value = store.get('2ch.input', '');
   preview();
   renderLedger();
-  const savedOoc = store.get('2ch.ooc', '');
-  if (savedOoc) { $('oocOut').value = savedOoc; $('oocMode').textContent = store.get('2ch.oocMode', ''); } else fillOoc({}, '');
+  drawNews(); drawEv();
+  if (handoff && handoff.fresh) {   // 뉴스 페이지에서 방금 넘어왔으면: 속보·뉴스 새 스레 OOC
+    handoff.fresh = false; store.setJson('2ch.handoff', handoff);
+    tab = 'news'; pickKey = null; renderLedger();
+    fillOoc({ cat: catLabel('news') }, '📰 원문 기사로 새 스레');
+    toast('📰 원문 기사를 OOC에 넣었어요!');
+  } else {
+    const savedOoc = store.get('2ch.ooc', '');
+    if (savedOoc) { lastV = store.json('2ch.oocV', {}); lastMode = (store.get('2ch.oocMode', '') || '').replace(/^· /, ''); $('oocOut').value = savedOoc; $('oocMode').textContent = store.get('2ch.oocMode', ''); } else fillOoc({}, '');
+  }
   pull(false);
 })();

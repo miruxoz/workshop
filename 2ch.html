@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 2ch</title>
-  <link rel="stylesheet" href="css/site.css?v=1129a">
-  <link rel="stylesheet" href="kyonya/kyonya-2ch.css?v=1129a">
+  <link rel="stylesheet" href="css/site.css?v=1129b">
+  <link rel="stylesheet" href="kyonya/kyonya-2ch.css?v=1129b">
   <style>
     .c2g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 14px; align-items: start; }
     .c2g > * { min-width: 0; }
@@ -42,6 +42,19 @@
     .c2-pk.on { background: var(--pink-bg); box-shadow: inset 2px 2px 0 rgba(0,0,0,.08); }
     .c2-pk small { color: var(--pink); } .c2-pk b { color: #2e9a5b; font-weight: normal; }
     .ooc-mode { font: 11px Mona12; color: var(--pink); }
+    .c2-news { font-size: 11px; line-height: 1.7; background: #eef5fc; border: 1px dashed #9fc2e3; padding: 5px 8px; margin-bottom: 6px; }
+    .c2-news:empty { display: none; }
+    .c2-news .btn { margin-left: 6px; }
+    .ev { border: 1px solid var(--line); background: #fffdf6; padding: 6px 8px; margin-bottom: 6px; }
+    .ev-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+    .ev-h small { color: var(--ink-soft); font-size: 10px; }
+    .ev-tools { margin-left: auto; display: flex; gap: 3px; }
+    .ev-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .ev-c { font: 11px/1.6 Mona12; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; user-select: none; }
+    .ev-c:hover { background: var(--pink-pale); }
+    .ev-c.used { opacity: .45; }
+    .ev-c.used:after { content: ' ✓'; color: #2e9a5b; }
+    .ev-c.on { opacity: 1; background: var(--pink); border-color: var(--pink); color: #fff; }
   </style>
 </head>
 <body>
@@ -118,18 +131,24 @@
     <section class="win">
       <div class="win-t"><span>💌 AI에게 보낼 OOC <span class="ooc-mode" id="oocMode"></span></span><button class="btn mini white" id="oocCopy">📋 복사</button></div>
       <div class="win-b">
+        <div class="c2-news" id="c2News"></div>
+        <div class="ev">
+          <div class="ev-h"><b>🎴 사건 카드</b> <small id="evInfo"></small>
+            <span class="ev-tools"><button class="btn mini white" id="evRand">🎲 뽑기</button><button class="btn mini white" id="evClear">고른 것 빼기</button><button class="btn mini white" id="evReset" title="사용함 표시 전부 풀기">♻</button></span></div>
+          <div class="ev-list" id="evList"></div>
+        </div>
         <textarea class="tx code" id="oocOut" rows="9"></textarea>
-        <div class="c2-help">장부에서 「이어 쓰기」·「새 스레」를 누르면 괄호가 채워져요 · OOC 규칙은 <code>data/2ch-ooc.js</code> 에서 고쳐요</div>
+        <div class="c2-help">장부에서 「이어 쓰기」·「새 스레」를 누르면 괄호가 채워져요 · 사건 카드는 눌러서 고르고(마우스를 올리면 설명), OOC를 복사하면 「사용함」(흐리게)으로 바뀌어요 · 쓴 카드도 다시 고를 수 있어요 · 규칙·카드는 <code>data/2ch-ooc.js</code> 에서 고쳐요</div>
       </div>
     </section>
   </main>
   <footer class="foot">장부는 이 브라우저 + 💾 내 비공개 깃허브 보관함(2ch/ledger.json)에 저장돼요 ♡</footer>
 </div>
 
-<script src="js/common.js?v=1129a"></script>
+<script src="js/common.js?v=1129b"></script>
 <script src="js/vault.js"></script>
-<script src="data/2ch-ooc.js?v=1129a"></script>
-<script src="kyonya/kyonya-2ch.js?v=1129a"></script>
-<script src="js/ch2-page.js?v=1129a"></script>
+<script src="data/2ch-ooc.js?v=1129b"></script>
+<script src="kyonya/kyonya-2ch.js?v=1129b"></script>
+<script src="js/ch2-page.js?v=1129b"></script>
 </body>
 </html>

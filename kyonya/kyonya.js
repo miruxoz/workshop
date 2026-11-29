@@ -4,6 +4,14 @@
    ========================================================= */
 (function(){
   var KY=window.KY||{}, PREVIEW=!!window.KY_PREVIEW;
+  /* 📰 글 안에 쿄냐뉴스 기사(<pre class="kyn">)가 있으면 기사 모양 파일을 불러요 (스킨 HTML은 안 고쳐도 돼요) */
+  (function(){
+    var me=document.currentScript, base=me&&me.src ? me.src.replace(/[^\/]*$/,'') : '';
+    function need(){ if(!base || !document.querySelector('pre.kyn') || window.Kyn) return;
+      var v='?v=1129a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',need); else need();
+  })();
   var $=function(i){return document.getElementById(i)};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var store={ get:function(k){try{return localStorage.getItem(k)}catch(e){return null}}, set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
