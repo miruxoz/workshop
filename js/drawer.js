@@ -138,7 +138,8 @@ const Drawer = (() => {
         </div>
         <div class="dw-btns">
           <button class="btn mini pink" data-act="edit">✎ 편집</button>
-          <button class="btn mini" data-act="copy">📋 복사</button>
+          <button class="btn mini" data-act="copy" title="블로그에 바로 붙일 완성 HTML">📋 복사</button>
+          ${it.type === 'journal' ? '<button class="btn mini white" data-act="tojn" title="일지 탭에서 칸 확인·틀 바꾸기">📔 일지로</button>' : ''}
           <button class="btn mini white" data-act="view">👀 보기</button>
           <button class="btn mini white" data-act="vault">💾 보관함</button>
           <button class="btn mini white" data-act="done">${it.done ? '↺ 안 올림' : '✓ 올렸어요'}</button>
@@ -175,6 +176,12 @@ const Drawer = (() => {
         toast(await copyText(html) ? `📋 ${name} 복사 완료!` : '⚠️ 복사가 안 됐어요');
         break;
       }
+      case 'tojn':   // 원문 그대로 일지 탭 입력칸에 넣고 이동
+        if (store.get('journal.input', '').trim() && store.get('journal.input', '').trim() !== it.text.trim()
+          && !await Modal.confirm('일지 탭에 쓰던 글이 있어요.<br>이 일지로 바꿔서 열까요?', { ok: '바꿔서 열기' })) return;
+        store.set('journal.input', it.text);
+        location.href = 'journal.html';
+        break;
       case 'view':
         if (it.edited) Steps.go(3, it.id);
         else Workbench.show(it.text, fullTitle(it), `${TYPES[it.type].icon} ${fullTitle(it) || '제목 없음'}`);

@@ -548,3 +548,8 @@ textarea.tx { line-height: 1.7; }
   .menu.mn .mn-cur { font-size: 9px; }
   .menu.mn .mn-ar { display: none; }
 }
+
+/* 🙈 사진 숨기기 (작업대 편집·미리보기) — 사진 자리는 그대로, 그림만 줄무늬로 가려요 · GIF 이모지는 그대로 */
+body.pics-off #edBody img:not(.text-emoji){object-position:-99999px 0;background:repeating-linear-gradient(45deg,#f3e3ea 0 6px,#fbf1f5 6px 12px);outline:1px dashed #e5b3c8;outline-offset:-1px;min-width:40px;min-height:40px}
+body.pics-off #edBody [style*="background-image"]:not(.text-emoji){background-image:none!important}
+.pics-btn.on{background:var(--pink);color:#fff}

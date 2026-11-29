@@ -286,10 +286,19 @@ const Steps = (() => {
     const f = $('pvFrame');
     f.style.maxWidth = pvW + 'px';
     f.onload = () => { const fit = () => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} }; fit(); f.contentDocument.querySelectorAll('img').forEach(i => i.addEventListener('load', fit)); setTimeout(fit, 600); };
-    f.srcdoc = `<!DOCTYPE html><html><head>${PV_HEAD}</head><body>${html}</body></html>`;
+    const picsOff = document.body.classList.contains('pics-off')
+      ? '<style>img:not(.text-emoji){object-position:-99999px 0;background:repeating-linear-gradient(45deg,#f3e3ea 0 6px,#fbf1f5 6px 12px);outline:1px dashed #e5b3c8;outline-offset:-1px;min-width:40px;min-height:40px}[style*="background-image"]{background-image:none!important}</style>' : '';
+    f.srcdoc = `<!DOCTYPE html><html><head>${PV_HEAD}${picsOff}</head><body>${html}</body></html>`;
     document.querySelectorAll('#step3 [data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === pvW));
   }
   document.querySelectorAll('#step3 [data-w]').forEach(b => b.onclick = () => { pvW = +b.dataset.w; store.set('pv.w', pvW); renderPreview(); });
+  /* 🙈 사진 숨기기 (켜 두면 다음에 와도 그대로) */
+  function pics(on) {
+    document.body.classList.toggle('pics-off', on); store.set('ed.picsOff', on ? '1' : '');
+    document.querySelectorAll('[data-pics]').forEach(b => { b.classList.toggle('on', on); b.textContent = on ? '🙉 사진 보이기' : '🙈 사진 숨기기'; });
+  }
+  document.querySelectorAll('[data-pics]').forEach(b => b.onclick = () => { pics(!document.body.classList.contains('pics-off')); if (!$('step3').hidden) renderPreview(); });
+  pics(store.get('ed.picsOff', '') === '1');
 
   /* =========================================================
      📋 ④ 복사
