@@ -112,34 +112,32 @@ var KY = {
   },
 
     // 📋 1단 메뉴 (왼쪽 Navigation) — 한 줄 = 메뉴 하나 · 순서대로 나와요
-  //   t: 이름 / u: 주소 ('' 이면 「준비 중」) / ic: 아이콘 gif / tag: 'HOT' 또는 'NEW' (없으면 빼기) / lock: true 면 회원 전용
-  NAV:[
-    {t:'블루윙스 선수 명감', u:'', ic:'https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c'},
-    {t:'아카이브',          u:'/category/アーカイブ', ic:'https://i.imgur.com/Xq773u8.gif'},
-    {t:'블로그',            u:'', ic:'https://static.tumblr.com/rltvkjt/tkjlo4euz/minigif045.gif'},
-    {t:'수첩',              u:'', ic:'https://i.imgur.com/PXL2Pvp.gif'},
-    {t:'401채널',           u:'/category/401채널', ic:'https://i.imgur.com/Vho5TMv.jpg', tag:'HOT'},
-    {t:'WIKI',              u:'', ic:'https://i.imgur.com/WDC9dU9.gif'},
-    {t:'NEWS',              u:'/category/にゃにゃニュース', ic:'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/a_melhornota.gif', tag:'NEW'},
-    {t:'HOT 랭킹',          u:'', ic:'https://i.imgur.com/XU8WpKV.gif'},
-    {t:'놀아볼까?',          u:'', ic:'https://i.imgur.com/ZKogrD1.gif'},
-    {t:'회원전용게시판',      u:'', ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true},
-    {t:'고객센터',          u:'/guestbook', ic:'https://i.imgur.com/PG9b94a.gif'}
+   NAV: [
+    { t:'블루윙스 선수 명감', link:'players',  ic:'https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c' },
+    { t:'아카이브',           link:'archive',  ic:'https://i.imgur.com/Xq773u8.gif' },
+    { t:'블로그',             link:'blog',     ic:'https://static.tumblr.com/rltvkjt/tkjlo4euz/minigif045.gif' },
+    { t:'수첩',               link:'note',     ic:'https://i.imgur.com/PXL2Pvp.gif' },
+    { t:'연구실',             link:'lab',      ic:'https://i.imgur.com/NMEZj77.gif' },
+    { t:'401채널',            link:'ch401',    ic:'https://i.imgur.com/Vho5TMv.jpg', tag:'HOT' },
+    { t:'WIKI',               link:'wiki',     ic:'https://i.imgur.com/WDC9dU9.gif' },
+    { t:'NEWS',               link:'news',     ic:'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/a_melhornota.gif', tag:'NEW' },
+    { t:'HOT 랭킹',           link:'hot',      ic:'https://i.imgur.com/XU8WpKV.gif' },
+    { t:'놀아볼까?',          link:'play',     ic:'https://i.imgur.com/ZKogrD1.gif' },
+    { t:'회원전용게시판',     link:'members',  ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true },
+    { t:'고객센터',           link:'cs',       ic:'https://i.imgur.com/PG9b94a.gif' }
   ],
-
-  // 🍫 초콜릿 메뉴 (위쪽 MENU 줄) — sub:[…] 가 있으면 눌렀을 때 펼쳐지는 메뉴
-  MENU:[
-    {t:'ホーム', u:'/'},
-    {t:'コミュニティ', sub:[ {t:'401ch', u:'/category/401채널'}, {t:'메모게시판', u:''}, {t:'세이의 일기', u:''} ]},
-    {t:'情報',     sub:[ {t:'NEWS', u:'/category/にゃにゃニュース'}, {t:'キョニャWiki', u:''}, {t:'랭킹', u:''} ]},
-    {t:'手帳',     sub:[ {t:'수첩', u:''}, {t:'진단서', u:''}, {t:'가계부', u:''}, {t:'스케쥴러', u:''} ]},
-    {t:'あそびば', sub:[ {t:'게임', u:''}, {t:'앨범', u:''} ]},
-    {t:'お問い合わせ', u:'/guestbook'}
+  MENU: [
+    { t:'ホーム', u:'/' },
+    { t:'ログ', sub:[ {t:'アーカイブ',link:'archive'}, {t:'お気に入り',link:'fav'}, {t:'手帳',link:'note'}, {t:'研究室',link:'lab'} ] },
+    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'せいの日記',link:'seiDiary'}, {t:'恭平の日記',link:'kyoDiary'}, {t:'ひとりごと',link:'hitori'} ] },
+    { t:'情報', sub:[ {t:'NEWS',link:'news'}, {t:'選手名鑑',link:'players'}, {t:'キョニャWiki',link:'wiki'}, {t:'ランキング',link:'hot'} ] },
+    { t:'あそびば', sub:[ {t:'ゲーム',link:'game'}, {t:'アルバム',link:'album'} ] },
+    { t:'お問い合わせ', link:'cs' }
   ],
 
     // 📺 401채널 (이 카테고리에 들어가면 화면 전체가 2ch로 바뀌어요)
   CH2:{
-    cat:'401채널'      // 티스토리 카테고리 이름과 똑같이
+    cat:'401ch'      // 티스토리 카테고리 이름과 똑같이
     // 게시판 이름·로컬 룰·메뉴·광고를 바꾸고 싶으면 여기에 추가해요 (말씀해 주시면 만들어 드릴게요)
   },
 

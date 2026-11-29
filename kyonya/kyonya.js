@@ -29,7 +29,8 @@
     if(ul && KY.NAV && KY.NAV.length){            // 1단 메뉴 (왼쪽 Navigation)
       ul.innerHTML=KY.NAV.map(function(m){
         var tag = m.tag==='HOT' ? '<span class="h">HOT</span>' : m.tag ? '<span class="n">'+e(m.tag)+'</span>' : '';
-        return '<li'+(m.lock?' class="lock" id="secretMenu"':'')+'><a href="'+href(m)+'">'+(m.ic?'<img class="text-emoji" src="'+e(m.ic)+'" alt="">':'')+'<span class="t">'+e(m.t)+'</span>'+tag+'</a></li>';
+        var sei = m.lock && (m.sei || (KY.LINKS||{}).seiOnly) ? ' data-sei="'+e(m.sei || KY.LINKS.seiOnly)+'"' : '';   // 세이로 로그인하면 가는 주소
+        return '<li'+(m.lock?' class="lock" id="secretMenu"':'')+'><a href="'+href(m)+'" data-u="'+href(m)+'"'+sei+'>'+(m.ic?'<img class="text-emoji" src="'+e(m.ic)+'" alt="">':'')+'<span class="t">'+e(m.t)+'</span>'+tag+'</a></li>';
       }).join('');
     }
     var m2=document.querySelector('.m2');
@@ -104,7 +105,8 @@
     drawMail(); $('mRead').innerHTML='편지를 눌러서 읽어 보세요 ✉';
     $('chatLog').innerHTML=''; chatOpened=false;
     $('lgForm').hidden=true; $('lgCard').hidden=false; $('loginBox').classList.add('on');
-        var sm=$('secretMenu'); if(sm){ sm.classList.add('open'); sm.querySelector('.t').innerHTML = id.toLowerCase()==='sei' ? '세이 전용 게시판' : '회원전용게시판'; }
+        var sm=$('secretMenu'); if(sm){ sm.classList.add('open'); sm.querySelector('.t').innerHTML = id.toLowerCase()==='sei' ? '세이 전용 게시판' : '회원전용게시판';
+          var sa=sm.querySelector('a'); if(sa && sa.dataset.u) sa.href = (id.toLowerCase()==='sei' && sa.dataset.sei) ? sa.dataset.sei : sa.dataset.u; }
     var gn=$('gbName'); if(gn) gn.value=u.name.replace(/<[^>]*>/g,'');
     var k=id.toLowerCase(); if(KY.MICRO_SET && (k==='kyohei'||k==='sei')) KY.MICRO_SET(k);
     return u.welcome;
@@ -121,7 +123,7 @@
   on('lgPw','keydown',function(e){ if(e.key==='Enter') $('lgBtn').click(); });
   on('lgOut','click',function(e){ e.preventDefault(); me=null; store.set('ky_login','');
     $('lgForm').hidden=false; $('lgCard').hidden=true; $('loginBox').classList.remove('on');
-    var sm=$('secretMenu'); if(sm){ sm.classList.remove('open'); sm.querySelector('.t').innerHTML='회원전용게시판'; }    document.querySelectorAll('#wMail,#wChat').forEach(function(w){w.classList.remove('show')});
+    var sm=$('secretMenu'); if(sm){ sm.classList.remove('open'); sm.querySelector('.t').innerHTML='회원전용게시판'; var sa=sm.querySelector('a'); if(sa && sa.dataset.u) sa.href=sa.dataset.u; }    document.querySelectorAll('#wMail,#wChat').forEach(function(w){w.classList.remove('show')});
     var gn=$('gbName'); if(gn) gn.value=''; if(KY.MICRO_SET) KY.MICRO_SET('all'); resetOmk();
     if(typeof drawOnline==='function') drawOnline(); pop('로그아웃','👋','또 놀러 오세요!'); });
   on('secretMenu','click',function(e){ if(!this.classList.contains('open')){ e.preventDefault(); pop('회원 전용','🔒','로그인한 회원만 볼 수 있어요!'); } });
