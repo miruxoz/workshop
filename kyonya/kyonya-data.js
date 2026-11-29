@@ -122,6 +122,7 @@ var KY = {
     play:'', game:'', album:'', cs:'/guestbook'
   },
   
+
     // 📋 1단 메뉴 (왼쪽 Navigation) — 한 줄 = 메뉴 하나 · 순서대로 나와요
    NAV: [
     { t:'블루윙스 선수 명감', link:'players',  ic:'https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c' },
@@ -145,6 +146,10 @@ var KY = {
     { t:'あそびば', sub:[ {t:'게임',link:'game'}, {t:'앨범',link:'album'} ] },
     { t:'お問い合わせ', link:'cs' }
   ],
+
+    LAB:{
+    who:[ ['이름','사쿠라바 쿄헤이'], ['직함','주임 연구원 (자칭)'], ['연구 대상','세이'], ['목표','세이 공략 100%'] ]
+  },
 
     // 📺 401채널 (이 카테고리에 들어가면 화면 전체가 2ch로 바뀌어요)
   CH2:{

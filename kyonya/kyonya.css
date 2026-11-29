@@ -1183,3 +1183,6 @@ textarea{font:12px entergal!important}
 .cl-log span[style*="background-color: #fcd9e8" i],.cl-log span[style*="background-color:#fcd9e8" i],
 .cl-log span[style*="background-color: #fdf7fa" i],.cl-log span[style*="background-color:#fdf7fa" i]{background-color:#ffebf6!important}
 .cl-log span[style*="background-color: #fff6fe" i],.cl-log span[style*="background-color:#fff6fe" i]{background-color:#fcfade!important}
+
+/* 🧪 연구실 화면을 그리는 동안 원래 화면 잠깐 가리기 (kyonya-lab.js) */
+html.lab-wait body{visibility:hidden}

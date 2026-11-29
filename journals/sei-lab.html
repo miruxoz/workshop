@@ -1,0 +1,144 @@
+<!-- name: 🔬 세이 관찰일지 (연구실 흑백) -->
+<!--
+  📋 관찰일지 흑백 틀 — 연구실(研究室)에서 기본으로 보이는 「보고서 서류」 모양
+  · 칸 이름은 sei.html(컬러)과 똑같아요 → 같은 글로 두 틀을 다 그릴 수 있어요
+  · 강조 ==말== 은 굵은 빨강, ~~말~~ 은 회색 취소선
+-->
+<script type="application/json" class="tpl-data">{}</script>
+
+<div class="sjl">
+<div class="sjl-hd"><div><h1>観察記録</h1><p>세이 관찰일지 · No.{{no}}</p></div><div class="sjl-stamp">観察<br>済</div></div>
+<table class="sjl-t"><tr><th>관찰 일자</th><td>{{date.dot}} ({{date.wday}})</td></tr><tr><th>관찰자</th><td>사쿠라바 쿄헤이</td></tr></table>
+
+{{#has.profile}}
+<section class="sjl-s"><h2><i>01</i>대상 프로필<small>PROFILE</small></h2>
+<table class="sjl-t">
+<tr><th>이름</th><td><b>{{p.name}}</b>{{#p.kana}} <span class="mu">({{p.kana}})</span>{{/p.kana}}</td></tr>
+{{#p.title}}<tr><th>칭호</th><td>{{p.title}}</td></tr>{{/p.title}}
+{{#p.has.like}}<tr><th>좋아하는 것</th><td class="li">{{#p.like}}<span>{{text}}</span>{{/p.like}}</td></tr>{{/p.has.like}}
+{{#p.has.dislike}}<tr><th>싫어하는 것</th><td class="li">{{#p.dislike}}<span>{{text}}</span>{{/p.dislike}}</td></tr>{{/p.has.dislike}}
+{{#p.has.weak}}<tr><th>약점</th><td>{{#p.weak}}<div>{{num}} {{text}}</div>{{/p.weak}}</td></tr>{{/p.has.weak}}
+{{#p.has.skill}}<tr><th>특기</th><td>{{#p.skill}}<div>{{num}} {{text}}</div>{{/p.skill}}</td></tr>{{/p.has.skill}}
+</table>
+{{#p.say}}<div class="sjl-say"><span>속마음</span>{{p.say}}</div>{{/p.say}}
+</section>
+{{/has.profile}}
+
+{{#has.ss}}
+<section class="sjl-s"><h2><i>02</i>상태<small>STATUS</small></h2>
+{{#status}}<div class="sjl-bar"><b>{{label}}</b><span class="g"><i style="width:{{val}}%"></i></span><em>{{val}}</em>{{#cmt}}<p>{{cmt}}</p>{{/cmt}}</div>{{/status}}
+{{#has.today}}<div class="sjl-today"><h3>오늘의 세이</h3><div class="grid">{{#today}}<div><small>{{label}}</small><b>{{text}}</b></div>{{/today}}</div></div>{{/has.today}}
+</section>
+{{/has.ss}}
+
+{{#has.memos}}
+<section class="sjl-s"><h2><i>03</i>밀착 관찰 기록<small>LOG</small></h2>
+{{#memos}}<div class="sjl-log"><h3><span>기록 {{nn}}</span>{{title}}{{#time}} <small>{{time}}</small>{{/time}}</h3><p>{{body}}</p></div>{{/memos}}
+</section>
+{{/has.memos}}
+
+{{#has.wiki}}
+<section class="sjl-s"><h2><i>04</i>공략 데이터<small>WIKI</small></h2>
+{{#has.found}}<h3 class="sjl-h3">새로 알게 된 점</h3><table class="sjl-t">{{#wiki.found}}<tr><th>{{k}}<span class="new">NEW!</span></th><td>{{v}}</td></tr>{{/wiki.found}}</table>{{/has.found}}
+{{#has.choice}}<h3 class="sjl-h3">오늘의 접근 작전</h3><table class="sjl-t plan"><tr><th class="mk">평가</th><th>시도한 일</th><th>결과</th></tr>{{#wiki.choice}}<tr><td class="mk {{cls}}">{{mark}}</td><td>{{act}}</td><td>{{res}}</td></tr>{{/wiki.choice}}</table><p class="sjl-note">※ ◎ 성공 · △ 미묘 · × 실패</p>{{/has.choice}}
+{{#has.around}}<h3 class="sjl-h3">선수단 적응 체크</h3><table class="sjl-t">{{#wiki.around}}<tr><th>{{k}}</th><td>{{v}}</td></tr>{{/wiki.around}}</table>{{/has.around}}
+</section>
+{{/has.wiki}}
+
+{{#has.lab}}
+<section class="sjl-s"><h2><i>05</i>세이어 연구<small>LEXICON</small></h2>
+{{#has.quote}}<h3 class="sjl-h3">오늘의 어록</h3>{{#quote.say}}<blockquote class="sjl-q">「{{text}}」</blockquote>{{/quote.say}}{{#quote.reply}}<p class="sjl-qr">{{quote.reply}}</p>{{/quote.reply}}{{/has.quote}}
+{{#has.dict}}<h3 class="sjl-h3">세이 번역기</h3>{{#dict}}<div class="sjl-dic"><b>「{{word}}」</b><p>→ {{mean}}</p></div>{{/dict}}{{/has.dict}}
+</section>
+{{/has.lab}}
+
+{{#has.karte}}
+<section class="sjl-s"><h2><i>06</i>관찰자 이상 증세<small>KARTE</small></h2>
+<table class="sjl-t">{{#karte.rows}}<tr><th>{{ko}}</th><td>{{#opts}}<span class="ck{{#on}} on{{/on}}">{{text}}</span>{{/opts}}</td></tr>{{/karte.rows}}{{#karte.lines}}<tr><th>{{ko}}</th><td>{{text}}</td></tr>{{/karte.lines}}</table>
+</section>
+{{/has.karte}}
+
+{{#has.card}}
+<section class="sjl-end">
+{{#plan}}<div class="sjl-plan"><h3>次回観察計画 <small>다음 관찰 계획</small></h3><p>{{plan}}</p></div>{{/plan}}
+{{#review}}<div class="sjl-sum"><div class="sjl-seal"><span>{{stamp.emoji}}</span><small>{{stamp.text}}</small></div><p><b>총평</b>{{review}}</p></div>{{/review}}
+</section>
+{{/has.card}}
+<div class="sjl-ft"><span>SEI LABORATORY · 研究室</span><span>— {{no}} —</span></div>
+</div>
+
+<style>
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css");
+@font-face { font-family: "Mona12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2") format("woff2"); font-display: swap; }
+.text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+.sjl { --red: #c8312c; --g: #efefef; box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #000; padding: 18px 20px 16px; font: 12px/1.8 Tangba12, Mona12, sans-serif; color: #111; }
+.sjl * { box-sizing: border-box; font-family: inherit; }
+.sjl b { font-weight: bold; }
+.sjl .mu { color: #777; }
+.sjl h1, .sjl h2, .sjl h3, .sjl p, .sjl blockquote { font-weight: normal; }
+.sjl-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; border-bottom: 3px double #000; padding-bottom: 6px; }
+.sjl-hd h1 { margin: 0; font: 22px/1.1 Tangba22, Mona12, sans-serif; letter-spacing: .4em; }
+.sjl-hd p { margin: 4px 0 0; font: 11px Tangba11, Mona12, sans-serif; letter-spacing: .15em; color: #666; }
+.sjl-stamp { flex: none; width: 50px; height: 50px; border: 2px solid var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font: 12px/1.15 Tangba12, Mona12, sans-serif; color: var(--red); transform: rotate(-12deg); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--red); opacity: .9; }
+.sjl-t { width: 100%; border-collapse: collapse; margin: 8px 0 2px; font-size: 12px; line-height: 1.8; }
+.sjl-t th, .sjl-t td { border: 1px solid #000; padding: 3px 7px; vertical-align: top; font-weight: normal; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-t th { width: 92px; background: var(--g); white-space: nowrap; text-align: left; }
+.sjl-t td.li span + span:before { content: " · "; color: #888; }
+.sjl-s { margin-top: 44px; }
+.sjl-s h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 2px solid #000; font: 14px Tangba14, Mona12, sans-serif; }
+.sjl-s h2 i { font-style: normal; padding: 0 5px; background: #000; color: #fff; font: 12px Tangba12, Mona12, sans-serif; }
+.sjl-s h2 small { margin-left: auto; font: 10px Tangba11, Mona12, sans-serif; letter-spacing: .2em; color: #999; }
+.sjl-h3 { margin: 12px 0 2px; font: bold 12px Tangba12, Mona12, sans-serif; }
+.sjl-h3:before { content: "■ "; }
+.sjl-say { margin-top: 8px; padding: 6px 10px 6px 12px; border-left: 3px solid #000; background: #f7f7f7; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-say span { display: inline-block; margin-right: 6px; padding: 0 5px; font-size: 10px; border: 1px solid #000; background: #fff; }
+.sjl-bar { display: grid; grid-template-columns: 54px 1fr 30px; gap: 2px 8px; align-items: center; padding: 5px 0; border-bottom: 1px dotted #aaa; }
+.sjl-bar .g { height: 10px; border: 1px solid #000; background: #fff; }
+.sjl-bar .g i { display: block; height: 100%; background: #000; }
+.sjl-bar em { font-style: normal; font-weight: bold; text-align: right; }
+.sjl-bar p { grid-column: 2 / 4; margin: 0; font-size: 11.5px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-today { margin-top: 10px; border: 1px solid #000; }
+.sjl-today h3 { margin: 0; padding: 1px 8px; font: 12px Tangba12, Mona12, sans-serif; background: #000; color: #fff; }
+.sjl-today .grid { display: grid; grid-template-columns: 1fr 1fr; }
+.sjl-today .grid div { padding: 5px 8px; border-top: 1px solid #000; }
+.sjl-today .grid div:nth-child(odd) { border-right: 1px solid #000; }
+.sjl-today small { display: block; font-size: 10px; color: #777; }
+.sjl-today b { font-size: 13px; }
+.sjl-log { padding: 8px 0 10px; border-bottom: 1px dashed #999; }
+.sjl-log:last-child { border-bottom: 0; }
+.sjl-log h3 { margin: 0 0 3px; font: bold 13px Tangba13, Mona12, sans-serif; }
+.sjl-log h3 span { display: inline-block; margin-right: 7px; padding: 0 5px; font: 10px/1.6 Tangba11, Mona12, sans-serif; border: 1px solid #000; }
+.sjl-log h3 small { font-weight: normal; font-size: 10px; color: #888; }
+.sjl-log p { margin: 0; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl mark { background: none; color: var(--red); font-weight: bold; }
+.sjl del { color: #999; text-decoration: line-through 1px #999; }
+.sjl .new { margin-left: 5px; font-size: 9px; font-weight: bold; color: var(--red); animation: sjlb 1s steps(1) infinite; }
+@keyframes sjlb { 50% { opacity: 0; } }
+.sjl-t.plan .mk { width: 40px; text-align: center; white-space: nowrap; font-size: 14px; }
+.sjl-t .mk.o { color: var(--red); font-weight: bold; }
+.sjl-t .mk.m { font-weight: bold; }
+.sjl-t .mk.x { color: #999; }
+.sjl-note { margin: 2px 0 0; font-size: 10px; color: #888; }
+.sjl-q { margin: 4px 0 2px; padding: 8px 12px; border: 1px solid #000; font: bold 14px/1.6 Tangba14, Mona12, sans-serif; text-align: center; }
+.sjl-qr { margin: 0; font-size: 11.5px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-dic { padding: 5px 0; border-bottom: 1px dotted #aaa; }
+.sjl-dic:last-child { border-bottom: 0; }
+.sjl-dic p { margin: 1px 0 0 12px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl .ck { display: inline-block; margin-right: 10px; color: #999; }
+.sjl .ck:before { content: "□ "; }
+.sjl .ck.on { color: #000; font-weight: bold; }
+.sjl .ck.on:before { content: "■ "; color: var(--red); }
+.sjl-end { margin-top: 44px; display: grid; gap: 10px; }
+.sjl-plan { border: 1px dashed #000; padding: 8px 12px; }
+.sjl-plan h3 { margin: 0 0 2px; font: bold 13px Tangba13, Mona12, sans-serif; }
+.sjl-plan h3 small { font-weight: normal; font-size: 10px; color: #888; margin-left: 4px; }
+.sjl-plan p { margin: 0; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-sum { display: flex; align-items: center; gap: 14px; padding: 8px 12px; border: 1px solid #000; background: #f7f7f7; }
+.sjl-seal { flex: none; width: 66px; height: 66px; border: 2px solid var(--red); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(-10deg); background: #fff; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--red); }
+.sjl-seal span { font-size: 22px; line-height: 1.1; }
+.sjl-seal small { font: 9px/1.2 Tangba11, Mona12, sans-serif; color: var(--red); }
+.sjl-sum p { margin: 0; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-sum p b { display: inline-block; margin-right: 6px; padding: 0 5px; font-size: 10px; font-weight: normal; background: #000; color: #fff; }
+.sjl-ft { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 4px; border-top: 1px solid #000; font: 10px Tangba11, Mona12, sans-serif; color: #888; letter-spacing: .1em; }
+@media (max-width: 480px) { .sjl { padding: 14px 12px; } .sjl-t th { width: 70px; } .sjl-today .grid { grid-template-columns: 1fr; } .sjl-today .grid div:nth-child(odd) { border-right: 0; } }
+</style>

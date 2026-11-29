@@ -26,11 +26,12 @@ const Journal = (() => {
 
   // 진단서 체크 칸: 이름 · 보기 (AI가 보기 중 하나만 쓰면 그걸 ☑)
   const KARTE_ROWS = [
-    { keys: ['증상'], label: '症状 증상', opts: ['경상', '그럭저럭 중상', '꽤 위험함'] },
-    { keys: ['수술', '수술필요'], label: '手術 수술', opts: ['있음', '없음'] },
-    { keys: ['검사', '검사결과'], label: '検査 결과', opts: ['멀쩡함', '나아질지도?', '불치병', '이미 늦음'] },
+    { keys: ['증상'], label: '症状 증상', ko: '증상', opts: ['경상', '그럭저럭 중상', '꽤 위험함'] },
+    { keys: ['수술', '수술필요'], label: '手術 수술', ko: '수술 필요', opts: ['있음', '없음'] },
+    { keys: ['검사', '검사결과'], label: '検査 결과', ko: '검사 결과', opts: ['멀쩡함', '나아질지도?', '불치병', '이미 늦음'] },
   ];
   const KARTE_LINES = { '병명': '病名', '심박수': '心拍数', '심박수상태': '心拍数', '상태': '心拍数', '진단': '診断', '진단결과': '診断' };
+  const KARTE_KO = { '병명': '병명', '심박수': '심박수·상태', '심박수상태': '심박수·상태', '상태': '심박수·상태', '진단': '진단 결과', '진단결과': '진단 결과' };   // 흑백 틀용 한국어 이름
 
   const WIKI_TOC = {
     found: '新発見',
@@ -135,6 +136,7 @@ const Journal = (() => {
     }
     p.skill.forEach((x, i) => x.num = NUMS[i] || `${i + 1}.`);
     p.weak.forEach((x, i) => x.num = NUMS[i] || `${i + 1}.`);
+    p.has = { like: !!p.like.length, dislike: !!p.dislike.length, weak: !!p.weak.length, skill: !!p.skill.length };   // 흑백 틀에서 빈 줄 숨기기용
     ctx.p = p;
 
     /* 스테이터스 */
@@ -237,8 +239,8 @@ const Journal = (() => {
           opts = row.opts.map(o => ({ text: esc(o), on: norm(o) === norm(v) }));
           if (!opts.some(o => o.on) && v) opts.push({ text: fmt(v), on: true });
         }
-        karte.rows.push({ label: row.label, opts });
-      } else if (k) karte.lines.push({ label: esc(KARTE_LINES[key] || k), text: fmt(v) });
+        karte.rows.push({ label: row.label, ko: row.ko, opts });
+      } else if (k) karte.lines.push({ label: esc(KARTE_LINES[key] || k), ko: esc(KARTE_KO[key] || k), text: fmt(v) });
     }
     if (karte.lines.length) karte.lines[karte.lines.length - 1].last = true;
     ctx.karte = karte;
@@ -357,6 +359,7 @@ window.Journal = Journal;   // 작업대·보관함(converter.js)에서 찾을 �
     let files = [];
     try { files = (await Repo.list('journals')).filter(f => /\.html?$/i.test(f.name)); } catch (e) {}
     if (!files.length) files = [{ name: 'sei.html', path: 'journals/sei.html', url: 'journals/sei.html' }];
+    files.sort((a, b) => (b.name === 'sei.html') - (a.name === 'sei.html'));   // 기본 틀(컬러)이 맨 앞
     const got = [];
     for (const f of files) {
       const old = tpls.find(t => t.file === f.name);
@@ -410,6 +413,12 @@ window.Journal = Journal;   // 작업대·보관함(converter.js)에서 찾을 �
   $('jnTpl').addEventListener('change', pickTpl);
   $('jnCss').addEventListener('change', run);
   $('jnReload').addEventListener('click', async () => { await loadTpls(true); toast('틀을 다시 읽었어요 ♪'); });
+  // 🔬 연구실용: 원문 그대로 (블로그 研究室이 흑백·컬러 틀로 그려요)
+  $('jnRaw').addEventListener('click', async () => {
+    const t = $('jnIn').value.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
+    if (!t) return toast('아직 일지 글이 없어요');
+    toast(await copyText('<pre class="jn-raw">' + esc(t) + '</pre>') ? '🔬 연구실용으로 복사했어요! HTML 모드에 붙여넣어 주세요' : '복사 실패…');
+  });
   $('jnCopy').addEventListener('click', async () => { if (!$('jnOut').value) return toast('아직 결과가 없어요'); toast(await copyText($('jnOut').value) ? '📋 복사했어요 ♡' : '복사 실패… 직접 선택해서 복사해 주세요'); });
   const ask = (msg, ok) => Modal.open({ html: esc(msg), buttons: [{ label: '그만', value: false, cls: 'white' }, { label: ok, value: true, cls: 'pink', primary: true }] });
   $('jnSample').addEventListener('click', async () => { if ($('jnIn').value.trim() && !(await ask('지금 쓴 글을 예시로 바꿀까요?', '바꾸기'))) return; $('jnIn').value = JOURNAL_SAMPLE; run(); });

@@ -138,7 +138,7 @@ const Drawer = (() => {
         </div>
         <div class="dw-btns">
           <button class="btn mini pink" data-act="edit">✎ 편집</button>
-          <button class="btn mini" data-act="copy" title="블로그에 바로 붙일 완성 HTML">📋 복사</button>
+          <button class="btn mini" data-act="copy" title="블로그에 바로 붙일 글 (관찰일지는 연구실용 원문)">📋 복사</button>
           ${it.type === 'journal' ? '<button class="btn mini white" data-act="tojn" title="일지 탭에서 칸 확인·틀 바꾸기">📔 일지로</button>' : ''}
           <button class="btn mini white" data-act="view">👀 보기</button>
           <button class="btn mini white" data-act="vault">💾 보관함</button>
@@ -172,6 +172,11 @@ const Drawer = (() => {
 
     switch (btn.dataset.act) {
       case 'copy': {
+        if (it.type === 'journal' && window.Journal && Object.keys(Journal.parse(it.text).sec).length >= 2) {   // 칸 채우기 일지 → 연구실용 원문
+          const t = it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
+          toast(await copyText('<pre class="jn-raw">' + esc(t) + '</pre>') ? `🔬 ${name} 연구실용으로 복사! (완성 HTML은 📔 일지로 → 📋 완성 HTML)` : '⚠️ 복사가 안 됐어요');
+          break;
+        }
         const { html } = LogConverter.renderItem(it, fullTitle(it));
         toast(await copyText(html) ? `📋 ${name} 복사 완료!` : '⚠️ 복사가 안 됐어요');
         break;

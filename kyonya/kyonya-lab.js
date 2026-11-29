@@ -1,0 +1,268 @@
+/* =========================================================
+   🧪 연구실 — kyonya-lab.js  (研究室 카테고리를 화면 전체 「폴더 + 창」으로)
+   · kyonya.js 가 研究室 목록·글일 때만 불러요 (스킨 HTML은 안 고쳐도 돼요)
+   · 이름·폴더는 kyonya-data.js 의 LAB 에서 바꿔요
+   · 관찰일지는 글 제목의 {2/3} 날짜로 「2014년 → 2월」 폴더에 저절로 들어가요
+   · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
+   ========================================================= */
+(function () {
+  var KY = window.KY || {};
+  var ME = document.currentScript && document.currentScript.src || '', ROOT = ME ? ME.replace(/[^\/]*$/, '') + '../' : '';   // 작업대(workshop) 맨 위 주소
+  var L = (function (u) {
+    var d = { cat: '研究室', obs: '観察日記', dic: 'せい語辞典', exp: '実験レポート', pap: '学会論文',
+      who: [['이름', '사쿠라바 쿄헤이'], ['직함', '주임 연구원 (자칭)'], ['연구 대상', '세이'], ['목표', '세이 공략 100%']] };
+    for (var k in u || {}) d[k] = u[k]; return d;
+  })(KY.LAB);
+  var FROM = KY.CAL_FROM || [2014, 2], TO = KY.CAL_TO || [2014, 12];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
+  var YK = '日月火水木金土';
+  var catURL = function (sub) { return '/category/' + encodeURIComponent(L.cat) + (sub ? '/' + encodeURIComponent(sub) : ''); };
+  var NAME = {}; NAME[L.obs] = '관찰일지'; NAME[L.dic] = '세이어 사전'; NAME[L.exp] = '실험 보고서'; NAME[L.pap] = '학회 논문';
+
+  /* ---------- 어느 화면인지 ---------- */
+  var path = decodeURIComponent(location.pathname);
+  var catA = document.querySelector('.la-post .la-cat');
+  var postCat = catA ? catA.textContent.trim() : '';
+  var isList = path.indexOf('/category/' + L.cat) > -1;
+  var isPost = postCat.indexOf(L.cat) === 0;
+  if (!isList && !isPost) { document.documentElement.classList.remove('lab-wait'); return; }
+  var listSub = isList ? (path.split('/category/' + L.cat)[1] || '').replace(/^\//, '').split('/')[0] : '';
+  var postSub = isPost ? postCat.slice(L.cat.length).replace(/^\s*\/\s*/, '') : '';
+
+  /* ---------- 글 목록 모으기 (카테고리 페이지를 차례로 읽어요) ---------- */
+  function parseList(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    return [].map.call(doc.querySelectorAll('.la-list li'), function (li) {
+      var a = li.querySelector('a'); if (!a) return null;
+      var t = a.textContent.replace(/\s+/g, ' ').trim(), m = t.match(RE);
+      var sum = (li.querySelector('.sum') || {}).textContent || '';
+      return { href: a.getAttribute('href'), t: m ? t.replace(RE, '') : t, y: m ? +(m[1] || FROM[0]) : 0, m: m ? +m[2] : 0, d: m ? +m[3] : 0,
+        lock: /보호되어 있는 글|보호된 글|protected/i.test(sum) };
+    }).filter(Boolean);
+  }
+  function fetchCat(sub) {
+    var out = [], seen = {};
+    function page(n) {
+      return fetch(catURL(sub) + '?page=' + n, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var got = parseList(h).filter(function (x) { if (seen[x.href]) return false; seen[x.href] = 1; return true; });
+        out = out.concat(got);
+        return got.length && n < 30 ? page(n + 1) : out;
+      }).catch(function () { return out; });
+    }
+    return page(1);
+  }
+  var CK = 'lab.cache', cache = ss.get(CK);
+  function lists() {
+    if (cache && Date.now() - cache.at < 10 * 60e3) return Promise.resolve(cache);
+    return Promise.all([fetchCat(L.obs), fetchCat(L.exp), fetchCat(L.pap)]).then(function (r) {
+      var obs = r[0].sort(function (a, b) { return (!a.m - !b.m) || (a.y - b.y) || (a.m - b.m) || (a.d - b.d); });
+      obs.forEach(function (x, i) { x.no = i + 1; });
+      cache = { at: Date.now(), obs: obs, exp: r[1], pap: r[2], dic: cache && cache.dic || null };
+      ss.set(CK, cache); return cache;
+    });
+  }
+  /* 세이어 사전: 관찰일지(+ せい語辞典 글) 안의 .slab-ent 를 모아요 */
+  function loadDic(onStep) {
+    if (cache && cache.dic) return Promise.resolve(cache.dic);
+    return Promise.all([lists(), fetchCat(L.dic)]).then(function (r) {
+      var posts = r[0].obs.concat(r[1]).filter(function (x) { return !x.lock; }), ents = [], seen = {}, i = 0, done = 0;
+      function one() {
+        var p = posts[i++]; if (!p) return Promise.resolve();
+        return fetch(p.href, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+          var doc = new DOMParser().parseFromString(h, 'text/html');
+          doc.querySelectorAll('pre.jn-raw').forEach(function (pre) {   // 원문으로 올린 관찰일지: [세이 번역기] 칸에서
+            rawDict(pre.textContent).forEach(function (x) { var key = x[0].replace(/\s+/g, ''); if (seen[key]) return; seen[key] = 1; ents.push([x[0], x[1], p.href]); });
+          });
+          doc.querySelectorAll('.slab-ent').forEach(function (e) {
+            var hw = ((e.querySelector('.slab-hw') || {}).textContent || '').trim(), ko = ((e.querySelector('.slab-ko') || {}).textContent || '').trim();
+            var key = hw.replace(/\s+/g, ''); if (!hw || seen[key]) return; seen[key] = 1; ents.push([hw.replace(/^「|」$/g, ''), ko, p.href]);
+          });
+        }).catch(function () {}).then(function () { done++; if (onStep) onStep(done, posts.length); return one(); });
+      }
+      return Promise.all([one(), one(), one()]).then(function () {
+        ents.sort(function (a, b) { return a[0].localeCompare(b[0], 'ko'); });
+        cache.dic = ents; ss.set(CK, cache); return ents;
+      });
+    });
+  }
+
+  function rawDict(t) {
+    var out = [], on = false;
+    String(t || '').replace(/\r/g, '').split('\n').forEach(function (l) {
+      var h = l.match(/^\s*[\[【]\s*(.+?)\s*[\]】]\s*$/);
+      if (h) { on = /번역|사전/.test(h[1]); return; }
+      if (!on) return;
+      var m = l.match(/^\s*[-*•]?\s*[「『]?(.+?)[」』]?\s*(?:→|->|⇒)\s*(.+?)\s*$/);
+      if (m) out.push([m[1].trim(), m[2].trim()]);
+    });
+    return out;
+  }
+
+  /* ---------- 관찰일지 원문(<pre class="jn-raw">) → 흑백 / 컬러 틀 ---------- */
+  function loadScript(src) { return new Promise(function (ok, no) { if (window.Journal) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+  function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  var JV = '?v=1129e';
+  function drawJournal(pre, bar) {
+    if (!window.esc) window.esc = esc;
+    if (!window.toast) window.toast = function () {};
+    var raw = pre.textContent, box = document.createElement('div'); box.className = 'lb-jn';
+    pre.style.display = 'none'; pre.parentNode.insertBefore(box, pre);
+    var giveUp = setTimeout(function () { pre.style.display = ''; }, 6000);
+    Promise.all([loadScript(ROOT + 'js/journal.js' + JV), getText(ROOT + 'journals/sei-lab.html' + JV), getText(ROOT + 'journals/sei.html' + JV)]).then(function (r) {
+      var J = window.Journal, mono = J.convert(raw, J.parseTpl('sei-lab.html', r[1])).html, color = J.convert(raw, J.parseTpl('sei.html', r[2])).html;
+      box.innerHTML = '<div class="lb-jm">' + mono + '</div><div class="lb-jc">' + color + '</div>';
+      clearTimeout(giveUp); pre.remove();
+      // 🎚 스위치 (글자 없음 · 기본 = 흑백 · 고른 건 기억해요)
+      var sw = document.createElement('span'); sw.className = 'lb-sw'; sw.setAttribute('role', 'switch'); sw.innerHTML = '<i></i>';
+      var set = function (c) { scr.classList.toggle('jn-color', c); sw.setAttribute('aria-checked', c ? 'true' : 'false'); try { localStorage.setItem('lab.jnColor', c ? '1' : ''); } catch (e) {} };
+      sw.onclick = function () { set(!scr.classList.contains('jn-color')); };
+      bar.insertBefore(sw, bar.lastElementChild);
+      var saved = ''; try { saved = localStorage.getItem('lab.jnColor'); } catch (e) {}
+      set(saved === '1');
+    }).catch(function () { clearTimeout(giveUp); pre.style.display = ''; box.remove(); });
+  }
+
+  /* ---------- 화면 ---------- */
+  var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css'; document.head.appendChild(tl);
+  var scr = document.createElement('div'); scr.id = 'labScreen';
+  var ST = ss.get('lab.state') || { exp: { root: 1 }, open: [], sel: '' };   // 처음 들어오면 연구실만 펼치고 나머지는 다 접어 둬요
+  var Y = []; for (var y = FROM[0]; y <= TO[0]; y++) Y.push(y);
+    var save = function () { ss.set('lab.state', ST); };
+  var data = cache || { obs: [], exp: [], pap: [], dic: null }, loading = !cache;
+
+  function it(k, label, n, kids) {
+    var ex = ST.exp[k], isOpen = ST.open.some(function (o) { return o.k === k; });
+    return '<div class="lb-it' + (ST.sel === k ? ' sel' : '') + (n === 0 ? ' empty' : '') + '" data-k="' + k + '">' +
+      (kids ? '<span class="lb-tg" data-tg="' + k + '">' + (ex ? '−' : '+') + '</span>' : '') +
+      '<i class="lb-fo' + ((kids && ex) || isOpen ? ' open' : '') + '"></i><span>' + esc(label) + '</span>' + (n != null && !loading ? '<small>(' + n + ')</small>' : '') + '</div>';
+  }
+  function grp(k, label, inner) { return '<li>' + it(k, label, null, 1) + (ST.exp[k] ? '<ul>' + inner + '</ul>' : '') + '</li>'; }
+  function monthCount(y, m) { return data.obs.filter(function (x) { return x.y === y && x.m === m; }).length; }
+  function drawTree() {
+    var years = Y.map(function (y) {
+      var ms = ''; for (var m = (y === FROM[0] ? FROM[1] : 1); m <= (y === TO[0] ? TO[1] : 12); m++) ms += '<li>' + it('m' + y + '-' + m, m + '월', monthCount(y, m)) + '</li>';
+      return grp('y' + y, y + '년', ms);
+    }).join('');
+    var nodate = data.obs.filter(function (x) { return !x.m; }).length;
+    var obs = grp('obs', '관찰일지', years + (nodate ? '<li>' + it('m0', '날짜 없음', nodate) + '</li>' : ''));
+    var body = grp('root', '연구실',
+      grp('g1', '관찰 기록', obs + '<li>' + it('exp', '실험 보고서', data.exp.length) + '</li>') +
+      grp('g2', '자료실', '<li>' + it('dic', '세이어 사전', data.dic ? data.dic.length : null) + '</li><li>' + it('pap', '학회 논문', data.pap.length) + '</li>') +
+      '<li>' + it('who', '연구원 소개') + '</li><li>' + it('q', '검색') + '</li>');
+    scr.querySelector('.lb-tree').innerHTML = '<ul>' + body + '</ul>';
+  }
+  function row(x, n) { return '<div class="lb-row"><span class="n">' + (n || '') + '</span><a href="' + esc(x.href) + '">' + (x.lock ? '🔒 ' : '') + esc(x.t) + '</a>' + (x.m ? '<span class="d">' + ('0' + x.m).slice(-2) + '.' + ('0' + x.d).slice(-2) + ' (' + YK.charAt(new Date(x.y, x.m - 1, x.d).getDay()) + ')</span>' : '') + '</div>'; }
+  var dicIdx = '';
+  function cho(s) { var c = String(s).replace(/^[^\uAC00-\uD7A3]+/, '').charCodeAt(0) - 44032; if (c < 0 || c > 11171) return ''; return 'ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ'.charAt(Math.floor(c / 588)); }
+  function body(k, o) {
+    if (loading && k !== 'who' && k !== 'res') return '<p class="lb-none">불러오는 중… ⏳</p>';
+    var none = '<p class="lb-none">아직 아무것도 없어요 (´・ω・｀)</p>';
+    if (/^m/.test(k)) {
+      var a = k === 'm0' ? data.obs.filter(function (x) { return !x.m; }) : (function () { var p = k.slice(1).split('-'); return data.obs.filter(function (x) { return x.y === +p[0] && x.m === +p[1]; }); })();
+      return a.length ? a.slice().reverse().map(function (x) { return row(x, 'No.' + x.no); }).join('') : '<p class="lb-none">이 달은 아직 관찰 기록이 없어요 (´・ω・｀)</p>';
+    }
+    if (k === 'exp' || k === 'pap') return data[k].length ? data[k].map(function (x, i) { return row(x, (k === 'exp' ? 'No.' : '제') + (data[k].length - i) + (k === 'pap' ? '호' : '')); }).join('') : none;
+    if (k === 'who') return '<div class="lb-who">' + L.who.map(function (r) { return '<b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span>'; }).join('') + '</div>';
+    if (k === 'dic') {
+      if (!data.dic) return '<p class="lb-none" id="dicLoad">관찰일지에서 사전 모으는 중… ⏳</p>';
+      var ks = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split(''), has = {}; data.dic.forEach(function (x) { has[cho(x[0])] = 1; });
+      var list = data.dic.filter(function (x) { return !dicIdx || cho(x[0]) === dicIdx; });
+      return '<div class="sd"><div class="sd-hd"><span>세이어 사전</span><small>쿄헤이 편찬 · 제1판</small></div>' +
+        '<div class="sd-idx"><span data-i="" class="' + (dicIdx ? '' : 'on') + '">전체</span>' + ks.map(function (c) { return '<span data-i="' + c + '" class="' + (dicIdx === c ? 'on' : has[c] ? '' : 'off') + '">' + c + '</span>'; }).join('') + '</div>' +
+        (list.length ? list.map(function (x) { return '<div class="sd-ent"><a class="sd-hw" href="' + esc(x[2]) + '" title="이 말이 나온 관찰일지">「' + esc(x[0]) + '」</a><span class="sd-pos">세이어</span><div class="sd-ko">' + esc(x[1]) + '</div></div>'; }).join('') : '<p class="lb-none">아직 모인 말이 없어요</p>') +
+        '<div class="sd-ft"><span>수록 ' + data.dic.length + '어</span><span>가나다순</span></div></div>';
+    }
+    if (k === 'res') {
+      var q = o.q, hit = function (s) { return String(s).indexOf(q) > -1; }, out = [];
+      data.obs.forEach(function (x) { if (hit(x.t)) out.push(row(x, '📔')); });
+      data.exp.concat(data.pap).forEach(function (x) { if (hit(x.t)) out.push(row(x, '🧪')); });
+      (data.dic || []).forEach(function (x) { if (hit(x[0] + x[1])) out.push('<div class="lb-row"><span class="n">📖</span><a href="' + esc(x[2]) + '">「' + esc(x[0]) + '」</a></div>'); });
+      return out.join('') || '<p class="lb-none">「' + esc(q) + '」 결과가 없어요 (´・ω・｀)</p>';
+    }
+    return '';
+  }
+  function title(k, o) {
+    if (/^m\d/.test(k)) { var p = k.slice(1).split('-'); return '관찰일지 · ' + p[0] + '년 ' + p[1] + '월'; }
+    return { m0: '관찰일지 · 날짜 없음', exp: '실험 보고서', pap: '학회 논문', dic: '세이어 사전', who: '연구원 소개', res: '검색 결과 「' + (o && o.q) + '」' }[k] || k;
+  }
+  function drawWins() {
+    var box = scr.querySelector('.lb-wins'), W = innerWidth;
+    box.innerHTML = ST.open.map(function (o, i) {
+      if (!o.pos) o.pos = [Math.min(240 + (i * 60) % 320, Math.max(8, W - 340)), 50 + (i * 50) % 240];
+      var w = o.k === 'dic' ? 350 : o.k === 'who' ? 280 : 330;
+      return '<div class="lb-win" data-w="' + i + '" style="left:' + o.pos[0] + 'px;top:' + o.pos[1] + 'px;width:' + w + 'px;z-index:' + (60 + i) + '"><div class="lb-t"><span>📁 ' + esc(title(o.k, o)) + '</span><span class="lb-x" data-x="' + i + '">×</span></div><div class="lb-c">' + body(o.k, o) + '</div></div>';
+    }).join('');
+    if (ST.open.some(function (o) { return o.k === 'dic' || o.k === 'res'; }) && !data.dic && !loading) needDic();
+  }
+  var dicBusy = false;
+  function needDic() {
+    if (dicBusy) return; dicBusy = true;
+    loadDic(function (a, b) { var e = document.getElementById('dicLoad'); if (e) e.textContent = '관찰일지에서 사전 모으는 중… ' + a + ' / ' + b + ' ⏳'; })
+      .then(function (d) { data.dic = d; dicBusy = false; drawTree(); drawWins(); });
+  }
+  function openWin(k, extra) {
+    var i = -1; ST.open.forEach(function (o, j) { if (o.k === k) i = j; });
+    if (i > -1 && !extra) { var o = ST.open.splice(i, 1)[0]; ST.open.push(o); }
+    else { if (i > -1) ST.open.splice(i, 1); var n = { k: k }; for (var e in extra || {}) n[e] = extra[e]; ST.open.push(n); }
+    save(); drawWins(); drawTree();
+  }
+
+  /* 글 하나 보기 */
+  var postBox = null;
+  if (isPost) {
+    var bodyEl = document.querySelector('.la-post .la-body'), href = location.pathname, no = '';
+    var label = NAME[postSub] || postSub || '연구실';
+    postBox = '<div class="lb-post"><div class="lb-bar"><span>' + esc(label) + '<b id="lbNo"></b></span><a href="' + catURL() + '">× 닫기</a></div><div class="lb-body"></div></div>';
+  }
+
+  scr.innerHTML = postBox || ('<div class="lb-tree"></div><div class="lb-wins"></div>' +
+    '<div class="lb-sbox"><input id="lbQ" placeholder="입력 후 Enter" autocomplete="off"><a id="lbQx">닫기</a></div>' +
+    '<a class="lb-home" href="/">← 쿄냐통신으로</a>');
+  document.body.appendChild(scr);
+  document.body.classList.add('lab-mode');
+  if (isPost) {
+    if (bodyEl) scr.querySelector('.lb-body').appendChild(bodyEl);
+    var rawJn = bodyEl && bodyEl.querySelector('pre.jn-raw');
+    if (rawJn) drawJournal(rawJn, scr.querySelector('.lb-bar'));
+    if (postSub === L.obs) lists().then(function (c) { var x = c.obs.filter(function (o) { return decodeURIComponent(o.href).split('?')[0] === decodeURIComponent(location.pathname); })[0]; if (x) document.getElementById('lbNo').textContent = ' · No.' + x.no; });
+    document.title = document.title.replace(RE, '');
+  } else {
+    // 하위 카테고리 주소로 들어오면 그 폴더 창을 열어 둬요
+    var subK = { }; subK[L.exp] = 'exp'; subK[L.pap] = 'pap'; subK[L.dic] = 'dic';
+    if (listSub && subK[listSub] && !ST.open.some(function (o) { return o.k === subK[listSub]; })) ST.open.push({ k: subK[listSub] });
+    drawTree(); drawWins();
+    lists().then(function (c) { data.obs = c.obs; data.exp = c.exp; data.pap = c.pap; data.dic = c.dic; loading = false; drawTree(); drawWins(); });
+
+    scr.addEventListener('click', function (e) {
+      var tg = e.target.closest('[data-tg]'), t = e.target.closest('.lb-it'), x = e.target.closest('[data-x]'), di = e.target.closest('[data-i]');
+      if (tg) { ST.exp[tg.dataset.tg] = !ST.exp[tg.dataset.tg]; save(); drawTree(); return; }
+      if (t) {
+        var k = t.dataset.k; ST.sel = k;
+        if (t.querySelector('.lb-tg')) ST.exp[k] = !ST.exp[k];
+        else if (k === 'q') { scr.classList.toggle('searching'); setTimeout(function () { document.getElementById('lbQ').focus(); }, 10); }
+        else openWin(k);
+        save(); drawTree(); return;
+      }
+      if (x) { ST.open.splice(+x.dataset.x, 1); save(); drawWins(); drawTree(); return; }
+      if (di && !di.classList.contains('off')) { dicIdx = di.dataset.i; drawWins(); }
+    });
+    document.getElementById('lbQ').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && this.value.trim()) openWin('res', { q: this.value.trim() });
+      if (e.key === 'Escape') document.getElementById('lbQx').click();
+    });
+    document.getElementById('lbQx').addEventListener('click', function () { scr.classList.remove('searching'); });
+    // 창 끌기
+    scr.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest('.lb-t'); if (!t || e.target.closest('[data-x]')) return;
+      var w = t.parentNode, o = ST.open[+w.dataset.w], sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+      scr.querySelectorAll('.lb-win').forEach(function (v) { v.style.zIndex = 60; }); w.style.zIndex = 90;
+      function mv(ev) { var l = ev.clientX - sx, tp = ev.clientY - sy; w.style.left = l + 'px'; w.style.top = tp + 'px'; if (o) o.pos = [l, tp]; }
+      function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); save(); }
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    });
+  }
+  scrollTo(0, 0);
+  document.documentElement.classList.remove('lab-wait');
+})();
