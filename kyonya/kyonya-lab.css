@@ -77,8 +77,13 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.sidem):not(.ky-yt):not(script):
 .lb-body .la-body{margin:0;padding:0;border:0;background:none}
 
 @media (max-width:640px){
-  .lb-win{left:8px!important;right:8px;width:auto!important}
-  .lb-tree{position:relative;left:0;top:0;padding:14px 14px 10px 32px}
+  /* 📱 폰: 폴더 → 검색창 → 창들 순서로 위에서 아래로 (겹치지 않게) · 새로 연 창이 맨 위 */
+  #labScreen:has(.lb-tree){display:flex;flex-direction:column}
+  .lb-tree{order:1;position:relative;left:0;top:0;padding:14px 14px 10px 32px}
+  .lb-sbox{order:2;position:relative;left:auto;top:auto;translate:none;width:auto;margin:4px 14px 6px 32px}
+  .lb-wins{order:3;display:flex;flex-direction:column-reverse;gap:10px;padding:6px 8px 60px}
+  .lb-win{position:relative!important;left:auto!important;top:auto!important;width:auto!important}
+  .lb-t{cursor:default}
 }
 
 /* 🔬 관찰일지 흑백 / 컬러 + 옛날 슬라이더 */

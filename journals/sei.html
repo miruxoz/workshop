@@ -99,10 +99,10 @@
 <div class="row1">
 <div class="ph">🐱</div>
 <div class="info">
-<div><span class="k">なまえ</span><ruby style="font-family: MaruminyaHangeul;"><span style="font-family: ThinMulmaru;">{{p.name}}</span><rt style="margin-bottom: 1px;">{{p.kana}}</rt></ruby></div>
-<div style="font-family: MaruminyaHangeul;"><span class="k">しょうごう</span><span style="font-family: ThinMulmaru;">{{p.title}}</span></div>
+<div><span class="k">なまえ</span><ruby style="font-family: MaruminyaHangeul;"><span style="font-family: entergal;">{{p.name}}</span><rt style="margin-bottom: 1px;">{{p.kana}}</rt></ruby></div>
+<div style="font-family: MaruminyaHangeul;"><span class="k">しょうごう</span><span style="font-family: entergal;">{{p.title}}</span></div>
 <div><span class="k">ぶんるい</span>攻略対象 ♡</div>
-<div class="two"><span class="k">ほごしゃ</span><span class="v"><span style="font-family: ThinMulmaru; line-height: 1.2">{{p.guard}}</span>{{#p.contact}}<span style="font-family: ThinMulmaru"><small>れんらくさき · {{p.contact}}</small></span>{{/p.contact}}</span></div>
+<div class="two"><span class="k">ほごしゃ</span><span class="v"><span style="font-family: entergal; line-height: 1.2">{{p.guard}}</span>{{#p.contact}}<span style="font-family: entergal"><small>れんらくさき · {{p.contact}}</small></span>{{/p.contact}}</span></div>
 </div>
 </div>
 <div class="bot"><span class="bc"></span><span class="no">No.{{no}} ・ {{date.y}}</span></div>
@@ -171,14 +171,14 @@
 <div class="kw-body">
 <div class="kw-toc"><b>目次</b><br>{{#wiki.toc}}{{n}}. <a>{{name}}</a>{{^last}}　{{/last}}{{/wiki.toc}}</div>
 {{#has.found}}
-<h3>{{wiki.nFound}}. 新発見 <span style="font-size:9.5px;color:#8a98a8">새로 알게 된 점</span></h3><table><tbody>{{#wiki.found}}<tr><th class="kw-th3"><span style="font-family: MaruminyaHangeul;">{{k}}</span><span class="new">NEW!</span></th><td class="jx" style="font-family:ThinMulmaru,Mona12"><span style="font-family: Mona12">{{v}}</span></td></tr>{{/wiki.found}}</tbody></table>
+<h3>{{wiki.nFound}}. 新発見 <span style="font-size:9.5px;color:#8a98a8">새로 알게 된 점</span></h3><table><tbody>{{#wiki.found}}<tr><th class="kw-th3"><span style="font-family: MaruminyaHangeul;">{{k}}</span><span class="new">NEW!</span></th><td class="jx" style="font-family:entergal,Mona12"><span style="font-family: Mona12">{{v}}</span></td></tr>{{/wiki.found}}</tbody></table>
 {{/has.found}}
 {{#has.choice}}
-<h3>{{wiki.nChoice}}. 選択肢 <span style="font-size:9.5px;color:#8a98a8">접근 작전 · 채점: 쿄헤이</span></h3><table><tbody><tr><th class="kw-th3">행동</th><th class="kw-th3">반응</th><th class="kw-th3">평가</th></tr>{{#wiki.choice}}<tr><td style="font-family:ThinMulmaru,Mona12"><span style="font-family: Mona12">{{act}}</span></td><td style="font-family:ThinMulmaru,Mona12"><span style="font-family: Mona12;">{{res}}</span></td><td class="r {{cls}}">{{mark}}<small>{{word}}</small></td></tr>{{/wiki.choice}}</tbody></table>
+<h3>{{wiki.nChoice}}. 選択肢 <span style="font-size:9.5px;color:#8a98a8">접근 작전 · 채점: 쿄헤이</span></h3><table><tbody><tr><th class="kw-th3">행동</th><th class="kw-th3">반응</th><th class="kw-th3">평가</th></tr>{{#wiki.choice}}<tr><td style="font-family:entergal,Mona12"><span style="font-family: Mona12">{{act}}</span></td><td style="font-family:entergal,Mona12"><span style="font-family: Mona12;">{{res}}</span></td><td class="r {{cls}}">{{mark}}<small>{{word}}</small></td></tr>{{/wiki.choice}}</tbody></table>
 <div class="note">※ ◎＝호감도 UP　△＝미묘　×＝하지 말자</div>
 {{/has.choice}}
 {{#has.around}}
-<h3>{{wiki.nAround}}. <span style="font-family: Mona12;">周りの反応</span> <span style="font-size:9.5px;color:#8a98a8">선수단 적응 체크</span></h3><table><tbody>{{#wiki.around}}<tr><th class="kw-th3">{{k}}</th><td style="font-family:ThinMulmaru,Mona12"><span style="font-family: Mona12;">{{v}}</span></td></tr>{{/wiki.around}}</tbody></table>
+<h3>{{wiki.nAround}}. <span style="font-family: Mona12;">周りの反応</span> <span style="font-size:9.5px;color:#8a98a8">선수단 적응 체크</span></h3><table><tbody>{{#wiki.around}}<tr><th class="kw-th3">{{k}}</th><td style="font-family:entergal,Mona12"><span style="font-family: Mona12;">{{v}}</span></td></tr>{{/wiki.around}}</tbody></table>
 {{/has.around}}
 <div class="ed"><span style="font-family: MaruminyaHangeul;">このページを編集した人</span>: 쿄헤이 ・ コメント(0)</div></div></div>
 {{/has.wiki}}
@@ -237,7 +237,7 @@
 @font-face { font-family: 'Cherish'; src: url('https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Cherish.woff') format('woff'); font-display: swap; }
 @font-face { font-family: 'DonguriDuel'; src: url('https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/x10y12pxDonguriDuel.woff') format('woff'); font-display: swap; }
 @font-face { font-family: 'PfStardust30S'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2506-1@1.0/PFStardustS.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: "ThinMulmaru"; src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "entergal"; src: url("https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Mona12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: 'Puzzle'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2606-1@1.1/PuzzleSans.woff2') format('woff2'); font-weight: normal; font-display: swap; }
 @font-face { font-family: 'DanpungSaemmul'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2609272011@maplesaemmul/maplesaemmul/MapleSaemmul.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -246,7 +246,7 @@
 @font-face { font-family: 'Yurumoji'; src: url('https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Yurumoji.woff') format('woff'); font-display: swap; }
 @font-face { font-family: 'MaruMonica'; src: url('https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/x12y16pxMaruMonica.woff') format('woff'); font-display: swap; }
 
-.sjn { margin: 0; padding: 0; background: none; font-family: 'ThinMulmaru', 'Mona12', sans-serif; color: #444; font-size: 12px; }
+.sjn { margin: 0; padding: 0; background: none; font-family: 'entergal', 'Mona12', sans-serif; color: #444; font-size: 12px; }
 .sjn { --brown: #7b5545; --line: #c9a48f; --sky: #cfe6f2; --pk: #f689b6; --ink: #5a4a44; --mtn: #93c987; --mtn2: #84bb78; }
 .sjn { width: 100%; max-width: none; margin: 0 0 14px; box-sizing: border-box; }
 .sjn .hero { position: relative; overflow: hidden; padding: 26px 14px 0; text-align: center; background: #fff repeating-linear-gradient(90deg, #d4e9f6 0 20px, #fff 20px 38px); }
@@ -347,8 +347,8 @@
 .sjn .sp-cm .chips span { padding: 1px 8px; border: 1px solid #a7adb8; border-radius: 0; background: #fff7fb; }
 .sjn .sp-cm .chips.g span { background: #f6f7fa; }
 .sjn .sp-say .who { position: absolute; top: -11px; left: 12px; padding: 1px 12px; font-family: 'Mona12', sans-serif; font-size: 10px; color: #444; background: #d4e9f6; border-radius: 9px; box-shadow: 0 0 0 1.5px #fff; }
-.sjn .sp-say .txt { font-family: 'MaruminyaHangeul', 'ThinMulmaru', sans-serif; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff; }
-.sjn .sp { font-family: 'ThinMulmaru', 'Mona12', sans-serif; font-size: 12px; color: #333; }
+.sjn .sp-say .txt { font-family: 'MaruminyaHangeul', 'entergal', sans-serif; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff; }
+.sjn .sp { font-family: 'entergal', 'Mona12', sans-serif; font-size: 12px; color: #333; }
 .sjn .sp .en { font-family: 'Cherish', 'Mona12', sans-serif; letter-spacing: .03em; }
 .sjn .sp .hira { font-family: 'Mona12', sans-serif; font-size: 8.5px; color: #9a9aa8; letter-spacing: .05em; }
 .sjn .sp-ttl { display: flex; justify-content: center; margin-bottom: 14px; }
@@ -374,7 +374,7 @@
 .sjn .sp-say .who { position: absolute; top: -11px; left: 12px; padding: 1px 12px; font-family: 'Mona12', sans-serif; font-size: 10px; color: #fff; background: #9fd3f2; border-radius: 9px; box-shadow: 0 0 0 1.5px #fff; }
 .sjn .sp-say::after { content: "▼"; position: absolute; right: 10px; bottom: 4px; font-size: 8px; color: #9fd3f2; animation: spblink 1s steps(1) infinite; }
 @keyframes spblink { 50% { opacity: 0; } }
-.sjn .ss { font-family: 'ThinMulmaru', 'Mona12', sans-serif; font-size: 12px; color: #333; }
+.sjn .ss { font-family: 'entergal', 'Mona12', sans-serif; font-size: 12px; color: #333; }
 .sjn .ss-rb { position: relative; z-index: 3; display: table; margin: 0 auto; padding: 3px 18px; background: var(--rb, #fbd3e2); color: var(--rt, #e0749e); font-family: 'MaruMonica', 'Mona12', sans-serif; font-size: 13px; letter-spacing: .06em; border-radius: 3px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff; }
 .sjn .ss-rb::before,
 .sjn .ss-rb::after { content: ""; position: absolute; top: 5px; width: 16px; height: 100%; background: var(--rb2, #f5bcd2); z-index: -1; }
@@ -388,7 +388,7 @@
 @media (max-width: 360px) {
 .sjn .ss-tg { grid-template-columns: 1fr; }
 }
-.sjn .ss { padding: 14px 12px 2px; font-family: 'ThinMulmaru', 'Mona12', sans-serif; font-size: 12px; color: #333; background: #fffde9 url("https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/b2.jpg") 0 0 / 194px repeat; }
+.sjn .ss { padding: 14px 12px 2px; font-family: 'entergal', 'Mona12', sans-serif; font-size: 12px; color: #333; background: #fffde9 url("https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/b2.jpg") 0 0 / 194px repeat; }
 .sjn .ss-scal { border-style: solid; border-width: 8px; border-color: transparent; background: #fff padding-box; border-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%3E%3Cpath%20d%3D%27M8%204A4%204%200%200%201%2016%204A4%204%200%200%201%2020%208A4%204%200%200%201%2020%2016A4%204%200%200%201%2016%2020A4%204%200%200%201%208%2020A4%204%200%200%201%204%2016A4%204%200%200%201%204%208A4%204%200%200%201%208%204Z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23b4b4b4%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 8 round; }
 .sjn .ss-pill { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; padding: 1px 9px 1px 7px; font-family: 'Mona12', sans-serif; font-size: 11px; line-height: 1.3; color: #555; background: var(--pb); border: 1px solid rgb(185, 179, 175); border-radius: 12px; }
 .sjn .ss-pill .text-emoji { margin: 0 1px 0 0; }
@@ -398,7 +398,7 @@
 .sjn .ss-card { position: relative; padding: 10px 6px 4px; }
 .sjn .ss-card .ss-pill { position: absolute; top: -17px; left: 6px; }
 .sjn .ss-card .num { position: absolute; top: -15px; right: 8px; padding: 0 6px; font-family: 'Mona12', sans-serif; font-size: 11px; color: #555; background: #fff; border: 1px solid rgb(185, 179, 175); border-radius: 8px; }
-.sjn .ss-card .cmt { font-family: 'PfStardust30S', 'ThinMulmaru', sans-serif; font-size: 11.5px; line-height: 1.45; color: #555; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjn .ss-card .cmt { font-family: 'PfStardust30S', 'entergal', sans-serif; font-size: 11.5px; line-height: 1.45; color: #555; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
 .sjn .ss-bar { display: block; height: 14px; margin-bottom: 4px; padding: 2px; box-sizing: border-box; border-radius: 10px; background: #f6f4f1; box-shadow: inset 0 0 0 1px rgba(185,179,175,.55); overflow: hidden; }
 .sjn .ss-bar i { display: block; height: 100%; border-radius: 8px; background: var(--c) linear-gradient(rgba(255,255,255,.65) 0 35%, transparent 35%); box-shadow: inset 0 -2px 0 rgba(0,0,0,.06), 0 0 0 1px rgba(255,255,255,.8); }
 .sjn .ss-today { margin: 16px 0 14px; padding: 10px 12px 18px; border-radius: 8px; background: #c4a597 url("https://decomail.space/bg/brown/169.png"); }
@@ -410,7 +410,7 @@
 .sjn .ss-tg { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px 12px; justify-content: center; }
 .sjn .ss-c { padding: 2px 4px 4px; text-align: center; }
 .sjn .ss-c .ss-pill { margin-bottom: 5px; }
-.sjn .ss-c .v { font-family: 'PfStardust30S', 'ThinMulmaru', sans-serif; font-size: 15.5px; line-height: 1.3; color: #444; word-break: keep-all; overflow-wrap: anywhere; }
+.sjn .ss-c .v { font-family: 'PfStardust30S', 'entergal', sans-serif; font-size: 15.5px; line-height: 1.3; color: #444; word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 300px) {
 .sjn .ss-tg { grid-template-columns: 110px; }
 }
@@ -538,8 +538,8 @@
 .sjn .pcd::before { content: ""; position: absolute; top: 14px; bottom: 14px; right: 134px; border-left: 1px dashed #cfd8e2; }
 .sjn .pcd-l { padding-right: 10px; min-width: 0; }
 .sjn .pcd-to { font-family: 'DonguriDuel','Mona12'; font-size: 11px; color: #4b8fc4; margin-bottom: 4px; }
-.sjn .pcd-tx { font-family: 'ThinMulmaru','Mona12'; font-size: 12px; line-height: 21px; background: repeating-linear-gradient(transparent 0 20px, #e3edf6 20px 21px); }
-.sjn .pcd-ps { font-family: 'ThinMulmaru','Mona12'; margin-top: 8px; font-size: 11.5px; line-height: 1.7; color: #666; }
+.sjn .pcd-tx { font-family: 'entergal','Mona12'; font-size: 12px; line-height: 21px; background: repeating-linear-gradient(transparent 0 20px, #e3edf6 20px 21px); }
+.sjn .pcd-ps { font-family: 'entergal','Mona12'; margin-top: 8px; font-size: 11.5px; line-height: 1.7; color: #666; }
 .sjn .pcd-ps b { font-weight: 400; font-family: 'Mona12'; color: #f27fae; margin-right: 4px; }
 .sjn .pcd-tx,
 .sjn .pcd-ps { text-align: justify; word-break: break-word; overflow-wrap: anywhere; }

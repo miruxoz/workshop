@@ -69,6 +69,7 @@
 
 <style>
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css");
+@font-face { font-family: "Umdot12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Mona12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2") format("woff2"); font-display: swap; }
 .text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
 .sjl { --red: #c8312c; --g: #efefef; box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #000; padding: 18px 20px 16px; font: 12px/1.8 Tangba12, Mona12, sans-serif; color: #111; }
@@ -119,8 +120,8 @@
 .sjl-t .mk.m { font-weight: bold; }
 .sjl-t .mk.x { color: #999; }
 .sjl-note { margin: 2px 0 0; font-size: 10px; color: #888; }
-.sjl-q { margin: 4px 0 2px; padding: 8px 12px; border: 1px solid #000; font: bold 14px/1.6 Tangba14, Mona12, sans-serif; text-align: center; }
-.sjl-qr { margin: 0; font-size: 11.5px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.sjl-q { margin: 6px 0 10px; padding: 8px 12px; border: 1px solid #000; font: bold 14px/1.6 Tangba14, Mona12, sans-serif; text-align: center; }
+.sjl-qr { margin: 0 0 4px; font-size: 11.5px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
 .sjl-dic { padding: 5px 0; border-bottom: 1px dotted #aaa; }
 .sjl-dic:last-child { border-bottom: 0; }
 .sjl-dic p { margin: 1px 0 0 12px; color: #444; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
@@ -141,4 +142,8 @@
 .sjl-sum p b { display: inline-block; margin-right: 6px; padding: 0 5px; font-size: 10px; font-weight: normal; background: #000; color: #fff; }
 .sjl-ft { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 4px; border-top: 1px solid #000; font: 10px Tangba11, Mona12, sans-serif; color: #888; letter-spacing: .1em; }
 @media (max-width: 480px) { .sjl { padding: 14px 12px; } .sjl-t th { width: 70px; } .sjl-today .grid { grid-template-columns: 1fr; } .sjl-today .grid div:nth-child(odd) { border-right: 0; } }
+
+/* ✏ 내용 글자는 움돋 (읽기 편하게) · 제목·칸 이름·숫자는 탕바 그대로 */
+.sjl .ud, .sjl-t td, .sjl-say, .sjl-bar p, .sjl-today b, .sjl-log p, .sjl-qr, .sjl-dic p, .sjl-plan p, .sjl-sum p { font-family: Umdot12, Mona12, sans-serif; font-size: 12px; }
+.sjl-q + .sjl-h3, .sjl-qr + .sjl-h3 { margin-top: 30px; }   /* 오늘의 어록 ↔ 세이 번역기 사이 */
 </style>
