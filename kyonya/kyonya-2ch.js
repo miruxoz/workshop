@@ -94,7 +94,7 @@
         '<div class="c2-list">' + th.res.map(function (r) {
           seen[r.id] = (seen[r.id] || 0) + 1;
           var aa = isAA(r.body), hot = /==.+?==/.test(r.body);
-          var body = aa ? '<pre class="c2-aa">' + esc(r.body.replace(/==/g, '')) + '</pre>'
+          var body = aa ? '<pre class="c2-aa">' + aaBody(r.body.replace(/==/g, '')) + '</pre>'
                         : r.body.split('\n').map(inline).join('<br>');
           return '<div class="c2-r' + (hot ? ' hot' : '') + '" data-no="' + r.no + '">' +
             '<div class="c2-rh"><span class="c2-no">' + r.no + '</span> : <b class="c2-nm">' + esc(r.name) + '</b> : <span class="c2-dt">' + esc(r.date) + '</span> ' +
@@ -175,13 +175,24 @@
       (th.summary ? '\n\n[스레 한줄 요약] ' + th.summary : '');
   }
 
+  /* ---------- 아스키아트 속 평범한 글 줄(>>안카, 한국어 문장)은 따로 표시해서 줄바꿈되게 ---------- */
+  var TXT_LINE = /^[\s가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9.,!?~…'"“”‘’\-:;>\/%()+*&@#ｗ。、！？]*$/;
+  function aaBody(body) {
+    return body.split('\n').map(function (ln) {
+      var t = ln.trim();
+      var isTxt = t && TXT_LINE.test(ln) && (/[가-힣]/.test(t) || /^>>\d/.test(t)) && !/^\s{2,}/.test(ln);
+      return isTxt ? '<span class="c2-tx">' + esc(ln) + '</span>' : esc(ln);
+    }).join('\n');
+  }
+
   /* ---------- 아스키아트가 칸보다 넓으면 글씨를 줄여서 가로 스크롤 없이 쏙 ---------- */
   function fitAA(root) {
     (root || document).querySelectorAll('.c2-aa').forEach(function (pre) {
       pre.style.fontSize = '';
+      var base = parseFloat(getComputedStyle(pre).fontSize) || 12;
+      pre.querySelectorAll('.c2-tx').forEach(function (t) { t.style.fontSize = base + 'px'; });
       var w = pre.clientWidth, sw = pre.scrollWidth;
       if (!w || sw <= w + 1) return;
-      var base = parseFloat(getComputedStyle(pre).fontSize) || 12;
       pre.style.fontSize = Math.max(7, Math.floor(base * w / sw * 10) / 10) + 'px';
     });
   }
