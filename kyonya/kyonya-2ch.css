@@ -8,7 +8,7 @@
 @font-face{font-family:c2ko;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 
-.c2{--c2-bg:#efefef;--c2-title:#ff0000;--c2-name:#008000;--c2-hot:#e5004f;--c2-anc:#0033cc;
+.c2{min-width:0;max-width:100%;--c2-bg:#efefef;--c2-title:#ff0000;--c2-name:#008000;--c2-hot:#e5004f;--c2-anc:#0033cc;
   font:13px/1.7 entergal,Mona12,sans-serif;color:#000;text-align:left}
 .c2-th{margin:0 0 18px;padding:12px 14px 6px;background:var(--c2-bg);border:1px solid #d4d4d4}
 .c2-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;font:10px Mona12;color:#888}
@@ -29,7 +29,7 @@
 
 /* 아스키아트 (줄·칸 그대로) */
 .c2-aa{margin:0;padding:2px 0;font:12px/1.15 c2ko,"Saitamaar","MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic","Osaka",sans-serif;
-  white-space:pre;overflow-x:auto;background:none;border:0;color:#000}
+  white-space:pre;overflow-x:auto;overflow-y:hidden;max-width:100%;background:none;border:0;color:#000}
 
 /* 한줄 요약 (작업대 미리보기에만 나와요) */
 .c2-sum{margin:4px 0 8px;padding:5px 8px;font:11px/1.6 Mona12;color:#555;background:#fff;border:1px dashed #bbb}

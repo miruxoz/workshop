@@ -63,6 +63,7 @@
     if (typeof renderPick === 'function') renderPick();
     const th = Ch2.parse(inEl.value);
     $('c2Prev').innerHTML = th.length ? Ch2.render(th, { summary: true }) : '<div class="empty">왼쪽에 스레를 붙여넣어 주세요 (｀・ω・´)</div>';
+    if (Ch2.fitAA) Ch2.fitAA($('c2Prev'));
     return th;
   }
   function record(say) {

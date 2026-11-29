@@ -142,6 +142,7 @@
       g.parent.insertBefore(box.firstChild, g.pres[0]);
       g.pres.forEach(function (p) { p.setAttribute('data-done', '1'); p.style.display = 'none'; });
     });
+    if (groups.length) setTimeout(function () { fitAA(root); }, 0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); }); else mount();
 
@@ -174,7 +175,23 @@
       (th.summary ? '\n\n[스레 한줄 요약] ' + th.summary : '');
   }
 
-  window.Ch2 = { CATS: CATS, classify: classify, parse: parse, render: render, mount: mount, extract: extract, toText: toText };
+  /* ---------- 아스키아트가 칸보다 넓으면 글씨를 줄여서 가로 스크롤 없이 쏙 ---------- */
+  function fitAA(root) {
+    (root || document).querySelectorAll('.c2-aa').forEach(function (pre) {
+      pre.style.fontSize = '';
+      var w = pre.clientWidth, sw = pre.scrollWidth;
+      if (!w || sw <= w + 1) return;
+      var base = parseFloat(getComputedStyle(pre).fontSize) || 12;
+      pre.style.fontSize = Math.max(7, Math.floor(base * w / sw * 10) / 10) + 'px';
+    });
+  }
+  var fitT;
+  function fitLater() { clearTimeout(fitT); fitT = setTimeout(function () { fitAA(); }, 80); }
+  window.addEventListener('resize', fitLater);
+  window.addEventListener('load', fitLater);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLater);
+
+  window.Ch2 = { CATS: CATS, classify: classify, parse: parse, render: render, mount: mount, extract: extract, toText: toText, fitAA: fitAA };
 })();
 
 /* =========================================================
@@ -271,6 +288,7 @@
     document.body.appendChild(scr);
     document.body.classList.add('ch-mode');
     scrollTo(0, 0);
+    if (window.Ch2 && Ch2.fitAA) setTimeout(function () { Ch2.fitAA(scr); }, 0);
   }
   // 화면 가리개(skin.html 머리의 ch-wait)는 2ch든 아니든 다 그린 뒤에 벗겨요
   function run() { try { board(); } finally { document.documentElement.classList.remove('ch-wait', 'ch-bg'); } }

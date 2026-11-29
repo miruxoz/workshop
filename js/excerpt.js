@@ -46,7 +46,7 @@ const Excerpt = (() => {
     : Object.entries(FONTS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.label}</option>`).join('');
   const FS = [24, 30, 36, 42, 48];
   // 형광펜 색 = ② 편집 형광펜과 같은 3색
-  const HL = ['#fdf7fa', '#fff6fe', '#eaf3fb'];
+  const HL = ['#fce6f2', '#fff6fe', '#eaf3fb'];
   // 줄 종류별 글자 모양
   const KIND = {
     talk:    { color: '#222' },

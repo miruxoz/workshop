@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="css/site.css?v=1128a">
   <link rel="stylesheet" href="kyonya/kyonya-2ch.css?v=1128a">
   <style>
-    .c2g { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; align-items: start; }
+    .c2g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 14px; align-items: start; }
+    .c2g > * { min-width: 0; }
     @media (max-width: 760px) { .c2g { grid-template-columns: 1fr; } }
     .c2-help { font-size: 11px; line-height: 1.7; color: #666; }
     .c2-help code { background: var(--blue-pale); padding: 0 4px; border-radius: 3px; }
