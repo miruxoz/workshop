@@ -49,3 +49,53 @@
 .kyn-like{display:inline-block;font-size:10px;color:#777;border:1px solid #d8d8d8;border-radius:3px;padding:0 6px;background:#fafafa}
 .kyn-like b{color:#e0437f;font-weight:normal}
 @media (max-width:520px){.kyn-in{padding:12px 12px 14px}.kyn-tt{font-size:15px}}
+
+/* =========================================================
+   📰 にゃにゃニュース 목록 (신문 1면 · 하늘)
+   ========================================================= */
+.la-list.nz-wait{opacity:0}
+.nz{--a:#2a5d93;--b:#9fc2e3;--c:#e9f2fb;--d:#f6f9fc;--line:#c9d9e8;
+  background:#fff;border:1px solid var(--line);box-shadow:3px 3px 0 var(--c);font:12px/1.6 Mona12,sans-serif;color:#000}
+.nz a{color:#000;text-decoration:none}
+.nz a:hover{color:#e0437f;text-decoration:underline}
+.nz-cat{display:inline-block;font:10px/1.6 Mona12;padding:0 7px;border-radius:9px;color:#fff;background:#8fa9c4;white-space:nowrap;vertical-align:middle}
+.nz-cat.sp{background:#5fa86f}.nz-cat.en{background:#e584ac}.nz-cat.lf{background:#e0a64a}
+.nz-hd{display:inline-block;font:10px/1.5 Mona12;color:#fff;background:#e0437f;padding:0 4px;margin-right:4px;vertical-align:middle;animation:nzBlk 1s steps(1) infinite}
+.nz-hd.bi{background:#6b7fa3;animation:none}.nz-hd.na{background:#e0a64a;animation:none}
+@keyframes nzBlk{50%{opacity:.35}}
+.nz-new{display:inline-block;font:9px/1.4 Mona12;color:#fff;background:#f08db4;padding:0 3px;margin-left:4px;vertical-align:middle}
+.nz-m{font-size:10.5px;color:#888}
+/* 머리 띠 + 분야 탭 */
+.nz-top{display:flex;align-items:flex-end;gap:10px;padding:6px 12px 0;background:linear-gradient(#fff,var(--c));border-bottom:2px solid var(--b)}
+.nz-logo{font:bold 15px Mona12;color:var(--a);letter-spacing:1px;padding-bottom:5px}
+.nz-logo small{font:10px Mona12;color:#999;font-weight:normal;margin-left:4px;letter-spacing:0}
+.nz-tabs{display:flex;gap:2px;margin-left:auto}
+.nz .nz-tabs a{font:11px Mona12;padding:3px 10px 2px;background:#fff;border:1px solid var(--b);border-bottom:0;border-radius:6px 6px 0 0;color:#555}
+.nz .nz-tabs a.on{background:var(--a);border-color:var(--a);color:#fff}
+.nz .nz-tabs a:hover{text-decoration:none}
+.nz-time{display:flex;justify-content:space-between;padding:3px 12px;font-size:10px;color:#888;background:var(--d);border-bottom:1px dotted var(--line)}
+.nz-none{padding:30px;text-align:center;color:#888}
+/* 헤드라인 */
+.nz-lead{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;padding:12px;border-bottom:3px double var(--b)}
+.nz .nz-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:150px;background:repeating-linear-gradient(45deg,#e4e4e4 0 6px,#ececec 6px 12px);border:1px solid #cfcfcf;color:#9a9a9a;font:10px Mona12;letter-spacing:2px}
+.nz .nz-ph:hover{text-decoration:none;color:#9a9a9a}
+.nz-ph span{font-size:18px;letter-spacing:0}
+.nz-lt{font:bold 17px/1.45 Mona12;margin:4px 0 6px}
+.nz-lb{margin:0 0 6px;font-size:12px;line-height:1.8;color:#333;text-align:justify;word-break:break-word;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* 2×2 카드: 분류 신문사 날짜 NEW / 제목 / 미리보기 두 줄 */
+.nz-grid{display:grid;grid-template-columns:1fr 1fr}
+.nz-card{min-width:0;padding:9px 12px;border-bottom:1px dotted var(--line)}
+.nz-card:nth-child(odd){border-right:1px dotted var(--line)}
+.nz-ct{font:12.5px/1.55 entergal,Mona12;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nz-cb{margin:0;font-size:11.5px;line-height:1.65;color:#555;text-align:justify;word-break:break-word;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 한 줄 목록 */
+.nz-rows{list-style:none;margin:0;padding:6px 12px 10px}
+.nz-rows li{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dotted var(--line);font-size:12.5px}
+.nz-rows li:before{content:"・";color:var(--b)}
+.nz-rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:entergal,Mona12}
+.nz-r{flex:none;font-size:10.5px;color:#888}
+.nz-pg{padding:6px;border-top:1px solid var(--line);background:var(--d)}
+.nz-pg .paging{margin:0}
+@media (max-width:600px){.nz-lead,.nz-grid{grid-template-columns:1fr}.nz-card:nth-child(odd){border-right:0}.nz-tabs a{padding:3px 6px 2px}}

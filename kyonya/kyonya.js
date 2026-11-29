@@ -7,8 +7,11 @@
   /* 📰 글 안에 쿄냐뉴스 기사(<pre class="kyn">)가 있으면 기사 모양 파일을 불러요 (스킨 HTML은 안 고쳐도 돼요) */
   (function(){
     var me=document.currentScript, base=me&&me.src ? me.src.replace(/[^\/]*$/,'') : '';
-    function need(){ if(!base || !document.querySelector('pre.kyn') || window.Kyn) return;
-      var v='?v=1129a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+    function newsList(){ var n=(KY.CAT&&KY.CAT.news)||'にゃにゃニュース', p=decodeURIComponent(location.pathname), b=document.querySelector('.la-list');
+      return b && p.indexOf('/category/')>-1 && p.indexOf(n)>-1 ? b : null; }
+    function need(){ var nl=newsList(); if(!base || window.Kyn || (!document.querySelector('pre.kyn') && !nl)) return;
+      if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
+      var v='?v=1129c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',need); else need();
   })();

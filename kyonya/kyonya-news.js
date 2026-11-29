@@ -110,3 +110,71 @@
 
   window.Kyn = { CAT: CAT, parse: parse, render: render, extract: extract, toText: toText, mount: mount };
 })();
+
+/* =========================================================
+   📰 블로그 にゃにゃニュース 목록: 신문 1면 모양
+   · 맨 위 헤드라인 1개 → 2×2 카드 4개 → 한 줄 목록 (나머지 전부)
+   · 분야·신문사·날짜·본문 미리보기는 목록 요약 글자(.sum)에서 뽑아요
+   ========================================================= */
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var CAT = { 'スポーツ': ['스포츠', 'sp'], 'エンター': ['연예', 'en'], '生活': ['생활', 'lf'] };
+  var HD = { '속보': '', '비보': ' bi', '낭보': ' na', '速報': '', '悲報': ' bi', '朗報': ' na' };
+  var YK = '日月火水木金土';
+  function field(sum, k) { var m = sum.match(new RegExp('\\[' + k + '\\]\\s*([^\\[]*)')); return m ? m[1].replace(/\s+/g, ' ').trim() : ''; }
+  function when(t) { var m = String(t || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+
+  function board() {
+    var KY = window.KY || {}, name = (KY.CAT && KY.CAT.news) || 'にゃにゃニュース';
+    var box = document.querySelector('.la-list'), path = decodeURIComponent(location.pathname);
+    if (!box || path.indexOf('/category/') < 0 || path.indexOf(name) < 0) return false;
+    var base = '/category/' + encodeURIComponent(name), sub = (path.split('/category/')[1] || '').split('/')[1] || '';
+
+    var items = [].map.call(box.querySelectorAll('li'), function (li) {
+      var a = li.querySelector('a'); if (!a) return null;
+      var sum = (li.querySelector('.sum') || {}).textContent || '';
+      var t = a.textContent.replace(/^🔒\s*/, '').trim(), hm = t.match(/^【([^】]+)】\s*/);
+      var d = field(sum, '날짜'), dt = when(d) || when((li.querySelector('.d') || {}).textContent);
+      return { href: a.href, title: hm ? t.slice(hm[0].length) : t, hd: hm ? hm[1] : '', lock: li.classList.contains('lock'),
+        cat: field(sum, '분야'), paper: field(sum, '신문사'), body: field(sum, '본문'), dt: dt };
+    }).filter(Boolean);
+
+    var newest = items.reduce(function (a, x) { return x.dt && (!a || x.dt > a) ? x.dt : a; }, null);
+    var isNew = function (x) { return x.dt && newest && (newest - x.dt) / 864e5 < 3; };
+    var md = function (x) { return x.dt ? (x.dt.getMonth() + 1) + '/' + x.dt.getDate() : ''; };
+    var full = function (x) { return x.dt ? x.dt.getFullYear() + '.' + ('0' + (x.dt.getMonth() + 1)).slice(-2) + '.' + ('0' + x.dt.getDate()).slice(-2) + ' (' + YK.charAt(x.dt.getDay()) + ')' : ''; };
+    var cat = function (x) { var c = CAT[x.cat]; return c ? '<span class="nz-cat ' + c[1] + '">' + c[0] + '</span>' : ''; };
+    var hd = function (x) { return x.hd ? '<span class="nz-hd' + (x.hd in HD ? HD[x.hd] : ' bi') + '">' + esc(x.hd) + '</span>' : ''; };
+    var nw = function (x) { return isNew(x) ? '<span class="nz-new">NEW</span>' : ''; };
+    var tt = function (x) { return '<a href="' + esc(x.href) + '">' + (x.lock ? '🔒 ' : '') + hd(x) + esc(x.title) + '</a>'; };
+    var meta = function (x, long) { return [x.paper ? esc(x.paper) : '', long ? full(x) : md(x)].filter(Boolean).join(' · '); };
+
+    var lead = items[0], cards = items.slice(1, 5), rows = items.slice(5);
+    var cnt = (box.querySelector('.la-hb small') || {}).textContent || '';
+    var h = '<div class="nz">' +
+      '<div class="nz-top"><div class="nz-logo">📰 ' + esc(name) + '<small>since 2014</small></div><div class="nz-tabs">' +
+        [['', '전체']].concat(Object.keys(CAT).map(function (k) { return [k, CAT[k][0]]; })).map(function (t) {
+          return '<a class="' + (decodeURIComponent(sub) === t[0] ? 'on' : '') + '" href="' + base + (t[0] ? '/' + encodeURIComponent(t[0]) : '') + '">' + t[1] + '</a>';
+        }).join('') + '</div></div>' +
+      '<div class="nz-time"><span>' + (newest ? '📅 ' + newest.getFullYear() + '年 ' + (newest.getMonth() + 1) + '月 ' + newest.getDate() + '日 (' + YK.charAt(newest.getDay()) + ') 更新' : '') + '</span><span>' + esc(cnt.replace(/[()]/g, '') ? '기사 ' + cnt.replace(/[^\d]/g, '') + '건' : '') + '</span></div>';
+    if (!lead) h += '<div class="nz-none">아직 기사가 없어요 (´・ω・｀)</div>';
+    else {
+      h += '<div class="nz-lead"><a class="nz-ph" href="' + esc(lead.href) + '"><span>📷</span>PHOTO</a><div>' + cat(lead) + nw(lead) +
+        '<div class="nz-lt">' + tt(lead) + '</div>' + (lead.body && !lead.lock ? '<p class="nz-lb">' + esc(lead.body) + '</p>' : '') +
+        '<div class="nz-m">' + meta(lead, true) + '</div></div></div>';
+      if (cards.length) h += '<div class="nz-grid">' + cards.map(function (x) {
+        return '<div class="nz-card"><div class="nz-m">' + cat(x) + ' ' + meta(x) + nw(x) + '</div><div class="nz-ct">' + tt(x) + '</div>' +
+          (x.body && !x.lock ? '<p class="nz-cb">' + esc(x.body) + '</p>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (rows.length) h += '<ul class="nz-rows">' + rows.map(function (x) {
+        return '<li>' + cat(x) + '<span class="nz-rt">' + tt(x) + nw(x) + '</span><span class="nz-r">' + meta(x) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    h += '<div class="nz-pg"></div></div>';
+    box.innerHTML = h;
+    var pg = document.querySelector('.paging'); if (pg) box.querySelector('.nz-pg').appendChild(pg); else box.querySelector('.nz-pg').remove();
+    return true;
+  }
+  function run() { try { board(); } finally { var b = document.querySelector('.la-list'); if (b) b.classList.remove('nz-wait'); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
