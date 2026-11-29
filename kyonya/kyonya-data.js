@@ -111,6 +111,17 @@ var KY = {
     ]
   },
 
+  /* 🔗 메뉴 주소 모음 (NAV · MENU 의 link:'이름표' 가 여기서 주소를 찾아가요 · 빈칸 = 준비 중) */
+  LINKS:{
+    players:'/category/選手名鑑', archive:'/category/アーカイブ', fav:'/category/お気に入り',
+    blog:'/category/ブログ', seiDiary:'/category/ブログ/せいの日記', kyoDiary:'/category/ブログ/恭平の日記',
+    note:'/category/手帳', lab:'/category/研究室', hitori:'/category/ひとりごと',
+    ch401:'/category/401ch', wiki:'/category/WIKI', news:'/category/にゃにゃニュース', hot:'/category/ランキング',
+    diag:'/tag/診断書', budget:'/tag/家計簿', sched:'/tag/スケジュール',
+    members:'/category/お知らせ', seiOnly:'/category/秘密',
+    play:'', game:'', album:'', cs:'/guestbook'
+  },
+  
     // 📋 1단 메뉴 (왼쪽 Navigation) — 한 줄 = 메뉴 하나 · 순서대로 나와요
    NAV: [
     { t:'블루윙스 선수 명감', link:'players',  ic:'https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c' },
@@ -126,12 +137,12 @@ var KY = {
     { t:'회원전용게시판',     link:'members',  ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true },
     { t:'고객센터',           link:'cs',       ic:'https://i.imgur.com/PG9b94a.gif' }
   ],
-  MENU: [
+    MENU: [
     { t:'ホーム', u:'/' },
-    { t:'ログ', sub:[ {t:'アーカイブ',link:'archive'}, {t:'お気に入り',link:'fav'}, {t:'手帳',link:'note'}, {t:'研究室',link:'lab'} ] },
-    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'せいの日記',link:'seiDiary'}, {t:'恭平の日記',link:'kyoDiary'}, {t:'ひとりごと',link:'hitori'} ] },
-    { t:'情報', sub:[ {t:'NEWS',link:'news'}, {t:'選手名鑑',link:'players'}, {t:'キョニャWiki',link:'wiki'}, {t:'ランキング',link:'hot'} ] },
-    { t:'あそびば', sub:[ {t:'ゲーム',link:'game'}, {t:'アルバム',link:'album'} ] },
+    { t:'ログ', sub:[ {t:'아카이브',link:'archive'}, {t:'즐겨찾기',link:'fav'}, {t:'수첩',link:'note'}, {t:'연구실',link:'lab'} ] },
+    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'세이의 일기',link:'seiDiary'}, {t:'쿄헤이의 일기',link:'kyoDiary'}, {t:'한마디',link:'hitori'} ] },
+    { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'쿄냐 위키',link:'wiki'}, {t:'랭킹',link:'hot'} ] },
+    { t:'あそびば', sub:[ {t:'게임',link:'game'}, {t:'앨범',link:'album'} ] },
     { t:'お問い合わせ', link:'cs' }
   ],
 
