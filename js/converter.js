@@ -39,7 +39,7 @@
      header: 헤더 한 줄 / fence: ``` 코드블록 / para: 빈 줄로 나뉜 문단
      ========================================================= */
   function tokenize(text) {
-    const lines = text.replace(/\r\n?/g, '\n').split('\n');
+    const lines = text.replace(/\r\n?/g, '\n').split('\n').filter(l => !/^\s*\[\/\/\]\s*:\s*#/.test(l));   // 🧪 숨김 메모 [//]: # (…) 는 빼요
     const tokens = [];
     let para = [];
     const flush = () => { if (para.length) tokens.push({ type: 'para', lines: para }); para = []; };

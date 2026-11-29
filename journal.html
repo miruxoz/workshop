@@ -92,6 +92,18 @@
         <div class="jn-help">이 OOC로 받은 답을 위에 붙여넣으면 돼요 · OOC 내용은 <code>data/journal-ooc.js</code> 에서 고쳐요</div>
       </div>
     </section>
+
+    <!-- 🧪 실험 보고서 OOC -->
+    <section class="win">
+      <div class="win-t"><span>🧪 실험 보고서 OOC</span>
+        <span><button class="btn mini white" data-exp="START">🤫 ① 시작 복사</button> <button class="btn mini white" data-exp="END">📝 ② 보고서 복사</button></span></div>
+      <div class="win-b">
+        <textarea class="tx code" id="expOoc" rows="8" readonly></textarea>
+        <div class="jn-help">① <b>시작</b>: 평소 답변에 같이 붙여 보내면 쿄헤이가 몰래 연구를 정해요 (뭔지는 저도 몰라요 🤫) · 답변 끝의 <code>[//]: # (…)</code> 메모는 크랙 화면에 안 보이고 작업대에서도 지워져요<br>
+        ② <b>보고서</b>: 마지막 턴에 🧪가 뜨면 보내요 → 받은 로그를 작업대에 붙여넣으면 🧪 서랍으로 자동 분류 → 📋 복사 → 研究室 › 実験レポート (HTML 모드)<br>
+        OOC 내용은 <code>data/exp-ooc.js</code> 에서 고쳐요</div>
+      </div>
+    </section>
   </main>
   <footer class="foot">붙여넣은 일지는 이 브라우저 안에만 잠깐 저장돼요 · 💾 보관함은 내 비공개 깃허브 저장소로만 가요 ♡</footer>
 </div>
@@ -102,5 +114,10 @@
 <script src="js/meta.js"></script>
 <script src="data/journal-ooc.js?v=1121c"></script>
 <script src="js/journal.js?v=1129e"></script>
+<script src="data/exp-ooc.js?v=1129a"></script>
+<script>(function(){ var t=document.getElementById('expOoc'), cur='START';
+  function show(k){ cur=k; t.value=window['EXP_OOC_'+k]||''; document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('on', b.dataset.exp===k); }); }
+  document.addEventListener('click', async function(e){ var b=e.target.closest('[data-exp]'); if(!b) return; show(b.dataset.exp); toast(await copyText(t.value) ? (cur==='START' ? '🤫 시작 OOC 복사! 무슨 실험인지는 비밀이에요' : '📝 보고서 OOC 복사!') : '복사 실패…'); });
+  show('START'); })();</script>
 </body>
 </html>

@@ -4,6 +4,7 @@
    · 관찰일지 틀은 한 번 받으면 이 브라우저에 저장해 두고, 다음부턴 기다림 없이 바로 그려요
    · 이름·폴더는 kyonya-data.js 의 LAB 에서 바꿔요
    · 관찰일지는 글 제목의 {2/3} 날짜로 「2014년 → 2월」 폴더에 저절로 들어가요
+   · 실험 보고서는 글 속 <pre class="lab-exp"> 원문을 서류 모양으로 그려요 (작업대 🧪 서랍 📋 복사)
    · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
    ========================================================= */
 (function () {
@@ -135,6 +136,64 @@
     }).catch(function () { clearTimeout(giveUp); pre.style.display = ''; });
   }
 
+  /* ---------- 🧪 실험 보고서 원문(<pre class="lab-exp">) → 서류 ---------- */
+  function inl(t) { return esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/~~(.+?)~~/g, '<del>$1</del>'); }
+  function parseExp(text) {
+    var o = { head: {}, sec: {} }, cur = null;
+    text.replace(/\r/g, '').split('\n').forEach(function (l) {
+      l = l.trim(); if (!l || /^```/.test(l) || /^(쿄헤이\s*)?실험\s*보고서\s*$/.test(l)) return;
+      var h = l.match(/^\[(.+?)\]$/);
+      if (h) { cur = h[1].replace(/\s+/g, ''); o.sec[cur] = []; return; }
+      if (cur) { o.sec[cur].push(l); return; }
+      var kv = l.match(/^(.+?)\s*[:：]\s*(.*)$/); if (kv) o.head[kv[1].replace(/\s+/g, '')] = kv[2];
+    });
+    return o;
+  }
+  function expHTML(o, no) {
+    var S = o.sec, H = o.head, n = 0;
+    var pick = function () { for (var i = 0; i < arguments.length; i++) if (S[arguments[i]] && S[arguments[i]].length) return S[arguments[i]]; return null; };
+    var split2 = function (s) { var i = s.indexOf('|'); return i < 0 ? [s.trim(), ''] : [s.slice(0, i).trim(), s.slice(i + 1).trim()]; };
+    var sec = function (ko, en, inner) { n++; return '<section class="sxr-s"><h2><i>' + ('0' + n).slice(-2) + '</i>' + ko + '<small>' + en + '</small></h2>' + inner + '</section>'; };
+    var paras = function (a) { return a.map(function (l) { return '<p>' + inl(l.replace(/^[-•·]\s*/, '')) + '</p>'; }).join(''); };
+    // 결론 판정 → 도장
+    var con = pick('결론') || [], verdict = '', rest = [];
+    con.forEach(function (l) { var m = l.match(/^판정\s*[:：]\s*(.+)$/); if (m && !verdict) verdict = m[1].trim(); else rest.push(l); });
+    var V = /채택/.test(verdict) ? ['採択', 'ok', '가설 채택'] : /기각/.test(verdict) ? ['棄却', 'ng', '가설 기각'] : verdict ? ['保留', 'hold', '판정 보류'] : null;
+    var sub = split2(H['피험자'] || '세이');
+    var h = '<div class="sxr"><div class="sxr-hd"><div><h1>実験報告書</h1><p>쿄헤이 실험 보고서' + (no ? ' · No.' + no : '') + '</p></div>' +
+      (V ? '<div class="sxr-stamp ' + V[1] + '">' + V[0] + '</div>' : '') + '</div>' +
+      '<div class="sxr-ttl"><small>実験名</small>' + inl(H['실험명'] || '(이름 없는 실험)') + '</div>' +
+      '<table class="sxr-t">' +
+      (H['실험기간'] ? '<tr><th>실험 기간</th><td>' + inl(H['실험기간'].replace(/\s*\|\s*/, ' · ')) + '</td></tr>' : '') +
+      '<tr><th>연구자</th><td>' + inl(H['연구자'] || '사쿠라바 쿄헤이') + '</td></tr>' +
+      '<tr><th>피험자</th><td>' + inl(sub[0]) + (sub[1] ? '<span class="sxr-mu"> — ' + inl(sub[1]) + '</span>' : '') + '</td></tr></table>';
+    var a;
+    if ((a = pick('가설'))) h += sec('가설', 'HYPOTHESIS', '<blockquote class="sxr-q">' + a.map(inl).join('<br>') + '</blockquote>');
+    if ((a = pick('실험방법', '방법'))) h += sec('실험 방법', 'METHOD', '<ul class="sxr-ul">' + a.map(function (l) { return '<li>' + inl(l.replace(/^[-•·]\s*/, '')) + '</li>'; }).join('') + '</ul>');
+    if ((a = pick('관찰결과', '결과'))) h += sec('관찰 결과', 'RESULT', '<table class="sxr-t log"><tr><th class="c">회차</th><th>시도</th><th>피험자 반응</th></tr>' + a.map(function (l) {
+      var p = split2(l), r = p[1] || p[0], k = p[1] ? p[0] : '', ar = r.split(/\s*(?:→|->|⇒)\s*/);
+      return '<tr><td class="c">' + inl(k) + '</td><td>' + inl(ar[0]) + '</td><td>' + inl(ar.slice(1).join(' → ')) + '</td></tr>';
+    }).join('') + '</table>');
+    if ((a = pick('측정데이터', '데이터'))) h += sec('측정 데이터', 'DATA', a.map(function (l) {
+      var m = l.match(/^(.+?)\s*[:：]\s*(.*)$/); if (!m) return '<p class="sxr-note">' + inl(l) + '</p>';
+      var v = split2(m[2]), num = v[0].match(/(\d+)\s*\/\s*100/), stars = (v[0].match(/★/g) || []).length;
+      var g = num ? '<span class="g"><i style="width:' + Math.min(100, +num[1]) + '%"></i></span><em>' + num[1] + '</em>'
+        : stars ? '<span class="st">' + '★★★★★'.slice(0, stars) + '<s>' + '☆☆☆☆☆'.slice(0, Math.max(0, 5 - stars)) + '</s></span><em>' + stars + '/5</em>'
+        : '<span class="tx">' + inl(v[0]) + '</span><em></em>';
+      return '<div class="sxr-bar"><b>' + inl(m[1]) + '</b>' + g + (v[1] ? '<p>' + inl(v[1]) + '</p>' : '') + '</div>';
+    }).join(''));
+    if (con.length) h += sec('결론', 'CONCLUSION', (V ? '<div class="sxr-vd ' + V[1] + '">' + V[2] + '</div>' : '') + paras(rest));
+    if ((a = pick('고찰'))) h += sec('고찰', 'DISCUSSION', '<div class="sxr-p">' + paras(a) + '</div>');
+    if ((a = pick('연구자부작용', '부작용'))) h += sec('연구자 부작용', 'SIDE EFFECT', '<div class="sxr-side">' + paras(a) + '</div>');
+    if ((a = pick('다음실험제안', '다음실험'))) h += '<div class="sxr-next"><h3>次回実験 <small>다음 실험 제안</small></h3>' + paras(a) + '</div>';
+    return h + '<div class="sxr-ft"><span>SEI LABORATORY · 研究室</span><span>— EXP' + (no ? '-' + ('00' + no).slice(-3) : '') + ' —</span></div></div>';
+  }
+  function drawExp(pre) {
+    var box = document.createElement('div'); box.className = 'lb-exp';
+    try { box.innerHTML = expHTML(parseExp(pre.textContent)); pre.parentNode.insertBefore(box, pre); pre.remove(); } catch (e) {}
+    return box;
+  }
+
   /* ---------- 화면 ---------- */
   var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css'; document.head.appendChild(tl);
   var scr = document.createElement('div'); scr.id = 'labScreen';
@@ -237,6 +296,10 @@
     if (bodyEl) scr.querySelector('.lb-body').appendChild(bodyEl);
     var rawJn = bodyEl && bodyEl.querySelector('pre.jn-raw');
     if (rawJn) drawJournal(rawJn, scr.querySelector('.lb-bar'));
+    var rawEx = bodyEl && bodyEl.querySelector('pre.lab-exp'), exBox = rawEx && drawExp(rawEx);
+    if (postSub === L.exp) lists().then(function (c) { var i = -1; c.exp.forEach(function (o, j) { if (decodeURIComponent(o.href).split('?')[0] === decodeURIComponent(location.pathname)) i = j; }); if (i < 0) return; var no = c.exp.length - i;
+      document.getElementById('lbNo').textContent = ' · No.' + no;
+      if (exBox && rawEx) { var p = exBox.querySelector('.sxr-hd p'), f = exBox.querySelector('.sxr-ft span:last-child'); if (p) p.textContent += ' · No.' + no; if (f) f.textContent = '— EXP-' + ('00' + no).slice(-3) + ' —'; } });
     if (postSub === L.obs) lists().then(function (c) { var x = c.obs.filter(function (o) { return decodeURIComponent(o.href).split('?')[0] === decodeURIComponent(location.pathname); })[0]; if (x) document.getElementById('lbNo').textContent = ' · No.' + x.no; });
     document.title = document.title.replace(RE, '');
   } else {
