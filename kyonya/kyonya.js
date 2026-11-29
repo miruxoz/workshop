@@ -192,7 +192,9 @@
     hr.innerHTML=KY.HOT.map(function(h,i){ return '<p><b>'+(i+1)+'</b>'+esc(h[0])+'</p>'; }).join('');
     setInterval(function(){ ri=(ri+1)%KY.HOT.length; hr.style.transform='translateY('+(-18*ri)+'px)'; },2500);
     on('hotRollBtn','click',function(){ $('hotBox').classList.toggle('fold'); }); }
-  if($('famSel') && KY.FAMILY) KY.FAMILY.forEach(function(f){ var o=document.createElement('option'); o.value=f[1]; o.innerHTML=f[0]; $('famSel').appendChild(o); });
+  if($('famSel')){ var fam=KY.FAMILY||[];
+    if(!fam.length){ var fb=$('famSel').closest('.fam'); if(fb) fb.style.display='none'; }   // 패밀리 사이트가 없으면 칸째 숨기기
+    fam.forEach(function(f){ var o=document.createElement('option'); o.value=f[1]; o.innerHTML=f[0]; $('famSel').appendChild(o); }); }
   on('famGo','click',function(){ var v=$('famSel').value; if(!v){ pop('패밀리 사이트','🔗','갈 곳을 골라 주세요!'); return; } window.open(v,'_blank'); });
 
 

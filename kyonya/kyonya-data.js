@@ -175,7 +175,7 @@ var KY = {
   ],
 
   /* 패밀리 사이트 */
-  FAMILY: [ ['🏪 쿄냐통신 분점 (러브로그)','https://luvlog.me/kyohei'], ['🧺 로그 공방','https://miruxoz.github.io/workshop/'] ],
+    FAMILY: [],
 
     /* 👏 박수 — 구글 Apps Script 웹 앱 주소 (비어 있으면 내 브라우저에만 세요) */
   CLAP_URL: 'https://script.google.com/macros/s/AKfycbxqTGo27UvKbWEqvJlIish-jg2RYkKhboWZ3yC8t_IOqsgHzHHesdAR5FGWfWdnEl7laA/exec',

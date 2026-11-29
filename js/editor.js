@@ -8,10 +8,10 @@
    ========================================================= */
 const Steps = (() => {
   const $ = id => document.getElementById(id);
-  const COLORS = ['#fcd9e8', '#fff6fe', '#eaf3fb'];         // 형광펜 색 (핑크는 잘 보이게 진하게 · 나머지는 예전 그대로)
+  const COLORS = ['#fce6f2', '#fff6fe', '#eaf3fb'];         // 형광펜 색 (핑크는 잘 보이게 진하게 · 나머지는 예전 그대로)
   let step = 1, curId = store.get('wb.pick', ''), mode = 'read';
   let color = store.get('ed.color', COLORS[0]);
-  if (color === '#fdf7fa') color = COLORS[0];   // 예전 연한 핑크를 고르던 사람도 새 핑크로
+  if (color === '#fdf7fa' || color === '#fcd9e8') color = COLORS[0];   // 예전 연한 핑크를 고르던 사람도 새 핑크로
 
   const cur = () => (curId ? Drawer.get(curId) : null);
   const titleOf = it => Drawer.fullTitle(it) || '제목 없음';

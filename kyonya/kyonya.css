@@ -230,7 +230,7 @@ input.f:focus{border-color:var(--hot)}
 .nav li.lock.open a{color:#000}
 .nav .n,.nav .h{font:10px Mona12;color:#fff;padding:0 3px;margin-left:4px;animation:newbl 1.2s steps(1) infinite}
 .nav .n{background:#f3b9d8}
-.nav .h{background:#9fd0f2}
+.nav .h{background:#a8e0b0}
 
 /* ---------- 오늘의 운세 — 고양이 새전함 ---------- */
 /* 바깥 액자: 배경(:before 아래 겹) + 레이스 테두리(:after 위 겹) */
@@ -1149,7 +1149,7 @@ textarea{font:12px entergal!important}
 
 /* ---------- 🎀 예전에 올린 로그도 새 모양으로 (구분선 · 여백 · 냥귀 상태창) ---------- */
 .cl-log .cl-sep{margin:72px 0!important;clear:both;text-align:center;line-height:1;
-  background:radial-gradient(circle,#f4b6cf 1.3px,transparent 1.7px) 0 50%/7px 7px repeat-x!important}
+    background:radial-gradient(circle,#f4b6cf .8px,transparent 1.1px) 0 50%/5px 5px repeat-x!important}
 .cl-log .cl-sep::before{content:"♡";display:inline-block;padding:0 12px;font-size:13px;color:#ec8fb3;background:#fff}
 .cl-log .cl-sep hr{display:none!important}
 .cl-log .nkd-st .nkd-top{align-items:flex-start!important}
