@@ -92,7 +92,7 @@ var KY = {
 
   /* BGM — src에 mp3 주소를 넣으면 진짜 음악, 비워 두면 삑삑 소리 */
   BGM_LIST: [
-    { title:'「♡桃色片想い♡」', src:'https://youtu.be/IIj6RlHtS9w?si=_J_NyC0sqDiWngnh&t=15', notes:'E5 G5 A5 G5 E5 C5 D5 E5 G5 E5 D5 C5 D5 E5 C5 -' }
+    { title:'「♡桃色片想い♡」', yt:'https://youtu.be/IIj6RlHtS9w?si=_J_NyC0sqDiWngnh&t=15' }
   ],
 
     // ☎ 고객센터 (방명록 페이지)
