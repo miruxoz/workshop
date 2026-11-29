@@ -553,3 +553,12 @@ textarea.tx { line-height: 1.7; }
 body.pics-off #edBody img:not(.text-emoji){object-position:-99999px 0;background:repeating-linear-gradient(45deg,#f3e3ea 0 6px,#fbf1f5 6px 12px);outline:1px dashed #e5b3c8;outline-offset:-1px;min-width:40px;min-height:40px}
 body.pics-off #edBody [style*="background-image"]:not(.text-emoji){background-image:none!important}
 .pics-btn.on{background:var(--pink);color:#fff}
+
+/* ⭐ ④ 복사 · お気に入り 묶음 */
+.cp-favs { margin: 12px 0; padding: 8px 10px; border: 1px dashed #f2c94c; border-radius: 8px; background: #fffdf0; }
+.cp-fav-h { font-size: 12px; margin-bottom: 4px; }
+.cp-fav-h small { color: #999; margin-left: 4px; }
+.cp-fav { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px dotted #ecd98a; }
+.cp-fav .n { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #f2c94c; color: #fff; font-size: 10px; text-align: center; line-height: 18px; }
+.cp-fav .tx { flex: 1; min-width: 0; font-size: 11px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-fav .tx small { margin-left: 6px; color: #b39b3a; }

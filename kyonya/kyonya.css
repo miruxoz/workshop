@@ -1186,3 +1186,10 @@ textarea{font:12px entergal!important}
 
 /* 🧪 연구실 화면을 그리는 동안 원래 화면 잠깐 가리기 (kyonya-lab.js) */
 html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
+
+/* 📜 아카이브 로그: 문단·사진 사이 여백 넉넉하게 (예전 글에도 적용) */
+.cl-log .cl-talk,.cl-log .cl-narr,.cl-log .cl-thought-line{margin-bottom:30px}
+.cl-log .cl-img{margin:30px 0 34px}
+/* 🐱 にゃん日記 상태창 날짜 네모: 높이 고정 + 가운데 정렬 (예전 글에도 적용) */
+.nkd-st .nkd-top{align-items:flex-start!important}
+.nkd-st .nkd-stamp{height:72px!important;min-height:0!important;align-self:flex-start!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:1px;box-sizing:border-box}

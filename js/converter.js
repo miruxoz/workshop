@@ -356,7 +356,7 @@
     d.innerHTML = body;
     d.querySelectorAll('.xp').forEach(x => { x.replaceWith(...x.childNodes); });
     d.querySelectorAll('.cl-title').forEach(x => x.remove());   // 예전 글의 분홍 제목 상자도 빼고 내보내기
-    d.querySelectorAll('.bm, [contenteditable]').forEach(x => { x.classList.remove('bm'); if (x.getAttribute('contenteditable') === 'true') x.removeAttribute('contenteditable'); });
+    d.querySelectorAll('.bm, .fav, [contenteditable]').forEach(x => { x.classList.remove('bm', 'fav'); if (x.getAttribute('contenteditable') === 'true') x.removeAttribute('contenteditable'); });
     d.querySelectorAll('[class=""]').forEach(x => x.removeAttribute('class'));
     return d.innerHTML;
   }
@@ -381,7 +381,21 @@
     }).filter(Boolean);
   }
 
-  window.LogConverter = { convert, renderItem, renderTpl, statusData: set => statusData(set), statusList, currentTpl,
+  // ⭐ 오키니이리 표시한 덩어리 → 이어진 것끼리 묶어서 글 하나씩 (お気に入り 카테고리용)
+  function favParts(it) {
+    if (!it || !it.edited || !/\bfav\b/.test(it.edited)) return [];
+    const d = document.createElement('div'); d.innerHTML = it.edited;
+    const root = d.querySelector('.cl-log') || d, groups = []; let g = null;
+    [...root.children].forEach(b => { if (b.classList.contains('fav')) { if (!g) groups.push(g = []); g.push(b.outerHTML); } else g = null; });
+    const css = it.editedCss != null ? it.editedCss : (window.LOG_CSS || '').trim();
+    return groups.map(bs => {
+      const body = cleanEdited('<div class="cl-log">\n' + bs.join('\n') + '\n</div>');
+      const t = document.createElement('div'); t.innerHTML = body;
+      return { n: bs.length, preview: (t.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) || '(사진·상태창)', html: body + styleBlock(css) };
+    });
+  }
+
+  window.LogConverter = { convert, renderItem, renderTpl, favParts, statusData: set => statusData(set), statusList, currentTpl,
     // 상태창 하나만 HTML로 (📸 상태창 발췌 · 틀 디자인용)
     statusHtml: (d, tpl) => tpl ? renderTpl(tpl.markup, d) : buildStatusDefault(d) };
 })();

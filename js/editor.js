@@ -55,7 +55,11 @@ const Steps = (() => {
     .ed-body { --c--palepink: #fdf7fa; --c-gray: #555; }
     .ed-body .hl-comment { padding: 1px 3px; border-radius: 2px; cursor: pointer; position: relative; }
     .ed-body .hl-popup { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--c--palepink); border: 1px solid #cdcdcd; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: var(--c-gray); box-shadow: 2px 2px 0 rgba(0,0,0,.1); display: none; z-index: 100; font-weight: normal; white-space: pre-wrap; word-break: keep-all; width: max-content; min-width: 120px; max-width: 300px; line-height: 1.5; }
-    .ed-body .hl-comment:hover .hl-popup { display: block; }`;
+    .ed-body .hl-comment:hover .hl-popup { display: block; }
+    .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px dashed #f2c94c; outline-offset: 4px; }
+    .ed-body .fav::before { content: '⭐'; position: absolute; left: -22px; top: 0; font-size: 12px; }
+    .ed-body[data-mode="fav"] .cl-log > * { cursor: pointer; }
+    .ed-body[data-mode="fav"] .cl-log > *:hover { outline: 1px dashed #f2c94c; outline-offset: 3px; }`;
 
   function loadEditor() {
     const it = cur();
@@ -184,6 +188,13 @@ const Steps = (() => {
     if (mode === 'erase') {
       const t = hl && (isHL(hl) ? hl : hl.closest('.xp') || (isHL(hl.parentElement) ? hl.parentElement : null));
       if (t) { unwrap(t); save(); }
+      return;
+    }
+    if (mode === 'fav') {   // ⭐ 오키니이리: 덩어리를 눌러서 넣었다 뺐다
+      const b = blockOf(e.target); if (!b) return;
+      b.classList.toggle('fav'); save(true);
+      const n = root().querySelectorAll(':scope > .fav').length;
+      toast(b.classList.contains('fav') ? `⭐ 오키니이리에 넣었어요 (${n}칸)` : `☆ 뺐어요 (${n}칸)`);
       return;
     }
     if (mode === 'bm') {
@@ -315,7 +326,21 @@ const Steps = (() => {
     $('cpStats').innerHTML = `<span>${Drawer.TYPES[it.type].icon} ${esc(titleOf(it))}</span><span>사진<b>${stats.images || 0}</b></span><span>형광펜<b>${hl}</b>· 코멘트<b>${cm}</b></span><span>발췌<b>${xp}</b></span>` +
       (it.done ? '<span>UP♡ 올림</span>' : '') + (it.vaultAt ? `<span>💾 ${fmt.date(it.vaultAt).slice(5)}</span>` : '');
     $('cpDone').textContent = it.done ? '↺ 안 올림으로' : '✓ 올렸어요';
+    renderFav(it);
   }
+  // ⭐ 오키니이리 칸: 표시한 덩어리(이어진 것끼리 한 묶음)를 따로 복사
+  function renderFav(it) {
+    const box = $('cpFav'); if (!box) return;
+    const parts = LogConverter.favParts(it);
+    box.hidden = !parts.length;
+    box.innerHTML = parts.length ? '<div class="cp-fav-h">⭐ お気に入り 용 <small>편집에서 ⭐ 표시한 곳 · 이어진 칸끼리 한 묶음</small></div>' + parts.map((p, i) =>
+      `<div class="cp-fav"><span class="n">${i + 1}</span><span class="tx">${esc(p.preview)}…<small>${p.n}칸</small></span><button class="btn mini pink" data-fav="${i}">📋 복사</button></div>`).join('') : '';
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('#cpFav [data-fav]'); if (!b) return;
+    const p = LogConverter.favParts(cur())[+b.dataset.fav]; if (!p) return;
+    toast(await copyText(p.html) ? '⭐ 복사 완료! お気に入り 카테고리에 HTML 모드로 붙여넣으세요 ♪' : '⚠️ 복사 실패');
+  });
   $('cpCopy').onclick = async () => { const it = cur(); if (!it) return; toast(await copyText(LogConverter.renderItem(it, Drawer.fullTitle(it)).html) ? '📋 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사 실패'); };
   $('cpDone').onclick = () => { const it = cur(); if (!it) return; it.done = !it.done; Drawer.persist(); renderCopy(); toast(it.done ? '✓ UP♡ 도장 꾹!' : '↺ 안 올림으로 바꿨어요'); };
   $('cpVault').onclick = async () => {

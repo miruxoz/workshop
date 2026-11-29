@@ -36,13 +36,13 @@ window.LOG_CSS = `
 .cl-title span { color: #e07fa3; }
 
 /* ---------- 본문 ---------- */
-.cl-talk, .cl-narr, .cl-thought-line { margin-bottom: 22px; clear: both; }
+.cl-talk, .cl-narr, .cl-thought-line { margin-bottom: 30px; clear: both; }
 /* 양쪽 맞춤 + 글자 단위 줄바꿈 (띄어쓰기 구멍 방지) */
 .cl-talk, .cl-narr, .cl-thought-line { text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
 .cl-talk { color: var(--cl-ink); }
 .cl-narr { color: var(--cl-narr); }
 .cl-thought { font-size: .88em; color: var(--cl-thought); }
-.cl-img { text-align: center; margin: 16px 0 18px; clear: both; }
+.cl-img { text-align: center; margin: 30px 0 34px; clear: both; }
 .cl-img img { display: inline-block; max-width: 100%; height: auto; margin: 0 !important; }
 /* 턴 구분선: 분홍 점선 + 가운데 하트 · 위아래 여백 넉넉하게 */
 .cl-sep { margin: 72px 0; clear: both; text-align: center; line-height: 1;
