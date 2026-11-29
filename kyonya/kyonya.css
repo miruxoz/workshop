@@ -230,7 +230,7 @@ input.f:focus{border-color:var(--hot)}
 .nav li.lock.open a{color:#000}
 .nav .n,.nav .h{font:10px Mona12;color:#fff;padding:0 3px;margin-left:4px;animation:newbl 1.2s steps(1) infinite}
 .nav .n{background:#f3b9d8}
-.nav .h{background:#a8e0b0}
+.nav .h{background:#9fd0f2}
 
 /* ---------- 오늘의 운세 — 고양이 새전함 ---------- */
 /* 바깥 액자: 배경(:before 아래 겹) + 레이스 테두리(:after 위 겹) */
@@ -425,10 +425,6 @@ input.f:focus{border-color:var(--hot)}
 .mbk-th{margin:0 0 4px;font-size:13px;font-weight:bold;color:#ff002a}
 .mbk-th small{font-size:11px;font-weight:normal;color:#000}
 .mbk-list{max-height:250px;overflow-y:auto;padding-right:2px}
-/* 안쪽 흰 창이 케이크 높이에 맞춰 같이 늘어나요 (아래 줄무늬만 휑하게 남지 않게) */
-.mbk-body{display:flex;flex-direction:column}
-.mbk-in{flex:1;min-height:0;display:flex;flex-direction:column}
-.mbk-list{flex:1;min-height:0;max-height:none}
 .mbk-list::-webkit-scrollbar{width:6px}.mbk-list::-webkit-scrollbar-thumb{background:#fcd3d6}
 .mbk-prof{display:flex;gap:8px;align-items:center;padding:5px;margin-bottom:6px;background:#fff5fa;border:1px solid #d5bca2;font-size:13px}
 .mbk-prof small{display:block;font-size:11px;color:#8a7766}
@@ -483,7 +479,7 @@ input.f:focus{border-color:var(--hot)}
 .pud-more:hover{text-decoration:underline}
 
 /* ---------- 오른쪽 칸: 새 소식 푸딩 + 투표 자리 ---------- */
-.duo-r{display:flex;flex-direction:column;gap:10px;height:0;min-height:max(100%,370px)}   /* 쇼트케이크를 따라가되, 최소 370px (푸딩+투표 자리) */
+.duo-r{display:flex;flex-direction:column;gap:10px;height:0;min-height:max(100%,430px)}   /* 쇼트케이크를 따라가되, 최소 430px (푸딩+투표 자리) */
 /* ---------- 오늘의 앙케이트 — 당고 가판대 (접시 네 개) ---------- */
 .vote-area{position:relative;flex:1;min-height:0px;margin-top:4px;overflow:hidden;display:flex;flex-direction:column;padding:0 12px 8px;
   font-family:entergal;color:#000;border:1px solid #c9a77c;border-radius:6px;
@@ -814,6 +810,42 @@ input.f:focus{border-color:var(--hot)}
 @keyframes spk{to{opacity:0;transform:translate(-50%,10px) scale(.4)}}
 .hrt{position:fixed;pointer-events:none;z-index:999;font-size:16px;color:var(--milk);animation:hrt .7s ease-out forwards;transform:translate(-50%,-50%)}
 @keyframes hrt{to{opacity:0;transform:translate(-50%,-36px) scale(1.4)}}
+
+/* ---------- 🎀 따라오는 메뉴 (오른쪽 가운데) + BGM 미니 칸 ---------- */
+.sidem{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:80;width:96px;padding-top:12px}
+.sidem-pot{position:absolute;left:50%;top:0;translate:-50% 0;height:20px;width:auto;z-index:2;image-rendering:pixelated;pointer-events:none}   /* 주전자 */
+.sidem-box{display:flex;flex-direction:column;background:#fff;font-family:entergal,Mona12;color:#000;
+  border:8px solid transparent;border-image:url("https://64.media.tumblr.com/b1c803155029d6ecc272f5bfdac158d6/eb4ce0e9a292d9f0-da/s100x200/e847546a00b31154592a12ed70da2921e97d954a.png") 10 fill / 8px / 0 round}
+.sidem-top,.sidem-bot{flex:none;height:22px;image-rendering:pixelated;background-repeat:repeat-x;background-position:center;background-size:auto 22px}
+.sidem-top{background-image:url(https://media.tumblr.com/tumblr_ma3nmyLDqJ1qbq39l.gif)}   /* 리본 레이스 */
+.sidem-bot{background-image:url(https://i281.photobucket.com/albums/kk203/hiv0lt4g3/Pinky%20Sugar/lace/033-a.gif)}   /* 갈색 레이스 */
+.sidem-ttl{text-align:center;font:11px Mamemoji,Mona12;letter-spacing:2px;text-indent:2px;color:#b2825e;margin:1px 0 2px}
+.sidem ul{list-style:none;margin:0;padding:0 4px 2px}
+.sidem li a{display:flex;align-items:center;gap:3px;padding:2px 3px;font-size:11.5px;line-height:1.45;color:#000;text-decoration:none;cursor:pointer;border-radius:4px;white-space:nowrap}
+.sidem li a:hover{background:#fce6f2}
+.sidem li a:before{content:"▶";flex:none;color:#e584ac;font-size:10px}
+.sidem li a .eq{display:none;margin-left:auto;font-size:9px;color:#e0437f;animation:smbop .5s steps(2) infinite}
+.sidem.playing li a .eq{display:inline}
+@keyframes smbop{50%{translate:0 -2px}}
+/* BGM 미니 칸 (BGM 누르면 펼쳐짐) */
+.sidem li.bgm-in{display:none;margin:0 0 2px;padding:1px 4px;border:1px dashed #f3b9d8;border-radius:6px;background:#fff6fa;font-size:10px;overflow:hidden}
+.sidem.open li.bgm-in{display:block}
+.sidem .mqw{overflow:hidden;white-space:nowrap}
+.sidem .mq{display:inline-block;padding-left:100%;animation:smmq 8s linear infinite}
+@keyframes smmq{to{transform:translateX(-100%)}}
+.sidem .bgm-in .row{display:flex;justify-content:center;gap:6px;margin-top:1px}
+.sidem li.bgm-in a{display:inline;padding:0 2px;font-size:10px;color:#b2825e}
+.sidem li.bgm-in a:before{display:none}
+.sidem li.bgm-in a:hover{color:#e0437f;background:none}
+/* TOP — 반대편에 안 보이는 ▲를 하나 더 둬서 글자가 딱 가운데 */
+.sidem li.top a{justify-content:center;margin-top:3px;border-top:1px dotted #e5cdbb;border-radius:0;padding:4px 0 2px;color:#b2825e;letter-spacing:1px}
+.sidem li.top a:before,.sidem li.top a:after{content:"▲";color:#b2825e;font-size:9px;letter-spacing:0}
+.sidem li.top a:after{visibility:hidden}
+.sidem li.top a:hover{background:none;color:#e0437f}
+.sidem li.top a:hover:before{color:#e0437f}
+@media (max-width:760px){.sidem{right:4px;scale:.85;transform-origin:right center}}
+/* 유튜브 플레이어는 화면 밖에 숨겨 둬요 */
+.ky-yt{position:fixed;left:-400px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
 
 /* =========================================================
    12. 티스토리 페이지 (목록 · 글 보기 · 댓글 · 방명록)
@@ -1146,12 +1178,3 @@ textarea{font:12px entergal!important}
 .vt-plate{grid-column:1/-1;grid-row:1;justify-self:center}
 .vt-nm{grid-column:2;grid-row:2}
 .vt-cnt{grid-column:3;grid-row:2;position:static}
-
-/* ---------- 🎀 예전에 올린 로그도 새 모양으로 (구분선 · 여백 · 냥귀 상태창) ---------- */
-.cl-log .cl-sep{margin:72px 0!important;clear:both;text-align:center;line-height:1;
-    background:radial-gradient(circle,#f4b6cf .8px,transparent 1.1px) 0 50%/5px 5px repeat-x!important}
-.cl-log .cl-sep::before{content:"♡";display:inline-block;padding:0 12px;font-size:13px;color:#ec8fb3;background:#fff}
-.cl-log .cl-sep hr{display:none!important}
-.cl-log .nkd-st .nkd-top{align-items:flex-start!important}
-.cl-log .nkd-st .nkd-stamp{height:72px!important}
-.cl-log .nkd-st .nkd-ko,.cl-log .nkc-st .nkc-ko{color:#555!important}

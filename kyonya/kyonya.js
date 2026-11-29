@@ -349,6 +349,85 @@
 
 
 
+  /* =========================== 🎧 BGM (유튜브) + 따라오는 메뉴 =========================== */
+  // 곡은 kyonya-data.js 의 BGM_LIST 에서 { title:'곡 이름', yt:'유튜브 주소' }
+  var BGM=(KY.BGM_LIST||[]).filter(function(b){ return ytId(b.yt); });
+  var bi=(+(sess.get('ky_bgm_i')||0))%Math.max(1,BGM.length), resumeAt=+(sess.get('ky_bgm_t')||0);
+  var yt=null, ytReady=false, wantPlay=false, playing=false, SM=null;
+  function ytId(u){ u=String(u||'').trim(); var m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:''); }
+  function loadYT(){
+    if(!BGM.length || yt) return;
+    if(window.YT && YT.Player) return mkYT();
+    if(loadYT.s) return; loadYT.s=1;
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ if(prev) prev(); mkYT(); };
+    var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+  }
+  function mkYT(){
+    if(yt) return;
+    var box=document.createElement('div'); box.className='ky-yt'; box.innerHTML='<div id="kyYT"></div>'; document.body.appendChild(box);
+    yt=new YT.Player('kyYT',{ width:200, height:200, videoId:ytId(BGM[bi].yt),
+      playerVars:{ playsinline:1, controls:0, disablekb:1, start:Math.floor(resumeAt) },
+      events:{
+        onReady:function(){ ytReady=true; yt.setVolume(KY.BGM_VOL||40); if(wantPlay) yt.playVideo(); },
+        onStateChange:function(e){ if(e.data===1){ playing=true; bgmUI(); } else if(e.data===2){ playing=false; bgmUI(); } else if(e.data===0){ next(1); } },
+        onError:function(){ setTitle('⚠ 「'+BGM[bi].title+'」은 여기서 못 틀어요 (퍼가기 금지 영상)'); if(BGM.length>1) setTimeout(function(){ next(1); },2500); }
+      } });
+  }
+  function play(){
+    if(!BGM.length){ setTitle('♪ 아직 곡이 없어요 (BGM_LIST에 유튜브 주소를 넣어 주세요)',true); return; }
+    wantPlay=true; store.set('ky_bgm','on');
+    if(ytReady) yt.playVideo(); else loadYT();
+    bgmUI();
+  }
+  function pause(){ wantPlay=false; playing=false; store.set('ky_bgm','off'); if(ytReady) yt.pauseVideo(); bgmUI(); }
+  function next(d){
+    if(!BGM.length) return;
+    bi=(bi+d+BGM.length)%BGM.length; sess.set('ky_bgm_i',bi); sess.set('ky_bgm_t',0);
+    if(ytReady){ var id=ytId(BGM[bi].yt); if(wantPlay) yt.loadVideoById(id); else yt.cueVideoById(id); }
+    bgmUI();
+  }
+  function setTitle(t,open){ var e=$('smT'); if(e) e.textContent=t; if(open && SM) SM.classList.add('open'); }
+  function bgmUI(){
+    if(BGM.length) setTitle('♪ '+BGM[bi].title+' ♪');
+    var p=$('smP'); if(p) p.textContent=wantPlay?'❚❚':'▶';
+    if(SM) SM.classList.toggle('playing',wantPlay);
+  }
+  addEventListener('pagehide',function(){ sess.set('ky_bgm_i',bi); if(ytReady && yt.getCurrentTime) sess.set('ky_bgm_t',yt.getCurrentTime()||0); });
+
+  // 따라오는 메뉴 (오른쪽 가운데)
+  if(window.self===window.top){
+    SM=document.createElement('div'); SM.className='sidem'; SM.id='sidem';
+    SM.innerHTML='<img class="sidem-pot" src="'+esc(KY.SIDE_POT||'https://yokai.crd.co/assets/images/image20.png?v=b4df531c')+'" alt="">'+
+      '<div class="sidem-box"><div class="sidem-top"></div><div class="sidem-ttl">MENU</div><ul>'+
+      '<li><a href="/">홈</a></li>'+
+      '<li><a href="/guestbook">고객센터</a></li>'+
+      '<li><a href="#" data-sm="bgm">BGM<span class="eq">♪</span></a></li>'+
+      '<li class="bgm-in"><div class="mqw"><span class="mq" id="smT"></span></div>'+
+        '<div class="row"><a href="#" data-sm="prev" title="이전 곡">⏮</a><a href="#" data-sm="toggle" id="smP" title="재생 / 멈춤">▶</a><a href="#" data-sm="next" title="다음 곡">⏭</a></div></li>'+
+      '<li><a href="#" data-sm="login">로그인</a></li>'+
+      '<li class="top"><a href="#" data-sm="top">TOP</a></li>'+
+      '</ul><div class="sidem-bot"></div></div>';
+    document.body.appendChild(SM);
+    SM.addEventListener('click',function(e){
+      var a=e.target.closest('[data-sm]'); if(!a) return; e.preventDefault();
+      var k=a.getAttribute('data-sm');
+      if(k==='top') scrollTo({top:0,behavior:'smooth'});
+      else if(k==='bgm'){ if(SM.classList.toggle('open') && !wantPlay) play(); }
+      else if(k==='toggle') (wantPlay?pause:play)();
+      else if(k==='prev') next(-1);
+      else if(k==='next') next(1);
+      else if(k==='login'){
+        var b=$('loginBox'); if(!b){ location.href='/'; return; }
+        b.scrollIntoView({behavior:'smooth',block:'center'});
+        var ip=$('lgId'); if(ip && !b.classList.contains('on')) setTimeout(function(){ ip.focus({preventScroll:true}); },450);
+      }
+    });
+    bgmUI();
+  }
+  // 「네」를 골랐던 사람은 미리 플레이어를 준비 → 처음 누를 때 바로 이어서 재생
+  if(store.get('ky_bgm')==='on' || !sess.get('ky_asked')) setTimeout(loadYT,800);
+
   /* =========================== 들어올 때: BGM 묻기 → (홈이면) 팝업 광고 =========================== */
   var todayKey=today.toDateString();
   function showAds(){ if(!isHome) return;
