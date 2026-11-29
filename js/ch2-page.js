@@ -193,7 +193,12 @@
   /* ---------- 💌 OOC ---------- */
   const catLabel = id => (catOf(id) || {}).label || '';
   function fillOoc(v, mode) {
+    // 고른 카테고리 설명 한 줄만 (안 골랐으면 전부)
+    const D = window.CH2_CAT_DESC || {}, cid = (CATS.find(c => c.label === v.cat) || {}).id;
+    const guide = (cid && D[cid] ? [cid] : CATS.map(c => c.id).filter(id => D[id]))
+      .map(id => '-' + catLabel(id).replace(/\(.*\)/, '') + ': ' + D[id]).join('\n');
     $('oocOut').value = (window.CH2_OOC || '')
+      .replace('{catguide}', guide)
       .replace('{cat}', v.cat || '').replace('{title}', v.title || '')
       .replace('{last}', v.last === 0 || v.last ? String(v.last) : '').replace('{summary}', v.summary || '');
     $('oocMode').textContent = mode ? '· ' + mode : '';

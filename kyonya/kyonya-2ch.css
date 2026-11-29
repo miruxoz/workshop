@@ -13,6 +13,10 @@
 .c2-th{margin:0 0 18px;padding:12px 14px 6px;background:var(--c2-bg);border:1px solid #d4d4d4}
 .c2-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;font:10px Mona12;color:#888}
 .c2-cat{padding:0 5px;color:#555;background:#fff;border:1px solid #ccc;border-radius:3px}
+.c2-src{margin:-6px 0 12px;font:12px/1.5 Mona12}
+.c2-src a{color:#0033cc;text-decoration:underline}
+.c2-src a:visited{color:#551a8b}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 .c2-title{margin:0 0 12px;font:16px/1.45 Mona12;font-weight:normal;color:var(--c2-title);word-break:keep-all}
 
 /* 레스 하나 */

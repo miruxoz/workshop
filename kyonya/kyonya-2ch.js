@@ -44,6 +44,7 @@
         if (!th) { th = { board: board, cat: cat, title: m[1], res: [], summary: '' }; threads.push(th); }
         return;
       }
+      if ((m = t.match(/^\[원문\]\s*(.*)$/))) { endRes(); if (th && m[1]) th.src = m[1].trim(); return; }   // 뉴스 스레: 퍼온 기사 제목
       if ((m = t.match(/^\[스레\s*한\s*줄\s*요약\]\s*(.*)$/))) { endRes(); summary = m[1]; if (th) th.summary = m[1]; return; }
       if (/^\[2ch\]$/i.test(t)) return;
       if (/^-{3,}$/.test(t)) { endRes(); return; }
@@ -91,6 +92,7 @@
         '<div class="c2-hd"><span class="c2-board">' + esc(th.board || 'なんでも実況J') + '</span>' +
           (th.cat ? '<span class="c2-cat">' + (c ? c.emo + ' ' : '') + esc(th.cat) + '</span>' : '') + '</div>' +
         '<h3 class="c2-title">' + esc(th.title || '(제목 없음)') + '</h3>' +
+        (th.src ? '<div class="c2-src"><img class="text-emoji" src="https://i.imgur.com/goiBexo.gif" alt=""> <a href="/search/' + encodeURIComponent(th.src) + '" title="' + esc(th.src) + '">원문 기사 보러가기</a></div>' : '') +
         '<div class="c2-list">' + th.res.map(function (r) {
           seen[r.id] = (seen[r.id] || 0) + 1;
           var aa = isAA(r.body), hot = /==.+?==/.test(r.body);
@@ -170,7 +172,7 @@
 
   /* ---------- 스레 하나 → 원문 글 (게시용으로 스레별로 나눌 때) ---------- */
   function toText(th) {
-    return ['[2ch]', '[게시판] ' + (th.board || 'なんでも実況J'), '[카테고리] ' + (th.cat || ''), '[스레] ' + th.title, ''].join('\n') +
+    return ['[2ch]', '[게시판] ' + (th.board || 'なんでも実況J'), '[카테고리] ' + (th.cat || ''), '[스레] ' + th.title].concat(th.src ? ['[원문] ' + th.src] : []).concat(['']).join('\n') +
       th.res.map(function (r) { return r.no + ' : ' + r.name + ' : ' + r.date + ' ID:' + r.id + '\n' + r.body; }).join('\n\n') +
       (th.summary ? '\n\n[스레 한줄 요약] ' + th.summary : '');
   }
