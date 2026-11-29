@@ -5,6 +5,7 @@
    · 이름·폴더는 kyonya-data.js 의 LAB 에서 바꿔요
    · 관찰일지는 글 제목의 {2/3} 날짜로 「2014년 → 2월」 폴더에 저절로 들어가요
    · 실험 보고서는 글 속 <pre class="lab-exp"> 원문을 서류 모양으로 그려요 (작업대 🧪 서랍 📋 복사)
+   · 학회 논문은 <pre class="lab-pap"> 원문을 학술지 모양으로 · 참고문헌에 「참고: 2/3, 실험 2」를 직접 쓰면 진짜 글 링크가 돼요
    · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
    ========================================================= */
 (function () {
@@ -106,15 +107,28 @@
   /* ---------- 관찰일지 원문(<pre class="jn-raw">) → 흑백 / 컬러 틀 ---------- */
   function loadScript(src) { return new Promise(function (ok, no) { if (window.Journal) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
   function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
-  var JV = '?v=1129f';   // ← 일지 틀(journals/sei.html · sei-lab.html)을 고치면 이 숫자도 바꿔 주세요 (저장해 둔 틀을 새로 받아요)
+  var JV = '?v=1129h';   // ← 일지 틀(journals/sei.html · sei-lab.html)을 고치면 이 숫자도 바꿔 주세요 (저장해 둔 틀을 새로 받아요)
   function tplCache(c) { try { if (c) localStorage.setItem('lab.tpl', JSON.stringify(c)); else { c = JSON.parse(localStorage.getItem('lab.tpl')); return c && c.v === JV ? c : null; } } catch (e) { return null; } }
+  /* 🛡 일지는 「그림자 상자(Shadow DOM)」 안에 그려요 → 블로그 CSS(.hd .ft .dots …)와 이름이 겹쳐도 서로 안 섞여요
+        글꼴(@font-face · @import)만 바깥(head)으로 꺼내 둬요 (그림자 상자 안에선 글꼴 등록이 안 돼서) */
+  var FONTS = {};
+  function shadowPut(host, html) {
+    html = html.replace(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)\s*;?/g, function (_, u) {
+      if (!FONTS[u]) { FONTS[u] = 1; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l); } return '';
+    }).replace(/@font-face\s*\{[^}]*\}/g, function (r) {
+      if (!FONTS[r]) { FONTS[r] = 1; var st = document.createElement('style'); st.textContent = r; document.head.appendChild(st); } return '';
+    });
+    if (host.attachShadow) host.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:block}</style>' + html;
+    else host.innerHTML = html;
+  }
   function drawJournal(pre, bar) {
     if (!window.esc) window.esc = esc;
     if (!window.toast) window.toast = function () {};
     var raw = pre.textContent, box = document.createElement('div'); box.className = 'lb-jn';
     function paint(c) {
       var J = window.Journal, mono = J.convert(raw, J.parseTpl('sei-lab.html', c.mono)).html, color = J.convert(raw, J.parseTpl('sei.html', c.color)).html;
-      box.innerHTML = '<div class="lb-jm">' + mono + '</div><div class="lb-jc">' + color + '</div>';
+      box.innerHTML = '<div class="lb-jm"></div><div class="lb-jc"></div>';
+      shadowPut(box.firstChild, mono); shadowPut(box.lastChild, color);
       pre.parentNode.insertBefore(box, pre); pre.remove();
       // 🎚 스위치 (글자 없음 · 기본 = 흑백 · 고른 건 기억해요)
       var sw = document.createElement('span'); sw.className = 'lb-sw'; sw.setAttribute('role', 'switch'); sw.innerHTML = '<i></i>';
@@ -191,6 +205,68 @@
   function drawExp(pre) {
     var box = document.createElement('div'); box.className = 'lb-exp';
     try { box.innerHTML = expHTML(parseExp(pre.textContent)); pre.parentNode.insertBefore(box, pre); pre.remove(); } catch (e) {}
+    return box;
+  }
+
+  /* ---------- 📜 학회 논문 원문(<pre class="lab-pap">) → 학술지 ---------- */
+  function parsePap(text) {
+    var o = { head: {}, sec: [] }, cur = null;
+    text.replace(/\r/g, '').split('\n').forEach(function (l) {
+      l = l.trim(); if (!l || /^```/.test(l) || /^(쿄헤이\s*)?학회\s*논문\s*$/.test(l)) return;
+      var h = l.match(/^\[(.+?)\]$/);
+      if (h) { cur = { name: h[1].trim(), key: h[1].replace(/[\s\d.]+/g, ''), lines: [] }; o.sec.push(cur); return; }
+      if (cur) { cur.lines.push(l); return; }
+      var kv = l.match(/^(.+?)\s*[:：]\s*(.*)$/); if (kv) o.head[kv[1].replace(/\s+/g, '')] = kv[2];
+    });
+    return o;
+  }
+  function papHTML(o) {
+    var H = o.head, S = {}; o.sec.forEach(function (x) { S[x.key] = x; });
+    var sp = function (x) { x = x || ''; var i = x.indexOf('|'); return i < 0 ? [x.trim(), ''] : [x.slice(0, i).trim(), x.slice(i + 1).trim()]; };
+    var j = (H['학회지'] || '월간 세이학').split('|').map(function (x) { return x.trim(); }).filter(Boolean), vol = j.slice(1).join(' · ');
+    var au = sp(H['저자'] || '사쿠라바 쿄헤이 | 쿄냐연구소 주임 연구원 (자칭)');
+    var h = '<div class="spp"><div class="spp-jn"><span>『' + esc(j[0].replace(/[『』]/g, '')) + '』</span><span>' + esc(vol) + '</span></div>' +
+      '<h1 class="spp-tt">' + inl(H['제목'] || '') + '</h1>' + (H['영문제목'] ? '<p class="spp-en">' + esc(H['영문제목']) + '</p>' : '') +
+      '<p class="spp-au">' + esc(au[0]) + (au[1] ? '<sup>1</sup></p><p class="spp-af"><sup>1</sup>' + esc(au[1]) : '') + '</p>';
+    if (S['초록']) h += '<div class="spp-abs"><b>초록</b>' + S['초록'].lines.map(function (l) { return '<p>' + inl(l) + '</p>'; }).join('') +
+      (S['키워드'] ? '<p class="spp-kw"><b>키워드</b> ' + S['키워드'].lines.join(' ').split(/[\s,]+/).filter(Boolean).map(function (k) { return '<span>' + esc(k.replace(/^#?/, '#')) + '</span>'; }).join(' ') + '</p>' : '') + '</div>';
+    var body = '', n = 0;
+    o.sec.forEach(function (x) {
+      if (/^(초록|키워드|참고문헌|심사결과)$/.test(x.key)) return; n++;
+      body += '<h2>' + n + '. ' + esc(x.name.replace(/^\d+\s*[.)]\s*/, '')) + '</h2>' + x.lines.map(function (l) {
+        var m = l.match(/^(법칙|공식|정리)\s*[:：]\s*(.+)$/);
+        return m ? '<div class="spp-law"><small>' + esc(m[1]) + ' ' + n + '.1</small>' + inl(m[2]) + '</div>' : '<p>' + inl(l) + '</p>';
+      }).join('');
+    });
+    h += '<div class="spp-body">' + body + '</div>';
+    if (S['참고문헌']) h += '<div class="spp-ref"><h2>참고문헌</h2><ol>' + S['참고문헌'].lines.map(function (l) {
+      var m = l.match(/^참고\s*[:：]\s*(.+)$/);   // 직접 쓴 「참고: 2/3, 실험 2」 → 진짜 글 링크
+      return m ? '<li class="spp-real" data-ref="' + esc(m[1]) + '">' + esc(m[1]) + '</li>' : '<li>' + inl(l.replace(/^\d+[.)]\s*/, '').replace(/^[-•]\s*/, '')) + '</li>';
+    }).join('') + '</ol></div>';
+    if (S['심사결과']) {
+      var verdict = '', cm = [];
+      S['심사결과'].lines.forEach(function (l) { var m = l.match(/^판정\s*[:：]\s*(.+)$/); if (m) verdict = m[1].trim(); else cm.push(sp(l)); });
+      var V = /불가/.test(verdict) ? ['掲載不可', 'ng'] : /수정|재심/.test(verdict) ? ['要修正', 'hold'] : verdict ? ['掲載承認', 'ok'] : null;
+      h += '<div class="spp-rv"><div class="spp-rvh">査読結果 <small>심사 결과</small>' + (V ? '<span class="spp-stamp ' + V[1] + '">' + V[0] + '</span>' : '') + '</div>' +
+        (verdict ? '<p class="spp-vd">판정: <b>' + esc(verdict) + '</b></p>' : '') +
+        cm.map(function (c) { return '<div class="spp-cm"><b>' + esc(c[1] ? c[0] : '심사위원') + '</b><p>' + inl(c[1] || c[0]) + '</p></div>'; }).join('') + '</div>';
+    }
+    return h + '<div class="spp-ft"><span>SEI LABORATORY · 研究室</span><span>' + (vol ? '— ' + esc(vol) + ' —' : '') + '</span></div></div>';
+  }
+  function drawPap(pre) {
+    var box = document.createElement('div'); box.className = 'lb-pap';
+    try { box.innerHTML = papHTML(parsePap(pre.textContent)); pre.parentNode.insertBefore(box, pre); pre.remove(); } catch (e) { return null; }
+    var real = box.querySelectorAll('.spp-real');
+    if (real.length) lists().then(function (c) {
+      real.forEach(function (li) {
+        li.innerHTML = li.dataset.ref.split(/\s*[,，、]\s*/).map(function (r) {
+          var m = r.match(/^(?:관찰\s*일지\s*)?(\d{1,2})\s*[\/.]\s*(\d{1,2})$/), e = r.match(/^실험\s*(?:보고서\s*)?(?:No\.?\s*)?(\d+)$/i), x = null, label = r;
+          if (m) { x = c.obs.filter(function (o) { return o.m === +m[1] && o.d === +m[2]; })[0]; if (x) label = '관찰일지 No.' + x.no + ' (' + m[1] + '/' + m[2] + ')'; }
+          else if (e) { x = c.exp[c.exp.length - +e[1]]; if (x) label = '실험 보고서 No.' + e[1] + ' · ' + x.t; }
+          return x ? '<a href="' + esc(x.href) + '">' + esc(label) + '</a>' : esc(r);
+        }).join(' · ');
+      });
+    });
     return box;
   }
 
@@ -297,6 +373,7 @@
     var rawJn = bodyEl && bodyEl.querySelector('pre.jn-raw');
     if (rawJn) drawJournal(rawJn, scr.querySelector('.lb-bar'));
     var rawEx = bodyEl && bodyEl.querySelector('pre.lab-exp'), exBox = rawEx && drawExp(rawEx);
+    var rawPp = bodyEl && bodyEl.querySelector('pre.lab-pap'); if (rawPp) drawPap(rawPp);
     if (postSub === L.exp) lists().then(function (c) { var i = -1; c.exp.forEach(function (o, j) { if (decodeURIComponent(o.href).split('?')[0] === decodeURIComponent(location.pathname)) i = j; }); if (i < 0) return; var no = c.exp.length - i;
       document.getElementById('lbNo').textContent = ' · No.' + no;
       if (exBox && rawEx) { var p = exBox.querySelector('.sxr-hd p'), f = exBox.querySelector('.sxr-ft span:last-child'); if (p) p.textContent += ' · No.' + no; if (f) f.textContent = '— EXP-' + ('00' + no).slice(-3) + ' —'; } });

@@ -1,7 +1,7 @@
 /* =========================================================
    🗄 서랍 — 글을 에피소드(글 하나) 단위로 나눠 담아두는 곳
    ---------------------------------------------------------
-   · 서랍 4칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 💬 OOC
+   · 서랍 5칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 📜 학회 논문 / 💬 OOC
    · ✂ 여기까지!  : 붙여넣기 칸의 처음 ~ 커서가 있는 줄 끝까지를 본편 서랍에 담기
    · 📦 전부 담기  : 남은 글 전체를 본편 서랍에 담기
    · 로그를 붙여넣으면 관찰일지·OOC는 자동으로 각자 서랍에 들어가요 (workbench.js)
@@ -16,6 +16,7 @@ const Drawer = (() => {
     main:    { icon: '📖', name: '본편' },
     journal: { icon: '📓', name: '관찰일지' },
     exp:     { icon: '🧪', name: '실험 보고서' },
+    pap:     { icon: '📜', name: '학회 논문' },
     ooc:     { icon: '💬', name: 'OOC' }
   };
   const input = $('input'), title = $('title');
@@ -178,9 +179,9 @@ const Drawer = (() => {
           toast(await copyText('<pre class="jn-raw">' + esc(t) + '</pre>') ? `🔬 ${name} 연구실용으로 복사! (완성 HTML은 📔 일지로 → 📋 완성 HTML)` : '⚠️ 복사가 안 됐어요');
           break;
         }
-        if (it.type === 'exp') {   // 실험 보고서 → 연구실용 원문 (블로그가 서류 모양으로 그려요)
-          const t = it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
-          toast(await copyText('<pre class="lab-exp">' + esc(t) + '</pre>') ? `🧪 ${name} 연구실용으로 복사! (研究室 › 実験レポート · HTML 모드)` : '⚠️ 복사가 안 됐어요');
+        if (it.type === 'exp' || it.type === 'pap') {   // 실험 보고서·논문 → 연구실용 원문 (블로그가 서류 모양으로 그려요)
+          const t = it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim(), ex = it.type === 'exp';
+          toast(await copyText('<pre class="lab-' + it.type + '">' + esc(t) + '</pre>') ? (ex ? `🧪 ${name} 연구실용으로 복사! (研究室 › 実験レポート · HTML 모드)` : `📜 ${name} 연구실용으로 복사! (研究室 › 学会論文 · HTML 모드)`) : '⚠️ 복사가 안 됐어요');
           break;
         }
         const { html } = LogConverter.renderItem(it, fullTitle(it));

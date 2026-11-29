@@ -132,6 +132,7 @@ const Workbench = (() => {
     const ids = Drawer.addMany([
       ...r.journals.map(j => ({ text: j.text, request: j.request, type: 'journal', storyDate: j.storyDate, base: '관찰일지' + (j.storyDate ? ' ' + j.storyDate : '') })),
       ...(r.exps || []).map(x => ({ text: x.text, request: x.request, type: 'exp', base: '실험 보고서' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),
+      ...(r.paps || []).map(x => ({ text: x.text, request: x.request, type: 'pap', base: '학회 논문' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),
       ...r.oocs.map(o => ({ text: o.text, request: o.request, type: 'ooc', base: 'OOC' + (name(o) ? ' · ' + name(o).slice(0, 16) : '') }))
     ]);
     input.value = r.main;
@@ -141,6 +142,7 @@ const Workbench = (() => {
     const parts = [`📖 본편 <b>${r.mainCount}</b>개는 여기 남았어요`];
     if (r.journals.length) parts.push(`📓 관찰일지 <b>${r.journals.length}</b>개`);
     if (r.exps && r.exps.length) parts.push(`🧪 실험 보고서 <b>${r.exps.length}</b>개`);
+    if (r.paps && r.paps.length) parts.push(`📜 학회 논문 <b>${r.paps.length}</b>개`);
     if (r.oocs.length) parts.push(`💬 OOC <b>${r.oocs.length}</b>개 → 서랍`);
     if (r.removed) parts.push(`🗑 요약본 <b>${r.removed}</b>개 삭제`);
     $('classifyBar').innerHTML = `<span>🔍 자동 분류: ${parts.join(' · ')}</span><button class="btn mini white" id="undoBtn">↩ 되돌리기</button>`;
@@ -152,7 +154,7 @@ const Workbench = (() => {
       undo = null; $('classifyBar').hidden = true;
       run(false); toast('↩ 분류 전으로 되돌렸어요');
     };
-    if (r.journals.length || (r.exps && r.exps.length) || r.oocs.length) Drawer.showTab(r.journals.length ? 'journal' : r.exps && r.exps.length ? 'exp' : 'ooc');
+    if (r.journals.length || (r.exps && r.exps.length) || (r.paps && r.paps.length) || r.oocs.length) Drawer.showTab(r.journals.length ? 'journal' : r.exps && r.exps.length ? 'exp' : r.paps && r.paps.length ? 'pap' : 'ooc');
     return true;
   }
 
