@@ -8,10 +8,11 @@
    ========================================================= */
 const Steps = (() => {
   const $ = id => document.getElementById(id);
-  const COLORS = ['#fce6f2', '#fff6fe', '#eaf3fb'];         // 형광펜 색 (핑크는 잘 보이게 진하게 · 나머지는 예전 그대로)
+  const COLORS = ['#ffebf6', '#fcfade', '#eaf3fb'];         // 형광펜 색: 핑크 · 노랑 · 파랑 (발췌하기 excerpt.js 의 HL 도 같이 바꿔요)
   let step = 1, curId = store.get('wb.pick', ''), mode = 'read';
   let color = store.get('ed.color', COLORS[0]);
-  if (color === '#fdf7fa' || color === '#fcd9e8') color = COLORS[0];   // 예전 연한 핑크를 고르던 사람도 새 핑크로
+  if (['#fdf7fa', '#fcd9e8', '#fce6f2'].includes(color)) color = COLORS[0];   // 예전 핑크를 고르던 사람도 새 핑크로
+  if (color === '#fff6fe') color = COLORS[1];                                  // 예전 두 번째 색 → 노랑
 
   const cur = () => (curId ? Drawer.get(curId) : null);
   const titleOf = it => Drawer.fullTitle(it) || '제목 없음';
