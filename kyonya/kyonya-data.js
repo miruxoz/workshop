@@ -92,8 +92,7 @@ var KY = {
 
   /* BGM — src에 mp3 주소를 넣으면 진짜 음악, 비워 두면 삑삑 소리 */
   BGM_LIST: [
-    { title:'쿄냐통신 테마곡 (가제)', src:'', notes:'E5 G5 A5 G5 E5 C5 D5 E5 G5 E5 D5 C5 D5 E5 C5 -' },
-    { title:'세이의 낮잠 왈츠',       src:'', notes:'C5 E5 G5 E5 F5 A5 C6 A5 G5 E5 C5 E5 D5 - C5 -' }
+    { title:'「♡桃色片想い♡」', src:'https://youtu.be/IIj6RlHtS9w?si=_J_NyC0sqDiWngnh&t=15', notes:'E5 G5 A5 G5 E5 C5 D5 E5 G5 E5 D5 C5 D5 E5 C5 -' }
   ],
 
     // ☎ 고객센터 (방명록 페이지)
