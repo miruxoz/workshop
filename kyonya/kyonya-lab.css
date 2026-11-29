@@ -192,3 +192,31 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.sidem):not(.ky-yt):not(script):
 @media (max-width:520px){.spp{padding:16px 14px 12px}.spp-abs{margin:18px 0 0}.spp-law{margin:10px 0}.spp-cm{grid-template-columns:1fr;gap:0}}
 .spp-cm b{font-size:11px}
 .spp-ft{display:flex;justify-content:space-between;margin-top:16px;padding-top:4px;border-top:1px solid #000;font:10px Tangba11,Mona12,sans-serif;letter-spacing:.15em;color:#888}
+
+/* ✏ 실험 보고서 · 학회 논문: 내용 글자는 움돋 (제목·칸 이름·숫자는 탕바 그대로) */
+.sxr p,.sxr-t td,.sxr-ul li,.sxr-bar p,.sxr-q,.sxr-side p,.sxr-next p,.spp p,.spp-ref li,.spp-cm p,.spp-law{font-family:Umdot12,Mona12,sans-serif}
+.sxr-ttl,.sxr-q,.spp-law{font-weight:normal}
+.sxr-q mark,.spp-law mark{font-weight:bold}
+/* 📜 학회 논문: 제목은 바탕(명조) · 요소 사이 여백 넉넉하게 */
+.spp{padding:28px 30px 22px;line-height:1.95}
+.spp-tt{margin:36px 0 8px!important;font:bold 20px/1.55 Batang,BatangChe,'AppleMyungjo','Nanum Myeongjo','Noto Serif KR',serif!important;letter-spacing:.02em}
+.spp-en{margin-top:4px!important}
+.spp-au{margin-top:22px!important}
+.spp-af{margin-top:4px!important}
+.spp-abs{margin:32px 6% 0;padding:16px 18px}
+.spp-abs>b{margin-bottom:10px}
+.spp-abs p+p{margin-top:6px}
+.spp-kw{margin-top:12px!important}
+.spp-body{margin-top:40px}
+.spp-body h2{margin:34px 0 10px!important}
+.spp-body p+p{margin-top:8px}
+.spp-law{margin:18px 4%;padding:14px 16px}
+.spp-ref{margin-top:44px;padding-top:10px}
+.spp-ref h2{margin-bottom:8px!important}
+.spp-ref li+li{margin-top:4px}
+.spp-rv{margin-top:40px;padding:12px 16px 14px}
+.spp-rvh{margin-bottom:10px;padding-bottom:8px}
+.spp-vd{margin-bottom:6px!important}
+.spp-cm{padding:8px 0}
+.spp-ft{margin-top:28px;padding-top:6px}
+@media (max-width:520px){.spp{padding:22px 16px 16px}.spp-abs{margin:26px 0 0}.spp-law{margin:16px 0}}

@@ -1193,3 +1193,14 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
 /* 🐱 にゃん日記 상태창 날짜 네모: 높이 고정 + 가운데 정렬 (예전 글에도 적용) */
 .nkd-st .nkd-top{align-items:flex-start!important}
 .nkd-st .nkd-stamp{height:72px!important;min-height:0!important;align-self:flex-start!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:1px;box-sizing:border-box}
+
+/* 🎞 화면 넘어갈 때 부드럽게 (크롬·엣지·웨일·사파리 18.2+ : 이전 화면 → 새 화면이 살짝 겹치며 바뀌어요) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.22s ease both kyVtOut}
+::view-transition-new(root){animation:.28s ease both kyVtIn}
+@keyframes kyVtOut{to{opacity:0}}
+@keyframes kyVtIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* 위 기능이 없는 브라우저: 새 화면만 살짝 나타나기 */
+@keyframes kyFade{from{opacity:0}}
+@supports not (view-transition-name:none){body{animation:.25s ease kyFade}}
