@@ -4,23 +4,27 @@
    ========================================================= */
 (function(){
   var KY=window.KY||{}, PREVIEW=!!window.KY_PREVIEW;
-  /* 📰 글 안에 쿄냐뉴스 기사(<pre class="kyn">)가 있으면 기사 모양 파일을 불러요 (스킨 HTML은 안 고쳐도 돼요) */
+  /* 📰🧪 뉴스·연구실 파일은 스킨 HTML에서 처음부터 불러요. 스킨에 없을 때만 여기서 대신 불러요 */
   (function(){
     var me=document.currentScript, base=me&&me.src ? me.src.replace(/[^\/]*$/,'') : '';
     function newsList(){ var n=(KY.CAT&&KY.CAT.news)||'にゃにゃニュース', p=decodeURIComponent(location.pathname), b=document.querySelector('.la-list');
       return b && p.indexOf('/category/')>-1 && p.indexOf(n)>-1 ? b : null; }
     function need(){ var nl=newsList(); if(!base || window.Kyn || (!document.querySelector('pre.kyn') && !nl)) return;
-      if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
-      var v='?v=1129c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+      document.documentElement.classList.add('ky-hold'); if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ document.documentElement.classList.remove('ky-hold'); if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
+      var v='?v=1129f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',need); else need();
     /* 🧪 연구실(研究室) 목록·글이면 연구실 화면 파일을 불러요 */
     function lab(){ var n=(KY.LAB&&KY.LAB.cat)||'研究室', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
-      if(!base || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
+      if(!base || window.KyLab || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       document.documentElement.classList.add('lab-wait'); setTimeout(function(){ document.documentElement.classList.remove('lab-wait'); },3000);
-      var v='?v=1129e', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
+      var v='?v=1129f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lab); else lab();
+    /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
+          연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
+    function unwait(){ document.documentElement.classList.remove('ky-wait'); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',unwait); else setTimeout(unwait,0);
   })();
   var $=function(i){return document.getElementById(i)};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -415,8 +419,13 @@
   }
   addEventListener('pagehide',function(){ sess.set('ky_bgm_i',bi); if(ytReady && yt.getCurrentTime) sess.set('ky_bgm_t',yt.getCurrentTime()||0); });
 
-  // 따라오는 메뉴 (오른쪽 가운데)
-  if(window.self===window.top){
+  // 따라오는 메뉴 (오른쪽 가운데) — 홈 + KY.SIDE_CATS 카테고리(기본: アーカイブ)에서만
+  function sideOK(){
+    if(PREVIEW || document.body.id==='tt-body-index') return true;
+    var cats=KY.SIDE_CATS||['アーカイブ'], p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat'), ct=c?c.textContent.trim():'';
+    return cats.some(function(n){ return p.indexOf('/category/'+n)>-1 || ct.indexOf(n)===0; });
+  }
+  if(window.self===window.top && sideOK()){
     SM=document.createElement('div'); SM.className='sidem'; SM.id='sidem';
     SM.innerHTML='<img class="sidem-pot" src="'+esc(KY.SIDE_POT||'https://yokai.crd.co/assets/images/image20.png?v=b4df531c')+'" alt="">'+
       '<div class="sidem-box"><div class="sidem-top"></div><div class="sidem-ttl">MENU</div><ul>'+

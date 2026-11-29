@@ -40,10 +40,12 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.sidem):not(.ky-yt):not(script):
 .lb-t{display:flex;justify-content:space-between;gap:6px;padding:1px 6px;border-bottom:1px solid #000;cursor:move;user-select:none;touch-action:none}
 .lb-x{cursor:pointer}
 .lb-c{padding:8px 10px;max-height:340px;overflow:auto}
+.lb-c:has(.sd){scrollbar-width:none;-ms-overflow-style:none}   /* 사전 창: 스크롤바 숨김 (휠·손가락 스크롤은 그대로) */
+.lb-c:has(.sd)::-webkit-scrollbar{display:none}
 .lb-row{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.18)}
 .lb-row .n{width:44px;flex:none}
 .lb-row a{flex:1;min-width:0}
-.lb-row a:hover{text-decoration:underline!important;color:#e0437f!important}
+.lb-row a:hover{text-decoration:underline!important;color:#3e7046!important}
 .lb-row .d{opacity:.6;flex:none}
 .lb-none{margin:0;opacity:.6}
 .lb-who{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
@@ -62,8 +64,8 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.sidem):not(.ky-yt):not(script):
 .sd-hw{font:12.5px/1.6 Tangba12,Mona12}
 .sd-hw:hover{text-decoration:underline!important}
 .sd-pos{display:inline-block;margin-left:5px;padding:0 5px;font:10px/1.6 Tangba11,Mona12;color:#fff;background:#3e7046;border-radius:7px;vertical-align:1px}
-.sd-ko{position:relative;margin-top:2px;padding-left:12px;color:#444;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-.sd-ko:before{content:"→";position:absolute;left:0;color:#3e7046}
+.sd-ko{position:relative;margin-top:2px;padding-left:23px;color:#444;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.sd-ko:before{content:"→";position:absolute;left:6px;color:#3e7046}
 .sd-ft{display:flex;justify-content:space-between;margin-top:6px;font:10px Tangba11,Mona12;color:#999}
 
 /* 📄 글 하나 */

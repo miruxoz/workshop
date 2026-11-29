@@ -1,11 +1,13 @@
 /* =========================================================
    🧪 연구실 — kyonya-lab.js  (研究室 카테고리를 화면 전체 「폴더 + 창」으로)
-   · kyonya.js 가 研究室 목록·글일 때만 불러요 (스킨 HTML은 안 고쳐도 돼요)
+   · 스킨 HTML에서 처음부터 불러요 (없으면 kyonya.js 가 研究室 화면일 때 대신 불러요)
+   · 관찰일지 틀은 한 번 받으면 이 브라우저에 저장해 두고, 다음부턴 기다림 없이 바로 그려요
    · 이름·폴더는 kyonya-data.js 의 LAB 에서 바꿔요
    · 관찰일지는 글 제목의 {2/3} 날짜로 「2014년 → 2월」 폴더에 저절로 들어가요
    · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
    ========================================================= */
 (function () {
+  window.KyLab = 1;   // 스킨에서 바로 불렀다는 표시 (kyonya.js 가 또 안 불러요)
   var KY = window.KY || {};
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME ? ME.replace(/[^\/]*$/, '') + '../' : '';   // 작업대(workshop) 맨 위 주소
   var L = (function (u) {
@@ -103,25 +105,34 @@
   /* ---------- 관찰일지 원문(<pre class="jn-raw">) → 흑백 / 컬러 틀 ---------- */
   function loadScript(src) { return new Promise(function (ok, no) { if (window.Journal) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
   function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
-  var JV = '?v=1129e';
+  var JV = '?v=1129f';   // ← 일지 틀(journals/sei.html · sei-lab.html)을 고치면 이 숫자도 바꿔 주세요 (저장해 둔 틀을 새로 받아요)
+  function tplCache(c) { try { if (c) localStorage.setItem('lab.tpl', JSON.stringify(c)); else { c = JSON.parse(localStorage.getItem('lab.tpl')); return c && c.v === JV ? c : null; } } catch (e) { return null; } }
   function drawJournal(pre, bar) {
     if (!window.esc) window.esc = esc;
     if (!window.toast) window.toast = function () {};
     var raw = pre.textContent, box = document.createElement('div'); box.className = 'lb-jn';
-    pre.style.display = 'none'; pre.parentNode.insertBefore(box, pre);
-    var giveUp = setTimeout(function () { pre.style.display = ''; }, 6000);
-    Promise.all([loadScript(ROOT + 'js/journal.js' + JV), getText(ROOT + 'journals/sei-lab.html' + JV), getText(ROOT + 'journals/sei.html' + JV)]).then(function (r) {
-      var J = window.Journal, mono = J.convert(raw, J.parseTpl('sei-lab.html', r[1])).html, color = J.convert(raw, J.parseTpl('sei.html', r[2])).html;
+    function paint(c) {
+      var J = window.Journal, mono = J.convert(raw, J.parseTpl('sei-lab.html', c.mono)).html, color = J.convert(raw, J.parseTpl('sei.html', c.color)).html;
       box.innerHTML = '<div class="lb-jm">' + mono + '</div><div class="lb-jc">' + color + '</div>';
-      clearTimeout(giveUp); pre.remove();
+      pre.parentNode.insertBefore(box, pre); pre.remove();
       // 🎚 스위치 (글자 없음 · 기본 = 흑백 · 고른 건 기억해요)
       var sw = document.createElement('span'); sw.className = 'lb-sw'; sw.setAttribute('role', 'switch'); sw.innerHTML = '<i></i>';
-      var set = function (c) { scr.classList.toggle('jn-color', c); sw.setAttribute('aria-checked', c ? 'true' : 'false'); try { localStorage.setItem('lab.jnColor', c ? '1' : ''); } catch (e) {} };
+      var set = function (on) { scr.classList.toggle('jn-color', on); sw.setAttribute('aria-checked', on ? 'true' : 'false'); try { localStorage.setItem('lab.jnColor', on ? '1' : ''); } catch (e) {} };
       sw.onclick = function () { set(!scr.classList.contains('jn-color')); };
       bar.insertBefore(sw, bar.lastElementChild);
       var saved = ''; try { saved = localStorage.getItem('lab.jnColor'); } catch (e) {}
       set(saved === '1');
-    }).catch(function () { clearTimeout(giveUp); pre.style.display = ''; box.remove(); });
+    }
+    // ⚡ 틀이 저장돼 있으면 바로 (화면이 뜨기 전에 다 그려져요)
+    var c = tplCache();
+    if (window.Journal && c) { try { paint(c); return; } catch (e) {} }
+    // 처음 한 번만: 받아 와서 그리고 저장
+    pre.style.display = 'none';
+    var giveUp = setTimeout(function () { pre.style.display = ''; }, 6000);
+    Promise.all([loadScript(ROOT + 'js/journal.js' + JV), getText(ROOT + 'journals/sei-lab.html' + JV), getText(ROOT + 'journals/sei.html' + JV)]).then(function (r) {
+      var c = { v: JV, mono: r[1], color: r[2] };
+      clearTimeout(giveUp); paint(c); tplCache(c);
+    }).catch(function () { clearTimeout(giveUp); pre.style.display = ''; });
   }
 
   /* ---------- 화면 ---------- */

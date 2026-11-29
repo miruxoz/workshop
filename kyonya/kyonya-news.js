@@ -175,6 +175,6 @@
     var pg = document.querySelector('.paging'); if (pg) box.querySelector('.nz-pg').appendChild(pg); else box.querySelector('.nz-pg').remove();
     return true;
   }
-  function run() { try { board(); } finally { var b = document.querySelector('.la-list'); if (b) b.classList.remove('nz-wait'); } }
+  function run() { try { board(); } finally { var b = document.querySelector('.la-list'); if (b) b.classList.remove('nz-wait'); document.documentElement.classList.remove('ky-hold'); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
