@@ -44,7 +44,11 @@ window.LOG_CSS = `
 .cl-thought { font-size: .88em; color: var(--cl-thought); }
 .cl-img { text-align: center; margin: 16px 0 18px; clear: both; }
 .cl-img img { display: inline-block; max-width: 100%; height: auto; margin: 0 !important; }
-.cl-sep { margin: 30px 0; clear: both; }
+/* 턴 구분선: 분홍 점선 + 가운데 하트 · 위아래 여백 넉넉하게 */
+.cl-sep { margin: 72px 0; clear: both; text-align: center; line-height: 1;
+  background: radial-gradient(circle, #f4b6cf 1.3px, transparent 1.7px) 0 50% / 7px 7px repeat-x; }
+.cl-sep::before { content: "♡"; display: inline-block; padding: 0 12px; font-size: 13px; color: #ec8fb3; background: #fff; }
+.cl-sep hr { display: none !important; }
 
 /* ---------- 상태창 ---------- */
 .cs-wrap { clear: both; padding: 10px 0 24px; }

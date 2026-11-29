@@ -21,6 +21,27 @@
 
   /* ---------- 3단 방명록 작은 창: 여기서 주소를 넣어요 (창 안에서는 위에서 끝나서 창 속 창이 안 생김) ---------- */
   document.querySelectorAll('iframe.gbframe[data-src]').forEach(function(f){ f.src=f.dataset.src; });
+  /* ---------- 📋 메뉴 그리기 (kyonya-data.js 의 NAV · MENU · 둘 다 없으면 skin.html 메뉴 그대로) ---------- */
+  (function(){
+    var e=function(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var href=function(m){ return e(m.u || (m.link && (KY.LINKS||{})[m.link]) || '#soon'); };
+    var ul=document.querySelector('.nav ul');
+    if(ul && KY.NAV && KY.NAV.length){            // 1단 메뉴 (왼쪽 Navigation)
+      ul.innerHTML=KY.NAV.map(function(m){
+        var tag = m.tag==='HOT' ? '<span class="h">HOT</span>' : m.tag ? '<span class="n">'+e(m.tag)+'</span>' : '';
+        return '<li'+(m.lock?' class="lock" id="secretMenu"':'')+'><a href="'+href(m)+'">'+(m.ic?'<img class="text-emoji" src="'+e(m.ic)+'" alt="">':'')+'<span class="t">'+e(m.t)+'</span>'+tag+'</a></li>';
+      }).join('');
+    }
+    var m2=document.querySelector('.m2');
+    if(m2 && KY.MENU && KY.MENU.length){          // 초콜릿 메뉴 (위쪽 MENU 줄)
+      m2.querySelectorAll('.mi').forEach(function(x){ x.remove(); });
+      m2.insertAdjacentHTML('beforeend', KY.MENU.map(function(m){
+        if(m.sub) return '<div class="mi" data-dd><a>'+e(m.t)+'</a><div class="choc-dd">'+m.sub.map(function(x){ return '<a href="'+href(x)+'">'+e(x.t)+'</a>'; }).join('')+'</div></div>';
+        return '<div class="mi"><a href="'+href(m)+'">'+e(m.t)+'</a></div>';
+      }).join(''));
+    }
+  })();
+
     /* ---------- 🔗 메뉴 주소 (kyonya-data.js 의 LINKS · 비어 있으면 준비 중) ---------- */
   document.querySelectorAll('[data-link]').forEach(function(a){
     var u=(KY.LINKS||{})[a.dataset.link];

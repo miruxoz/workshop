@@ -162,3 +162,12 @@ const SITE_MENU = [
   document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 })();
+
+/* ---------- ⌫ 백스페이스로 페이지가 뒤로 가는 것 막기 ----------
+   (몇몇 브라우저는 글 칸 밖에서 백스페이스를 누르면 이전 페이지로 가 버려요) */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Backspace' || e.defaultPrevented) return;
+  const t = e.target;
+  const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.readOnly && !t.disabled);
+  if (!typing) e.preventDefault();
+}, true);

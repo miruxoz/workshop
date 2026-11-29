@@ -343,7 +343,6 @@
     const title = (opts.title || '').trim();
     const body =
       '<div class="cl-log">\n' +
-      (title ? `<div class="cl-title"><span>♡</span> ${esc(title)} <span>♡</span></div>\n` : '') +
       parts.join('\n' + DIVIDER + '\n') +
       '\n</div>';
 
@@ -356,6 +355,7 @@
     const d = document.createElement('div');
     d.innerHTML = body;
     d.querySelectorAll('.xp').forEach(x => { x.replaceWith(...x.childNodes); });
+    d.querySelectorAll('.cl-title').forEach(x => x.remove());   // 예전 글의 분홍 제목 상자도 빼고 내보내기
     d.querySelectorAll('.bm, [contenteditable]').forEach(x => { x.classList.remove('bm'); if (x.getAttribute('contenteditable') === 'true') x.removeAttribute('contenteditable'); });
     d.querySelectorAll('[class=""]').forEach(x => x.removeAttribute('class'));
     return d.innerHTML;
