@@ -1243,3 +1243,28 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
   background:linear-gradient(#fff 0,#fde4ed 45%,#fbd6e3 55%,#feeef4 100%)}
 .kw.xp .x{border-radius:3px}
 */
+
+/* 👏 박수 창 배치 (11/30): 사진 ↔ 글 여백 · 두 줄 붙이기 · 버튼 위 여백 · 한마디 위 여백 */
+.kw.clap .clap-stk{margin:4px auto 16px}
+.kw.clap .clap-ty{margin:0;line-height:1.6}
+.kw.clap #clapX{display:block;margin-top:2px}
+.kw.clap #clapMore{margin-top:16px}
+.kw.clap .clap-cnt{margin:8px 0 0}
+.kw.clap .clap-msg{margin-top:22px}
+
+/* 📝 성향글 · 🗺 메뉴 설명 창 */
+.kw.kin{width:300px;max-width:calc(100vw - 16px)}
+.kw.kin .bd{padding:16px 16px 18px;max-height:min(420px,70vh);overflow-y:auto;scrollbar-width:thin}
+.kin-sei{text-align:center}
+.kin-sei-pic{display:block;margin:2px auto 10px;max-width:120px}
+.kin-sei-nm{margin:0 0 14px;font:14px entergal,Mona12;color:var(--kd)}
+.kin-sei ul{margin:0;padding:0;list-style:none;text-align:left;font:12px/1.8 entergal,Mona12}
+.kin-sei li{padding:7px 2px;border-top:1px dotted var(--kl)}
+.kin-gd{text-align:left;font:12px/1.75 entergal,Mona12}
+.kin-gd h4{margin:0 0 6px;font:12px Mona12;color:var(--kd);padding-bottom:3px;border-bottom:1px solid var(--kl)}
+.kin-gd h4:not(:first-child){margin-top:18px}
+.kin-gd p{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.kin-gd dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0}
+.kin-gd dt{color:var(--kd);white-space:nowrap}
+.kin-gd dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.kin-gd .soon{color:#bbb}

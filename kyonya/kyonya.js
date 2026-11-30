@@ -121,6 +121,48 @@
   ok.onclick=close; $('popX').onclick=close;
   window.kyPop=pop;
 
+  /* ---------- 📝 성향글 · 🗺 메뉴 설명 창 (11/30) ----------
+     홈 소개글 링크의 href 를 #sei (성향글) / #guide (메뉴 설명) 로 바꾸면 열려요
+     내용은 KY.SEI_HTML / KY.GUIDE_HTML 로 kyonya-data.js 에서 바꿀 수도 있어요 (없으면 아래 기본값) */
+  var DIV='<img class="text-emoji" src="http://i387.photobucket.com/albums/oo314/paravidatoda/div40.gif" alt="">';
+  var INFO={
+    sei:['📝 성향글', KY.SEI_HTML || '<div class="kin-sei"><img class="kin-sei-pic" src="https://www.lejlart.com/mypixel/nyan_strawbshort.gif" alt=""><p class="kin-sei-nm">야옹이</p><ul>'+
+      '<li>'+DIV+' 成人 | 극온리 | 극이입</li><li>'+DIV+' 1T1D 유지 중. 동일한 배려 바랍니다.<br>배려는 사쿠라바 쿄헤이로 부탁드려요.</li><li>'+DIV+' 퍼펙트게임 전원 동담불가</li></ul></div>'],
+    guide:['🗺 쿄냐통신 이용 안내', KY.GUIDE_HTML || '<div class="kin-gd">'+
+      '<h4>📌 메인 메뉴</h4><dl>'+
+      '<dt>블루윙스 선수 명감</dt><dd>처음 왔다면 여기부터! 세계관이랑 선수들을 가볍게 소개해요</dd>'+
+      '<dt>아카이브</dt><dd>RP 로그 보관함</dd>'+
+      '<dt>NEWS</dt><dd>요코하마 근처 스포츠·연예·생활 소식</dd>'+
+      '<dt>401채널</dt><dd>익명 게시판 (´・ω・｀)</dd>'+
+      '<dt class="soon">블로그</dt><dd class="soon">준비 중</dd>'+
+      '<dt class="soon">수첩</dt><dd class="soon">준비 중</dd>'+
+      '<dt class="soon">WIKI</dt><dd class="soon">준비 중</dd>'+
+      '<dt class="soon">HOT 랭킹</dt><dd class="soon">준비 중</dd>'+
+      '<dt class="soon">놀아볼까?</dt><dd class="soon">준비 중</dd></dl>'+
+      '<h4>🔬 연구실</h4><p>쿄헤이 연구원(자칭)의 연구실. 관찰일지, 실험 보고서, 학회 논문, 직접 편찬한 사전 등</p>'+
+      '<h4>☎ 고객센터</h4><p>방명록</p></div>']
+  };
+  function infoWin(k){
+    var id='wInfo_'+k, w=document.getElementById(id);
+    if(!w){
+      w=document.createElement('div'); w.className='win kw kin'; w.id=id;
+      w.innerHTML='<div class="tt"><span>'+INFO[k][0]+'</span><button class="x">✕</button></div><div class="sunk bd">'+INFO[k][1]+'</div>';
+      document.body.appendChild(w); winSkin(w,k==='sei');
+      w.querySelector('.x').onclick=function(){ w.classList.remove('show'); };
+      w.addEventListener('mousedown',function(){ w.style.zIndex=++zTop; });
+      w.querySelector('.tt').addEventListener('mousedown',function(e){ if(e.target.classList.contains('x')) return;
+        var r=w.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top;
+        function mv(ev){ w.style.left=(ev.clientX-dx)+'px'; w.style.top=Math.max(0,ev.clientY-dy)+'px'; }
+        function up(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
+        document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); e.preventDefault(); });
+    }
+    w.style.visibility='hidden'; openWin(w);
+    w.style.left=Math.max(8,(innerWidth-w.offsetWidth)/2)+'px'; w.style.top=Math.max(8,(innerHeight-w.offsetHeight)/2-30)+'px';
+    w.style.visibility='';
+  }
+  document.addEventListener('click',function(e){ var a=e.target.closest('a[href="#sei"],a[href="#guide"],[data-info]');
+    if(!a) return; e.preventDefault(); infoWin(a.dataset.info || a.getAttribute('href').slice(1)); });
+
   /* 준비 중 링크 */
   document.addEventListener('click',function(e){ var a=e.target.closest('a[href="#soon"]');
     if(a){ e.preventDefault(); pop('준비 중','🚧','아직 준비 중인 서비스예요!<br><small>조금만 기다려 주세요 ♡</small>'); } });
@@ -496,6 +538,10 @@
     /* =========================== 박수 (구글 시트에 모아요) =========================== */
   (function(){
     var W=$('wClap'); if(!W) return;
+    // 🎨 순서 정리 (11/30): 사진 → 박수 고마워·크리스마스까지(붙여서) → 한 번 더 → 지금까지 n번 → 한마디
+    (function(){ var ty=W.querySelector('.clap-ty'), cnt=W.querySelector('.clap-cnt'), more=$('clapMore');
+      if(ty) ty.querySelectorAll('br').forEach(function(b){ b.remove(); });
+      if(cnt && more && cnt.parentNode) cnt.parentNode.insertBefore(more,cnt); })();
     var URL=KY.CLAP_URL||'', MAX=10, key='ky_clap_'+new Date().toDateString();
     var mine=+(store.get(key)||0), total=null;
     function show(){
