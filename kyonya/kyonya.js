@@ -123,30 +123,29 @@
 
   /* ---------- 📝 성향글 · 🗺 메뉴 설명 창 (11/30) ----------
      홈 소개글 링크의 href 를 #sei (성향글) / #guide (메뉴 설명) 로 바꾸면 열려요
-     내용은 KY.SEI_HTML / KY.GUIDE_HTML 로 kyonya-data.js 에서 바꿀 수도 있어요 (없으면 아래 기본값) */
+     내용은 kyonya-data.js 의 SEI · GUIDE 에서 고쳐요 (없으면 아래 기본값) */
   var DIV='<img class="text-emoji" src="http://i387.photobucket.com/albums/oo314/paravidatoda/div40.gif" alt="">';
-  var INFO={
-    sei:['📝 성향글', KY.SEI_HTML || '<div class="kin-sei"><img class="kin-sei-pic" src="https://www.lejlart.com/mypixel/nyan_strawbshort.gif" alt=""><p class="kin-sei-nm">야옹이</p><ul>'+
-      '<li>'+DIV+' 成人 | 극온리 | 극이입</li><li>'+DIV+' 1T1D 유지 중. 동일한 배려 바랍니다.<br>배려는 사쿠라바 쿄헤이로 부탁드려요.</li><li>'+DIV+' 퍼펙트게임 전원 동담불가</li></ul></div>'],
-    guide:['🗺 쿄냐통신 이용 안내', KY.GUIDE_HTML || '<div class="kin-gd">'+
-      '<h4>📌 메인 메뉴</h4><dl>'+
-      '<dt>블루윙스 선수 명감</dt><dd>처음 왔다면 여기부터! 세계관이랑 선수들을 가볍게 소개해요</dd>'+
-      '<dt>아카이브</dt><dd>RP 로그 보관함</dd>'+
-      '<dt>NEWS</dt><dd>요코하마 근처 스포츠·연예·생활 소식</dd>'+
-      '<dt>401채널</dt><dd>익명 게시판 (´・ω・｀)</dd>'+
-      '<dt class="soon">블로그</dt><dd class="soon">준비 중</dd>'+
-      '<dt class="soon">수첩</dt><dd class="soon">준비 중</dd>'+
-      '<dt class="soon">WIKI</dt><dd class="soon">준비 중</dd>'+
-      '<dt class="soon">HOT 랭킹</dt><dd class="soon">준비 중</dd>'+
-      '<dt class="soon">놀아볼까?</dt><dd class="soon">준비 중</dd></dl>'+
-      '<h4>🔬 연구실</h4><p>쿄헤이 연구원(자칭)의 연구실. 관찰일지, 실험 보고서, 학회 논문, 직접 편찬한 사전 등</p>'+
-      '<h4>☎ 고객센터</h4><p>방명록</p></div>']
-  };
+  // 기본값 (kyonya-data.js 에 SEI · GUIDE 가 있으면 그걸 써요)
+  var SEI=KY.SEI||{ pic:'https://www.lejlart.com/mypixel/nyan_strawbshort.gif', name:'야옹이',
+    lines:['成人 | 극온리 | 극이입','1T1D 유지 중. 동일한 배려 바랍니다.<br>배려는 사쿠라바 쿄헤이로 부탁드려요.','퍼펙트게임 전원 동담불가'] };
+  var GUIDE=KY.GUIDE||[
+    ['📌 메인 메뉴',[['블루윙스 선수 명감','처음 왔다면 여기부터! 세계관이랑 선수들을 가볍게 소개해요'],['아카이브','RP 로그 보관함'],
+      ['NEWS','요코하마 근처 스포츠·연예·생활 소식'],['401채널','익명 게시판 (´・ω・｀)'],
+      ['블로그','준비 중'],['수첩','준비 중'],['WIKI','준비 중'],['HOT 랭킹','준비 중'],['놀아볼까?','준비 중']]],
+    ['🔬 연구실','쿄헤이 연구원(자칭)의 연구실. 관찰일지, 실험 보고서, 학회 논문, 직접 편찬한 사전 등'],
+    ['☎ 고객센터','방명록'] ];
+  function seiHTML(){ return '<div class="kin-sei">'+(SEI.pic?'<img class="kin-sei-pic" src="'+SEI.pic+'" alt="">':'')+'<p class="kin-sei-nm">'+(SEI.name||'')+'</p><ul>'+
+    (SEI.lines||[]).map(function(l){ return '<li>'+(SEI.icon===''?'':(SEI.icon||DIV)+' ')+l+'</li>'; }).join('')+'</ul></div>'; }
+  function guideHTML(){ return '<div class="kin-gd">'+GUIDE.map(function(g){
+      if(typeof g[1]==='string') return '<h4>'+g[0]+'</h4><p>'+g[1]+'</p>';
+      return '<h4>'+g[0]+'</h4><dl>'+g[1].map(function(r){ var soon=r[1]==='준비 중'?' class="soon"':'';   // 「준비 중」이면 흐린 글자
+        return '<dt'+soon+'>'+r[0]+'</dt><dd'+soon+'>'+r[1]+'</dd>'; }).join('')+'</dl>'; }).join('')+'</div>'; }
+  var INFO={ sei:['📝 성향글',seiHTML], guide:['🗺 쿄냐통신 이용 안내',guideHTML] };
   function infoWin(k){
     var id='wInfo_'+k, w=document.getElementById(id);
     if(!w){
-      w=document.createElement('div'); w.className='win kw kin'; w.id=id;
-      w.innerHTML='<div class="tt"><span>'+INFO[k][0]+'</span><button class="x">✕</button></div><div class="sunk bd">'+INFO[k][1]+'</div>';
+      w=document.createElement('div'); w.className='win kw kinfo'; w.id=id;
+      w.innerHTML='<div class="tt"><span>'+INFO[k][0]+'</span><button class="x">✕</button></div><div class="sunk bd">'+INFO[k][1]()+'</div>';
       document.body.appendChild(w); winSkin(w,k==='sei');
       w.querySelector('.x').onclick=function(){ w.classList.remove('show'); };
       w.addEventListener('mousedown',function(){ w.style.zIndex=++zTop; });
