@@ -43,7 +43,7 @@ window.LOG_CSS = `
 .cl-narr { color: var(--cl-narr); }
 .cl-thought { font-size: .88em; color: var(--cl-thought); }
 .cl-img { text-align: center; margin: 30px 0 34px; clear: both; }
-.cl-img img { display: inline-block; max-width: 100%; height: auto; margin: 0 !important; }
+.cl-img img { display: inline-block; max-width: 50%; height: auto; margin: 0 !important; }
 /* 턴 구분선: 분홍 점선 + 가운데 하트 · 위아래 여백 넉넉하게 */
 .cl-sep { margin: 72px 0; clear: both; text-align: center; line-height: 1;
   background: radial-gradient(circle, #f4b6cf .8px, transparent 1.1px) 0 50% / 5px 5px repeat-x; }

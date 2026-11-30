@@ -1204,3 +1204,42 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
 /* 위 기능이 없는 브라우저: 새 화면만 살짝 나타나기 */
 @keyframes kyFade{from{opacity:0}}
 @supports not (view-transition-name:none){body{animation:.25s ease kyFade}}
+
+/* 🖼 아카이브 로그 사진: 지금의 반 정도 크기 (폰에선 조금 크게) */
+.cl-log .cl-img img{max-width:50%!important}
+@media (max-width:480px){.cl-log .cl-img img{max-width:75%!important}}
+
+/* ==================== 🪟 창 = 아카이브 창 (11/30) ====================
+   kyonya.js 가 .kw 창마다 .ar 을 붙여요 · 💗 .pk = 슈가버니즈+하트 · 띠 .band (KY.WIN:'basic' 이면 띠 없이 제목 칸 따로) */
+.kw.ar{--k5:#f3f8fc;--kd:#4a7398;--kl:#dfe8f1;--pat:url(https://miruxoz.github.io/workshop/pattern/3.jpg) 0 0/160px auto;--hl:#fff;--sh:#cbc5c2;
+  padding:4px;background:#f7f5f4;border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl);outline:1px solid #ddd8d6;box-shadow:2px 3px 0 rgba(0,0,0,.06)}
+.kw.ar.pk{--k5:#fff6f9;--kd:#7d6158;--kl:#f3dde5;--pat:url(https://miruxoz.github.io/workshop/pattern/heart.png) 0 0/300px auto}
+.kw.ar .tt{margin:0 0 3px;padding:4px 5px 4px 8px;font:12px Mona12;font-weight:normal;color:var(--kd);background:var(--pat),var(--k5);
+  border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl);
+  text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.kw.ar.band .tt{margin:-4px -4px 4px;border-width:0 0 2px;border-bottom-color:#ddd8d6}
+.kw.ar .x{width:16px;height:16px;font:9px/11px Mona12;color:var(--kd);background:var(--k5);box-shadow:none;
+  border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl)}
+.kw.ar .x:active{border-color:var(--sh) var(--hl) var(--hl) var(--sh);box-shadow:none}
+.kw.ar .sunk,.kw.ar.sunk{background:#fff;border:2px solid;border-color:var(--sh) var(--hl) var(--hl) var(--sh)}
+.kw.ar .btn{height:auto;padding:2px 12px;border-radius:0;font:11px Mona12;color:var(--kd);background:var(--k5);box-shadow:none;
+  border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl)}
+.kw.ar .btn:active{border-color:var(--sh) var(--hl) var(--hl) var(--sh);box-shadow:none;transform:none}
+.kw.ar .btn.main{font-weight:normal;text-decoration:underline dotted;text-underline-offset:3px}
+.kw.ar .btn:disabled{opacity:.45;cursor:default}
+.kw.ar textarea,.kw.ar input:not([type=checkbox]){border-radius:0;box-shadow:none;outline:0;border:2px solid;border-color:var(--sh) var(--hl) var(--hl) var(--sh)}
+.kw.ar .ft{padding:8px 0 3px}
+.kw.ar .clap-ty b,.kw.ar .clap-cnt b,.kw.ar .clap-msg .sent{color:var(--kd)}
+.kw.ar .kml li{border-bottom-color:var(--kl)}
+.kw.ar .kml li:hover,.kw.ar .ids li:hover{background:var(--k5)}
+.kw.ar .kml li.unread b,.kw.ar .ids li b{color:var(--kd)}
+.kw.ar .kcm.me p{background:var(--k5);border-color:var(--kl)}
+#wBgm,.ad-pop{display:none!important}   /* 스킨에 남아 있어도 안 보이게 (BGM 묻는 창·팝업 광고 없앰) */
+
+/* 💤 보관용: XP 분홍 유리 창 (쓰고 싶으면 주석 풀고, kyonya.js 의 winSkin 에서 'ar' 대신 'xp' 붙이기)
+.kw.xp{padding:0 4px 4px;border:1px solid #ecc6d4;border-radius:7px 7px 2px 2px;background:#fef6f9;box-shadow:none}
+.kw.xp .tt{margin:0 -4px 4px;padding:5px 5px 5px 8px;border-radius:6px 6px 0 0;font-weight:normal;color:#777;
+  text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 1px 0 #fff,0 -1px 0 #fff;
+  background:linear-gradient(#fff 0,#fde4ed 45%,#fbd6e3 55%,#feeef4 100%)}
+.kw.xp .x{border-radius:3px}
+*/

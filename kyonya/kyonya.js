@@ -81,11 +81,19 @@
     p.appendChild(im);
   });
 
+  /* ---------- 🪟 창 모양 = 아카이브 창 ----------
+     KY.WIN : 'band'(기본값 · 제목이 창 맨 위 띠) / 'basic'(제목 칸이 따로 떠 있는 아카이브 비번 창 모양)
+     색 : 💙 하늘+별 = 사이트 안내(알림·로그인…) / 💗 슈가버니즈+하트 = 마음 전하는 창(아래 WIN_PINK) */
+  var WIN_PINK={wMail:1,wChat:1,wClap:1};
+  function winSkin(w,pink){ w.classList.remove('dA','d14','d2','stripe','st'); w.classList.add('ar');
+    w.classList.toggle('pk',!!pink); w.classList.toggle('band',KY.WIN!=='basic'); }
+  document.querySelectorAll('.kw').forEach(function(w){ winSkin(w,WIN_PINK[w.id]); });
+
   /* ---------- 팝업 (뒤 화면 안 덮음) ---------- */
   var bg=$('popBg'), ok=$('popOk');
-  // design: 'dA'(기본·회색 땡땡이) / 'd14 st'(초코+초콜릿바+줄무늬) / 'd2'(하늘 초코칩)
+  // design: 비우면 하늘 / 아무 값이나 넣으면 분홍 (예: 아이디 찾기)
   function pop(t,i,m,btn,design){ $('popT').innerHTML=t; $('popI').innerHTML=i; $('popM').innerHTML=m;
-    $('popW').className='kw pop '+(design||'dA');
+    $('popW').className='kw pop'; winSkin($('popW'),!!design);
     ok.parentNode.style.display=btn===false?'none':''; bg.classList.add('show'); }
   function close(){ bg.classList.remove('show'); }
   ok.onclick=close; $('popX').onclick=close;
@@ -106,7 +114,7 @@
       function up(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
       document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); e.preventDefault(); });
   });
-  document.querySelectorAll('.win:not(.ad-pop):not(#wBgm) .x').forEach(function(x){ x.onclick=function(){ x.closest('.win').classList.remove('show'); }; });
+  document.querySelectorAll('.win .x').forEach(function(x){ x.onclick=function(){ x.closest('.win').classList.remove('show'); }; });
 
   /* =========================== 로그인 =========================== */
   var USERS=KY.USERS||{}, CHAT=KY.CHAT||{}, me=null, mails=[], chatOpened=false;
@@ -419,11 +427,11 @@
   }
   addEventListener('pagehide',function(){ sess.set('ky_bgm_i',bi); if(ytReady && yt.getCurrentTime) sess.set('ky_bgm_t',yt.getCurrentTime()||0); });
 
-  // 따라오는 메뉴 (오른쪽 가운데) — 홈 + KY.SIDE_CATS 카테고리(기본: アーカイブ)에서만
+  // 따라오는 메뉴 (오른쪽 가운데) — 기본 디자인 화면(홈·목록·글·방명록·뉴스…)엔 다 떠요
+  //   따로 디자인한 전체 화면(2ch·연구실…)은 그 화면 CSS가 숨겨요 · 더 숨길 카테고리는 KY.SIDE_HIDE:['…']
   function sideOK(){
-    if(PREVIEW || document.body.id==='tt-body-index') return true;
-    var cats=KY.SIDE_CATS||['アーカイブ'], p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat'), ct=c?c.textContent.trim():'';
-    return cats.some(function(n){ return p.indexOf('/category/'+n)>-1 || ct.indexOf(n)===0; });
+    var hide=KY.SIDE_HIDE||[], p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat'), ct=c?c.textContent.trim():'';
+    return !hide.some(function(n){ return p.indexOf('/category/'+n)>-1 || ct.indexOf(n)===0; });
   }
   if(window.self===window.top && sideOK()){
     SM=document.createElement('div'); SM.className='sidem'; SM.id='sidem';
@@ -455,33 +463,14 @@
     bgmUI();
   }
   // 「네」를 골랐던 사람은 미리 플레이어를 준비 → 처음 누를 때 바로 이어서 재생
-  if(store.get('ky_bgm')==='on' || !sess.get('ky_asked')) setTimeout(loadYT,800);
+  if(store.get('ky_bgm')==='on') setTimeout(loadYT,800);
 
-  /* =========================== 들어올 때: BGM 묻기 → (홈이면) 팝업 광고 =========================== */
-  var todayKey=today.toDateString();
-  function showAds(){ if(!isHome) return;
-    [['wAd1',0],['wAd2',700]].forEach(function(a){ var w=$(a[0]); if(!w || store.get('hide_'+w.dataset.key)===todayKey) return;
-      setTimeout(function(){ openWin(w); },a[1]); }); }
-  document.querySelectorAll('.ad-pop').forEach(function(w){
-    var shut=function(){ if(w.querySelector('.ks input').checked) store.set('hide_'+w.dataset.key,todayKey); w.classList.remove('show'); };
-    w.querySelector('.close').onclick=shut; w.querySelector('.x').onclick=shut; });
-  var pz=document.querySelector('[data-prize]'); if(pz) pz.onclick=function(){ pop('경품 당첨','🎁','<b>쿄헤이의 세이 자랑 3시간 청취권</b>이<br>지급되었습니다!<br><small>(환불 불가)</small>'); };
-  var by=document.querySelector('[data-buy]'); if(by) by.onclick=function(){ pop('세이캠','📸','품절되었습니다.<br><small>(구매자: 사쿠라바 쿄헤이 외 0명)</small>'); };
-
-  var wb=$('wBgm');
-  function center(w){ w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+'px'; w.style.top=Math.max(10,(innerHeight-w.offsetHeight)/2-40)+'px'; }
-  function answer(yes){ wb.classList.remove('show'); sess.set('ky_asked','1'); if(yes) play(); else store.set('ky_bgm','off'); setTimeout(showAds,400); }
-  if(wb){
-    $('bgmYes').onclick=function(){answer(true)}; $('bgmNo').onclick=function(){answer(false)};
-    wb.querySelector('.x').onclick=function(){answer(false)};
-    if(PREVIEW && store.get('ky_pv_quiet')==='1'){ /* 미리보기: 팝업 조용히 */ }
-    else if(!sess.get('ky_asked')){ openWin(wb); center(wb); }
-    else { showAds();
-      // 이미 「네」를 골랐으면: 다른 페이지에서는 처음 누를 때 이어서 재생
-      if(store.get('ky_bgm')==='on'){ setTitle('♪ 아무 데나 누르면 이어서 재생돼요',true);
-        var first=function(){ document.removeEventListener('pointerdown',first,true); play(); };
-        document.addEventListener('pointerdown',first,true); } }
-  }
+  /* =========================== BGM: 메뉴에서 켠 사람만 ===========================
+     (처음 들어올 때 묻는 창 · 팝업 광고는 11/30에 없앴어요)
+     켜 둔 사람은 다른 페이지에서 화면 아무 데나 처음 누를 때 이어서 재생 */
+  if(store.get('ky_bgm')==='on'){ setTitle('♪ 아무 데나 누르면 이어서 재생돼요',true);
+    var first=function(){ document.removeEventListener('pointerdown',first,true); play(); };
+    document.addEventListener('pointerdown',first,true); }
     /* =========================== 박수 (구글 시트에 모아요) =========================== */
   (function(){
     var W=$('wClap'); if(!W) return;
