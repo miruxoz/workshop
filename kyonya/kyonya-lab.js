@@ -6,6 +6,7 @@
    · 관찰일지는 글 제목의 {2/3} 날짜로 「2014년 → 2월」 폴더에 저절로 들어가요
    · 실험 보고서는 글 속 <pre class="lab-exp"> 원문을 서류 모양으로 그려요 (작업대 🧪 서랍 📋 복사)
    · 학회 논문은 <pre class="lab-pap"> 원문을 학술지 모양으로 · 참고문헌에 「참고: 2/3, 실험 2」를 직접 쓰면 진짜 글 링크가 돼요
+   · 기밀 문서는 <pre class="lab-kim"> 원문(첫 줄 「기밀 문서」)을 機密文書 서류로 · ■ 로 서류 나눔(탭)
    · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
    ========================================================= */
 (function () {
@@ -13,7 +14,7 @@
   var KY = window.KY || {};
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME ? ME.replace(/[^\/]*$/, '') + '../' : '';   // 작업대(workshop) 맨 위 주소
   var L = (function (u) {
-    var d = { cat: '研究室', obs: '観察日記', dic: 'せい語辞典', exp: '実験レポート', pap: '学会論文',
+    var d = { cat: '研究室', obs: '観察日記', dic: 'せい語辞典', exp: '実験レポート', pap: '学会論文', kim: '機密文書',
       who: [['이름', '사쿠라바 쿄헤이'], ['직함', '주임 연구원 (자칭)'], ['연구 대상', '세이'], ['목표', '세이 공략 100%']] };
     for (var k in u || {}) d[k] = u[k]; return d;
   })(KY.LAB);
@@ -23,7 +24,7 @@
   var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
   var YK = '日月火水木金土';
   var catURL = function (sub) { return '/category/' + encodeURIComponent(L.cat) + (sub ? '/' + encodeURIComponent(sub) : ''); };
-  var NAME = {}; NAME[L.obs] = '관찰일지'; NAME[L.dic] = '세이어 사전'; NAME[L.exp] = '실험 보고서'; NAME[L.pap] = '학회 논문';
+  var NAME = {}; NAME[L.obs] = '관찰일지'; NAME[L.dic] = '세이어 사전'; NAME[L.exp] = '실험 보고서'; NAME[L.pap] = '학회 논문'; NAME[L.kim] = '기밀 문서';
 
   /* ---------- 어느 화면인지 ---------- */
   var path = decodeURIComponent(location.pathname);
@@ -57,13 +58,13 @@
     }
     return page(1);
   }
-  var CK = 'lab.cache', cache = ss.get(CK);
+  var CK = 'lab.cache2', cache = ss.get(CK);
   function lists() {
     if (cache && Date.now() - cache.at < 10 * 60e3) return Promise.resolve(cache);
-    return Promise.all([fetchCat(L.obs), fetchCat(L.exp), fetchCat(L.pap)]).then(function (r) {
+    return Promise.all([fetchCat(L.obs), fetchCat(L.exp), fetchCat(L.pap), fetchCat(L.kim).catch(function () { return []; })]).then(function (r) {
       var obs = r[0].sort(function (a, b) { return (!a.m - !b.m) || (a.y - b.y) || (a.m - b.m) || (a.d - b.d); });
       obs.forEach(function (x, i) { x.no = i + 1; });
-      cache = { at: Date.now(), obs: obs, exp: r[1], pap: r[2], dic: cache && cache.dic || null };
+      cache = { at: Date.now(), obs: obs, exp: r[1], pap: r[2], kim: r[3], dic: cache && cache.dic || null };
       ss.set(CK, cache); return cache;
     });
   }
@@ -270,13 +271,70 @@
     return box;
   }
 
+  /* ---------- 🔒 기밀 문서 원문(<pre class="lab-kim">) → 서류 (■ 서류 · [칸]) ---------- */
+/* 🔒 기밀 문서 원문 → 서류 (■ 로 서류 나눔 · [칸] 으로 칸 나눔) */
+  function kEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function kInl(t){return kEsc(t).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\(추측\)/g,'<em class="kg">(추측)</em>')}
+function parseKimitsu(text){
+  var o={head:{},docs:[]},doc=null,sec=null;
+  text.replace(/\r/g,'').split('\n').forEach(function(l){ l=l.trim();
+    if(!l||/^```/.test(l)||/^기밀\s*문서$/.test(l)) return;
+    var d=l.match(/^■\s*(.+)$/); if(d){ doc={name:d[1].trim(),secs:[]}; o.docs.push(doc); sec=null; return; }
+    var h=l.match(/^\[(.+?)\]$/); if(h&&doc){ sec={name:h[1].trim(),key:h[1].replace(/\s+/g,''),lines:[]}; doc.secs.push(sec); return; }
+    if(sec){ sec.lines.push(l); return; }
+    var kv=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(kv&&!doc) o.head[kv[1].replace(/\s+/g,'')]=kv[2];
+  }); return o; }
+function kSplit(l){ return l.split(/\s*\|\s*/); }
+function kimitsuHTML(o){
+  var H=o.head, lv=(H['위험등급']||'').trim(), LV=/위험/.test(lv)?['危険','hi']:/경계/.test(lv)?['警戒','md']:lv?['要注意','lo']:null;
+  var ICON={'감정선분석보고서':'📄','동료증언조서':'🗣','미발송메모':'✉'};
+  var docs=o.docs.map(function(d,i){ var key=d.name.replace(/\s+/g,''), n=0, body='';
+    d.secs.forEach(function(s){ n++; var L=s.lines, h='';
+      if(s.key==='감정선흐름') h='<table class="kt kfl"><tr><th>턴</th><th>감정</th><th>계기 · 행동</th></tr>'+L.map(function(l){var c=kSplit(l);return '<tr><td>'+kInl(c[0])+'</td><td class="kx-kw">'+kInl(c[1]||'')+'</td><td>'+kInl(c.slice(2).join(' · '))+'</td></tr>';}).join('')+'</table>';
+      else if(s.key==='감정지표') h=L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*(\d+)\s*\/\s*100\s*(?:\|\s*(.*))?$/); if(!m) return '<p>'+kInl(l)+'</p>';
+        return '<div class="kb"><b>'+kEsc(m[1])+'</b><span class="g"><i style="width:'+Math.min(100,+m[2])+'%"></i></span><em>'+m[2]+'</em>'+(m[3]?'<p>'+kInl(m[3])+'</p>':'')+'</div>';}).join('');
+      else if(s.key==='감정선흐름'&&0){}
+      else if(s.key==='트리거') h='<table class="kt kr"><tr><th>자극</th><th>반응</th><th class="c">강도</th></tr>'+L.map(function(l){var c=kSplit(l), ar=c[0].split(/\s*(?:→|->)\s*/), lv=(c[1]||'').trim();
+        return '<tr><td>'+kInl(ar[0])+'</td><td>'+kInl(ar.slice(1).join(' → '))+'</td><td class="c"><span class="lv '+(lv==='강'?'hi':lv==='중'?'md':'lo')+'">'+kEsc(lv)+'</span></td></tr>';}).join('')+'</table>';
+      else if(s.key==='행동패턴') h=L.map(function(l){var c=kSplit(l);return '<div class="kpt"><b>'+kInl(c[0])+'</b><span class="w">'+kInl(c[1]||'')+'</span><p>'+kInl(c.slice(2).join(' '))+'</p></div>';}).join('');
+      else if(s.key==='관련물증'||s.key==='감정의닻') h=L.map(function(l){var c=kSplit(l);return '<div class="ka"><b>🔖 '+kInl(c[0])+'</b><p>'+kInl(c.slice(1).join(' '))+'</p></div>';}).join('');
+      else if(s.key==='호감도') h='<dl class="kd">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/);return m?'<dt>'+kEsc(m[1])+'</dt><dd>'+kInl(m[2])+'</dd>':'<dd>'+kInl(l)+'</dd>';}).join('')+'</dl>';
+      else if(s.key==='떡밥') h='<ul class="kf">'+L.map(function(l){return '<li>'+kInl(l.replace(/^(떡밥\s*[:：]|[-•·]|\d+[.)])\s*/,''))+'</li>';}).join('')+'</ul>';
+      else if(s.key==='핵심심리') h=L.filter(function(l){return l.indexOf('|')>-1;}).map(function(l,j){var c=kSplit(l);return '<div class="kp"><div class="kph"><i>'+(j+1)+'</i>'+kInl(c[0])+'</div><blockquote>'+kInl(c[1]||'')+'</blockquote><p>'+kInl(c.slice(2).join(' '))+'</p></div>';}).join('');
+      else if(s.key==='겉과속') h='<table class="kt kx-in"><tr><th>겉 (한 말·행동)</th><th>속</th></tr>'+L.map(function(l){var c=l.split(/\s*(?:→|->)\s*/);return '<tr><td>'+kInl(c[0])+'</td><td>'+kInl(c.slice(1).join(' → '))+'</td></tr>';}).join('')+'</table>';
+      else if(s.key==='무의식행동') h='<ul class="kx-chk">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*([☑☐✓✔□]?)\s*(?:\|\s*(.*))?$/); if(!m) return '<li>'+kInl(l)+'</li>'; var on=/[☑✓✔]/.test(m[2]);
+        return '<li class="'+(on?'on':'')+'"><span class="bx">'+(on?'✔':'')+'</span><b>'+kEsc(m[1])+'</b>'+kInl(m[3]||'')+'</li>';}).join('')+'</ul>';
+      else if(s.key==='다음단계') h='<dl class="kd">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/);return m?'<dt>'+kEsc(m[1])+'</dt><dd>'+kInl(m[2])+'</dd>':'<dd>'+kInl(l)+'</dd>';}).join('')+'</dl>';
+      else if(s.key==='한줄총평') h='<p class="kv">'+L.map(kInl).join('<br>')+'</p>';
+      else if(s.key==='진술') h=L.map(function(l){var c=kSplit(l);return '<div class="kq"><b>진술인 · '+kInl(c[0])+'</b><p>'+kInl(c.slice(1).join(' '))+'</p></div>';}).join('');
+      else if(s.key==='메모') h=L.map(function(l){var c=kSplit(l), st=(c[3]||'').trim();return '<div class="km"><div class="kmh"><span>To. '+kInl(c[0])+'</span><span>'+kInl(c[1]||'')+'</span></div><p>'+kInl(c[2]||'')+'</p>'+(st?'<span class="kms">'+kEsc(st)+'</span>':'')+'</div>';}).join('');
+      else h=L.map(function(l){return '<p>'+kInl(l)+'</p>';}).join('');
+      body+='<section class="ks-s'+(s.key==='한줄총평'?' tot':'')+'"><h3><i>'+('0'+n).slice(-2)+'</i>'+kEsc(s.name)+'</h3>'+h+'</section>';
+    });
+    return {icon:ICON[key]||'📄',name:d.name,html:body};
+  });
+  var head='<div class="kh"><div class="kh-l"><p class="kh-c">CONFIDENTIAL</p><h1>機密文書</h1><p class="kh-s">쿄냐연구소 · 열람 제한</p></div>'+(LV?'<div class="kst '+LV[1]+'">'+LV[0]+'</div>':'')+'</div>'+
+    '<table class="kmeta"><tr><th>건명</th><td>'+kInl(H['제목']||'')+'</td></tr><tr><th>분석 범위</th><td>'+kInl(H['분석범위']||'-')+'</td></tr><tr><th>대상</th><td>사쿠라바 쿄헤이 <span class="mu">(본 연구소 주임 연구원)</span></td></tr></table>';
+  var tabs=docs.length<2?'':'<div class="ktabs">'+docs.map(function(d,i){return '<button data-k="'+i+'"'+(i?'':' class="on"')+'>'+d.icon+' '+kEsc(d.name)+'</button>';}).join('')+'</div>';
+  var panes=docs.map(function(d,i){return '<div class="kpane'+(i?'':' on')+(docs.length<2?' solo':'')+'" data-k="'+i+'"><h2 class="kdn">'+d.icon+' '+kEsc(d.name)+'</h2>'+d.html+'</div>';}).join('');
+  return '<div class="kmt">'+head+tabs+panes+'<div class="kft"><span>SEI LABORATORY · 機密</span><span>— 無断閲覧禁止 —</span></div></div>';
+}
+function mountKimitsu(box){ box.addEventListener('click',function(e){ var b=e.target.closest('.ktabs button'); if(!b) return;
+  box.querySelectorAll('.ktabs button,.kpane').forEach(function(x){ x.classList.toggle('on',x.dataset.k===b.dataset.k); }); }); }
+
+  function drawKim(pre) {
+    var box = document.createElement('div'); box.className = 'lb-kim';
+    try { box.innerHTML = kimitsuHTML(parseKimitsu(pre.textContent)); pre.parentNode.insertBefore(box, pre); pre.remove(); mountKimitsu(box); } catch (e) {}
+  }
+
   /* ---------- 화면 ---------- */
   var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css'; document.head.appendChild(tl);
   var scr = document.createElement('div'); scr.id = 'labScreen';
   var ST = ss.get('lab.state') || { exp: { root: 1 }, open: [], sel: '' };   // 처음 들어오면 연구실만 펼치고 나머지는 다 접어 둬요
   var Y = []; for (var y = FROM[0]; y <= TO[0]; y++) Y.push(y);
     var save = function () { ss.set('lab.state', ST); };
-  var data = cache || { obs: [], exp: [], pap: [], dic: null }, loading = !cache;
+  var data = cache || { obs: [], exp: [], pap: [], kim: [], dic: null }, loading = !cache;
+  if (!data.kim) data.kim = [];
 
   function it(k, label, n, kids) {
     var ex = ST.exp[k], isOpen = ST.open.some(function (o) { return o.k === k; });
@@ -296,6 +354,7 @@
     var body = grp('root', '연구실',
       grp('g1', '관찰 기록', obs + '<li>' + it('exp', '실험 보고서', data.exp.length) + '</li>') +
       grp('g2', '자료실', '<li>' + it('dic', '세이어 사전', data.dic ? data.dic.length : null) + '</li><li>' + it('pap', '학회 논문', data.pap.length) + '</li>') +
+      '<li>' + it('kim', '기밀 문서', data.kim.length) + '</li>' +
       '<li>' + it('who', '연구원 소개') + '</li><li>' + it('q', '검색') + '</li>');
     scr.querySelector('.lb-tree').innerHTML = '<ul>' + body + '</ul>';
   }
@@ -309,6 +368,7 @@
       var a = k === 'm0' ? data.obs.filter(function (x) { return !x.m; }) : (function () { var p = k.slice(1).split('-'); return data.obs.filter(function (x) { return x.y === +p[0] && x.m === +p[1]; }); })();
       return a.length ? a.slice().reverse().map(function (x) { return row(x, 'No.' + x.no); }).join('') : '<p class="lb-none">이 달은 아직 관찰 기록이 없어요 (´・ω・｀)</p>';
     }
+    if (k === 'kim') return data.kim.length ? data.kim.map(function (x, i) { return row(x, '🔒' + (data.kim.length - i)); }).join('') : '<p class="lb-none">열람할 수 있는 문서가 없어요</p>';
     if (k === 'exp' || k === 'pap') return data[k].length ? data[k].map(function (x, i) { return row(x, (k === 'exp' ? 'No.' : '제') + (data[k].length - i) + (k === 'pap' ? '호' : '')); }).join('') : none;
     if (k === 'who') return '<div class="lb-who">' + L.who.map(function (r) { return '<b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span>'; }).join('') + '</div>';
     if (k === 'dic') {
@@ -324,6 +384,7 @@
       var q = o.q, hit = function (s) { return String(s).indexOf(q) > -1; }, out = [];
       data.obs.forEach(function (x) { if (hit(x.t)) out.push(row(x, '📔')); });
       data.exp.concat(data.pap).forEach(function (x) { if (hit(x.t)) out.push(row(x, '🧪')); });
+      data.kim.forEach(function (x) { if (hit(x.t)) out.push(row(x, '🔒')); });
       (data.dic || []).forEach(function (x) { if (hit(x[0] + x[1])) out.push('<div class="lb-row"><span class="n">📖</span><a href="' + esc(x[2]) + '">「' + esc(x[0]) + '」</a></div>'); });
       return out.join('') || '<p class="lb-none">「' + esc(q) + '」 결과가 없어요 (´・ω・｀)</p>';
     }
@@ -331,7 +392,7 @@
   }
   function title(k, o) {
     if (/^m\d/.test(k)) { var p = k.slice(1).split('-'); return '관찰일지 · ' + p[0] + '년 ' + p[1] + '월'; }
-    return { m0: '관찰일지 · 날짜 없음', exp: '실험 보고서', pap: '학회 논문', dic: '세이어 사전', who: '연구원 소개', res: '검색 결과 「' + (o && o.q) + '」' }[k] || k;
+    return { m0: '관찰일지 · 날짜 없음', exp: '실험 보고서', pap: '학회 논문', kim: '기밀 문서', dic: '세이어 사전', who: '연구원 소개', res: '검색 결과 「' + (o && o.q) + '」' }[k] || k;
   }
   function drawWins() {
     var box = scr.querySelector('.lb-wins'), W = innerWidth;
@@ -374,6 +435,7 @@
     if (rawJn) drawJournal(rawJn, scr.querySelector('.lb-bar'));
     var rawEx = bodyEl && bodyEl.querySelector('pre.lab-exp'), exBox = rawEx && drawExp(rawEx);
     var rawPp = bodyEl && bodyEl.querySelector('pre.lab-pap'); if (rawPp) drawPap(rawPp);
+    var rawKm = bodyEl && bodyEl.querySelector('pre.lab-kim'); if (rawKm) drawKim(rawKm);
     if (postSub === L.exp) lists().then(function (c) { var i = -1; c.exp.forEach(function (o, j) { if (decodeURIComponent(o.href).split('?')[0] === decodeURIComponent(location.pathname)) i = j; }); if (i < 0) return; var no = c.exp.length - i;
       document.getElementById('lbNo').textContent = ' · No.' + no;
       if (exBox && rawEx) { var p = exBox.querySelector('.sxr-hd p'), f = exBox.querySelector('.sxr-ft span:last-child'); if (p) p.textContent += ' · No.' + no; if (f) f.textContent = '— EXP-' + ('00' + no).slice(-3) + ' —'; } });
@@ -381,10 +443,10 @@
     document.title = document.title.replace(RE, '');
   } else {
     // 하위 카테고리 주소로 들어오면 그 폴더 창을 열어 둬요
-    var subK = { }; subK[L.exp] = 'exp'; subK[L.pap] = 'pap'; subK[L.dic] = 'dic';
+    var subK = { }; subK[L.exp] = 'exp'; subK[L.pap] = 'pap'; subK[L.dic] = 'dic'; subK[L.kim] = 'kim';
     if (listSub && subK[listSub] && !ST.open.some(function (o) { return o.k === subK[listSub]; })) ST.open.push({ k: subK[listSub] });
     drawTree(); drawWins();
-    lists().then(function (c) { data.obs = c.obs; data.exp = c.exp; data.pap = c.pap; data.dic = c.dic; loading = false; drawTree(); drawWins(); });
+    lists().then(function (c) { data.obs = c.obs; data.exp = c.exp; data.pap = c.pap; data.kim = c.kim || []; data.dic = c.dic; loading = false; drawTree(); drawWins(); });
 
     scr.addEventListener('click', function (e) {
       var tg = e.target.closest('[data-tg]'), t = e.target.closest('.lb-it'), x = e.target.closest('[data-x]'), di = e.target.closest('[data-i]');
