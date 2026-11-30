@@ -85,6 +85,7 @@ const Journal = (() => {
       }
       const [k, v] = kv(line);
       if (k && ['날짜', '일자', '관찰일자', 'date'].includes(norm(k))) { d.meta.date = v; continue; }
+      if (k && ['제목', 'title'].includes(norm(k).toLowerCase()) && !cur) { d.meta.title = v; continue; }   // 글 제목 (블로그 목록용 · 틀엔 안 나와요)
       if (!cur && (k && norm(k) === '관찰자' || /^\s*(세이\s*)?관찰\s*일지\s*$/.test(line))) continue;   // 제목·관찰자 줄은 틀에 이미 있어요
       if (k && ['번호', '일지번호', 'no'].includes(norm(k).toLowerCase())) { d.meta.no = v; continue; }
       if (!cur) { if (line.trim()) d.warn.push(`칸 밖의 줄: ${line.trim().slice(0, 30)}…`); continue; }
@@ -417,7 +418,15 @@ window.Journal = Journal;   // 작업대·보관함(converter.js)에서 찾을 �
   $('jnRaw').addEventListener('click', async () => {
     const t = $('jnIn').value.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
     if (!t) return toast('아직 일지 글이 없어요');
-    toast(await copyText('<pre class="jn-raw">' + esc(t) + '</pre>') ? '🔬 연구실용으로 복사했어요! HTML 모드에 붙여넣어 주세요' : '복사 실패…');
+    const body = /^(세이\s*)?관찰\s*일지/.test(t) ? t : '관찰일지\n' + t;   // 첫 줄 「관찰일지」 표시 (블로그가 이걸 보고 일지로 그려요)
+    toast(await copyText(body) ? '🔬 복사했어요! 티스토리 일반 편집기에 그냥 붙여넣으면 돼요 ♪' : '복사 실패…');
+  });
+  // 🏷 블로그 글 제목 {2/3} 2月 3日 제목
+  if ($('jnPostTitle')) $('jnPostTitle').addEventListener('click', async () => {
+    const t = $('jnIn').value; if (!t.trim()) return toast('아직 일지 글이 없어요');
+    const r = Journal.parse(t), d = (r.meta.date || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    const title = (d ? `{${+d[2]}/${+d[3]}} ` : '') + (r.meta.title || (d ? `${+d[2]}月 ${+d[3]}日` : '관찰일지'));
+    toast(await copyText(title) ? '🏷 ' + title : '복사 실패…');
   });
   $('jnCopy').addEventListener('click', async () => { if (!$('jnOut').value) return toast('아직 결과가 없어요'); toast(await copyText($('jnOut').value) ? '📋 복사했어요 ♡' : '복사 실패… 직접 선택해서 복사해 주세요'); });
   const ask = (msg, ok) => Modal.open({ html: esc(msg), buttons: [{ label: '그만', value: false, cls: 'white' }, { label: ok, value: true, cls: 'pink', primary: true }] });

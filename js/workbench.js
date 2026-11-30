@@ -133,6 +133,8 @@ const Workbench = (() => {
       ...r.journals.map(j => ({ text: j.text, request: j.request, type: 'journal', storyDate: j.storyDate, base: '관찰일지' + (j.storyDate ? ' ' + j.storyDate : '') })),
       ...(r.exps || []).map(x => ({ text: x.text, request: x.request, type: 'exp', base: '실험 보고서' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),
       ...(r.paps || []).map(x => ({ text: x.text, request: x.request, type: 'pap', base: '학회 논문' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),
+      ...(r.news || []).map(x => ({ text: x.text, request: x.request, type: 'news', base: '뉴스' + ((x.text.match(/^\s*\[제목\]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*\[제목\]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
+      ...(r.ch2s || []).map(x => ({ text: x.text, request: x.request, type: 'ch2', base: '401ch' + ((x.text.match(/^\s*\[스레\]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*\[스레\]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
       ...r.oocs.map(o => ({ text: o.text, request: o.request, type: 'ooc', base: 'OOC' + (name(o) ? ' · ' + name(o).slice(0, 16) : '') }))
     ]);
     input.value = r.main;
@@ -143,6 +145,8 @@ const Workbench = (() => {
     if (r.journals.length) parts.push(`📓 관찰일지 <b>${r.journals.length}</b>개`);
     if (r.exps && r.exps.length) parts.push(`🧪 실험 보고서 <b>${r.exps.length}</b>개`);
     if (r.paps && r.paps.length) parts.push(`📜 학회 논문 <b>${r.paps.length}</b>개`);
+    if (r.news && r.news.length) parts.push(`📰 뉴스 <b>${r.news.length}</b>개`);
+    if (r.ch2s && r.ch2s.length) parts.push(`📺 401ch <b>${r.ch2s.length}</b>개`);
     if (r.oocs.length) parts.push(`💬 OOC <b>${r.oocs.length}</b>개 → 서랍`);
     if (r.removed) parts.push(`🗑 요약본 <b>${r.removed}</b>개 삭제`);
     $('classifyBar').innerHTML = `<span>🔍 자동 분류: ${parts.join(' · ')}</span><button class="btn mini white" id="undoBtn">↩ 되돌리기</button>`;
@@ -154,7 +158,7 @@ const Workbench = (() => {
       undo = null; $('classifyBar').hidden = true;
       run(false); toast('↩ 분류 전으로 되돌렸어요');
     };
-    if (r.journals.length || (r.exps && r.exps.length) || (r.paps && r.paps.length) || r.oocs.length) Drawer.showTab(r.journals.length ? 'journal' : r.exps && r.exps.length ? 'exp' : r.paps && r.paps.length ? 'pap' : 'ooc');
+    { const first = ['journals:journal', 'exps:exp', 'paps:pap', 'news:news', 'ch2s:ch2', 'oocs:ooc'].map(x => x.split(':')).find(([k]) => r[k] && r[k].length); if (first) Drawer.showTab(first[1]); }
     return true;
   }
 

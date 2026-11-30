@@ -126,10 +126,10 @@ function pagerHtml(page, pages) {
 /* =========================================================
    🧭 사이트 메뉴 (드롭다운) — 모든 페이지의 <nav class="menu"> 를 이걸로 바꿔요
    · 메뉴 묶음·순서는 아래 SITE_MENU 만 고치면 돼요
-   · [주소, 이름, 같이 켜질 주소들]
+   · [주소, 이름, 같이 켜질 주소들] · ['-', '이름'] = 칸 나누는 작은 제목
    ========================================================= */
 const SITE_MENU = [
-  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['journal.html', '📔 일지'], ['2ch.html', '📺 2ch'], ['news.html', '📰 뉴스'], ['vault.html', '🗂 보관함', ['view.html']]] },
+  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
   { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['sketch.html', '📒 스케치북']] },
   { name: 'ETC', icon: '🎀', items: [['commands.html', '⌨ 명령어'], ['links.html', '🔗 링크']] },
 ];
@@ -140,13 +140,13 @@ const SITE_MENU = [
   const isOn = it => it[0] === here || (it[2] || []).includes(here);
   nav.classList.add('mn');
   nav.innerHTML = SITE_MENU.map((g, gi) => {
-    const cur = g.items.find(isOn);
+    const cur = g.items.find(it => it[0] !== '-' && isOn(it));
     return `<div class="mn-g${cur ? ' on' : ''}">
       <button type="button" class="mn-h" aria-expanded="false" data-g="${gi}">
         <span class="mn-n">${g.icon} ${esc(g.name)}</span>${cur ? `<small class="mn-cur">${esc(cur[1].replace(/^\S+\s/, ''))}</small>` : ''}<i class="mn-ar">▾</i>
       </button>
       <div class="mn-p" role="menu">
-        ${g.items.map(it => `<a href="${it[0]}" role="menuitem"${isOn(it) ? ' class="on" aria-current="page"' : ''}>${esc(it[1])}</a>`).join('')}
+        ${g.items.map(it => it[0] === '-' ? `<span class="mn-sep">${esc(it[1])}</span>` : `<a href="${it[0]}" role="menuitem"${isOn(it) ? ' class="on" aria-current="page"' : ''}>${esc(it[1])}</a>`).join('')}
       </div>
     </div>`;
   }).join('');

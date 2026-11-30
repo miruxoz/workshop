@@ -109,9 +109,9 @@
   $('nwPost').addEventListener('click', async () => {
     const all = arts(), x = picked();
     if (!x) return toast('아직 기사가 없어요');
-    const ok = await copyText('<pre class="kyn">' + esc(Kyn.toText(x)) + '</pre>');
+    const ok = await copyText(Kyn.toText(x));   // 📮 블로그 일반 편집기에 그냥 붙여넣기
     if (ok) { done[keyOf(x.title)] = 1; preview(); }
-    toast(ok ? (all.length > 1 ? `📋 「${x.title}」만 게시용 복사했어요!` : '📋 게시용 복사 완료! HTML 모드에 붙여넣어 주세요') : '복사 실패…');
+    toast(ok ? (all.length > 1 ? `📋 「${x.title}」만 게시용 복사했어요!` : '📋 복사 완료! 티스토리 일반 편집기에 그냥 붙여넣으면 돼요 ♪') : '복사 실패…');
   });
   const postTitle = x => { const m = String(x.date || '').match(/\d{4}\/(\d{1,2})\/(\d{1,2})/); return (m ? `{${+m[1]}/${+m[2]}} ` : '') + x.title; };
   $('nwTitle').addEventListener('click', async () => {

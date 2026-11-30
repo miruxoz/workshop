@@ -122,9 +122,9 @@
     const all = threadsNow(), th = picked();
     if (!th) return toast('아직 스레가 없어요');
     const t = all.length > 1 ? Ch2.toText(th) : cleanText();
-    const ok = await copyText('<pre class="ch2">' + esc(t) + '</pre>');
+    const ok = await copyText(/^\s*\[2ch\]/i.test(t) ? t : '[2ch]\n' + t);   // 📮 블로그 일반 편집기에 그냥 붙여넣기 (첫 줄 [2ch] 표시 필수)
     if (ok) { done[keyOf(th.title)] = 1; renderPick(); }
-    toast(ok ? (all.length > 1 ? `📋 「${th.title}」만 게시용 복사했어요!` : '📋 게시용 복사 완료! HTML 모드에 붙여넣어 주세요') : '복사 실패…');
+    toast(ok ? (all.length > 1 ? `📋 「${th.title}」만 게시용 복사했어요!` : '📋 복사 완료! 티스토리 일반 편집기에 그냥 붙여넣으면 돼요 ♪') : '복사 실패…');
   });
   $('c2Title').addEventListener('click', async () => {
     const th = picked();

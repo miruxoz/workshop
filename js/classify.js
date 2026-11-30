@@ -41,7 +41,7 @@ const Classifier = (() => {
 
   function run(text) {
     if (!hasMarks(text)) return null;
-    const res = { main: [], journals: [], exps: [], paps: [], oocs: [], removed: 0, mainCount: 0 };
+    const res = { main: [], journals: [], exps: [], paps: [], news: [], ch2s: [], oocs: [], removed: 0, mainCount: 0 };
     let prevMe = '';
     split(text).forEach(m => {
       if (m.who === 'PRE') { res.main.push(m.text); return; }   // 표시 줄 앞에 원래 있던 글은 그대로
@@ -51,6 +51,8 @@ const Classifier = (() => {
       const firstReal = (m.text.split('\n').map(l => l.trim()).find(l => l && !/^```/.test(l)) || '');
       if (HEADER_RE.test(first)) { res.main.push(m.text); res.mainCount++; }
       else if (first.startsWith('🔸[') || m.text.includes('📋유저노트') || m.text.includes('💬세션명대사')) res.removed++;
+      else if (/^\[뉴스\]$/.test(firstReal)) res.news.push({ text: m.text, request: prevMe });
+      else if (/^\[2ch\]$/i.test(firstReal)) res.ch2s.push({ text: m.text, request: prevMe });
       else if (/^(쿄헤이\s*)?학회\s*논문/.test(firstReal) || /「쿄헤이 학회 논문」/.test(prevMe)) res.paps.push({ text: m.text, request: prevMe, title: papTitle(m.text) });
       else if (/^(쿄헤이\s*)?실험\s*보고서/.test(firstReal) || /「쿄헤이 실험 보고서」/.test(prevMe)) res.exps.push({ text: m.text, request: prevMe, title: expTitle(m.text) });
       else if (/^(세이\s*)?관찰\s*일지/.test(firstReal) || prevMe.includes('📔') || /「세이 관찰일지」/.test(prevMe)) res.journals.push({ text: m.text, request: prevMe, storyDate: journalDate(m.text) });

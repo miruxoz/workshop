@@ -1,7 +1,7 @@
 /* =========================================================
    🗄 서랍 — 글을 에피소드(글 하나) 단위로 나눠 담아두는 곳
    ---------------------------------------------------------
-   · 서랍 5칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 📜 학회 논문 / 💬 OOC
+   · 서랍 7칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 📜 학회 논문 / 📰 뉴스 / 📺 401ch / 💬 OOC
    · ✂ 여기까지!  : 붙여넣기 칸의 처음 ~ 커서가 있는 줄 끝까지를 본편 서랍에 담기
    · 📦 전부 담기  : 남은 글 전체를 본편 서랍에 담기
    · 로그를 붙여넣으면 관찰일지·OOC는 자동으로 각자 서랍에 들어가요 (workbench.js)
@@ -17,8 +17,31 @@ const Drawer = (() => {
     journal: { icon: '📓', name: '관찰일지' },
     exp:     { icon: '🧪', name: '실험 보고서' },
     pap:     { icon: '📜', name: '학회 논문' },
+    news:    { icon: '📰', name: '뉴스' },
+    ch2:     { icon: '📺', name: '401ch' },
     ooc:     { icon: '💬', name: 'OOC' }
   };
+  /* 📮 특별 로그 = 블로그에 「그냥 붙여넣기」 + 카테고리만 고르기 (11/30 통합) */
+  const POST = { journal: '研究室 › 観察日記', exp: '研究室 › 実験レポート', pap: '研究室 › 学会論文', news: 'にゃにゃニュース', ch2: '401ch' };
+  const OPEN = { journal: ['journal.input', 'journal.html', '📔 일지'], news: ['news.input', 'news.html', '📰 뉴스'], ch2: ['2ch.input', '2ch.html', '📺 2ch'] };
+  const rawOf = it => it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
+  const ymd = s => { const m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? { m: +m[2], d: +m[3] } : null; };
+  const p2 = n => String(n).padStart(2, '0');
+  // 🏷 블로그 글 제목 (본편은 {02/03} 까지만 · 나머지는 끝까지)
+  function postTitle(it) {
+    const t = it.text, g = re => { const m = t.match(re); return m ? m[1].trim() : ''; }, md = d => d ? `{${d.m}/${d.d}} ` : '';
+    switch (it.type) {
+      case 'main': { const d = ymd(it.storyDate || Classifier.headerDate(t)); return { t: d ? `{${p2(d.m)}/${p2(d.d)}} ` : '{00/00} ', miss: !d }; }
+      case 'journal': { const d = ymd(Classifier.journalDate(t) || it.storyDate), tt = g(/^\s*제목\s*[:：]\s*(.+)$/m);
+        return { t: md(d) + (tt || (d ? `${d.m}月 ${d.d}日` : '관찰일지')) }; }
+      case 'exp': return { t: md(ymd(g(/실험\s*기간\s*[:：]\s*(.+)/))) + (g(/실험\s*명\s*[:：]\s*(.+)/) || '실험 보고서') };
+      case 'pap': return { t: g(/^\s*제목\s*[:：]\s*(.+)$/m) || '학회 논문' };
+      case 'news': return { t: md(ymd(g(/^\s*\[날짜\]\s*(.+)$/m))) + (g(/^\s*\[제목\]\s*(.+)$/m) || '뉴스') };
+      case 'ch2': { const nos = (t.match(/^\s*(\d+)\s*:/gm) || []).map(x => parseInt(x, 10)), last = nos.length ? Math.max(...nos) : 0;
+        return { t: md(ymd(g(/^\s*\d+\s*:.*?:\s*(\d{4}\/\d{1,2}\/\d{1,2})/m))) + (g(/^\s*\[스레\]\s*(.+)$/m) || '401ch') + (last ? ` (${last})` : '') }; }
+    }
+    return null;
+  }
   const input = $('input'), title = $('title');
 
   let items = store.json(KEY, []);
@@ -108,10 +131,16 @@ const Drawer = (() => {
     $('drawerTabs').innerHTML = Object.entries(TYPES).map(([k, t]) => {
       const n = items.filter(x => x.type === k).length;
       const left = items.filter(x => x.type === k && !x.done).length;
-      return `<button class="dtab ${k === tab ? 'on' : ''}" data-tab="${k}">${t.icon} ${t.name} <b>${n}</b>${left && left !== n ? `<small>(안 올림 ${left})</small>` : ''}</button>`;
+      return `<button class="dtab ${k === tab ? 'on' : ''}" data-tab="${k}">${t.icon} ${t.name} <b>${n}</b>${left ? `<small>(안 올림 ${left})</small>` : ''}</button>`;
     }).join('');
+    // 📮 아직 안 올린 것 한눈에
+    let lf = $('drawerLeft');
+    if (!lf) { lf = document.createElement('div'); lf.id = 'drawerLeft'; lf.className = 'dw-left'; $('drawerTabs').before(lf); }
+    const lefts = Object.entries(TYPES).filter(([k]) => k !== 'ooc').map(([k, t]) => [k, t, items.filter(x => x.type === k && !x.done).length]).filter(x => x[2]);
+    lf.innerHTML = lefts.length ? '📮 아직 안 올린 것 · ' + lefts.map(([k, t, n]) => `<button data-tab="${k}">${t.icon} ${t.name} <b>${n}</b></button>`).join(' ') : '📮 전부 올렸어요 ♡';
+    lf.onclick = e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); };
 
-    const list = items.filter(x => x.type === tab);
+    const list = items.filter(x => x.type === tab).sort((a, b) => addedAt(b) - addedAt(a));   // 최근에 담은 게 위로
     $('drawerEmpty').hidden = list.length > 0;
     $('drawerEmpty').innerHTML = tab === 'main'
       ? '본편 서랍이 비어 있어요 ♪<br><small>위에서 ✂ 여기까지! 를 누르면 커서까지의 글이 여기에 담겨요</small>'
@@ -134,14 +163,16 @@ const Drawer = (() => {
             ${it.edited ? '<span class="dw-saved" title="편집함">✏</span>' : ''}
           </div>
           <div class="dw-meta"><span class="dw-added" title="서랍에 담은 시각">🕰 ${fmt.dateTime(addedAt(it))} 담음</span> · ${it.storyDate ? `📅 ${esc(it.storyDate)} · ` : ''}${it.type === 'main' ? `상태창 <b>${s.status}</b> · ` : ''}사진 <b>${s.images}</b> · <b>${s.chars.toLocaleString()}</b>자</div>
+          ${POST[it.type] ? `<div class="dw-post">📮 그냥 붙여넣기 → <b>${POST[it.type]}</b></div>` : ''}
           ${it.request ? `<div class="dw-req"><span>내 요청</span>${esc(it.request.replace(/\s+/g, ' ').slice(0, 80))}${it.request.length > 80 ? '…' : ''}</div>` : ''}
           <div class="dw-peek"><span>처음</span>${esc(s.first.slice(0, 46))}${s.first.length > 46 ? '…' : ''}</div>
           <div class="dw-peek"><span>끝</span>${esc(s.last.slice(-46))}</div>
         </div>
         <div class="dw-btns">
-          <button class="btn mini pink" data-act="edit">✎ 편집</button>
-          <button class="btn mini" data-act="copy" title="블로그에 바로 붙일 글 (관찰일지는 연구실용 원문)">📋 복사</button>
-          ${it.type === 'journal' ? '<button class="btn mini white" data-act="tojn" title="일지 탭에서 칸 확인·틀 바꾸기">📔 일지로</button>' : ''}
+          ${it.type === 'main' ? '<button class="btn mini pink" data-act="edit">✎ 편집</button>' : ''}
+          <button class="btn mini${it.type === 'main' ? '' : ' pink'}" data-act="copy" title="${POST[it.type] ? '블로그 일반 편집기에 그냥 붙여넣기' : '블로그에 바로 붙일 글 (HTML 모드)'}">📋 복사</button>
+          ${it.type !== 'ooc' ? '<button class="btn mini" data-act="title" title="블로그 글 제목 복사">🏷 제목</button>' : ''}
+          ${OPEN[it.type] ? `<button class="btn mini white" data-act="open" title="${OPEN[it.type][2]} 탭에서 다듬기">✏ 열기</button>` : ''}
           <button class="btn mini white" data-act="view">👀 보기</button>
           <button class="btn mini white" data-act="vault">💾 보관함</button>
           <button class="btn mini white" data-act="done">${it.done ? '↺ 안 올림' : '✓ 올렸어요'}</button>
@@ -174,28 +205,30 @@ const Drawer = (() => {
 
     switch (btn.dataset.act) {
       case 'copy': {
-        if (it.type === 'journal' && window.Journal && Object.keys(Journal.parse(it.text).sec).length >= 2) {   // 칸 채우기 일지 → 연구실용 원문
-          const t = it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
-          toast(await copyText('<pre class="jn-raw">' + esc(t) + '</pre>') ? `🔬 ${name} 연구실용으로 복사! (완성 HTML은 📔 일지로 → 📋 완성 HTML)` : '⚠️ 복사가 안 됐어요');
-          break;
-        }
-        if (it.type === 'exp' || it.type === 'pap') {   // 실험 보고서·논문 → 연구실용 원문 (블로그가 서류 모양으로 그려요)
-          const t = it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim(), ex = it.type === 'exp';
-          toast(await copyText('<pre class="lab-' + it.type + '">' + esc(t) + '</pre>') ? (ex ? `🧪 ${name} 연구실용으로 복사! (研究室 › 実験レポート · HTML 모드)` : `📜 ${name} 연구실용으로 복사! (研究室 › 学会論文 · HTML 모드)`) : '⚠️ 복사가 안 됐어요');
+        const structured = it.type !== 'journal' || (window.Journal && Object.keys(Journal.parse(it.text).sec).length >= 2);
+        if (POST[it.type] && structured) {   // 📮 특별 로그 → 원문 그대로 (블로그가 첫 줄 표시 보고 알아서 그려요)
+          toast(await copyText(rawOf(it)) ? `📋 ${name} 복사! 티스토리 일반 편집기에 그냥 붙여넣고 「${POST[it.type]}」 고르면 끝 ♪` : '⚠️ 복사가 안 됐어요');
           break;
         }
         const { html } = LogConverter.renderItem(it, fullTitle(it));
         toast(await copyText(html) ? `📋 ${name} 복사 완료!` : '⚠️ 복사가 안 됐어요');
         break;
       }
-      case 'tojn':   // 원문 그대로 일지 탭 입력칸에 넣고 이동
-        if (store.get('journal.input', '').trim() && store.get('journal.input', '').trim() !== it.text.trim()
-          && !await Modal.confirm('일지 탭에 쓰던 글이 있어요.<br>이 일지로 바꿔서 열까요?', { ok: '바꿔서 열기' })) return;
-        store.set('journal.input', it.text);
-        location.href = 'journal.html';
+      case 'title': {
+        const pt = postTitle(it); if (!pt) return;
+        toast(await copyText(pt.t) ? (pt.miss ? '🏷 날짜를 못 찾아서 {00/00} 으로 복사했어요' : `🏷 ${pt.t.trim()} 복사!`) : '⚠️ 복사가 안 됐어요');
         break;
+      }
+      case 'open': {   // 원문 그대로 전용 탭 입력칸에 넣고 이동
+        const o = OPEN[it.type]; if (!o) return;
+        const had = store.get(o[0], '').trim();
+        if (had && had !== it.text.trim() && !await Modal.confirm(`${o[2]} 탭에 쓰던 글이 있어요.<br>이 글로 바꿔서 열까요?`, { ok: '바꿔서 열기' })) return;
+        store.set(o[0], it.text);
+        location.href = o[1];
+        break;
+      }
       case 'view':
-        if (it.edited) Steps.go(3, it.id);
+        if (it.edited) Steps.go(2, it.id);
         else Workbench.show(it.text, fullTitle(it), `${TYPES[it.type].icon} ${fullTitle(it) || '제목 없음'}`);
         break;
       case 'edit':
@@ -270,7 +303,7 @@ const Drawer = (() => {
   }
 
   return {
-    addMany, removeIds, showTab, fullTitle, saveToVault,
+    addMany, removeIds, showTab, fullTitle, saveToVault, postTitle,
     all: () => items,
     get: id => items.find(x => x.id === id),
     persist() { save(); render(); },

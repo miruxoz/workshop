@@ -28,7 +28,6 @@ const Steps = (() => {
     $('pickBar').hidden = n === 1 || n === 5;
     renderPick();
     if (n === 2) loadEditor();
-    if (n === 3) renderPreview();
     if (n === 4) renderCopy();
     window.scrollTo({ top: $('steps').offsetTop - 8, behavior: 'smooth' });
   }
@@ -309,7 +308,7 @@ const Steps = (() => {
     document.body.classList.toggle('pics-off', on); store.set('ed.picsOff', on ? '1' : '');
     document.querySelectorAll('[data-pics]').forEach(b => { b.classList.toggle('on', on); b.textContent = on ? '🙉 사진 보이기' : '🙈 사진 숨기기'; });
   }
-  document.querySelectorAll('[data-pics]').forEach(b => b.onclick = () => { pics(!document.body.classList.contains('pics-off')); if (!$('step3').hidden) renderPreview(); });
+  document.querySelectorAll('[data-pics]').forEach(b => b.onclick = () => { pics(!document.body.classList.contains('pics-off')); if ($('step3') && !$('step3').hidden) renderPreview(); });
   pics(store.get('ed.picsOff', '') === '1');
 
   /* =========================================================
@@ -341,6 +340,14 @@ const Steps = (() => {
     const p = LogConverter.favParts(cur())[+b.dataset.fav]; if (!p) return;
     toast(await copyText(p.html) ? '⭐ 복사 완료! お気に入り 카테고리에 HTML 모드로 붙여넣으세요 ♪' : '⚠️ 복사 실패');
   });
+  $('cpTitle').onclick = async () => {   // 🏷 첫 상태창 날짜 → {02/03}
+    const it = cur(); if (!it) return;
+    const pt = Drawer.postTitle(it); if (!pt) return;
+    toast(await copyText(pt.t) ? (pt.miss ? '🏷 날짜를 못 찾아서 {00/00} 으로 복사했어요' : `🏷 ${pt.t.trim()} 복사! 뒤에 제목만 쓰면 돼요`) : '⚠️ 복사가 안 됐어요');
+  };
+  // 📸 메뉴의 「발췌하기」로 들어오면 바로 발췌 단계
+  if (location.hash === '#excerpt') setTimeout(() => go(5), 0);
+  window.addEventListener('hashchange', () => { if (location.hash === '#excerpt') go(5); });
   $('cpCopy').onclick = async () => { const it = cur(); if (!it) return; toast(await copyText(LogConverter.renderItem(it, Drawer.fullTitle(it)).html) ? '📋 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사 실패'); };
   $('cpDone').onclick = () => { const it = cur(); if (!it) return; it.done = !it.done; Drawer.persist(); renderCopy(); toast(it.done ? '✓ UP♡ 도장 꾹!' : '↺ 안 올림으로 바꿨어요'); };
   $('cpVault').onclick = async () => {

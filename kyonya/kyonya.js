@@ -4,6 +4,28 @@
    ========================================================= */
 (function(){
   var KY=window.KY||{}, PREVIEW=!!window.KY_PREVIEW;
+  /* 📮 특별 로그는 「그냥 붙여넣기」만 하면 돼요 (11/30)
+     티스토리 일반 편집기에 AI 답변을 그대로 붙이면 → 첫 줄 표시를 보고 알맞은 모양으로 바꿔요
+     [뉴스] → 뉴스 기사 · [2ch] → 401ch 스레 · 관찰일지 · 실험 보고서 · 학회 논문 → 연구실 서류
+     (예전처럼 <pre class="…"> 로 감싸 올린 글도 그대로 돼요) */
+  (function(){
+    var KINDS=[[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
+    function plain(el){ var c=el.cloneNode(true), i, bs=c.querySelectorAll('br');
+      for(i=0;i<bs.length;i++) bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i]);
+      var bl=c.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,blockquote,figure,pre');
+      for(i=0;i<bl.length;i++) bl[i].appendChild(document.createTextNode('\n'));
+      return c.textContent.replace(/\u00a0/g,' ').replace(/\r/g,'').split('\n').map(function(x){ return x.replace(/\s+$/,''); }).join('\n'); }
+    var bodies=document.querySelectorAll('.la-post .la-body');
+    for(var n=0;n<bodies.length;n++){ var b=bodies[n];
+      if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap')) continue;
+      var t=plain(b), first='', ls=t.split('\n');
+      for(var j=0;j<ls.length;j++){ var l=ls[j].trim(); if(l && !/^```/.test(l)){ first=l; break; } }
+      for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
+        var pre=document.createElement('pre'); pre.className=KINDS[k][1];
+        pre.textContent=t.replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+        b.innerHTML=''; b.appendChild(pre); break; }
+    }
+  })();
   /* 📰🧪 뉴스·연구실 파일은 스킨 HTML에서 처음부터 불러요. 스킨에 없을 때만 여기서 대신 불러요 */
   (function(){
     var me=document.currentScript, base=me&&me.src ? me.src.replace(/[^\/]*$/,'') : '';

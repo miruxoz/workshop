@@ -107,7 +107,7 @@
   /* ---------- 관찰일지 원문(<pre class="jn-raw">) → 흑백 / 컬러 틀 ---------- */
   function loadScript(src) { return new Promise(function (ok, no) { if (window.Journal) return ok(); var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
   function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
-  var JV = '?v=1129k';   // ← 일지 틀(journals/sei.html · sei-lab.html)을 고치면 이 숫자도 바꿔 주세요 (저장해 둔 틀을 새로 받아요)
+  var JV = '?v=1130a';   // ← 일지 틀(journals/sei.html · sei-lab.html)을 고치면 이 숫자도 바꿔 주세요 (저장해 둔 틀을 새로 받아요)
   function tplCache(c) { try { if (c) localStorage.setItem('lab.tpl', JSON.stringify(c)); else { c = JSON.parse(localStorage.getItem('lab.tpl')); return c && c.v === JV ? c : null; } } catch (e) { return null; } }
   /* 🛡 일지는 「그림자 상자(Shadow DOM)」 안에 그려요 → 블로그 CSS(.hd .ft .dots …)와 이름이 겹쳐도 서로 안 섞여요
         글꼴(@font-face · @import)만 바깥(head)으로 꺼내 둬요 (그림자 상자 안에선 글꼴 등록이 안 돼서) */
