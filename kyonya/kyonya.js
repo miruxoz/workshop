@@ -10,7 +10,11 @@
      (예전처럼 <pre class="…"> 로 감싸 올린 글도 그대로 돼요) */
   (function(){
     var KINDS=[[/^기밀\s*문서$/,'lab-kim'],[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
-    function plain(el){ var c=el.cloneNode(true), i, bs=c.querySelectorAll('br');
+    // 티스토리가 글 끝에 붙이는 것들 (공감 버튼 스크립트 · 공유하기 · 통계 · 게시글 관리 …) 은 글로 안 쳐요
+    var EXTRA='script,style,noscript,iframe,.container_postbtn,.another_category,.revenue_unit_wrap,[data-tistory-react-app],.postbtn_like';
+    function plain(el){ var c=el.cloneNode(true), i, bs, ex=c.querySelectorAll(EXTRA);
+      for(i=0;i<ex.length;i++) if(ex[i].parentNode) ex[i].parentNode.removeChild(ex[i]);
+      bs=c.querySelectorAll('br');
       for(i=0;i<bs.length;i++) bs[i].parentNode.replaceChild(document.createTextNode('\n'),bs[i]);
       var bl=c.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,blockquote,figure,pre');
       for(i=0;i<bl.length;i++) bl[i].appendChild(document.createTextNode('\n'));
@@ -23,7 +27,14 @@
       for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
         var pre=document.createElement('pre'); pre.className=KINDS[k][1];
         pre.textContent=t.replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
-        b.innerHTML=''; b.appendChild(pre); break; }
+        // 글 부분만 바꾸고, 티스토리가 붙인 버튼들은 그대로 둬요
+        var host=b.querySelector('.contents_style,.tt_article_useless_p_margin')||b;
+        (function strip(el){ var kids=[].slice.call(el.childNodes);
+          for(var q=0;q<kids.length;q++){ var nd=kids[q];
+            if(nd.nodeType===1 && nd.matches(EXTRA)) continue;
+            if(nd.nodeType===1 && nd.querySelector(EXTRA)) { strip(nd); continue; }
+            el.removeChild(nd); } })(host);
+        host.insertBefore(pre,host.firstChild); break; }
     }
   })();
   /* 📰🧪 뉴스·연구실 파일은 스킨 HTML에서 처음부터 불러요. 스킨에 없을 때만 여기서 대신 불러요 */
