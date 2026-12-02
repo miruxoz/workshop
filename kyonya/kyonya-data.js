@@ -75,8 +75,8 @@ var KY = {
       mails:[ {from:'쿄헤이',sub:'세이야아아아 💕💕💕 연습 끝났어!!!!',date:'11/21',body:'세이야 🥺💕 나 방금 연습 끝났는데 오늘 블로킹 진짜 잘 됐거든?? 🏐✨ 근데 그거보다 중요한 거 있잖아… 오늘 아침에 세이가 내 후드티 입고 나간 거 🫠🫠🫠 나 그거 보고 하루 종일 집중 못 했어 진짜로 😭😭 감독님이 왜 웃냐고 했는데 세이 생각나서라고 할 수가 없었어 ㅠㅠㅠ 아무튼 편의점 들를 건데 뭐 먹고 싶어?? 푸딩? 푸딩이지?? 🍮🍮 두 개 살게!! 아니 세 개!!! 💕💕💕'},
               {from:'쿄헤이',sub:'ㅇ 이 무슨 뜻인지 3시간 고민함 🤔💭',date:'11/20',body:'세이야… ㅇ 은 좋다는 뜻이지?? 🥹 응의 줄임말이니까 YES 맞지?? 💕 나 팀원들한테 다 물어봤는데 다들 모른다고 해서 그냥 좋다는 뜻으로 해석하기로 했어!!! 🎉🎉 고마워 세이야 나도 좋아 💕💕💕💕💕'},
               {from:'쿄헤이',sub:'(자니…?) 🌙',date:'11/20',body:'자? 💤 안 자면 답장해 줘… 아니다 자면 푹 자 🥺🌙 세이 잘 자 사랑해 💕 내일 아침에 데리러 갈게!! 🚶‍♂️💨 아 그리고 오늘도 귀여웠어 (매일 하는 말이지만 매일 진심임) 💕💕'} ] },
-    guest: { name:'손님', av:'<img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery17/882c3fa6.gif?v=667e73fe" />', grade:'<img class="text-emoji" src="http://lh3.ggpht.com/_NZJzdRm10Y0/TUbe_zmFTKI/AAAAAAAAAek/N1LUyTKL98g/minivariados43.gif" /> 새싹회원', pt:10, hint:'놀러 온 손님용',
-      welcome:'손님 환영합니다!<br>출석 포인트 10P 지급 ♡', blog:'#soon', chatWith:'kyohei',
+    guest: { name:'guest', av:'<img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery17/882c3fa6.gif?v=667e73fe" />', grade:'<img class="text-emoji" src="http://lh3.ggpht.com/_NZJzdRm10Y0/TUbe_zmFTKI/AAAAAAAAAek/N1LUyTKL98g/minivariados43.gif" /> 새싹회원', pt:10, hint:'놀러 온 손님용',
+      welcome:'guest 님 환영합니다!<br>출석 포인트 10P 지급 ♡', blog:'#soon', chatWith:'kyohei',
       mails:[ {from:'운영팀',sub:'[쿄냐통신] 회원 가입을 환영합니다',date:'11/20',body:'쿄냐통신 회원이 되신 것을 환영합니다 ♡<br>가입 기념 포인트 10P가 지급되었습니다.<br>※ 쿄헤이 관련 문의는 받지 않습니다.'} ] }
   },
   /* 모두에게 오는 스팸 메일 */
