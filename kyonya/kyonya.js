@@ -27,6 +27,8 @@
       for(var j=0;j<ls.length;j++){ var l=ls[j].trim(); if(l && !/^```/.test(l)){ first=l; break; } }
       for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
         var pre=document.createElement('pre'); pre.className=KINDS[k][1];
+        if(KINDS[k][1]==='cal-wk'){ t=t.split(/^\s*🎲.*$/m)[0];   // 📅 🎲 해프닝 추천은 블로그에선 숨겨요
+          pre.style.cssText='white-space:pre-wrap;font:12px/2 entergal,Umdot12,sans-serif;background:none;border:0;padding:0;margin:0'; }
         pre.textContent=t.replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
         // 글 부분만 바꾸고, 티스토리가 붙인 버튼들은 그대로 둬요
         var host=b.querySelector('.contents_style,.tt_article_useless_p_margin')||b;
@@ -341,7 +343,7 @@
       var seen={};   // 같은 일정이 두 군데 적혀 있으면 한 번만
       return [].concat(fix?[[fix[0]+' '+fix[1],'']]:[], ONE[k]||[], EVX[k]||[], SCH[k]||[]).filter(function(x){ var q=String(x[0]).replace(/\s+/g,''); if(seen[q]) return false; seen[q]=1; return true; }); };
     /* 「주간 일정」 글 읽기 — 줄마다 「02/11 ⚾ 연습경기 | vs 이글스 · 13:00」 */
-    KY.CAL_PARSE=function(t){ var out={}, y0=(KY.CAL_FROM||[2014])[0], ym=String(t).match(/(20\d\d)\s*[\/.년-]/); if(ym) y0=+ym[1];
+    KY.CAL_PARSE=function(t){ t=String(t).split(/^\s*🎲.*$/m)[0]; var out={}, y0=(KY.CAL_FROM||[2014])[0], ym=String(t).match(/(20\d\d)\s*[\/.년-]/); if(ym) y0=+ym[1];
       String(t).replace(/\r/g,'').split('\n').forEach(function(l){
         var m=l.match(/^\s*[-*•]?\s*(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?\s*(?:[(（][^)）]*[)）])?\s*[:：]?\s*(.+?)\s*$/); if(!m) return;
         var body=m[3].split(/\s*[|｜]\s*/), k=K(y0,+m[1],+m[2]); if(!body[0]) return;

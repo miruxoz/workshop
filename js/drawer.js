@@ -1,7 +1,7 @@
 /* =========================================================
    🗄 서랍 — 글을 에피소드(글 하나) 단위로 나눠 담아두는 곳
    ---------------------------------------------------------
-   · 서랍 8칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 📜 학회 논문 / 🔒 기밀 문서 / 📰 뉴스 / 📺 401ch / 💬 OOC
+   · 서랍 9칸: 📖 본편 / 📓 관찰일지 / 🧪 실험 보고서 / 📜 학회 논문 / 🔒 기밀 문서 / 📅 주간 일정 / 📰 뉴스 / 📺 401ch / 💬 OOC
    · ✂ 여기까지!  : 붙여넣기 칸의 처음 ~ 커서가 있는 줄 끝까지를 본편 서랍에 담기
    · 📦 전부 담기  : 남은 글 전체를 본편 서랍에 담기
    · 로그를 붙여넣으면 관찰일지·OOC는 자동으로 각자 서랍에 들어가요 (workbench.js)
@@ -18,14 +18,17 @@ const Drawer = (() => {
     exp:     { icon: '🧪', name: '실험 보고서' },
     pap:     { icon: '📜', name: '학회 논문' },
     kim:     { icon: '🔒', name: '기밀 문서' },
+    cal:     { icon: '📅', name: '주간 일정' },
     news:    { icon: '📰', name: '뉴스' },
     ch2:     { icon: '📺', name: '401ch' },
     ooc:     { icon: '💬', name: 'OOC' }
   };
   /* 📮 특별 로그 = 블로그에 「그냥 붙여넣기」 + 카테고리만 고르기 (11/30 통합) */
-  const POST = { journal: '研究室 › 観察日記', exp: '研究室 › 実験レポート', pap: '研究室 › 学会論文', kim: '研究室 › 機密文書', news: 'にゃにゃニュース', ch2: '401ch' };
+  const POST = { journal: '研究室 › 観察日記', exp: '研究室 › 実験レポート', pap: '研究室 › 学会論文', kim: '研究室 › 機密文書', cal: 'カレンダー', news: 'にゃにゃニュース', ch2: '401ch' };
   const OPEN = { journal: ['journal.input', 'journal.html', '📔 일지'], news: ['news.input', 'news.html', '📰 뉴스'], ch2: ['2ch.input', '2ch.html', '📺 2ch'] };
-  const rawOf = it => it.text.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l) && !(it.type === 'ch2' && /^\s*\[스레\s*한\s*줄\s*요약\]/.test(l))).join('\n').trim();   // 2ch 한줄 요약은 장부용이라 블로그 글에선 빼요
+  const rawOf = it => { let t = it.text.replace(/\r/g, '');
+    if (it.type === 'cal') t = t.split(/^\s*🎲.*$/m)[0];   // 📅 🎲 해프닝 추천은 플레이 참고용이라 블로그 글에선 빼요
+    return t.split('\n').filter(l => !/^\s*```/.test(l) && !(it.type === 'ch2' && /^\s*\[스레\s*한\s*줄\s*요약\]/.test(l))).join('\n').trim(); };   // 2ch 한줄 요약은 장부용이라 블로그 글에선 빼요
   const ymd = s => { const m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? { m: +m[2], d: +m[3] } : null; };
   const p2 = n => String(n).padStart(2, '0');
   // 🏷 블로그 글 제목 (본편은 {02/03} 까지만 · 나머지는 끝까지)
@@ -39,6 +42,8 @@ const Drawer = (() => {
       case 'pap': return { t: g(/^\s*제목\s*[:：]\s*(.+)$/m) || '학회 논문' };
       case 'kim': { const tt = g(/^\s*제목\s*[:：]\s*(.+)$/m), m = tt.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
         return { t: (m ? `{${+m[1]}/${+m[2]}} ` : '') + (tt || '기밀 문서') }; }
+      case 'cal': { const m = t.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})\s*[~〜-]\s*(\d{1,2})\D(\d{1,2})/);   // 제목에 {날짜}를 안 붙여요 (작품 속 오늘이 앞서 나가지 않게)
+        return { t: m ? `주간 일정 · ${+m[2]}/${+m[3]} ~ ${+m[4]}/${+m[5]}` : '주간 일정' }; }
       case 'news': return { t: md(ymd(g(/^\s*\[날짜\]\s*(.+)$/m))) + (g(/^\s*\[제목\]\s*(.+)$/m) || '뉴스') };
       case 'ch2': { const nos = (t.match(/^\s*(\d+)\s*:/gm) || []).map(x => parseInt(x, 10)), last = nos.length ? Math.max(...nos) : 0;
         return { t: md(ymd(g(/^\s*\d+\s*:.*?:\s*(\d{4}\/\d{1,2}\/\d{1,2})/m))) + (g(/^\s*\[스레\]\s*(.+)$/m) || '401ch') + (last ? ` (${last})` : '') }; }
