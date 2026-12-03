@@ -424,6 +424,9 @@
 
       /* ---- 📅 이번 주 띠 (홈 2단) — 작품 속 오늘이 있는 주 · 일정만 (글은 안 나와요) ---- */
       var ws=null, wcur=0, LINES=3, mq=window.matchMedia?matchMedia('(max-width:640px)'):{matches:false};
+      /* 이모지만 Mona12 이모지 폰트로 (.kwk-e) */
+      var EMO=/(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\u3297\u3299])(?:\uFE0F|\u200D(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]))*/g;
+      function emo(t){ return esc(t).replace(EMO,'<i class="kwk-e">$&</i>'); }
       function sun(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-x.getDay()); return x; }
       function goStory(){ var s=KY.STORY; if(!s) return;
         var a=[s.getFullYear(),s.getMonth()+1]; if(idx(a)>=idx(F)&&idx(a)<=idx(T)) cur=a;   // 달력: 작품 속 오늘의 달
@@ -438,7 +441,7 @@
           var y=t.getFullYear(), m=t.getMonth()+1, d=t.getDate(), k=key(y,m,d), fix=DAYS[m+'-'+d];
           var ev=(CH[k]?[['🚩 New 챕터',CH[k],1]]:[]).concat(fix?[[fix[0]+' '+fix[1],fix[1]]]:[]).concat(WEV[k]||[]);
           var show=ev.length>max?ev.slice(0,max-1):ev, rest=ev.slice(show.length), h='';
-          show.forEach(function(e){ h+='<li'+(e[2]?' class="kwk-ch"':'')+' data-t="'+esc(e[1])+'">'+esc(e[0])+'</li>'; });
+          show.forEach(function(e){ h+='<li'+(e[2]?' class="kwk-ch"':'')+' data-t="'+esc(e[1])+'">'+emo(e[0])+'</li>'; });
           if(rest.length) h+='<li class="kwk-mr" data-t="'+esc(rest.map(function(e){return e[0]+' · '+e[1]}).join('\n'))+'">+'+rest.length+'개 더</li>';
           for(var n=show.length+(rest.length?1:0);n<Math.min(max,LINES);n++) h+='<li></li>';
           cols+='<div class="kwk-c'+(i==0?' sun':i==6?' sat':'')+(isToday(y,m,d)?' today':'')+(i==wcur?' show':'')+'">'+
@@ -448,7 +451,7 @@
         wk.innerHTML='<div class="kwk-hd">'+
           '<span class="kwk-week"><span class="kwk-nav'+(first?' off':'')+'" data-w="-1">◀</span><span class="kwk-ttl">'+mid.getFullYear()+'年 '+mm+'月 第'+nth+'週</span><span class="kwk-nav'+(last?' off':'')+'" data-w="1">▶</span></span>'+
           '<span class="kwk-day"><span class="kwk-nav" data-x="-1">◀</span><span class="kwk-ttl">'+(c.getMonth()+1)+'月 '+c.getDate()+'日 ('+YK[wcur]+')</span><span class="kwk-nav" data-x="1">▶</span></span>'+
-          (bd?'<span class="kwk-ssn">'+esc(bd.t)+'</span>':'')+'<a class="kwk-more" href="'+(KY.CAL_LINK||'/category/カレンダー')+'">カレンダー →</a></div>'+
+          (bd?'<span class="kwk-ssn">'+emo(bd.t)+'</span>':'')+'<a class="kwk-more" href="'+(KY.CAL_LINK||'/category/カレンダー')+'">カレンダー →</a></div>'+
           '<div class="kwk-tb">'+cols+'</div>';
       }
       if(wk){

@@ -1312,6 +1312,7 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
 .kwk-c li:last-child{border-bottom:0}
 .kwk-c li.kwk-ch{color:var(--chc)}
 .kwk-c li.kwk-mr{color:#999;font:10px Mona12;padding-top:3px}
+.kwk-e{font-style:normal;font-family:"Mona12 Emoji",Mona12,sans-serif}   /* 이모지만 Mona12 */
 .kwk-tip{position:fixed;z-index:9999;display:none;pointer-events:none;padding:5px 9px;font:11px Umdot12;color:#333;white-space:nowrap;
   background:#fff;border:1px solid #444;box-shadow:2px 2px 0 rgba(0,0,0,.06)}
 .kwk-tip::before{content:'';position:absolute;left:10px;top:-5px;width:8px;height:8px;background:#fff;border-left:1px solid #444;border-top:1px solid #444;transform:rotate(45deg)}
