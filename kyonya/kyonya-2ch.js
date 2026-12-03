@@ -59,6 +59,8 @@
     endRes();
     threads.forEach(function (x) {
       x.res.sort(function (a, b) { return a.no - b.no; });
+      // 같은 번호 레스가 두 번 들어오면(이어 쓰기 겹침 등) 처음 것만 남겨요
+      var seen = {}; x.res = x.res.filter(function (r) { if (seen[r.no]) return false; seen[r.no] = 1; return true; });
       if (!x.summary) x.summary = summary;
       x.catId = classify(x.cat, x.title);
       x.last = x.res.reduce(function (a, r) { return Math.max(a, r.no); }, 0);
@@ -173,8 +175,7 @@
   /* ---------- 스레 하나 → 원문 글 (게시용으로 스레별로 나눌 때) ---------- */
   function toText(th) {
     return ['[2ch]', '[게시판] ' + (th.board || 'なんでも実況J'), '[카테고리] ' + (th.cat || ''), '[스레] ' + th.title].concat(th.src ? ['[원문] ' + th.src] : []).concat(['']).join('\n') +
-      th.res.map(function (r) { return r.no + ' : ' + r.name + ' : ' + r.date + ' ID:' + r.id + '\n' + r.body; }).join('\n\n') +
-      (th.summary ? '\n\n[스레 한줄 요약] ' + th.summary : '');
+      th.res.map(function (r) { return r.no + ' : ' + r.name + ' : ' + r.date + ' ID:' + r.id + '\n' + r.body; }).join('\n\n');   // 한줄 요약은 장부용이라 블로그 글엔 안 넣어요
   }
 
   /* ---------- 아스키아트 속 평범한 글 줄(>>안카, 한국어 문장)은 따로 표시해서 줄바꿈되게 ---------- */

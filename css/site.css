@@ -573,3 +573,7 @@ body.pics-off #edBody [style*="background-image"]:not(.text-emoji){background-im
 
 /* 메뉴 안 작은 제목 (특별 로그 편집실) */
 .mn-sep { display: block; margin: 6px 10px 2px; padding-top: 6px; border-top: 1px dashed #e6c9d4; font-size: 10px; color: #b89aa6; letter-spacing: .05em; }
+
+/* 📺 2ch OOC 끝맺지 않기 */
+.ooc-cont { font-size: 11px; margin-right: 6px; cursor: pointer; user-select: none; }
+.ooc-cont input { vertical-align: middle; margin: 0 2px 0 0; }

@@ -129,6 +129,7 @@ const Workbench = (() => {
     if (!r) return false;                       // 경계 표시가 없는 글 (예전 형식) → 그대로 둠
     const before = input.value;
     const name = t => (t.request || '').replace(/[📔\s]+/g, ' ').trim();
+    if (r.ch2s && r.ch2s.length) store.setJson('2ch.pending', store.json('2ch.pending', []).concat(r.ch2s.map(x => x.text)));   // 📒 2ch 탭 들어가면 장부에 자동 반영
     const ids = Drawer.addMany([
       ...r.journals.map(j => ({ text: j.text, request: j.request, type: 'journal', storyDate: j.storyDate, base: '관찰일지' + (j.storyDate ? ' ' + j.storyDate : '') })),
       ...(r.exps || []).map(x => ({ text: x.text, request: x.request, type: 'exp', base: '실험 보고서' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),

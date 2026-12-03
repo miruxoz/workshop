@@ -66,8 +66,8 @@
     if (Ch2.fitAA) Ch2.fitAA($('c2Prev'));
     return th;
   }
-  function record(say) {
-    const th = Ch2.parse(inEl.value).filter(t => t.title && t.res.length);
+  function record(say, text) {
+    const th = Ch2.parse(text == null ? inEl.value : text).filter(t => t.title && t.res.length);
     if (!th.length) { if (say) toast('스레 제목([스레])이랑 레스가 있어야 기록돼요'); return; }
     const msg = th.map(t => {
       const k = keyOf(t.title), o = L.threads[k] && !L.threads[k].del ? L.threads[k] : null;
@@ -217,8 +217,8 @@
     const news = handoff ? handoff.news + (handoff.thread ? ' / 스레 제목은 「' + handoff.thread + '」' : '') : '';
     const event = evPick.map(n => { const e = EVS.find(x => x[0] === n); return e ? e[0] + ' — ' + e[1] : n; }).join(' / ');
     $('oocOut').value = (window.CH2_OOC || '').split('\n')
-      .filter(l => !(/^@news\s/.test(l) && !news) && !(/^@event\s/.test(l) && !event))
-      .map(l => l.replace(/^@(news|event)\s+/, '')).join('\n')
+      .filter(l => !(/^@news\s/.test(l) && !news) && !(/^@event\s/.test(l) && !event) && !(/^@cont\s/.test(l) && !contOn()))
+      .map(l => l.replace(/^@(news|event|cont)\s+/, '')).join('\n')
       .replace('{catguide}', guide)
       .replace('{news}', news).replace('{event}', event)
       .replace('{cat}', v.cat || '').replace('{title}', v.title || '')
@@ -229,6 +229,9 @@
     if (mode && !quiet) $('oocOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   const refill = () => fillOoc(lastV, lastMode, true);
+  // 🔁 끝맺지 않기 (OOC 여러 번 이어 뽑을 때 이야기가 안 끊기게)
+  function contOn() { return !!($('oocCont') && $('oocCont').checked); }
+  if ($('oocCont')) { $('oocCont').checked = store.get('2ch.cont', '') === '1'; $('oocCont').addEventListener('change', () => { store.set('2ch.cont', contOn() ? '1' : ''); refill(); toast(contOn() ? '🔁 끝맺지 않기 켰어요' : '🔚 끝맺지 않기 껐어요'); }); }
   $('evList').addEventListener('click', e => {
     const c = e.target.closest('[data-ev]'); if (!c) return;
     const n = c.dataset.ev; evPick = evPick.includes(n) ? evPick.filter(x => x !== n) : [...evPick, n];
@@ -260,6 +263,12 @@
   /* ---------- 시작 ---------- */
   inEl.value = store.get('2ch.input', '');
   preview();
+  // 📒 작업대 서랍에 들어온 2ch 답변은 여기 들어올 때 장부(마지막 번호 · 한줄 요약)에 자동 반영
+  (function () {
+    const q = store.json('2ch.pending', []);
+    if (q.length) { q.forEach(t => record(false, t)); store.setJson('2ch.pending', []); toast(`📒 작업대에서 온 2ch 답변 ${q.length}개를 장부에 반영했어요`); }
+    else if (inEl.value.trim()) record(false);
+  })();
   renderLedger();
   drawNews(); drawEv();
   if (handoff && handoff.fresh) {   // 뉴스 페이지에서 방금 넘어왔으면: 속보·뉴스 새 스레 OOC
