@@ -282,6 +282,26 @@
   clk(); setInterval(clk,10000);
   if($('dday') && KY.DDAY_START){ var p=KY.DDAY_START.split('-'), st0=new Date(+p[0],+p[1]-1,+p[2]), t0=new Date(); t0.setHours(0,0,0,0);
     $('dday').innerHTML='D+'+(Math.round((t0-st0)/864e5)+1); }
+  /* 📅 작품 속 오늘 — 글 제목 맨 앞 【2/14】·{02/14} 중 제일 늦은 날 · 기억해 뒀다가 모든 페이지 상태 줄에 표시
+       (글이 없을 땐 kyonya-data.js 의 STORY_START:'2014-02-01') */
+  var SRE=/^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
+  KY.STORY=(function(){ var m=String(store.get('ky_story')||KY.STORY_START||'').match(/(\d+)-(\d+)-(\d+)/);
+    return m?new Date(+m[1],+m[2]-1,+m[3]):null; })();
+  function storyPaint(){ var d=KY.STORY; if(!d) return;
+    var el=$('storyDate'), z=function(n){return (n<10?'0':'')+n};
+    if(!el) [].some.call(document.querySelectorAll('.stbar>span'),function(x){ if(!x.children.length && /\d{4}年\s*\d{1,2}月\s*\d{1,2}日/.test(x.textContent)){ el=x; return true; } });
+    if(el) el.textContent=d.getFullYear()+'年'+z(d.getMonth()+1)+'月'+z(d.getDate())+'日 ('+'日月火水木金土'.charAt(d.getDay())+')'; }
+  KY.STORY_FROM=function(titles){ var y0=(KY.CAL_FROM||[2014])[0], best=null;
+    titles.forEach(function(t){ var mm=String(t).match(SRE); if(!mm) return;
+      var d=new Date(+(mm[1]||y0),+mm[2]-1,+mm[3]); if(!best||d>best) best=d; });
+    if(!best) return;
+    KY.STORY=best; store.set('ky_story',best.getFullYear()+'-'+(best.getMonth()+1)+'-'+best.getDate()); store.set('ky_story_t',String(Date.now())); storyPaint(); };
+  storyPaint();
+  if(!isHome && Date.now()-(+store.get('ky_story_t')||0)>30*60000)   // 홈이 아니면 30분에 한 번만 살짝 확인
+    fetch('/rss').then(function(r){return r.text()}).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml'), ta=document.createElement('textarea');
+      KY.STORY_FROM([].map.call(doc.querySelectorAll('item>title'),function(e){ ta.innerHTML=e.textContent; return ta.value; }));
+    }).catch(function(){});
   function drawOnline(){ var L=(KY.ONLINE||[]).slice(), me2=store.get('ky_login');
     if(me2){ var u=USERS[me2.toLowerCase()]; L.unshift([u?u.av:'🐣',esc(me2),'나']); } else L.push(['👀','손님','나']);
     var seen={}; L=L.filter(function(x){ var k=String(x[1]).toLowerCase(); if(seen[k]) return false; seen[k]=1; return true; });
@@ -317,9 +337,41 @@
 
         /* ---- 🗓 달력 (2014 이야기 달력) — 제목 맨 앞 【2/14】 를 읽어서 스티커 ---- */
     (function(){
-      var el=$('kCal'); if(!el) return;
+      var el=$('kCal'), wk=$('kWeek'); if(!el&&!wk) return;
       var RE=/^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
-      var F=KY.CAL_FROM||[2014,2], T=KY.CAL_TO||[2014,12], STK=KY.CAL_STK||{}, DAYS=KY.CAL_DAYS||{}, EV={}, cur=F.slice();
+      var F=KY.CAL_FROM||[2014,2], T=KY.CAL_TO||[2014,12], STK=KY.CAL_STK||{}, DAYS=KY.CAL_DAYS||{}, EV={}, cur=F.slice(), CH={}, WEV={};
+      /* ⚾ 2014 시즌 일정 (실제 NPB 2014 + 블루윙스 행사) · KY.CAL_SEASON 이 있으면 그걸 써요
+           하루짜리: {d:'2014-03-28', e:'⚾', t:'개막전'} · 기간: {from:'…', to:'…', t:'교류전', c:'색'} (날짜 밑에 색 띠) */
+      var SEASON=KY.CAL_SEASON||[
+        {from:'2014-02-01',to:'2014-02-28',t:'🌺 오키나와 스프링캠프',c:'#ffd7e4'},
+        {from:'2014-03-01',to:'2014-03-23',t:'🧢 오픈전',c:'#d8ecd2'},
+        {from:'2014-05-20',to:'2014-06-22',t:'🤝 세·파 교류전',c:'#d6e6f7'},
+        {from:'2014-10-11',to:'2014-10-20',t:'🔥 클라이맥스 시리즈',c:'#ffe2c4'},
+        {from:'2014-10-25',to:'2014-11-02',t:'🏆 일본시리즈',c:'#fff1b8'},
+        {from:'2014-11-03',to:'2014-11-20',t:'🍂 가을 캠프',c:'#f3e0d2'},
+        {from:'2014-12-01',to:'2014-12-25',t:'💰 연봉협상 · 스토브리그',c:'#e8e0f5'},
+        {d:'2014-02-01',e:'🌺',t:'캠프 인! 오키나와 스프링캠프 시작'},
+        {d:'2014-03-28',e:'⚾',t:'정규 시즌 개막'},
+        {d:'2014-07-17',e:'🌱',t:'프레시 올스타'},
+        {d:'2014-07-18',e:'⭐',t:'올스타전 1차전'},
+        {d:'2014-07-19',e:'⭐',t:'올스타전 2차전'},
+        {d:'2014-10-07',e:'🏁',t:'정규 시즌 마지막 경기'},
+        {d:'2014-10-23',e:'📝',t:'드래프트 회의'},
+        {d:'2014-11-23',e:'🎉',t:'블루윙스 팬감사제'}
+      ];
+      var BAND={};
+      SEASON.forEach(function(x){
+        if(x.d){ (EV[x.d]=EV[x.d]||[]).push({e:x.e||'⚾',t:x.t,season:1}); (WEV[x.d]=WEV[x.d]||[]).push([(x.e||'⚾')+' '+(x.s||x.t),x.t]); return; }
+        for(var dt=new Date(x.from+'T00:00:00'), end=new Date(x.to+'T00:00:00'); dt<=end; dt.setDate(dt.getDate()+1)){
+          var k=dt.getFullYear()+'-'+(dt.getMonth()<9?'0':'')+(dt.getMonth()+1)+'-'+(dt.getDate()<10?'0':'')+dt.getDate();
+          if(!BAND[k]) BAND[k]=x; }
+      });
+      /* ✏ 일정 (kyonya-data.js CAL_EV) — '2014-02-11':[['⚾ 연습경기','vs 이글스 · 기노자 13:00'], …] */
+      Object.keys(KY.CAL_EV||{}).forEach(function(k){
+        var p=k.split('-'), kk=p[0]+'-'+(p[1].length<2?'0':'')+p[1]+'-'+(p[2].length<2?'0':'')+p[2];
+        [].concat(KY.CAL_EV[k]).forEach(function(v){ v=[].concat(v); (WEV[kk]=WEV[kk]||[]).push([v[0],v[1]||v[0]]);
+          var e=String(v[0]).split(' ')[0]; (EV[kk]=EV[kk]||[]).push({e:e,t:String(v[0]).replace(e,'').trim()+(v[1]?' · '+v[1]:''),season:1}); });
+      });
       var YK='日月火水木金土'.split('');
       function pad(n){ return (n<10?'0':'')+n; }
       function key(y,m,d){ return y+'-'+pad(m)+'-'+pad(d); }
@@ -328,13 +380,17 @@
         var face=/^https?:/.test(s.e)?'<img src="'+s.e+'" alt="">':s.e, tag=s.link?'a':'span';
         return '<'+tag+(s.link?' href="'+s.link+'"':'')+' class="kcal-stk'+(i?' two':'')+'" style="--r:'+r+'deg" data-t="'+esc(s.t)+'">'+face+'</'+tag+'>';
       }
-      function draw(){
+      function isToday(y,m,d){ var s=KY.STORY; return s && s.getFullYear()===y && s.getMonth()+1===m && s.getDate()===d; }
+      function draw(){ if(!el) return;
         var y=cur[0], m=cur[1], first=new Date(y,m-1,1).getDay(), days=new Date(y,m,0).getDate(), h='', d=1-first;
         for(var w=0;w<6&&d<=days;w++){ h+='<tr>';
           for(var k=0;k<7;k++,d++){
             if(d<1||d>days){ h+='<td class="out"><span class="n">0</span></td>'; continue; }
-            var fix=DAYS[m+'-'+d], st=(fix?[{e:fix[0],t:fix[1]}]:[]).concat(EV[key(y,m,d)]||[]), r=[-12,8,-6,12,-9][d%5];
-            h+='<td'+(st.length?' class="ev"':'')+'><span class="n">'+d+'</span>'+st.slice(0,2).map(function(s,i){ return stk(s,i,i?-r:r); }).join('')+'</td>';
+            var fix=DAYS[m+'-'+d], st=(fix?[{e:fix[0],t:fix[1]}]:[]).concat(EV[key(y,m,d)]||[]), r=[-12,8,-6,12,-9][d%5], bd=BAND[key(y,m,d)];
+            st.sort(function(a,b){ return (a.season?1:0)-(b.season?1:0); });   // 글 스티커가 먼저, 시즌 일정은 그다음
+            var cl=(st.length?'ev ':'')+(isToday(y,m,d)?'today':'');
+            h+='<td'+(cl?' class="'+cl.trim()+'"':'')+'><span class="n">'+d+'</span>'+st.slice(0,2).map(function(s,i){ return stk(s,i,i?-r:r); }).join('')+
+              (bd?'<i class="kcal-band" style="background:'+bd.c+'" data-t="'+esc(bd.t)+'"></i>':'')+'</td>';
           }
           h+='</tr>'; }
         el.innerHTML='<div class="kcal-nav"><span class="kcal-arw'+(idx(cur)<=idx(F)?' off':'')+'" data-d="-1">◀</span>'+
@@ -342,30 +398,78 @@
           '<span class="kcal-arw'+(idx(cur)>=idx(T)?' off':'')+'" data-d="1">▶</span></div>'+
           '<table><thead><tr>'+YK.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+h+'</tbody></table>';
       }
-      el.addEventListener('click',function(e){
+      if(el) el.addEventListener('click',function(e){
         var a=e.target.closest('[data-d]'); if(!a) return;
         var n=[cur[0],cur[1]+(+a.dataset.d)]; if(n[1]<1){n=[n[0]-1,12];} if(n[1]>12){n=[n[0]+1,1];}
         if(idx(n)<idx(F)||idx(n)>idx(T)) return; cur=n; draw();
       });
       /* 말풍선 */
-      var tip=document.createElement('div'); tip.className='kcal-tip'; document.body.appendChild(tip);
-      el.addEventListener('mouseover',function(e){ var s=e.target.closest('.kcal-stk'); tip.style.display=s?'block':'none'; if(s) tip.textContent=s.dataset.t; });
-      el.addEventListener('mouseleave',function(){ tip.style.display='none'; });
-      el.addEventListener('mousemove',function(e){ tip.style.left=e.clientX+12+'px'; tip.style.top=e.clientY+12+'px'; });
+      if(el){ var tip=document.createElement('div'); tip.className='kcal-tip'; document.body.appendChild(tip); }
+      if(el) el.addEventListener('mouseover',function(e){ var s=e.target.closest('.kcal-stk,.kcal-band'), td=e.target.closest('td'), b=!s&&td&&td.querySelector('.kcal-band'); s=s||b; tip.style.display=s?'block':'none'; if(s) tip.textContent=s.dataset.t; });
+      if(el) el.addEventListener('mouseleave',function(){ tip.style.display='none'; });
+      if(el) el.addEventListener('mousemove',function(e){ tip.style.left=e.clientX+12+'px'; tip.style.top=e.clientY+12+'px'; });
       /* 글 목록을 받으면: 제목에서 【날짜】를 떼고 → 달력에 기록 */
       KY.CAL_PREP=function(all){
-        var latest=null;
+        if(KY.STORY_FROM) KY.STORY_FROM(all.map(function(p){return p.title}));   // 📅 작품 속 오늘 갱신
         all.forEach(function(p){
           var mm=p.title.match(RE); if(!mm) return;
           p.title=p.title.replace(RE,'');
           var y=+(mm[1]||F[0]), m=+mm[2], d=+mm[3], top=(p.cat||'').split('/')[0];
           (EV[key(y,m,d)]=EV[key(y,m,d)]||[]).push({e:STK[top]||STK['']||'📝', t:p.title, link:p.link});
-          if(!latest && idx([y,m])>=idx(F) && idx([y,m])<=idx(T)) latest=[y,m];   // 제일 최근 글의 달로 열기
+          /* 🚩 새 챕터 = 제목이 「챕터명 01 : 소제목」 */
+          var cm=p.title.match(/^\s*(.+?)\s*0*1\s*[:：]/); if(cm && /\d\s*[:：]/.test(p.title)) CH[key(y,m,d)]=cm[1];
         });
-        if(latest) cur=latest;
-        draw();
+        goStory(); draw(); drawWeek();
       };
-      draw();
+
+      /* ---- 📅 이번 주 띠 (홈 2단) — 작품 속 오늘이 있는 주 · 일정만 (글은 안 나와요) ---- */
+      var ws=null, wcur=0, LINES=3, mq=window.matchMedia?matchMedia('(max-width:640px)'):{matches:false};
+      function sun(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-x.getDay()); return x; }
+      function goStory(){ var s=KY.STORY; if(!s) return;
+        var a=[s.getFullYear(),s.getMonth()+1]; if(idx(a)>=idx(F)&&idx(a)<=idx(T)) cur=a;   // 달력: 작품 속 오늘의 달
+        ws=sun(s); wcur=s.getDay(); }
+      function drawWeek(){ if(!wk) return;
+        if(!ws) ws=sun(KY.STORY||new Date(F[0],F[1]-1,1));
+        var phone=mq.matches, max=phone?99:LINES, mid=new Date(ws); mid.setDate(mid.getDate()+3);
+        var mm=mid.getMonth()+1, nth=Math.ceil((mid.getDate()+new Date(mid.getFullYear(),mid.getMonth(),1).getDay())/7);
+        var bd=BAND[key(mid.getFullYear(),mm,mid.getDate())], cols='', dd=[];
+        for(var i=0;i<7;i++){
+          var t=new Date(ws); t.setDate(t.getDate()+i); dd.push(t);
+          var y=t.getFullYear(), m=t.getMonth()+1, d=t.getDate(), k=key(y,m,d), fix=DAYS[m+'-'+d];
+          var ev=(CH[k]?[['🚩 New 챕터',CH[k],1]]:[]).concat(fix?[[fix[0]+' '+fix[1],fix[1]]]:[]).concat(WEV[k]||[]);
+          var show=ev.length>max?ev.slice(0,max-1):ev, rest=ev.slice(show.length), h='';
+          show.forEach(function(e){ h+='<li'+(e[2]?' class="kwk-ch"':'')+' data-t="'+esc(e[1])+'">'+esc(e[0])+'</li>'; });
+          if(rest.length) h+='<li class="kwk-mr" data-t="'+esc(rest.map(function(e){return e[0]+' · '+e[1]}).join('\n'))+'">+'+rest.length+'개 더</li>';
+          for(var n=show.length+(rest.length?1:0);n<Math.min(max,LINES);n++) h+='<li></li>';
+          cols+='<div class="kwk-c'+(i==0?' sun':i==6?' sat':'')+(isToday(y,m,d)?' today':'')+(i==wcur?' show':'')+'">'+
+            '<div class="kwk-h">'+YK[i]+' <b>'+d+'</b></div><ul>'+h+'</ul></div>';
+        }
+        var first=ws<=sun(new Date(F[0],F[1]-1,1)), last=ws>=sun(new Date(T[0],T[1],0)), c=dd[wcur];
+        wk.innerHTML='<div class="kwk-hd">'+
+          '<span class="kwk-week"><span class="kwk-nav'+(first?' off':'')+'" data-w="-1">◀</span><span class="kwk-ttl">'+mid.getFullYear()+'年 '+mm+'月 第'+nth+'週</span><span class="kwk-nav'+(last?' off':'')+'" data-w="1">▶</span></span>'+
+          '<span class="kwk-day"><span class="kwk-nav" data-x="-1">◀</span><span class="kwk-ttl">'+(c.getMonth()+1)+'月 '+c.getDate()+'日 ('+YK[wcur]+')</span><span class="kwk-nav" data-x="1">▶</span></span>'+
+          (bd?'<span class="kwk-ssn">'+esc(bd.t)+'</span>':'')+'<a class="kwk-more" href="'+(KY.CAL_LINK||'/category/カレンダー')+'">カレンダー →</a></div>'+
+          '<div class="kwk-tb">'+cols+'</div>';
+      }
+      if(wk){
+        wk.addEventListener('click',function(e){
+          var a=e.target.closest('[data-w],[data-x]'); if(!a||a.classList.contains('off')) return;
+          if(a.dataset.w){ ws.setDate(ws.getDate()+7*(+a.dataset.w)); wcur=0;
+            var s=KY.STORY; if(s && sun(s).getTime()===ws.getTime()) wcur=s.getDay(); }
+          else { wcur+=(+a.dataset.x); if(wcur<0){ ws.setDate(ws.getDate()-7); wcur=6; } if(wcur>6){ ws.setDate(ws.getDate()+7); wcur=0; } }
+          drawWeek();
+        });
+        if(mq.addEventListener) mq.addEventListener('change',drawWeek);
+        var wtip=document.createElement('div'); wtip.className='kwk-tip'; document.body.appendChild(wtip);
+        wk.addEventListener('mouseover',function(e){
+          var t=e.target.closest('li[data-t]'); if(!t){ wtip.style.display='none'; return; }
+          var r=t.getBoundingClientRect();
+          wtip.innerHTML=(t.classList.contains('kwk-mr')?'':'<em>'+esc(t.textContent)+'</em> ')+esc(t.dataset.t).replace(/\n/g,'<br>');
+          wtip.style.display='block'; wtip.style.left=Math.min(r.left,innerWidth-wtip.offsetWidth-8)+'px'; wtip.style.top=(r.bottom+6)+'px';
+        });
+        wk.addEventListener('mouseleave',function(){ wtip.style.display='none'; });
+      }
+      goStory(); draw(); drawWeek();
     })();
 
     /* ---- 글 불러오기 (티스토리 RSS) ---- */

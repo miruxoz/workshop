@@ -1268,3 +1268,61 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
 .kin-gd dt{color:var(--kd);white-space:nowrap}
 .kin-gd dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .kin-gd .soon{color:#bbb}
+
+/* ⚾ 달력: 시즌 기간 색 띠 (캠프·교류전·CS …) · 마우스 올리면 이름 */
+.kcal-band{position:absolute;left:1px;right:1px;bottom:0;height:4px;border-radius:2px;opacity:.95}
+.kcal td:has(.kcal-band){cursor:default}
+
+/* ==================== 📅 이번 주 띠 (홈 2단 · 12/03) ====================
+   스킨 2단 <div class="duo"> 바로 위에 <div class="kwk" id="kWeek"></div> · 일정은 kyonya-data.js 의 CAL_EV */
+.kwk{
+  --kd:#444;          /* 표 바깥 글자색 (제목·시즌·링크·화살표) */
+  --grid:#444;        /* 테두리 (표·칸 사이·요일 밑 double·화살표 동그라미) */
+  --rule:#f6e8ed;     /* 칸 안 줄 */
+  --hdbg:#fdf1f5 url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/pattern/4.jpg) 0 0/127px auto;   /* 요일 칸 배경 */
+  --paper:#fff;       /* 칸 배경 */
+  --today:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/pattern/3.jpg) 0 0/127px auto;   /* 오늘 칸 줄 부분 배경 */
+  --tdot:#fce6f2;     /* 오늘 날짜 동그라미 */
+  --tnum:#999;        /* 오늘 날짜 숫자색 */
+  --chc:#c4577a;      /* 🚩 챕터 글자색 */
+  margin:6px 0 34px;
+}
+.kwk-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;padding:0 4px}
+.kwk-week,.kwk-day{display:flex;align-items:center;gap:9px}
+.kwk-day{display:none}
+.kwk-nav{font:10px Mona12;width:18px;height:18px;line-height:16px;text-align:center;cursor:pointer;color:var(--kd);
+  background:#fff;border:1px solid var(--grid);border-radius:50%;user-select:none}
+.kwk-nav.off{opacity:.25;cursor:default}
+.kwk-ttl{font:13px Mona12;color:var(--kd)}
+.kwk-ssn{font:11px Umdot12;color:var(--kd)}
+.kwk-more{margin-left:auto;font:11px Mona12;color:var(--kd);text-decoration:none;border-bottom:1px dotted}
+.kwk-tb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--paper);border:1px solid var(--grid);overflow:hidden}
+.kwk-c+.kwk-c{border-left:1px solid var(--grid)}
+.kwk-h{display:flex;justify-content:center;align-items:center;gap:5px;height:28px;
+  border-bottom:3px double var(--grid);background:var(--hdbg);font:11px Mona12}
+.kwk-h b{font:13px Mona12;font-weight:normal}
+.kwk-c.sun .kwk-h{color:#e0607e}
+.kwk-c.sat .kwk-h{color:#4f86c6}
+.kwk-c.today ul{background:var(--today)}
+.kwk-c.today .kwk-h b{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;color:var(--tnum);background:var(--tdot);border-radius:50%}
+.kwk-c ul{list-style:none;margin:0;padding:0 7px}
+.kwk-c li{box-sizing:border-box;height:25px;line-height:23px;padding-top:3px;margin:0;border-bottom:1px solid var(--rule);
+  font:11px entergal,Umdot12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;list-style:none}
+.kwk-c li:last-child{border-bottom:0}
+.kwk-c li.kwk-ch{color:var(--chc)}
+.kwk-c li.kwk-mr{color:#999;font:10px Mona12;padding-top:3px}
+.kwk-tip{position:fixed;z-index:9999;display:none;pointer-events:none;padding:5px 9px;font:11px Umdot12;color:#333;white-space:nowrap;
+  background:#fff;border:1px solid #444;box-shadow:2px 2px 0 rgba(0,0,0,.06)}
+.kwk-tip::before{content:'';position:absolute;left:10px;top:-5px;width:8px;height:8px;background:#fff;border-left:1px solid #444;border-top:1px solid #444;transform:rotate(45deg)}
+.kwk-tip em{font-style:normal;color:#c4577a}
+@media (max-width:640px){
+  .kwk-week{display:none}
+  .kwk-day{display:flex}
+  .kwk-ssn{order:9;width:100%}
+  .kwk-tb{grid-template-columns:1fr}
+  .kwk-c{display:none}
+  .kwk-c.show{display:block;border-left:0}
+  .kwk-c ul{padding:0 14px}
+}
+/* 🗓 3단 달력: 작품 속 오늘 */
+.kcal td.today .n{background:#f3a0bc;color:#fff}
