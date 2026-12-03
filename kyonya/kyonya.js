@@ -9,7 +9,7 @@
      [뉴스] → 뉴스 기사 · [2ch] → 401ch 스레 · 관찰일지 · 실험 보고서 · 학회 논문 · 기밀 문서 → 연구실 서류
      (예전처럼 <pre class="…"> 로 감싸 올린 글도 그대로 돼요) */
   (function(){
-    var KINDS=[[/^기밀\s*문서$/,'lab-kim'],[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
+    var KINDS=[[/^(쿄헤이\s*)?주간\s*일정/,'cal-wk'],[/^기밀\s*문서$/,'lab-kim'],[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
     // 티스토리가 글 끝에 붙이는 것들 (공감 버튼 스크립트 · 공유하기 · 통계 · 게시글 관리 …) 은 글로 안 쳐요
     var EXTRA='script,style,noscript,iframe,.container_postbtn,.another_category,.revenue_unit_wrap,[data-tistory-react-app],.postbtn_like';
     function plain(el){ var c=el.cloneNode(true), i, bs, ex=c.querySelectorAll(EXTRA);
@@ -19,9 +19,10 @@
       var bl=c.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,blockquote,figure,pre');
       for(i=0;i<bl.length;i++) bl[i].appendChild(document.createTextNode('\n'));
       return c.textContent.replace(/\u00a0/g,' ').replace(/\r/g,'').split('\n').map(function(x){ return x.replace(/\s+$/,''); }).join('\n'); }
+    KY.PLAIN=plain;   // 캘린더가 「주간 일정」 글을 읽을 때도 써요
     var bodies=document.querySelectorAll('.la-post .la-body');
     for(var n=0;n<bodies.length;n++){ var b=bodies[n];
-      if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap,pre.lab-kim')) continue;
+      if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap,pre.lab-kim,pre.cal-wk')) continue;
       var t=plain(b), first='', ls=t.split('\n');
       for(var j=0;j<ls.length;j++){ var l=ls[j].trim(); if(l && !/^```/.test(l)){ first=l; break; } }
       for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
@@ -54,6 +55,13 @@
       var v='?v=1129f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lab); else lab();
+    /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
+    function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
+      if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
+      document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
+      var v='?v=1203a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cal); else cal();
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
     function unwait(){ document.documentElement.classList.remove('ky-wait'); }
@@ -296,6 +304,73 @@
       var d=new Date(+(mm[1]||y0),+mm[2]-1,+mm[3]); if(!best||d>best) best=d; });
     if(!best) return;
     KY.STORY=best; store.set('ky_story',best.getFullYear()+'-'+(best.getMonth()+1)+'-'+best.getDate()); store.set('ky_story_t',String(Date.now())); storyPaint(); };
+  /* =========================== 📅 캘린더 공용 (홈 이번 주 띠 + カレンダー 화면) ===========================
+       ⚾ 2014 시즌 일정 (실제 NPB 2014 + 블루윙스 행사) · KY.CAL_SEASON 이 있으면 그걸 써요
+         하루짜리: {d:'2014-03-28', e:'⚾', t:'개막전', s:'짧게'} · 기간: {from:'…', to:'…', t:'교류전', c:'색'} */
+  KY.SEASON_DEF=KY.CAL_SEASON||[
+    {from:'2014-02-01',to:'2014-02-28',t:'🌺 오키나와 스프링캠프',c:'#ffd7e4'},
+    {from:'2014-03-01',to:'2014-03-23',t:'🧢 오픈전',c:'#d8ecd2'},
+    {from:'2014-05-20',to:'2014-06-22',t:'🤝 세·파 교류전',c:'#d6e6f7'},
+    {from:'2014-10-11',to:'2014-10-20',t:'🔥 클라이맥스 시리즈',c:'#ffe2c4'},
+    {from:'2014-10-25',to:'2014-11-02',t:'🏆 일본시리즈',c:'#fff1b8'},
+    {from:'2014-11-03',to:'2014-11-20',t:'🍂 가을 캠프',c:'#f3e0d2'},
+    {from:'2014-12-01',to:'2014-12-25',t:'💰 연봉협상 · 스토브리그',c:'#e8e0f5'},
+    {d:'2014-02-01',e:'🌺',t:'캠프 인! 오키나와 스프링캠프 시작'},
+    {d:'2014-03-28',e:'⚾',t:'정규 시즌 개막'},
+    {d:'2014-07-17',e:'🌱',t:'프레시 올스타'},
+    {d:'2014-07-18',e:'⭐',t:'올스타전 1차전'},
+    {d:'2014-07-19',e:'⭐',t:'올스타전 2차전'},
+    {d:'2014-10-07',e:'🏁',t:'정규 시즌 마지막 경기'},
+    {d:'2014-10-23',e:'📝',t:'드래프트 회의'},
+    {d:'2014-11-23',e:'🎉',t:'블루윙스 팬감사제'}
+  ];
+  (function(){
+    var z=function(n){return (n<10?'0':'')+n}, K=function(y,m,d){return y+'-'+z(m)+'-'+z(d)};
+    var BAND={}, ONE={}, EVX={}, SCH={};
+    KY.SEASON_DEF.forEach(function(x){
+      if(x.d){ (ONE[x.d]=ONE[x.d]||[]).push([(x.e||'⚾')+' '+(x.s||x.t),x.t]); return; }
+      for(var dt=new Date(x.from+'T00:00:00'), end=new Date(x.to+'T00:00:00'); dt<=end; dt.setDate(dt.getDate()+1)){
+        var k=K(dt.getFullYear(),dt.getMonth()+1,dt.getDate()); if(!BAND[k]) BAND[k]=x; }
+    });
+    Object.keys(KY.CAL_EV||{}).forEach(function(k){ var p=k.split('-'), kk=K(+p[0],+p[1],+p[2]);
+      [].concat(KY.CAL_EV[k]).forEach(function(v){ v=[].concat(v); (EVX[kk]=EVX[kk]||[]).push([v[0],v[1]||'']); }); });
+    KY.CAL_KEY=K;
+    KY.CAL_BAND=function(y,m,d){ return BAND[K(y,m,d)]; };
+    /* 그날 일정 = 매년 같은 날 + 시즌 하루짜리 + CAL_EV + 「주간 일정」 글 */
+    KY.CAL_DAY=function(y,m,d){ var k=K(y,m,d), fix=(KY.CAL_DAYS||{})[m+'-'+d];
+      var seen={};   // 같은 일정이 두 군데 적혀 있으면 한 번만
+      return [].concat(fix?[[fix[0]+' '+fix[1],'']]:[], ONE[k]||[], EVX[k]||[], SCH[k]||[]).filter(function(x){ var q=String(x[0]).replace(/\s+/g,''); if(seen[q]) return false; seen[q]=1; return true; }); };
+    /* 「주간 일정」 글 읽기 — 줄마다 「02/11 ⚾ 연습경기 | vs 이글스 · 13:00」 */
+    KY.CAL_PARSE=function(t){ var out={}, y0=(KY.CAL_FROM||[2014])[0], ym=String(t).match(/(20\d\d)\s*[\/.년-]/); if(ym) y0=+ym[1];
+      String(t).replace(/\r/g,'').split('\n').forEach(function(l){
+        var m=l.match(/^\s*[-*•]?\s*(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?\s*(?:[(（][^)）]*[)）])?\s*[:：]?\s*(.+?)\s*$/); if(!m) return;
+        var body=m[3].split(/\s*[|｜]\s*/), k=K(y0,+m[1],+m[2]); if(!body[0]) return;
+        (out[k]=out[k]||[]).push([body[0],body.slice(1).join(' · ')]); });
+      return out; };
+    var CK='ky_calsched', CAT=KY.CAL_CAT||'カレンダー', busy=null;
+    function use(ev){ SCH={}; for(var k in ev) SCH[k]=ev[k]; }
+    try{ var c0=JSON.parse(localStorage.getItem(CK)||'null'); if(c0) use(c0.ev); }catch(e){}
+    KY.CAL_SCHED=function(cb,force){
+      var c=null; try{ c=JSON.parse(localStorage.getItem(CK)||'null'); }catch(e){}
+      if(c && !force && Date.now()-c.at<10*60e3){ use(c.ev); if(cb) cb(); return; }
+      if(PREVIEW){ if(KY.DEMO_SCHED) use(KY.CAL_PARSE(KY.DEMO_SCHED)); if(cb) cb(); return; }
+      if(!busy) busy=new Promise(function(ok){
+        var links=[], seen={};
+        function page(n){ return fetch('/category/'+encodeURIComponent(CAT)+'?page='+n,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
+            var doc=new DOMParser().parseFromString(h,'text/html'), got=0;
+            [].forEach.call(doc.querySelectorAll('.la-list li a'),function(a){ var u=a.getAttribute('href'); if(u && !seen[u]){ seen[u]=1; links.push(u); got++; } });
+            return got && n<20 ? page(n+1) : links; }).catch(function(){ return links; }); }
+        page(1).then(function(L){ var ev={};
+          return Promise.all(L.map(function(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
+            var doc=new DOMParser().parseFromString(h,'text/html'), b=doc.querySelector('.la-post .la-body'); if(!b) return;
+            var pre=b.querySelector('pre.cal-wk'), t=pre?pre.textContent:(KY.PLAIN?KY.PLAIN(b):b.textContent);
+            if(!/주간\s*일정/.test(t.slice(0,200))) return;
+            var one=KY.CAL_PARSE(t); for(var k in one) ev[k]=(ev[k]||[]).concat(one[k]); }).catch(function(){}); })).then(function(){ return ev; });
+        }).then(function(ev){ use(ev); try{ localStorage.setItem(CK,JSON.stringify({at:Date.now(),ev:ev})); }catch(e){} ok(); });
+      });
+      busy.then(function(){ busy=null; if(cb) cb(); });
+    };
+  })();
   storyPaint();
   if(!isHome && Date.now()-(+store.get('ky_story_t')||0)>30*60000)   // 홈이 아니면 30분에 한 번만 살짝 확인
     fetch('/rss').then(function(r){return r.text()}).then(function(xml){
@@ -342,23 +417,7 @@
       var F=KY.CAL_FROM||[2014,2], T=KY.CAL_TO||[2014,12], STK=KY.CAL_STK||{}, DAYS=KY.CAL_DAYS||{}, EV={}, cur=F.slice(), CH={}, WEV={};
       /* ⚾ 2014 시즌 일정 (실제 NPB 2014 + 블루윙스 행사) · KY.CAL_SEASON 이 있으면 그걸 써요
            하루짜리: {d:'2014-03-28', e:'⚾', t:'개막전'} · 기간: {from:'…', to:'…', t:'교류전', c:'색'} (날짜 밑에 색 띠) */
-      var SEASON=KY.CAL_SEASON||[
-        {from:'2014-02-01',to:'2014-02-28',t:'🌺 오키나와 스프링캠프',c:'#ffd7e4'},
-        {from:'2014-03-01',to:'2014-03-23',t:'🧢 오픈전',c:'#d8ecd2'},
-        {from:'2014-05-20',to:'2014-06-22',t:'🤝 세·파 교류전',c:'#d6e6f7'},
-        {from:'2014-10-11',to:'2014-10-20',t:'🔥 클라이맥스 시리즈',c:'#ffe2c4'},
-        {from:'2014-10-25',to:'2014-11-02',t:'🏆 일본시리즈',c:'#fff1b8'},
-        {from:'2014-11-03',to:'2014-11-20',t:'🍂 가을 캠프',c:'#f3e0d2'},
-        {from:'2014-12-01',to:'2014-12-25',t:'💰 연봉협상 · 스토브리그',c:'#e8e0f5'},
-        {d:'2014-02-01',e:'🌺',t:'캠프 인! 오키나와 스프링캠프 시작'},
-        {d:'2014-03-28',e:'⚾',t:'정규 시즌 개막'},
-        {d:'2014-07-17',e:'🌱',t:'프레시 올스타'},
-        {d:'2014-07-18',e:'⭐',t:'올스타전 1차전'},
-        {d:'2014-07-19',e:'⭐',t:'올스타전 2차전'},
-        {d:'2014-10-07',e:'🏁',t:'정규 시즌 마지막 경기'},
-        {d:'2014-10-23',e:'📝',t:'드래프트 회의'},
-        {d:'2014-11-23',e:'🎉',t:'블루윙스 팬감사제'}
-      ];
+      var SEASON=KY.SEASON_DEF;
       var BAND={};
       SEASON.forEach(function(x){
         if(x.d){ (EV[x.d]=EV[x.d]||[]).push({e:x.e||'⚾',t:x.t,season:1}); (WEV[x.d]=WEV[x.d]||[]).push([(x.e||'⚾')+' '+(x.s||x.t),x.t]); return; }
@@ -435,11 +494,11 @@
         if(!ws) ws=sun(KY.STORY||new Date(F[0],F[1]-1,1));
         var phone=mq.matches, max=phone?99:LINES, mid=new Date(ws); mid.setDate(mid.getDate()+3);
         var mm=mid.getMonth()+1, nth=Math.ceil((mid.getDate()+new Date(mid.getFullYear(),mid.getMonth(),1).getDay())/7);
-        var bd=BAND[key(mid.getFullYear(),mm,mid.getDate())], cols='', dd=[];
+        var bd=KY.CAL_BAND(mid.getFullYear(),mm,mid.getDate()), cols='', dd=[];
         for(var i=0;i<7;i++){
           var t=new Date(ws); t.setDate(t.getDate()+i); dd.push(t);
-          var y=t.getFullYear(), m=t.getMonth()+1, d=t.getDate(), k=key(y,m,d), fix=DAYS[m+'-'+d];
-          var ev=(CH[k]?[['🚩 New 챕터',CH[k],1]]:[]).concat(fix?[[fix[0]+' '+fix[1],fix[1]]]:[]).concat(WEV[k]||[]);
+          var y=t.getFullYear(), m=t.getMonth()+1, d=t.getDate(), k=key(y,m,d);
+          var ev=(CH[k]?[['🚩 New 챕터',CH[k],1]]:[]).concat(KY.CAL_DAY(y,m,d));
           var show=ev.length>max?ev.slice(0,max-1):ev, rest=ev.slice(show.length), h='';
           show.forEach(function(e){ h+='<li'+(e[2]?' class="kwk-ch"':'')+' data-t="'+esc(e[1])+'">'+emo(e[0])+'</li>'; });
           if(rest.length) h+='<li class="kwk-mr" data-t="'+esc(rest.map(function(e){return e[0]+' · '+e[1]}).join('\n'))+'">+'+rest.length+'개 더</li>';
@@ -473,6 +532,7 @@
         wk.addEventListener('mouseleave',function(){ wtip.style.display='none'; });
       }
       goStory(); draw(); drawWeek();
+      if(wk && KY.CAL_SCHED) KY.CAL_SCHED(drawWeek);   // 📅 カレンダー의 「주간 일정」 글 → 띠
     })();
 
     /* ---- 글 불러오기 (티스토리 RSS) ---- */
