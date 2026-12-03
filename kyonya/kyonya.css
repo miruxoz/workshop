@@ -1285,7 +1285,7 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body{visibility:hidden}
   --tdot:#fce6f2;     /* 오늘 날짜 동그라미 */
   --tnum:#999;        /* 오늘 날짜 숫자색 */
   --chc:#c4577a;      /* 🚩 챕터 글자색 */
-  margin:6px auto 34px;
+  margin:6px auto 60px;
   max-width:600px;
 }
 .kwk-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;padding:0 4px}
