@@ -95,8 +95,8 @@
 
     <!-- 🧪 실험 보고서 OOC -->
     <section class="win">
-      <div class="win-t"><span>🧪 실험 · 📜 논문 · 🔒 기밀 · 📅 일정 OOC</span>
-        <span><button class="btn mini white" data-exp="START">🤫 ① 시작 복사</button> <button class="btn mini white" data-exp="END">📝 ② 보고서 복사</button> <button class="btn mini white" data-exp="PAP">📜 논문 복사</button> <button class="btn mini white" data-exp="KA">🔒 감정선 분석</button> <button class="btn mini white" data-exp="KB">🗣 조서·메모</button> <button class="btn mini white" data-exp="CAL">📅 주간 일정</button></span></div>
+      <div class="win-t"><span>🧪 실험 · 📜 논문 · 🔒 기밀 · 📅 일정 · 🎌 동호회 OOC</span>
+        <span><button class="btn mini white" data-exp="START">🤫 ① 시작 복사</button> <button class="btn mini white" data-exp="END">📝 ② 보고서 복사</button> <button class="btn mini white" data-exp="PAP">📜 논문 복사</button> <button class="btn mini white" data-exp="KA">🔒 감정선 분석</button> <button class="btn mini white" data-exp="KB">🗣 조서·메모</button> <button class="btn mini white" data-exp="CAL">📅 주간 일정</button> <button class="btn mini white" data-exp="CN">🎌 동호회 결성</button> <button class="btn mini white" data-exp="CP">✏ 모임 글</button></span></div>
       <div class="win-b">
         <textarea class="tx code" id="expOoc" rows="8" readonly></textarea>
         <div class="jn-help">① <b>시작</b>: 평소 답변에 같이 붙여 보내면 쿄헤이가 몰래 연구를 정해요 (뭔지는 저도 몰라요 🤫) · 답변 끝의 <code>[//]: # (…)</code> 메모는 크랙 화면에 안 보이고 작업대에서도 지워져요<br>
@@ -104,7 +104,8 @@
         📜 <b>논문</b>: 아무 때나 한 번 보내면 쿄헤이가 최근 대화에서 소재를 골라 이론 논문을 써요 → 📜 서랍 → 📋 복사 → 研究室 › 学会論文에 그냥 붙여넣기<br>
         🔒 <b>기밀 문서</b>: 감정선 분석(쿄헤이 심리·트리거·행동 패턴) / 조서·메모(동료 증언 + 못 보낸 문자) · 분석 범위 칸만 채워서 보내요 → 🔒 서랍 → 📋 복사 → 研究室 › 機密文書에 그냥 붙여넣기<br>
         📅 <b>주간 일정</b>: 새 주로 넘어갈 때(일요일) 한 번 · 시작일 칸에 첫날을 적어 보내요 → 📅 서랍 → 📋 복사 → カレンダー에 그냥 붙여넣기 (🎲 해프닝 추천은 블로그에선 자동으로 숨겨져요)<br>
-        OOC 내용은 <code>data/exp-ooc.js</code> · <code>data/paper-ooc.js</code> · <code>data/kimitsu-ooc.js</code> · <code>data/cal-ooc.js</code> 에서 고쳐요</div>
+        🎌 <b>동호회</b>: 결성(계기 칸만 채워요) → 받은 답 맨 아래 [명부 요약] 한 줄을 챙겨 두기 · 모임 글은 모임 칸에 그 [명부 요약]을 붙이고 글 종류(활동 보고·목격 정보·회보·회의록·신입 회원)를 골라 보내요 → 🎌 서랍 → 同好会<br>
+        OOC 내용은 <code>data/exp-ooc.js</code> · <code>data/paper-ooc.js</code> · <code>data/kimitsu-ooc.js</code> · <code>data/cal-ooc.js</code> · <code>data/club-ooc.js</code> 에서 고쳐요</div>
       </div>
     </section>
   </main>
@@ -121,9 +122,10 @@
 <script src="data/paper-ooc.js?v=1130a"></script>
 <script src="data/kimitsu-ooc.js?v=1130b"></script>
 <script src="data/cal-ooc.js?v=1203a"></script>
+<script src="data/club-ooc.js?v=1203a"></script>
 <script>(function(){ var t=document.getElementById('expOoc'), cur='START';
-  function show(k){ cur=k; t.value=(k==='CAL'?window.CAL_OOC:k==='PAP'?window.PAP_OOC:k==='KA'?window.KIMITSU_OOC_A:k==='KB'?window.KIMITSU_OOC_B:window['EXP_OOC_'+k])||''; document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('on', b.dataset.exp===k); }); }
-  document.addEventListener('click', async function(e){ var b=e.target.closest('[data-exp]'); if(!b) return; show(b.dataset.exp); toast(await copyText(t.value) ? (cur==='START' ? '🤫 시작 OOC 복사! 무슨 실험인지는 비밀이에요' : cur==='PAP' ? '📜 논문 OOC 복사!' : cur==='KA' ? '🔒 감정선 분석 OOC 복사! 분석 범위만 채워 주세요' : cur==='KB' ? '🗣 조서·메모 OOC 복사!' : cur==='CAL' ? '📅 주간 일정 OOC 복사! 시작일만 채워 주세요' : '📝 보고서 OOC 복사!') : '복사 실패…'); });
+  function show(k){ cur=k; t.value=(k==='CN'?window.CLUB_OOC_NEW:k==='CP'?window.CLUB_OOC_POST:k==='CAL'?window.CAL_OOC:k==='PAP'?window.PAP_OOC:k==='KA'?window.KIMITSU_OOC_A:k==='KB'?window.KIMITSU_OOC_B:window['EXP_OOC_'+k])||''; document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('on', b.dataset.exp===k); }); }
+  document.addEventListener('click', async function(e){ var b=e.target.closest('[data-exp]'); if(!b) return; show(b.dataset.exp); toast(await copyText(t.value) ? (cur==='START' ? '🤫 시작 OOC 복사! 무슨 실험인지는 비밀이에요' : cur==='PAP' ? '📜 논문 OOC 복사!' : cur==='KA' ? '🔒 감정선 분석 OOC 복사! 분석 범위만 채워 주세요' : cur==='KB' ? '🗣 조서·메모 OOC 복사!' : cur==='CAL' ? '📅 주간 일정 OOC 복사! 시작일만 채워 주세요' : cur==='CN' ? '🎌 동호회 결성 OOC 복사! 계기만 채워 주세요' : cur==='CP' ? '✏ 모임 글 OOC 복사! 명부 요약 + 글 종류를 채워 주세요' : '📝 보고서 OOC 복사!') : '복사 실패…'); });
   show('START'); })();</script>
 </body>
 </html>

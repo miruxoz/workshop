@@ -136,6 +136,7 @@ const Workbench = (() => {
       ...(r.paps || []).map(x => ({ text: x.text, request: x.request, type: 'pap', base: '학회 논문' + (x.title ? ' · ' + x.title.slice(0, 20) : '') })),
       ...(r.kims || []).map(x => ({ text: x.text, request: x.request, type: 'kim', base: '기밀 문서' + ((x.text.match(/^\s*제목\s*[:：]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*제목\s*[:：]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
       ...(r.cals || []).map(x => ({ text: x.text, request: x.request, type: 'cal', base: '주간 일정' + ((x.text.match(/주간\s*일정\s*[·:：-]?\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/주간\s*일정\s*[·:：-]?\s*(.+)$/m)[1].trim().slice(0, 24) : '') })),
+      ...(r.clubs || []).map(x => ({ text: x.text, request: x.request, type: 'club', base: (/^\s*(?:```\s*)?\s*동호회\s*결성/.test(x.text) ? '🎌 결성' : '🎌 활동') + ((x.text.match(/^\s*모임명\s*[:：]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*모임명\s*[:：]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
       ...(r.news || []).map(x => ({ text: x.text, request: x.request, type: 'news', base: '뉴스' + ((x.text.match(/^\s*\[제목\]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*\[제목\]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
       ...(r.ch2s || []).map(x => ({ text: x.text, request: x.request, type: 'ch2', base: '401ch' + ((x.text.match(/^\s*\[스레\]\s*(.+)$/m) || [])[1] ? ' · ' + x.text.match(/^\s*\[스레\]\s*(.+)$/m)[1].trim().slice(0, 20) : '') })),
       ...r.oocs.map(o => ({ text: o.text, request: o.request, type: 'ooc', base: 'OOC' + (name(o) ? ' · ' + name(o).slice(0, 16) : '') }))
@@ -150,6 +151,7 @@ const Workbench = (() => {
     if (r.paps && r.paps.length) parts.push(`📜 학회 논문 <b>${r.paps.length}</b>개`);
     if (r.kims && r.kims.length) parts.push(`🔒 기밀 문서 <b>${r.kims.length}</b>개`);
     if (r.cals && r.cals.length) parts.push(`📅 주간 일정 <b>${r.cals.length}</b>개`);
+    if (r.clubs && r.clubs.length) parts.push(`🎌 동호회 <b>${r.clubs.length}</b>개`);
     if (r.news && r.news.length) parts.push(`📰 뉴스 <b>${r.news.length}</b>개`);
     if (r.ch2s && r.ch2s.length) parts.push(`📺 401ch <b>${r.ch2s.length}</b>개`);
     if (r.oocs.length) parts.push(`💬 OOC <b>${r.oocs.length}</b>개 → 서랍`);
@@ -163,7 +165,7 @@ const Workbench = (() => {
       undo = null; $('classifyBar').hidden = true;
       run(false); toast('↩ 분류 전으로 되돌렸어요');
     };
-    { const first = ['journals:journal', 'exps:exp', 'paps:pap', 'kims:kim', 'cals:cal', 'news:news', 'ch2s:ch2', 'oocs:ooc'].map(x => x.split(':')).find(([k]) => r[k] && r[k].length); if (first) Drawer.showTab(first[1]); }
+    { const first = ['journals:journal', 'exps:exp', 'paps:pap', 'kims:kim', 'cals:cal', 'clubs:club', 'news:news', 'ch2s:ch2', 'oocs:ooc'].map(x => x.split(':')).find(([k]) => r[k] && r[k].length); if (first) Drawer.showTab(first[1]); }
     return true;
   }
 
