@@ -53,8 +53,9 @@ var KY = {
 
   /* 갱신내역 (위가 최신) — new:true 면 NEW 딱지 */
   UPDATES: [
-    { d:'11/30', t:'[OPEN] 캘린더', new:true },
-    { d:'11/30', t:'[UPDATE] 연구실 기밀 문서 · 성향글 등', new:true },
+    { d:'12/04', t:'[OPEN] 동호회', new:true },
+    { d:'12/01', t:'[OPEN] 캘린더', new:true },
+    { d:'11/30', t:'[UPDATE] 연구실 기밀 문서 · 성향글 등'},
     { d:'11/29', t:'[OPEN] 로그 아카이브 오픈 · 연구실 오픈 · NEWS 오픈 · 카테고리 전체 정비'},
     { d:'11/28', t:'[キョニャ★通信 OPEN!] 홈 화면 디자인 완성 · 박수, 투표 기능 업데이트 · 401ch 카테고리 오픈 · 방명록 완성' }
   ],
@@ -138,10 +139,12 @@ var KY = {
     players:'/category/選手名鑑', archive:'/category/アーカイブ', fav:'/category/お気に入り',
     blog:'/category/ブログ', seiDiary:'/category/ブログ/せいの日記', kyoDiary:'/category/ブログ/恭平の日記',
     note:'/category/手帳', lab:'/category/研究室', hitori:'/category/ひとりごと',
+    club:'/category/同好会',
     ch401:'/category/401ch', wiki:'/category/WIKI', news:'/category/にゃにゃニュース', hot:'/category/ランキング',
     diag:'/tag/診断書', budget:'/tag/家計簿', sched:'/tag/スケジュール',
     members:'/category/お知らせ', seiOnly:'/category/秘密',
     play:'', game:'', album:'', cs:'/guestbook'
+  
   },
   
 
@@ -163,7 +166,7 @@ var KY = {
     MENU: [
     { t:'ホーム', u:'/' },
     { t:'ログ', sub:[ {t:'아카이브',link:'archive'}, {t:'즐겨찾기',link:'fav'}, {t:'수첩',link:'note'}, {t:'연구실',link:'lab'} ] },
-    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'세이의 일기',link:'seiDiary'}, {t:'쿄헤이의 일기',link:'kyoDiary'}, {t:'한마디',link:'hitori'} ] },
+    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'동호회',link:'club'}, {t:'세이의 일기',link:'seiDiary'}, {t:'쿄헤이의 일기',link:'kyoDiary'}] },
     { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'쿄냐 위키',link:'wiki'}, {t:'랭킹',link:'hot'} ] },
     { t:'あそびば', sub:[ {t:'게임',link:'game'}, {t:'앨범',link:'album'} ] },
     { t:'お問い合わせ', link:'cs' }

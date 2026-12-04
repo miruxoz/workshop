@@ -9,7 +9,7 @@
      [뉴스] → 뉴스 기사 · [2ch] → 401ch 스레 · 관찰일지 · 실험 보고서 · 학회 논문 · 기밀 문서 → 연구실 서류
      (예전처럼 <pre class="…"> 로 감싸 올린 글도 그대로 돼요) */
   (function(){
-    var KINDS=[[/^(쿄헤이\s*)?주간\s*일정/,'cal-wk'],[/^기밀\s*문서$/,'lab-kim'],[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
+    var KINDS=[[/^동호회\s*(결성|활동)/,'club'],[/^(쿄헤이\s*)?주간\s*일정/,'cal-wk'],[/^기밀\s*문서$/,'lab-kim'],[/^\[뉴스\]$/,'kyn'],[/^\[2ch\]$/i,'ch2'],[/^(쿄헤이\s*)?학회\s*논문/,'lab-pap'],[/^(쿄헤이\s*)?실험\s*보고서/,'lab-exp'],[/^(세이\s*)?관찰\s*일지/,'jn-raw']];
     // 티스토리가 글 끝에 붙이는 것들 (공감 버튼 스크립트 · 공유하기 · 통계 · 게시글 관리 …) 은 글로 안 쳐요
     var EXTRA='script,style,noscript,iframe,.container_postbtn,.another_category,.revenue_unit_wrap,[data-tistory-react-app],.postbtn_like';
     function plain(el){ var c=el.cloneNode(true), i, bs, ex=c.querySelectorAll(EXTRA);
@@ -22,11 +22,12 @@
     KY.PLAIN=plain;   // 캘린더가 「주간 일정」 글을 읽을 때도 써요
     var bodies=document.querySelectorAll('.la-post .la-body');
     for(var n=0;n<bodies.length;n++){ var b=bodies[n];
-      if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap,pre.lab-kim,pre.cal-wk')) continue;
+      if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap,pre.lab-kim,pre.cal-wk,pre.club')) continue;
       var t=plain(b), first='', ls=t.split('\n');
       for(var j=0;j<ls.length;j++){ var l=ls[j].trim(); if(l && !/^```/.test(l)){ first=l; break; } }
       for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
         var pre=document.createElement('pre'); pre.className=KINDS[k][1];
+        if(KINDS[k][1]==='club') pre.style.cssText='white-space:pre-wrap;font:12px/1.9 Umdot12,sans-serif;background:none;border:0;padding:0;margin:0';
         if(KINDS[k][1]==='cal-wk'){ t=t.split(/^\s*🎲.*$/m)[0];   // 📅 🎲 해프닝 추천은 블로그에선 숨겨요
           pre.style.cssText='white-space:pre-wrap;font:12px/2 entergal,Umdot12,sans-serif;background:none;border:0;padding:0;margin:0'; }
         pre.textContent=t.replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
@@ -64,6 +65,13 @@
       var v='?v=1203a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cal); else cal();
+    /* 🎌 同好会 목록이면 동호회 포털 파일을 불러요 */
+    function club(){ var n=KY.CLUB_CAT||'同好会', p=decodeURIComponent(location.pathname);
+      if(!base || window.KyClub || p.indexOf('/category/'+n)<0) return;
+      document.documentElement.classList.add('club-wait'); setTimeout(function(){ document.documentElement.classList.remove('club-wait'); },3000);
+      var v='?v=1204a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-club.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-club.js'+v; document.body.appendChild(sc); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',club); else club();
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
     function unwait(){ document.documentElement.classList.remove('ky-wait'); }
