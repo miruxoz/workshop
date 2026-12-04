@@ -152,14 +152,14 @@
   function statusData(set) {
     const h = set.header ? parseHeader(set.header) : {};
     const s = set.fence ? parseStatus(set.fence) : { chips: [], members: [], notes: [] };
-    const f = {};
+    const f = {}, fi = {};   // fi = 칸마다 앞에 붙은 이모지 (⚾ 일정 → fi.일정 = ⚾)
     const chips = [];
     s.chips.flat().forEach(c => {
       const i = c.indexOf(':');
       const label = c.slice(0, i).replace(/^[^\p{L}\p{N}]+/u, '').trim();   // 앞의 이모지 떼고 '시점'
       const value = c.slice(i + 1).trim();
       chips.push({ text: esc(c), label: esc(label), icon: esc(c.slice(0, i).replace(label, '').trim()), value: esc(value) });
-      if (label) f[label] = esc(value);
+      if (label) { f[label] = esc(value); const ic = c.slice(0, i).replace(label, '').trim(); if (ic) fi[label] = esc(ic); }
     });
     const iv = set.interview || [];
     // 날짜 → 일본식 (2014年 2月 3日(月))
@@ -171,7 +171,7 @@
       dateJa: esc(dateJa), year: dm ? dm[1] : '', month: dm ? String(+dm[2]) : '', day: dm ? String(+dm[3]) : '', wd: esc(wd),
       uid: 'k' + Math.random().toString(36).slice(2, 8),
       turn: esc(h.turn || ''), date: esc(h.date || ''), time: esc(h.time || ''), weather: esc(h.weather || ''), location: esc(h.location || ''),
-      chips, f, chipRows: s.chips.map(r => ({ chips: r.map(esc) })),
+      chips, f, fi, chipRows: s.chips.map(r => ({ chips: r.map(esc) })),
       members: s.members.map(m => ({ name: esc(m.name), initial: esc([...m.name][0] || ''), tags: m.tags.map(esc), action: inline(m.action) })),
       mission: s.mission ? inline(s.mission) : '', tmi: s.tmi ? inline(s.tmi) : '',
       talk: s.talk ? { who: esc(s.talk.who), say: inline(s.talk.say) } : null,

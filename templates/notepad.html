@@ -16,7 +16,7 @@
       <div class="np-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       {{#location}}<div class="np-loc" data-sec="info">📍 {{location}}</div>{{/location}}
       <div class="np-ln" data-sec="chips"><b>시점</b>{{f.시점}}</div>
-      <div class="np-ln" data-sec="chips"><b>일정</b>{{f.일정}}</div>
+      <div class="np-ln" data-sec="chips"><b>{{#fi.일정}}{{fi.일정}} {{/fi.일정}}일정</b>{{f.일정}}</div>
       <div class="np-ln" data-sec="chips"><b>호감도</b><span class="np-emo">{{f.호감도}}</span></div>
       <div class="np-ln" data-sec="chips"><b>타겟</b>{{f.타겟}}</div>
     </div>

@@ -15,7 +15,7 @@
     <div class="pf-p pf-p1 st-panel" data-sec="info chips mission">
       {{#location}}<div class="pf-q" data-sec="info"><i>📍 場所</i><span>{{location}}</span></div>{{/location}}
       {{#f.시점}}<div class="pf-q" data-sec="chips"><i>📖 視点</i><span>{{f.시점}}</span></div>{{/f.시점}}
-      {{#f.일정}}<div class="pf-q" data-sec="chips"><i>⛺ 予定</i><span>{{f.일정}}</span></div>{{/f.일정}}
+      {{#f.일정}}<div class="pf-q" data-sec="chips"><i>{{#fi.일정}}{{fi.일정}}{{/fi.일정}}{{^fi.일정}}⛺{{/fi.일정}} 予定</i><span>{{f.일정}}</span></div>{{/f.일정}}
       {{#f.타겟}}<div class="pf-q" data-sec="chips"><i>💘 ターゲット</i><span>{{f.타겟}}</span></div>{{/f.타겟}}
       {{#f.호감도}}<div class="pf-check" data-sec="chips"><i>💗 好感度</i> <em>☑ <span class="pf-emo">{{f.호감도}}</span></em></div>{{/f.호감도}}
       {{#mission}}<div class="pf-free"><small>🚩 ミッション</small>{{mission}}</div>{{/mission}}

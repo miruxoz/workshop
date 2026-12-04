@@ -428,7 +428,7 @@ const Excerpt = (() => {
   function pickSections(d, on) {
     const x = { ...d };
     if (!on.info) Object.assign(x, { turn: '', date: '', time: '', weather: '', location: '', dateJa: '', year: '', month: '', day: '', wd: '', hasHeader: false });
-    if (!on.chips) Object.assign(x, { chips: [], f: {}, chipRows: [] });
+    if (!on.chips) Object.assign(x, { chips: [], f: {}, fi: {}, chipRows: [] });
     if (!on.members) Object.assign(x, { members: [], hasMembers: false });
     if (!on.mission) x.mission = '';
     if (!on.tmi) x.tmi = '';

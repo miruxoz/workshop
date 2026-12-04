@@ -16,7 +16,7 @@
           <div class="nkd-info"><span class="nkd-tn">{{turn}} · {{time}}</span>{{#location}}<br>📍 {{location}}{{/location}}{{#f.시점}}<br>📖 시점 · {{f.시점}}{{/f.시점}}</div>
         </div>
         <div class="nkd-chips">
-          {{#f.일정}}<div><span class="nkd-pl">일정 · {{f.일정}}</span></div>{{/f.일정}}
+          {{#f.일정}}<div><span class="nkd-pl">{{#fi.일정}}{{fi.일정}} {{/fi.일정}}일정 · {{f.일정}}</span></div>{{/f.일정}}
           <div>{{#f.호감도}}<span class="nkd-pl">💗 호감도 · {{f.호감도}}</span>{{/f.호감도}}{{#f.타겟}}<span class="nkd-pl">💘 타겟 · {{f.타겟}}</span>{{/f.타겟}}</div>
         </div>
         {{#mission}}<div class="nkd-box"><span class="nkd-lb">🚩 MISSION</span><br>{{mission}}</div>{{/mission}}
