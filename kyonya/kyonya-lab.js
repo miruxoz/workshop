@@ -307,7 +307,14 @@ function kimitsuHTML(o){
       else if(s.key==='다음단계') h='<dl class="kd">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/);return m?'<dt>'+kEsc(m[1])+'</dt><dd>'+kInl(m[2])+'</dd>':'<dd>'+kInl(l)+'</dd>';}).join('')+'</dl>';
       else if(s.key==='한줄총평') h='<p class="kv">'+L.map(kInl).join('<br>')+'</p>';
       else if(s.key==='진술') h=L.map(function(l){var c=kSplit(l);return '<div class="kq"><b>진술인 · '+kInl(c[0])+'</b><p>'+kInl(c.slice(1).join(' '))+'</p></div>';}).join('');
-      else if(s.key==='메모') h=L.map(function(l){var c=kSplit(l), st=(c[3]||'').trim();return '<div class="km"><div class="kmh"><span>To. '+kInl(c[0])+'</span><span>'+kInl(c[1]||'')+'</span></div><p>'+kInl(c[2]||'')+'</p>'+(st?'<span class="kms">'+kEsc(st)+'</span>':'')+'</div>';}).join('');
+      else if(s.key==='메모') h=L.map(function(l){var c=kSplit(l), last=(c[c.length-1]||'').trim();
+        if(c.length>=4||/^(삭제|임시\s*저장|전송\s*취소)$/.test(last)){   // 받는 사람 | 시각 | 쓰다 만 문자 | 삭제·임시저장·전송 취소
+          var st=c.length>=4?last:'', tx=c.length>=4?c.slice(2,-1).join(' | '):(c[2]||'');
+          return '<div class="km"><div class="kmh"><span>To. '+kInl(c[0])+'</span><span>'+kInl(c[1]||'')+'</span></div><p>'+kInl(tx)+'</p>'+(st?'<span class="kms">'+kEsc(st)+'</span>':'')+'</div>';}
+        if(c.length<2) return '<p>'+kInl(l)+'</p>';
+        // 제목 | 시각 | 메모 조각들 (조각은 / 나 | 로 나뉘어 와도 하나씩 줄로)
+        var bits=c.slice(2).join(' / ').split(/\s+\/\s+|\s*[｜]\s*/).filter(function(x){return x.trim();});
+        return '<div class="kmn"><div class="kmh"><span>📝 '+kInl(c[0])+'</span><span>'+kInl(c[1]||'')+'</span></div><ul>'+bits.map(function(b){return '<li>'+kInl(b.trim())+'</li>';}).join('')+'</ul></div>';}).join('');
       else h=L.map(function(l){return '<p>'+kInl(l)+'</p>';}).join('');
       body+='<section class="ks-s'+(s.key==='한줄총평'?' tot':'')+'"><h3><i>'+('0'+n).slice(-2)+'</i>'+kEsc(s.name)+'</h3>'+h+'</section>';
     });
