@@ -34,6 +34,7 @@ body.club-mode>:not(#clubScreen):not(.cz-modal):not(script):not(style):not(link)
 .cz-P .cz-lg b{display:block;font:20px/1.15 Melonano,MaruminyaHangeul,Mona12;font-weight:normal;color:#8a8a8a;letter-spacing:1px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,2px 2px 0 #dcdcdc}
 .cz-P .cz-lg b span{color:#7f9a55}
 .cz-P .cz-lg small{display:block;margin-top:2px;font:15px TerrarumSansBitmap,Mona12;color:#a9a9a9}
+.cz-P .cz-dog{flex:none;align-self:center;height:auto;max-height:64px;margin-left:-4px}
 .cz-P .cz-srch{margin-left:auto;display:flex;flex-direction:column;gap:3px}
 .cz-P .cz-srch .r{display:flex}
 .cz-P .cz-srch input{width:220px;height:24px;padding:0 6px;font:11px Umdot12;border:1px solid #9d9d9d;border-right:0;outline:0}

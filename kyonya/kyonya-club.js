@@ -28,7 +28,7 @@
   };
   var US = KY.CLUB_SET || {}; for (var k0 in US) SET[k0] = US[k0];
   /* ✏ 포털 꾸미기 (kyonya-data.js 의 CLUB_PORTAL 로 덮어쓰기) — 스티커 위치는 포털 상자 왼쪽 위 기준 */
-  var PORTAL = { bg: '', stickers: [['https://64.media.tumblr.com/b835485c0cda8102ad72a02088cbf905/68f31a1e262c44bd-f1/s75x75_c1/b0f01fa3988e40e443208d9e1d88d025106f291a.gifv', 'left:378px;top:29px']] };
+  var PORTAL = { bg: '', dog: 'https://64.media.tumblr.com/b835485c0cda8102ad72a02088cbf905/68f31a1e262c44bd-f1/s75x75_c1/b0f01fa3988e40e443208d9e1d88d025106f291a.gifv', stickers: [] };   // dog: 타이틀 바로 옆 그림 ('' = 없음)
   if (KY.CLUB_PORTAL) for (var k1 in KY.CLUB_PORTAL) PORTAL[k1] = KY.CLUB_PORTAL[k1];
   var CATS = KY.CLUB_CATS || ['선수·팀', '구장·캠프지', '숙소', '먹거리', '팬·기타'];
   var COLORS = { '하늘': '#abbfe0', '파랑': '#9ab8e2', '파란': '#9ab8e2', '분홍': '#e7b3c6', '핑크': '#e7b3c6', '빨강': '#e59a9a', '빨간': '#e59a9a', '노랑': '#e3cf86', '노란': '#e3cf86',
@@ -96,19 +96,19 @@
   function findClub(k) { k = norm(k); for (var i = 0; i < CLUBS.length; i++) if (CLUBS[i].key === k || norm(CLUBS[i].name) === k || norm(CLUBS[i].ab) === k) return CLUBS[i];
     for (i = 0; i < CLUBS.length; i++) { var n = norm(CLUBS[i].name); if (k && (n.indexOf(k) >= 0 || k.indexOf(n) >= 0)) return CLUBS[i]; } return null; }
   function build(items) {
-    CLUBS = []; ALL = [];
-    items.forEach(function (it) { var d = parse(it.text); if (/^동호회\s*결성/.test(d.first)) CLUBS.push(toClub(d, it.href)); });
+    CLUBS = []; ALL = []; items.forEach(function (it, i) { it.seq = i; });
+    items.forEach(function (it) { var d = parse(it.text); if (!/^동호회\s*결성/.test(d.first)) return; var c = toClub(d, it.href); c.seq = it.seq; CLUBS.push(c); });
     items.forEach(function (it) { var d = parse(it.text); if (!/^동호회\s*활동/.test(d.first)) return;
-      var p = toPost(d, it.href), c = findClub(p.club); if (!c) return; p.c = c; c.posts.push(p);
+      var p = toPost(d, it.href), c = findClub(p.club); p.seq = it.seq; if (!c) return; p.c = c; c.posts.push(p);
       if (/신입/.test(p.kind)) (d.sec['새 회원'] || []).map(memLine).filter(Boolean).forEach(function (m) { if (!c.members.some(function (x) { return x[0] === m[0]; })) c.members.push(m); });
     });
     CLUBS.forEach(function (c) {
-      c.posts.sort(function (a, b) { return mdK(b.date) - mdK(a.date); });
-      ALL.push({ c: c, kind: '결성', title: c.name, date: c.date });
-      c.posts.forEach(function (p, i) { ALL.push({ c: c, p: p, i: i, kind: p.kind, title: '[' + (c.ab || c.name) + '] ' + p.title, date: p.date }); });
+      c.posts.sort(function (a, b) { return mdK(b.date) - mdK(a.date) || a.seq - b.seq; });
+      ALL.push({ c: c, kind: '결성', title: c.name, date: c.date, seq: c.seq });
+      c.posts.forEach(function (p, i) { ALL.push({ c: c, p: p, i: i, kind: p.kind, title: '[' + (c.ab || c.name) + '] ' + p.title, date: p.date, seq: p.seq }); });
     });
-    CLUBS.sort(function (a, b) { return mdK(b.date) - mdK(a.date); });
-    ALL.sort(function (a, b) { return mdK(b.date) - mdK(a.date); });
+    CLUBS.sort(function (a, b) { return mdK(b.date) - mdK(a.date) || a.seq - b.seq; });
+    ALL.sort(function (a, b) { return mdK(b.date) - mdK(a.date) || a.seq - b.seq; });
   }
 
   /* ---------- 화면 틀 ---------- */
@@ -134,7 +134,7 @@
     var news = ALL.slice(0, 8), tick = ALL.slice(0, 5).map(function (a) { return '★ ' + mdS(a.date).replace(/^0/, '') + ' ' + (a.kind === '결성' ? '「' + a.c.name + '」 결성!!' : a.title); }).join(' ') || '★ 동호회 결성 접수 중 ★';
     var h = '<div class="cz-P"' + (PORTAL.bg ? ' style="--pbg:url(' + esc(PORTAL.bg) + ')"' : '') + '><div class="cz-wrap">' +
       '<div class="cz-util"><a href="#">처음 오신 분께</a>｜<a href="#">사이트맵</a>｜<a href="#">도움말</a>｜<a href="/">쿄냐통신으로 돌아가기</a></div>' +
-      '<div class="cz-hdr"><div class="cz-lg"><b>ブルーウィングス周辺<br><span>非公式同好会</span>ポータル</b><small>블루윙스 비공식 동호회 포털 since 2014.02.10</small></div>' +
+      '<div class="cz-hdr"><div class="cz-lg"><b>ブルーウィングス周辺<br><span>非公式同好会</span>ポータル</b><small>블루윙스 비공식 동호회 포털 since 2014.02.10</small></div>' + (PORTAL.dog ? '<img class="cz-dog" src="' + esc(PORTAL.dog) + '" alt="">' : '') + '' +
       '<div class="cz-srch"><div class="r"><input placeholder="동호회 찾기" id="czQ"><button data-q>검색</button></div><div class="tg">인기 검색어: <a data-q="캡틴">캡틴</a><a data-q="오키나와">오키나와</a><a data-q="타월">타월</a></div></div></div>' +
       '<div class="cz-gnav"><a class="on" href="#">포털 홈</a><a data-sec="list">동호회 목록</a><a data-sec="news">새 활동</a><a data-sec="rank">순위</a><a data-sec="guide">결성 안내</a></div>' +
       '<div class="cz-tick"><b>소식</b><div class="mq"><span>' + emo(tick) + ' ★ 대상 본인에게는 절대 비밀로 ★</span></div></div>' +
