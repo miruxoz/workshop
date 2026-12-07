@@ -53,9 +53,11 @@ const Excerpt = (() => {
     narr:    { color: '#8c8c8c' },
     thought: { color: '#a3a3a3', scale: .9 },
     h:       { color: '#b0b0b0', scale: .72, center: true },   // 상태창 소제목
-    kv:      { color: '#333' }                                  // 라벨 : 값
+    kv:      { color: '#333' },                                 // 라벨 : 값
+    memo:    { color: '#6b5d3a', scale: .9 }                    // 📝 메모 (아주 연한 노란 쪽지)
   };
-  const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', h: '🏷 소제목', kv: '📋 라벨:값' };
+  const MEMO = { bg: '#fffdf2', line: '#f2e6b8' };              // 메모 쪽지 색 (배경 · 테두리)
+  const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', h: '🏷 소제목', kv: '📋 라벨:값', memo: '📝 메모' };
 
   /* =========================================================
      1. 본문 발췌 모으기 (줄바꿈·형광펜·대사/지문 구분 살려서)
@@ -198,6 +200,16 @@ const Excerpt = (() => {
     return out;
   }
 
+  /* ✨ 한 줄 → 문단 · *지문* 은 지문, `속마음` 은 속마음으로 (기호는 지워요) */
+  function lineToPara(s) {
+    let k = null, m;
+    if ((m = s.match(/^\*+\s*([\s\S]+?)\s*\*+$/))) { k = 'narr'; s = m[1]; }
+    else if ((m = s.match(/^`+\s*([\s\S]+?)\s*`+$/))) { k = 'thought'; s = m[1]; }
+    s = s.replace(/\*([^*\n]+)\*/g, '$1').replace(/`([^`\n]+)`/g, '$1').replace(/^[*`]+|[*`]+$/g, '').trim();
+    if (!k) k = /[「『」』]|｜/.test(s) || /^["“]/.test(s) ? 'talk' : 'narr';
+    return { k, runs: [{ t: s, hl: '' }] };
+  }
+
   /* 📋 생 로그 → 문단  (HTML 로그든 그냥 글자든)
      · 빈 줄은 무시 · 「」 / ｜ 가 있으면 대사, 아니면 지문 · (번역) 줄은 위 대사에 붙여요 */
   function rawToParas(text) {
@@ -219,8 +231,7 @@ const Excerpt = (() => {
       });
       return mergeTrans(paras);
     }
-    return mergeTrans(text.split('\n').map(s => s.trim()).filter(Boolean).map(s =>
-      ({ k: /[「『」』]|｜/.test(s) || /^["“]/.test(s) ? 'talk' : 'narr', runs: [{ t: s, hl: '' }] })));
+    return mergeTrans(text.split('\n').map(s => s.trim()).filter(Boolean).map(lineToPara));
   }
 
   /* =========================================================
@@ -237,10 +248,11 @@ const Excerpt = (() => {
     const lh = Math.round(fs * 1.75);
     const out = [];
     paras.forEach((p, pi) => {
-      const gapBefore = pi === 0 ? 0 : Math.round(fs * (p.k === 'h' || p.k === 'sep' || (paras[pi - 1] && paras[pi - 1].k === 'sep') ? 1.1 : .55));
+      const gapBefore = pi === 0 ? 0 : Math.round(fs * (p.k === 'h' || p.k === 'sep' || (paras[pi - 1] && paras[pi - 1].k === 'sep') ? 1.3 : p.k === 'memo' || (paras[pi - 1] && paras[pi - 1].k === 'memo') ? 1 : .8));   // 문단 사이 여백
       if (p.k === 'sep') { out.push({ sep: true, h: Math.round(fs * 1.2), gapBefore }); return; }
       const st = KIND[p.k] || KIND.narr;
       const size = Math.round(fs * (st.scale || 1));
+      const ind = p.k === 'memo' ? Math.round(fs * .75) : 0, mw = maxW - ind * 2, from = out.length;   // 메모는 안쪽 여백만큼 좁게
       const font = `${size}px ${EMOJI}, ${fam}, sans-serif`;
       ctx.font = font;
       // 라벨:값 줄 → 라벨 부분을 흐리게
@@ -253,16 +265,16 @@ const Excerpt = (() => {
           runs.push({ ...r, t: r.t.slice(0, i + 1), lab: true }, { ...r, t: r.t.slice(i + 1) }); done = true;
         });
       }
-      let line = { segs: [], w: 0, gapBefore, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) };
+      let line = { segs: [], w: 0, ind, gapBefore, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) };
       const trim = () => { while (line.segs.length && line.segs[line.segs.length - 1].t === ' ') line.w -= line.segs.pop().w; };
-      const push = () => { trim(); out.push(line); line = { segs: [], w: 0, gapBefore: 0, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) }; };
+      const push = () => { trim(); out.push(line); line = { segs: [], w: 0, ind, gapBefore: 0, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) }; };
       runs.forEach(r => {
         if (r.br) { line.last = true; push(); return; }
         (r.t.match(ATOM) || []).flatMap(a => align === 'justify' && /[\uac00-\ud7a3]/.test(a) ? [...a] : [a]).forEach(a => {   // 양쪽 맞춤 = 한글도 글자 단위 줄바꿈
           const style = { color: r.lab ? '#9a9a9a' : st.color, hl: r.hl, font };
           const aw = ctx.measureText(a).width;
           if (/^\s+$/.test(a)) { if (line.segs.length) { line.segs.push({ t: ' ', w: ctx.measureText(' ').width, ...style }); line.w += line.segs[line.segs.length - 1].w; } return; }
-          if (line.w + aw > maxW && line.segs.length) {
+          if (line.w + aw > mw && line.segs.length) {
             // 。」! 같은 글자는 줄 맨 앞에 안 오게 → 앞 글자와 같이 다음 줄로
             let carry = [];
             if (NO_START.test(a)) {
@@ -274,10 +286,10 @@ const Excerpt = (() => {
             carry.forEach(c => { line.segs.push(c); line.w += c.w; });
           }
           // 한 덩어리가 한 줄보다 길면 글자 단위로 자르기
-          if (aw > maxW) {
+          if (aw > mw) {
             let piece = '';
             for (const ch of a) {
-              if (ctx.measureText(piece + ch).width + line.w > maxW && (piece || line.segs.length)) {
+              if (ctx.measureText(piece + ch).width + line.w > mw && (piece || line.segs.length)) {
                 if (piece) { const pw = ctx.measureText(piece).width; line.segs.push({ t: piece, w: pw, ...style }); line.w += pw; }
                 push(); piece = '';
               }
@@ -290,6 +302,11 @@ const Excerpt = (() => {
       trim();
       line.last = true;
       if (line.segs.length) out.push(line);
+      if (p.k === 'memo' && out.length > from) {   // 📝 쪽지: 위아래 안쪽 여백
+        const ls = out.slice(from); ls.forEach(l => { l.memo = true; l.th = l.h; l.pt = 0; l.pb = 0; });
+        ls[0].pt = ind; ls[0].h += ind; ls[0].mTop = true;
+        ls[ls.length - 1].pb = ind; ls[ls.length - 1].h += ind; ls[ls.length - 1].mBot = true;
+      }
     });
     const height = out.reduce((s, l) => s + l.gapBefore + l.h, 0);
     return { lines: out, height };
@@ -302,23 +319,30 @@ const Excerpt = (() => {
     let y = y0;
     lines.forEach(l => {
       y += l.gapBefore;
-      const mid = y + l.h / 2;
+      const mid = l.memo ? y + l.pt + l.th / 2 : y + l.h / 2;
+      if (l.memo) {   // 📝 쪽지 바탕 (줄마다 이어 그리기)
+        g.fillStyle = MEMO.bg; g.fillRect(x0, y, maxW, l.h + (l.mBot ? 0 : 1));
+        g.fillStyle = MEMO.line;
+        g.fillRect(x0, y, 2, l.h + (l.mBot ? 0 : 1)); g.fillRect(x0 + maxW - 2, y, 2, l.h + (l.mBot ? 0 : 1));
+        if (l.mTop) g.fillRect(x0, y, maxW, 2);
+        if (l.mBot) g.fillRect(x0, y + l.h - 2, maxW, 2);
+      }
       if (l.sep) {
-        g.fillStyle = '#d0d0d0'; g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게) g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText('·   ·   ♡   ·   ·', x0 + maxW / 2, mid);
         y += l.h; return;
       }
       // 양쪽 맞춤 = 남는 공간을 글자 사이마다 조금씩 (한·일 조판 방식, 띄어쓰기에 몰지 않음)
-      const extra = Math.max(0, maxW - l.w);
+      const ind = l.ind || 0, extra = Math.max(0, maxW - ind * 2 - l.w);
       const chars = l.segs.map(s => { g.font = s.font; return graphemes(s.t).map(c => ({ c, w: g.measureText(c).width })); });
       const n = chars.reduce((a, cs) => a + cs.length, 0);
       let per = 0;
       if (align === 'justify' && !l.last && !l.center && extra > 0 && n > 1) per = extra / (n - 1);
       if (per > fs * .6) per = 0;               // 너무 벌어지면 그냥 왼쪽 정렬
       // 조각·글자별 x 위치
-      let x = l.center ? x0 + extra / 2 : x0;
+      let x = (l.center ? x0 + extra / 2 : x0) + ind;
       const pos = chars.map(cs => cs.map(ch => { const at = x; x += ch.w + per; return at; }));
-      const segX = pos.map((ps, i) => ps.length ? ps[0] : (i ? pos[i - 1][pos[i - 1].length - 1] : x0));
+      const segX = pos.map((ps, i) => ps.length ? ps[0] : (i ? pos[i - 1][pos[i - 1].length - 1] : x0 + ind));
       const segEnd = i => { const ps = pos[i], cs = chars[i]; return ps.length ? ps[ps.length - 1] + cs[cs.length - 1].w : segX[i]; };
       g.textAlign = 'left'; g.textBaseline = 'middle';
       // 형광펜 먼저 (옆 글자와 이어지게)
@@ -558,12 +582,17 @@ const Excerpt = (() => {
               <label class="xs-chip"><input type="radio" name="xsAlign" value="left" ${opt.align !== 'justify' ? 'checked' : ''}><span>⫷ 왼쪽 정렬</span></label>
               <label class="xs-chip"><input type="radio" name="xsAlign" value="justify" ${opt.align === 'justify' ? 'checked' : ''}><span>☰ 양쪽 맞춤</span></label>
             </div>
+            <div class="xs-row xs-txt"><span class="xs-lb">글</span>
+              <button class="ed-mode" id="xsPaste">📋 붙여넣기</button>
+              <button class="ed-mode" id="xsWipe">🧹 전체 비우기</button>
+              <small class="xs-tip">*지문* · \`속마음\` 은 붙여 넣으면 알아서 바뀌어요</small>
+            </div>
             <div class="xs-row xs-txt"><span class="xs-lb">형광펜</span>
               <span class="ed-colors">${HL.map(c => `<button class="ed-color" data-hl="${c}" style="background:${c}" title="드래그한 곳 칠하기"></button>`).join('')}</span>
               <button class="ed-mode" data-hl="">🧽 지우기</button>
             </div>
             <div class="xs-row xs-txt"><span class="xs-lb">줄 종류</span>
-              ${['talk', 'narr', 'thought', 'h', 'kv'].map(k => `<button class="ed-mode xs-k" data-k="${k}">${K_LABEL[k]}</button>`).join('')}
+              ${['talk', 'narr', 'thought', 'memo', 'h', 'kv'].map(k => `<button class="ed-mode xs-k" data-k="${k}">${K_LABEL[k]}</button>`).join('')}
               <button class="ed-mode" data-sep="1">♡ 구분선</button>
             </div>
  <div class="xs-ed xs-txt" id="xsEd" contenteditable="true" spellcheck="false"></div>
@@ -588,7 +617,8 @@ const Excerpt = (() => {
     const keepDraft = () => {
       html[mode] = ed.innerHTML;
       it.xpDraft = { body: html.body, status: html.status };
-      if (typeof Drawer !== 'undefined') Drawer.quietSave();
+      if (it.id === 'quick') store.set('qx.html', html.body);       // 📸 바로 발췌는 이 브라우저에 기억
+      else if (typeof Drawer !== 'undefined') Drawer.quietSave();
     };
 
     let busy = 0, again = false;
@@ -640,7 +670,7 @@ const Excerpt = (() => {
       ed.innerHTML = html[m] || '';
       showRows();
       $('#xsHelp').innerHTML = m === 'body'
-        ? (groups.length || draft.body ? '글을 바로 고칠 수 있어요 · <b>Enter</b> = 새 문단, <b>Shift+Enter</b> = 줄바꿈 · 드래그 후 형광펜 색을 누르면 칠해져요'
+        ? (groups.length || draft.body || it.id === 'quick' ? '글을 바로 고칠 수 있어요 · <b>Enter</b> = 새 문단, <b>Shift+Enter</b> = 줄바꿈 · 드래그 후 형광펜 색을 누르면 칠해져요'
           : '📸 발췌 표시한 문장이 없어요. ② 편집에서 📸 발췌 펜으로 드래그하거나, 여기에 바로 써도 돼요')
         : (stList.length ? '📝 글자만: 보여줄 칸을 고르면 아래 글이 새로 채워져요 (고친 내용은 사라져요) · 글은 바로 고칠 수 있어요'
           : '이 글에는 상태창이 없어요 (｡•́︿•̀｡)');
@@ -664,7 +694,7 @@ const Excerpt = (() => {
     ed.addEventListener('paste', e => {          // 붙여넣기는 글자만 · 여러 줄이면 대사/지문 나눠서 (번역 줄은 대사에 붙여요)
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text/plain');
-      if (!/\n/.test(t) && !/class\s*=\s*["']cl-/.test(t)) { document.execCommand('insertText', false, t); return; }
+      if (!/\n/.test(t) && !/class\s*=\s*["']cl-/.test(t) && !/^\s*[*`]/.test(t)) { document.execCommand('insertText', false, t.replace(/\*([^*]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1')); return; }
       document.execCommand('insertHTML', false, toHtml(rawToParas(t)));
     });
     ed.addEventListener('keydown', e => {
@@ -727,11 +757,31 @@ const Excerpt = (() => {
       b.addEventListener('mousedown', e => e.preventDefault());
       b.onclick = () => {
         const ps = parasInSel();
+        if (!ps.length && b.dataset.k === 'memo') {   // 커서 없이 📝 메모 → 맨 끝에 새 메모 쪽지
+          const m = document.createElement('p'); m.dataset.k = 'memo'; m.textContent = '메모'; ed.appendChild(m);
+          const r = document.createRange(); r.selectNodeContents(m); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          keepDraft(); redraw(); return;
+        }
         if (!ps.length) return toast('바꿀 줄에 커서를 두고 눌러 주세요');
         ps.forEach(p => { if (p.dataset.k !== 'sep') p.dataset.k = b.dataset.k; });
         keepDraft(); redraw();
       };
     });
+    // 📋 붙여넣기 · 🧹 전체 비우기
+    const addRaw = t => {
+      const add = toHtml(rawToParas(t));
+      if (!ed.textContent.trim()) ed.innerHTML = add; else ed.insertAdjacentHTML('beforeend', add);
+      keepDraft(); redraw(); ed.scrollTop = ed.scrollHeight;
+    };
+    $('#xsPaste').onclick = async () => {
+      try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('복사된 글이 없어요'); addRaw(t); toast('📋 붙여 넣었어요'); }
+      catch (e) { ed.focus(); toast('이 브라우저에선 버튼이 안 돼요 · 글 칸을 길게 눌러 붙여넣기 해 주세요'); }
+    };
+    $('#xsWipe').onclick = async () => {
+      if (!ed.textContent.trim()) return;
+      if (!await Modal.confirm('글을 전부 지울까요?', { ok: '비우기' })) return;
+      ed.innerHTML = ''; keepDraft(); redraw(); ed.focus();
+    };
     $('[data-sep]').addEventListener('mousedown', e => e.preventDefault());
     $('[data-sep]').onclick = () => {
       const ps = parasInSel();
@@ -814,7 +864,11 @@ const Excerpt = (() => {
 
   /* 📸 서랍 없이 바로 발췌 (작업대 ⑤ 발췌하기) */
   function quick(text) {
-    const it = { id: 'quick', base: '발췌', no: 1, text: '', edited: '', quickSrc: text, xpDraft: { body: toHtml(rawToParas(text)), status: '' } };
+    if (document.querySelector('.xs-ov')) return;                 // 이미 열려 있으면 그대로
+    if (text == null) text = '';
+    const saved = store.get('qx.html', ''), old = store.get('qx.text', '');
+    const body = text ? toHtml(rawToParas(text)) : saved || (old ? toHtml(rawToParas(old)) : '');
+    const it = { id: 'quick', base: '발췌', no: 1, text: '', edited: '', quickSrc: text || '', xpDraft: { body, status: '' } };
     return open(it, { mode: 'body' });
   }
 

@@ -29,6 +29,7 @@ const Steps = (() => {
     renderPick();
     if (n === 2) loadEditor();
     if (n === 4) renderCopy();
+    if (n === 5 && typeof Excerpt !== 'undefined') setTimeout(() => Excerpt.quick(), 0);   // 📸 발췌하기 = 스튜디오 바로
     window.scrollTo({ top: $('steps').offsetTop - 8, behavior: 'smooth' });
   }
   $('steps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(+b.dataset.step); });
@@ -378,6 +379,8 @@ const Steps = (() => {
 
   // 위젯의 📸 발췌 바로가기 (index.html#excerpt)
   if (location.hash === '#excerpt') setTimeout(() => { go(2); setMode('xp'); }, 50);
+  // 📱 폰에선 발췌를 제일 많이 하니까 처음 탭 = 📸 발췌하기
+  if (!location.hash && window.matchMedia && matchMedia('(max-width: 820px)').matches) setTimeout(() => go(5), 0);
   if (location.hash === '#bookmark') setTimeout(() => { go(2); setTimeout(() => $('edGoBm').click(), 200); }, 50);
 
   return { go, current: cur, setMode };

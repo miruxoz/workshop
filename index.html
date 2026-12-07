@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 작업대</title>
-  <link rel="stylesheet" href="css/site.css?v=1203a">
+  <link rel="stylesheet" href="css/site.css?v=1208a">
 </head>
 <body>
 
@@ -188,15 +188,13 @@
       </section>
     </div>
 
-    <!-- ===== 📸 발췌하기 (서랍 없이 바로) ===== -->
+    <!-- ===== 📸 발췌하기 (서랍 없이 바로) — 탭을 누르면 스튜디오가 바로 떠요 ===== -->
     <div class="step-pane" id="step5" hidden>
       <section class="win">
-        <div class="win-t pink"><span>📸 발췌하기 <small>서랍에 안 담아도 돼요</small></span><button class="btn mini white" id="qxClear">🧹 비우기</button></div>
-        <div class="win-b">
-          <label class="lb" for="qxIn">발췌할 글 <small>생 로그·HTML 로그 그대로 붙여 넣어도 돼요 · 「대사」 다음 줄의 (번역)은 한 문단으로 붙어요</small></label>
-          <textarea class="tx big" id="qxIn" rows="12" placeholder="여기에 글을 붙여 넣거나 바로 써 주세요 ♪&#10;&#10;예)&#10;조그만 손에 쥐인 은색 포크 끝이 내 코앞을 향해 반짝 빛났다.&#10;이쿠토｜「おい恭平、お前マジで昨日あの部屋で何したんだよ！」&#10;(야 쿄헤이, 너 진짜 어제 그 방에서 뭐 한 거야!)"></textarea>
-          <button class="btn big pink" id="qxGo">📸 발췌 이미지 만들기</button>
-          <small class="ed-help">스튜디오 안에서도 글을 고치고 형광펜·줄 종류(대사/지문/속마음)를 바꿀 수 있어요</small>
+        <div class="win-t pink"><span>📸 발췌하기 <small>서랍에 안 담아도 돼요</small></span></div>
+        <div class="win-b" style="text-align:center;padding:34px 18px">
+          <button class="btn big pink" id="qxGo">📸 발췌 스튜디오 열기</button>
+          <p class="ed-help" style="margin-top:14px">스튜디오 안에서 📋 붙여넣기 · 🧹 전체 비우기 · 📝 메모를 쓸 수 있어요<br>닫아도 쓰던 글은 이 브라우저에 남아 있어요 ♪</p>
         </div>
       </section>
     </div>
@@ -219,18 +217,12 @@
 <script src="js/workbench.js?v=1207a"></script>
 <script src="js/drawer.js?v=1207b"></script>
 <script src="js/fav.js?v=1207a"></script>
-<script src="js/editor.js?v=1207a"></script>
+<script src="js/editor.js?v=1208a"></script>
 <script src="js/fonts.js"></script>
-<script src="js/excerpt.js?v=1204a"></script>
+<script src="js/excerpt.js?v=1208a"></script>
 <script>
-  /* 📸 발췌하기 탭 */
-  (() => {
-    const box = document.getElementById('qxIn');
-    box.value = store.get('qx.text', '');
-    box.addEventListener('input', () => store.set('qx.text', box.value));
-    document.getElementById('qxGo').onclick = () => { if (!box.value.trim()) return toast('발췌할 글을 넣어 주세요'); Excerpt.quick(box.value); };
-    document.getElementById('qxClear').onclick = () => { box.value = ''; store.set('qx.text', ''); box.focus(); };
-  })();
+  /* 📸 발췌하기 탭 → 스튜디오 바로 열기 */
+  (() => { document.getElementById('qxGo').onclick = () => Excerpt.quick(); })();
 </script>
 <script src="js/widget.js"></script>
 </body>
