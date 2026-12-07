@@ -42,7 +42,7 @@
     const lines = text.replace(/\r\n?/g, '\n').split('\n').filter(l => !/^\s*\[\/\/\]\s*:\s*#/.test(l));   // 🧪 숨김 메모 [//]: # (…) 는 빼요
     const tokens = [];
     let para = [];
-    const flush = () => { if (para.length) tokens.push({ type: 'para', lines: para }); para = []; };
+    const flush = () => { if (para.length) tokens.push({ type: isGame(para) ? 'game' : 'para', lines: para }); para = []; };
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
@@ -52,7 +52,7 @@
         const label = line.slice(3).trim();         // ```♡ レポート ♡ 같은 라벨 (버림)
         const body = [];
         for (i++; i < lines.length && !lines[i].trim().startsWith('```'); i++) body.push(lines[i]);
-        tokens.push({ type: 'fence', label, lines: body });
+        tokens.push({ type: isGame(body) ? 'game' : 'fence', label, lines: body });
         continue;
       }
       if (MARK_RE.test(line)) { flush(); continue; }
@@ -62,6 +62,12 @@
     }
     flush();
     return tokens;
+  }
+
+  /* ⚾ 경기 중계 블록인지 (━ 줄 + ⚡NOW / 점수 0:0 / 주자 / ▸ 이닝) — 상태창 말고 본문의 전광판으로 */
+  function isGame(lines) {
+    const t = lines.join('\n');
+    return /⚡\s*NOW|▸\s*\d+\s*회/.test(t) || (/\S\s+\d+\s*[:：]\s*\d+\s+\S/.test(t) && /주자\s*[:：]|📊/.test(t));
   }
 
   /* =========================================================
@@ -81,6 +87,7 @@
         return;
       }
       if (!cur) fresh();
+      if (t.type === 'game') { const g = t.lines.slice(); g.game = true; cur.body.push(g); return; }
       cur.body.push(t.lines);
     });
     return sets;
@@ -283,10 +290,43 @@
     if (iv) set.interview = parseInterview(iv);
   }
 
+  /* ⚾ 경기 중계 → 전광판 카드
+       ⚾ 구장 ▸ 2회초 | 0-0-0      → 구장 · 이닝 · 카운트(B-S-O)
+       블루윙스 0:0 드래곤즈          → 큰 점수
+       주자:1루(이쿠토)              → 베이스 그림
+       ⚡NOW:… / 📊:… / 그 밖의 줄    → 한 줄씩
+       [🔍:용어 - 설명]              → 작은 메모 */
+  function buildGame(lines) {
+    let place = '', inn = '', cnt = '', sc = null, run = '', rows = [], notes = [];
+    lines.map(l => l.trim()).filter(l => l && !/^[─━—–=\-]+$/.test(l)).forEach(l => {
+      let m;
+      if (/^\[.*\]$/.test(l) && /🔍/.test(l)) { notes.push(l.replace(/^\[\s*🔍\s*[:：]?\s*|\]$/g, '')); return; }
+      if (!inn && (m = l.match(/^(.*?)\s*▸\s*([^|｜]+?)\s*(?:[|｜]\s*(.+))?$/))) { place = m[1].replace(/^⚾\s*/, ''); inn = m[2]; cnt = (m[3] || '').trim(); return; }
+      if (!sc && (m = l.match(/^(.+?)\s+(\d+)\s*[:：]\s*(\d+)\s+(.+)$/))) { sc = [m[1], m[2], m[3], m[4]]; return; }
+      if (!run && (m = l.match(/^주자\s*[:：]\s*(.*)$/))) { run = m[1].trim() || '없음'; return; }
+      m = l.match(/^(\S*?[^\s:：]*)\s*[:：]\s*(.+)$/);
+      rows.push(m ? [m[1], m[2].replace(/\s*[|｜]\s*/g, ' · ')] : ['', l]);
+    });
+    const c = cnt.split(/\s*-\s*/).map(Number);
+    const dots = (n, max) => Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('');
+    const cntH = c.length === 3 && c.every(n => !isNaN(n))
+      ? '<span class="cg-cnt"><b>B</b>' + dots(c[0], 3) + '<b>S</b>' + dots(c[1], 2) + '<b>O</b>' + dots(c[2], 2) + '</span>'
+      : (cnt ? '<span class="cg-cnt">' + esc(cnt) + '</span>' : '');
+    const on = b => /만루/.test(run) || new RegExp(b + '\\s*루').test(run);
+    const base = run ? '<span class="cg-base' + (on(2) ? ' b2' : '') + (on(1) ? ' b1' : '') + (on(3) ? ' b3' : '') + '"><i class="r2"></i><i class="r1"></i><i class="r3"></i></span>' : '';
+    return '<div class="cl-game">' +
+      '<div class="cg-top"><span>⚾ ' + inline(place) + '</span>' + (inn ? '<span class="cg-inn">' + esc(inn) + '</span>' : '') + '</div>' +
+      (sc ? '<div class="cg-sc"><span class="t">' + inline(sc[0]) + '</span><span class="n">' + esc(sc[1]) + '</span><span class="v">:</span><span class="n">' + esc(sc[2]) + '</span><span class="t">' + inline(sc[3]) + '</span></div>' : '') +
+      (cntH || base ? '<div class="cg-mid">' + base + (run ? '<span class="cg-run">' + inline(run) + '</span>' : '') + cntH + '</div>' : '') +
+      (rows.length ? '<div class="cg-rows">' + rows.map(r => '<div>' + (r[0] ? '<b>' + inline(r[0]) + '</b>' : '') + inline(r[1]) + '</div>').join('') + '</div>' : '') +
+      '</div>' + notes.map(n => '<div class="cg-note">🔍 ' + inline(n) + '</div>').join('');
+  }
+
   function buildBody(paras, stats) {
     const blocks = [];
 
     paras.forEach(lines => {
+      if (lines.game) { blocks.push({ type: 'game', lines }); return; }
       // 문단 안에 사진 줄이 섞여 있으면 사진은 따로 떼기
       let buf = [];
       const pushText = () => {
@@ -307,6 +347,7 @@
     });
 
     return blocks.map(b => {
+      if (b.type === 'game') return buildGame(b.lines);
       if (b.type === 'img') {
         stats.images++;
         return `<div class="cl-img"><img src="${esc(b.src)}" alt="${esc(b.alt)}"></div>`;

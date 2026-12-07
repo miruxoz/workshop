@@ -109,4 +109,29 @@ window.LOG_CSS = `
 .cl-memo { position: relative; max-width: 420px; margin: 8px auto 26px; padding: 10px 14px 10px; background: #fff6c9; border: 1px solid #eadb93;
   box-shadow: 2px 3px 0 rgba(0,0,0,.06); color: #666; font-size: .93em; line-height: 1.7; transform: rotate(-.6deg); clear: both; }
 .cl-memo::before { content: "memo ♡"; display: block; font-size: 10px; letter-spacing: .1em; color: #b3a04a; margin-bottom: 2px; }
+/* ---------- ⚾ 경기 중계 전광판 (코드블록 안의 ━ / ⚡NOW / 점수 블록) ---------- */
+.cl-game { max-width: 400px; margin: 10px auto 12px; border: 3px solid #fff; outline: 1px solid #9bb59a; border-radius: 6px; overflow: hidden;
+  background: #2f5a3c; color: #fff; text-align: center; box-shadow: 3px 3px 0 rgba(0,0,0,.08); clear: both; }
+.cl-game .cg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 12px; background: #24482f; font-size: 11px; color: #d6ecd6; }
+.cl-game .cg-inn { background: #f4d35e; color: #3a3300; padding: 0 8px; border-radius: 8px; white-space: nowrap; }
+.cl-game .cg-sc { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 12px 10px 8px; }
+.cl-game .cg-sc .t { flex: 1; font-size: 13px; color: #fff; }
+.cl-game .cg-sc .t:first-child { text-align: right; } .cl-game .cg-sc .t:last-child { text-align: left; }
+.cl-game .cg-sc .n { min-width: 30px; padding: 2px 4px; background: #1b3322; border: 1px solid #4c7a58; border-radius: 3px; font-size: 22px; line-height: 1.2; color: #f4d35e; }
+.cl-game .cg-sc .v { color: #9bc4a2; }
+.cl-game .cg-mid { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 2px 10px 12px; font-size: 11px; color: #d6ecd6; flex-wrap: wrap; }
+.cl-game .cg-cnt { display: inline-flex; align-items: center; gap: 3px; }
+.cl-game .cg-cnt b { font-weight: normal; margin: 0 2px 0 6px; color: #9bc4a2; }
+.cl-game .cg-cnt i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #1b3322; border: 1px solid #4c7a58; }
+.cl-game .cg-cnt i.on { background: #f4d35e; border-color: #f4d35e; }
+.cl-game .cg-base { position: relative; display: inline-block; width: 30px; height: 22px; }
+.cl-game .cg-base i { position: absolute; width: 8px; height: 8px; background: #1b3322; border: 1px solid #9bc4a2; transform: rotate(45deg); }
+.cl-game .cg-base .r2 { left: 10px; top: 1px; } .cl-game .cg-base .r1 { left: 20px; top: 11px; } .cl-game .cg-base .r3 { left: 0; top: 11px; }
+.cl-game .cg-base.b1 .r1, .cl-game .cg-base.b2 .r2, .cl-game .cg-base.b3 .r3 { background: #f7a8c4; border-color: #f7a8c4; }
+.cl-game .cg-rows { background: #fff; color: #333; text-align: left; padding: 8px 14px; font-size: 12px; line-height: 1.8; }
+.cl-game .cg-rows div + div { border-top: 1px dashed #dfe8df; }
+.cl-game .cg-rows b { font-weight: normal; color: #4c7a58; margin-right: 6px; }
+.cl-game + .cg-note, .cg-note + .cg-note { max-width: 380px; margin: -2px auto 30px; padding: 6px 10px; background: #f6f9f4; border: 1px dashed #b9cfb6; border-radius: 4px;
+  color: #777; font-size: .85em; line-height: 1.7; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.cl-game:not(:has(+ .cg-note)) { margin-bottom: 30px; }
 `;
