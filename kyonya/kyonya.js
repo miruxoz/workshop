@@ -48,7 +48,7 @@
       return b && p.indexOf('/category/')>-1 && p.indexOf(n)>-1 ? b : null; }
     function need(){ var nl=newsList(); if(!base || window.Kyn || (!document.querySelector('pre.kyn') && !nl)) return;
       document.documentElement.classList.add('ky-hold'); if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ document.documentElement.classList.remove('ky-hold'); if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
-      var v='?v=1129f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+      var v='?v=1207a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',need); else need();
     /* 🧪 연구실(研究室) 목록·글이면 연구실 화면 파일을 불러요 */
@@ -392,6 +392,48 @@
       busy.then(function(){ busy=null; if(cb) cb(); });
     };
   })();
+  /* =========================== 📰 흐르는 띠 (자동) ===========================
+       [오늘] 작품 속 오늘 일정 · [구단 공지] 그날 전달사항 · [D-n] 다음 시즌 일정까지 · [NEW] 새 글 · [뉴스] · [同好会] · 그리고 kyonya-data.js TICKER (직접 쓴 문구·가짜 광고) */
+  KY.TICK_BUILD=function(all){
+    var el=$('tickTx'); if(!el) return;
+    var C=KY.CAT||{}, NEWS=C.news||'にゃにゃニュース', MICRO=C.micro||'ひとりごと', CLUB=KY.CLUB_CAT||'同好会', CAL=KY.CAL_CAT||'カレンダー';
+    var strip=function(t){ return String(t).replace(/^\s*[【{｛]\s*(?:\d{4}\s*[\/.\-]\s*)?\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[】}｝]\s*/,''); };
+    var build=function(){
+      var it=[], s=KY.STORY, WD='日月火水木金土';
+      if(s && KY.CAL_DAY){ var y=s.getFullYear(), m=s.getMonth()+1, d=s.getDate(), ev=KY.CAL_DAY(y,m,d).slice(0,2).map(function(x){return esc(x[0])});
+        if(ev.length) it.push('<b>[오늘]</b> '+m+'/'+d+'('+WD[s.getDay()]+') '+ev.join(' · '));
+        var nt=KY.CAL_NOTE?KY.CAL_NOTE(y,m,d):[]; if(nt.length) it.push('<b>[구단 공지]</b> '+nt.map(esc).join(' · '));
+        var nx=null, today=new Date(y,m-1,d);
+        (KY.SEASON_DEF||[]).forEach(function(x){ if(!x.d) return; var t=new Date(x.d+'T00:00:00'); if(t>today && (!nx || t<nx.t)) nx={t:t,x:x}; });
+        if(nx){ var n=Math.round((nx.t-today)/864e5); it.push('<b>[D-'+n+']</b> '+esc(nx.x.t)+'까지'); } }
+      var mine=all.filter(function(p){ var c=p.cat||''; return c.indexOf(NEWS)<0 && c.indexOf(MICRO)<0 && c.indexOf(CAL)<0 && c.indexOf(CLUB)<0; }).slice(0,2);
+      mine.forEach(function(p){ it.push('<b>[NEW]</b> '+esc(strip(p.title))+' 업데이트!'); });
+      all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,2).forEach(function(p){ it.push('<b>[뉴스]</b> '+esc(strip(p.title))); });
+      var cl=all.filter(function(p){ return (p.cat||'').indexOf(CLUB)>=0; })[0]; if(cl) it.push('<b>[同好会]</b> '+esc(strip(cl.title)));
+      if(KY.TICKER) it=it.concat([].concat(KY.TICKER));
+      if(it.length) el.innerHTML=it.join(' ♥ ')+' ♥ ';
+    };
+    build(); if(KY.CAL_SCHED) KY.CAL_SCHED(build);
+  };
+  /* =========================== 🔍 실시간 검색어 (뉴스 글의 [실시간 검색어]) ===========================
+       뉴스 OOC 끝에 붙는 「1. 검색어 | ▲2」 10줄 → 제일 최근 뉴스 글에서 읽어요 (없으면 kyonya-data.js HOT 그대로) */
+  KY.HOT_PARSE=function(t){ var m=String(t).split(/\[\s*실시간\s*검색어\s*\]/)[1]; if(!m) return null; var L=[];
+    m.split('\n').some(function(l){ l=l.trim(); if(!l) return false; if(/^\[/.test(l) || /^```/.test(l)) return L.length>0;
+      var x=l.match(/^(\d+)\s*[.)]?\s*(.+?)\s*(?:[|｜]\s*(\S+))?\s*$/); if(x) L.push([x[2],x[3]||'-']); return L.length>=10; });
+    return L.length?L:null; };
+  KY.HOT_LOAD=function(all){
+    if(!$('hotList') && !$('hotRoll')) return;
+    var NEWS=(KY.CAT&&KY.CAT.news)||'にゃにゃニュース', news=all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,3);
+    if(!news.length || PREVIEW) return;
+    var c=null; try{ c=JSON.parse(localStorage.getItem('ky_hot')||'null'); }catch(e){}
+    if(c && c.link===news[0].link){ KY.HOT_DRAW(c.list); return; }
+    (function next(i){ if(i>=news.length) return;
+      fetch(news[i].link,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
+        var doc=new DOMParser().parseFromString(h,'text/html'), b=doc.querySelector('.la-post .la-body'), L=b?KY.HOT_PARSE(KY.PLAIN?KY.PLAIN(b):b.textContent):null;
+        if(!L) return next(i+1);
+        KY.HOT_DRAW(L); try{ localStorage.setItem('ky_hot',JSON.stringify({link:news[0].link,list:L})); }catch(e){} }).catch(function(){ next(i+1); });
+    })(0);
+  };
   storyPaint();
   if(!isHome && Date.now()-(+store.get('ky_story_t')||0)>30*60000)   // 홈이 아니면 30분에 한 번만 살짝 확인
     fetch('/rss').then(function(r){return r.text()}).then(function(xml){
@@ -406,14 +448,20 @@
   drawOnline();
   on('onBtn','click',function(e){ e.stopPropagation(); $('onList').classList.toggle('show'); });
   /* =========================== 흐르는 띠·인기 검색어·패밀리 =========================== */
-  if($('tickTx') && KY.TICKER) $('tickTx').innerHTML=KY.TICKER;
-  if($('hotList') && KY.HOT) $('hotList').innerHTML=KY.HOT.map(function(h,i){
-    var v=h[1]==='NEW'?'<em class="n">NEW</em>':'<em>'+h[1]+'</em>';
-    return '<li><b>'+(i+1)+'</b><a href="/search/'+encodeURIComponent(h[0])+'">'+esc(h[0])+'</a>'+v+'</li>'; }).join('');
-      if($('hotRoll') && KY.HOT){ var hr=$('hotRoll'), ri=0;
-    hr.innerHTML=KY.HOT.map(function(h,i){ return '<p><b>'+(i+1)+'</b>'+esc(h[0])+'</p>'; }).join('');
-    setInterval(function(){ ri=(ri+1)%KY.HOT.length; hr.style.transform='translateY('+(-18*ri)+'px)'; },2500);
-    on('hotRollBtn','click',function(){ $('hotBox').classList.toggle('fold'); }); }
+  if($('tickTx') && KY.TICKER) $('tickTx').innerHTML=[].concat(KY.TICKER).join(' ♥ ');
+  /* 🔍 실시간 검색어 — 처음엔 kyonya-data.js HOT, 뉴스 글에 [실시간 검색어] 가 있으면 그걸로 바꿔요 */
+  var hotRI=0, hotTimer=null;
+  KY.HOT_DRAW=function(L){
+    if(!L || !L.length) return;
+    if($('hotList')) $('hotList').innerHTML=L.map(function(h,i){
+      var v=h[1]==='NEW'?'<em class="n">NEW</em>':'<em>'+esc(h[1]||'-')+'</em>';
+      return '<li><b>'+(i+1)+'</b><a href="/search/'+encodeURIComponent(h[0])+'">'+esc(h[0])+'</a>'+v+'</li>'; }).join('');
+    if($('hotRoll')){ var hr=$('hotRoll'); hotRI=0; hr.style.transform='';
+      hr.innerHTML=L.map(function(h,i){ return '<p><b>'+(i+1)+'</b>'+esc(h[0])+'</p>'; }).join('');
+      clearInterval(hotTimer); hotTimer=setInterval(function(){ hotRI=(hotRI+1)%L.length; hr.style.transform='translateY('+(-18*hotRI)+'px)'; },2500); }
+  };
+  KY.HOT_DRAW(KY.HOT);
+  on('hotRollBtn','click',function(){ $('hotBox').classList.toggle('fold'); });
   if($('famSel')){ var fam=KY.FAMILY||[];
     if(!fam.length){ var fb=$('famSel').closest('.fam'); if(fb) fb.style.display='none'; }   // 패밀리 사이트가 없으면 칸째 숨기기
     fam.forEach(function(f){ var o=document.createElement('option'); o.value=f[1]; o.innerHTML=f[0]; $('famSel').appendChild(o); }); }
@@ -576,6 +624,8 @@
       }).catch(function(){ cb([]); });
     }
     loadPosts(function(all){
+      if(KY.TICK_BUILD) KY.TICK_BUILD(all);   // 📰 흐르는 띠 · 🔍 실시간 검색어
+      if(KY.HOT_LOAD) KY.HOT_LOAD(all);
             if(KY.CAL_PREP) KY.CAL_PREP(all);   // 🗓 제목의 【날짜】 → 달력 (다른 칸보다 먼저!)
       var C=KY.CAT||{};
         /* 세이의 한마디 — 제목 = 한마디 / 본문 첫 그림 = 오늘의 기분 */

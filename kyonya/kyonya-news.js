@@ -8,12 +8,12 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var srch = function (t) { return '/search/' + encodeURIComponent(String(t).replace(/^【[^】]*】\s*/, '').trim()); };   // 말머리 빼고 검색
   var CAT = { 'スポーツ': ['스포츠', 'sp'], 'エンター': ['연예', 'en'], '生活': ['생활', 'lf'] };
-  var KEYS = { '분야': 'cat', '신문사': 'paper', '제목': 'title', '제목번역': 'ko', '날짜': 'date', '사진': 'photo', '본문': 'body', '관련 기사': 'rel', '관련기사': 'rel', '댓글': 'cmt', '401ch': 'ch' };
+  var KEYS = { '분야': 'cat', '신문사': 'paper', '제목': 'title', '제목번역': 'ko', '날짜': 'date', '사진': 'photo', '본문': 'body', '관련 기사': 'rel', '관련기사': 'rel', '댓글': 'cmt', '401ch': 'ch', '실시간 검색어': 'hot', '실시간검색어': 'hot' };
 
   /* ---------- 글 읽기 ---------- */
   function parse(text) {
     var lines = String(text || '').replace(/\r/g, '').split('\n'), arts = [], a = null, field = null;
-    function fresh() { a = { cat: '', paper: '', title: '', ko: '', date: '', photo: '', body: [], rel: [], cmt: [], ch: '' }; arts.push(a); field = null; }
+    function fresh() { a = { cat: '', paper: '', title: '', ko: '', date: '', photo: '', body: [], rel: [], cmt: [], ch: '', hot: [] }; arts.push(a); field = null; }
     lines.forEach(function (ln) {
       var t = ln.trim(), m;
       if (/^```/.test(t)) return;
@@ -23,13 +23,13 @@
         if (!a || (k === 'cat' && a.title) || (k === 'title' && a.title)) fresh();   // 다음 기사
         field = k;
         if (k === 'body') { if (v) a.body.push(v); }
-        else if (k === 'rel' || k === 'cmt') { if (v) a[k].push(v); }
+        else if (k === 'rel' || k === 'cmt' || k === 'hot') { if (v) a[k].push(v); }
         else a[k] = v;
         return;
       }
       if (!a || !field) return;
       if (field === 'body') { a.body.push(t); return; }
-      if ((field === 'rel' || field === 'cmt') && t) { a[field].push(t.replace(/^[-・·•]\s*/, '')); return; }
+      if ((field === 'rel' || field === 'cmt' || field === 'hot') && t) { a[field].push(t.replace(/^[-・·•]\s*/, '')); return; }
     });
     arts.forEach(function (x) {
       // 문단: 빈 줄로 나누고, 빈 줄이 없으면 줄마다 문단
@@ -42,6 +42,8 @@
         return m ? { nick: m[1], text: m[2], like: +(m[3] || m[4] || 0) } : { nick: '名無しさん', text: c, like: 0 };
       });
     });
+    var hot = []; arts.forEach(function (x) { if (x.hot.length) hot = x.hot; });   // 🔍 실시간 검색어는 답변에 한 번 → 어느 기사를 올려도 같이 붙게
+    arts.forEach(function (x) { x.hot = hot; });
     return arts.filter(function (x) { return x.title; });
   }
 
@@ -94,6 +96,7 @@
     if (x.rel.length) out.push('[관련 기사]', x.rel.join('\n'));
     if (x.cmt.length) out.push('[댓글]', x.cmt.join('\n'));
     if (x.ch) out.push('[401ch] ' + x.ch);
+    if (x.hot && x.hot.length) out.push('[실시간 검색어]', x.hot.join('\n'));   // 블로그 기사 화면엔 안 나오고 홈 실검 칸에서 읽어요
     return out.join('\n');
   }
 

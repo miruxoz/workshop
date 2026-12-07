@@ -25,7 +25,7 @@
   var YB = '日月火水木金土'.split('');
   var EN = ['', 'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
   var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
-  var EPC = KY.CAL_EP_COLORS || ['#fbd3e6', '#d6eecb', '#d6e8f6', '#e8def5', '#fff0b8', '#ffe0cc'];
+  var EPC = KY.CAL_EP_COLORS || ['#fdeef4', '#edf7e8', '#eaf3fb', '#f3eefa', '#fff8dc', '#fff0e6'];   // 🎞 에피소드 띠 색 (차례대로 돌아가며)
   /* 🎨 기본 테마 — 달마다 바꾸려면 kyonya-data.js 에 CAL_THEME:{'2014-3':{on:'#dff1d8', …}} (안 적은 칸은 기본 그대로) */
   var THEME0 = { bg: 'https://i.postimg.cc/L8D7TG8s/bglovecats.gif', bgc: '#f6f6f6', on: '#fce6f2', onb: '#fcd4ea', hov: '#fef4f9', wd: '#ededed' };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -50,10 +50,10 @@
   function isT(y, m, d) { var s = KY.STORY; return s && s.getFullYear() === y && s.getMonth() + 1 === m && s.getDate() === d; }
   function inRange(y, m) { return idx(y, m) >= idx(F[0], F[1]) && idx(y, m) <= idx(T[0], T[1]); }
 
-  /* 기간 띠 = 시즌 + 에피소드 */
+  /* 기간 띠 = 에피소드만 (시즌은 띠 대신 왼쪽 MEMO 칸 맨 위에 적혀요 · 시즌도 띠로 보고 싶으면 kyonya-data.js CAL_SEASON_BAR:true) */
   function bars() {
     var out = [];
-    (KY.SEASON_DEF || []).forEach(function (x) { if (x.from) out.push({ from: x.from, to: x.to, t: x.t, c: x.c || '#fce6f2' }); });
+    if (KY.CAL_SEASON_BAR) (KY.SEASON_DEF || []).forEach(function (x) { if (x.from) out.push({ from: x.from, to: x.to, t: x.t, c: x.c || '#fce6f2' }); });
     EPS.forEach(function (x) { out.push({ from: x.from, to: x.to, t: '🎞 ' + x.t, c: x.c }); });
     return out;
   }
@@ -101,7 +101,9 @@
   }
   function monthHTML() {
     var y = cur[0], m = cur[1], first = new Date(y, m - 1, 1).getDay(), last = new Date(y, m, 0).getDate(), rows = Math.ceil((first + last) / 7);
-    var LC = 'grid-template-columns:.8fr repeat(7,1fr)', memo = (KY.CAL_MEMO || {})[y + '-' + m] || [];
+    var LC = 'grid-template-columns:.8fr repeat(7,1fr)', memo = ((KY.CAL_MEMO || {})[y + '-' + m] || []).slice();
+    var mk = K(y, m, 1), me = K(y, m, last);   // 이 달에 걸친 시즌 → MEMO 칸 맨 위
+    (KY.SEASON_DEF || []).forEach(function (x) { if (x.from && x.from <= me && x.to >= mk) memo.unshift(x.t + ' ' + (+x.from.slice(5, 7)) + '/' + (+x.from.slice(8)) + '~' + (+x.to.slice(5, 7)) + '/' + (+x.to.slice(8))); });
     var h = '<div class="kc-wd" style="' + LC + '"><div class="mm">MEMO</div>';
     YB.forEach(function (w, i) { h += '<div' + (i === 0 ? ' class="su"' : '') + '>' + w + '</div>'; });
     h += '</div><div class="kc-mg" style="' + LC + '"><div class="kc-mcol" style="grid-row:span ' + rows + '"><b>' + m + '月 MEMO</b>' + memo.map(function (t) { return '<div>' + emo(t) + '</div>'; }).join('') + '</div>';
