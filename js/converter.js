@@ -423,7 +423,7 @@
     }).filter(Boolean);
   }
 
-  // ⭐ 오키니이리 표시한 덩어리 → 이어진 것끼리 묶어서 글 하나씩 (お気に入り 카테고리용)
+  // ⭐ 즐겨찾기 표시한 덩어리 → 이어진 것끼리 묶어서 글 하나씩 (HTML 복사용)
   function favParts(it) {
     if (!it || !it.edited || !/\bfav\b/.test(it.edited)) return [];
     const d = document.createElement('div'); d.innerHTML = it.edited;

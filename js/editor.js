@@ -179,6 +179,21 @@ const Steps = (() => {
   // 버튼을 눌러도 선택이 풀리지 않게
   ['edApply', 'edApplyXp'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
 
+  /* ---------- ⭐ 즐겨찾기 담기 ---------- */
+  const favCtx = () => { const it = cur(); return it ? { title: titleOf(it) === '제목 없음' ? '' : titleOf(it), date: it.storyDate || '' } : {}; };
+  function blockText(b) {
+    const c = b.cloneNode(true);
+    c.querySelectorAll('style, script, .hl-popup').forEach(x => x.remove());
+    c.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+    c.querySelectorAll('p, div, li, tr, h1, h2, h3, h4').forEach(x => x.append('\n'));
+    return c.textContent;
+  }
+  // 👆 보기 · ⭐ 즐겨찾기 모드에서 드래그하면 ⭐ 담기 버튼 (담으면 걸친 칸에 ⭐ 표시)
+  if (window.Fav) Fav.attach(body, favCtx, { when: () => mode === 'read' || mode === 'fav', done: (it, p) => {
+    const bs = blockList().filter(b => p.range.intersectsNode(b));
+    if (bs.length) { bs.forEach(b => b.classList.add('fav')); save(true); }
+  } });
+
   /* ---------- 누르기 (코멘트·지우개·책갈피) ---------- */
   body.addEventListener('click', async e => {
     if (mode === 'type') return;
@@ -189,11 +204,14 @@ const Steps = (() => {
       if (t) { unwrap(t); save(); }
       return;
     }
-    if (mode === 'fav') {   // ⭐ 오키니이리: 덩어리를 눌러서 넣었다 뺐다
+    if (mode === 'fav') {   // ⭐ 즐겨찾기: 덩어리를 누르면 담기 창 · ⭐ 표시된 곳을 누르면 표시만 빼기
       const b = blockOf(e.target); if (!b) return;
-      b.classList.toggle('fav'); save(true);
-      const n = root().querySelectorAll(':scope > .fav').length;
-      toast(b.classList.contains('fav') ? `⭐ 오키니이리에 넣었어요 (${n}칸)` : `☆ 뺐어요 (${n}칸)`);
+      if (b.classList.contains('fav')) {
+        if (!await Modal.confirm('여기 ⭐ 표시를 뺄까요?<br><small>즐겨찾기에 담은 건 그대로 남아요 (지우려면 ⭐ 즐겨찾기 페이지에서)</small>', { ok: '표시 빼기' })) return;
+        b.classList.remove('fav'); save(true); toast('☆ 표시를 뺐어요'); return;
+      }
+      const it = await Fav.dialog({ body: blockText(b), ...favCtx() });
+      if (it) { b.classList.add('fav'); save(true); }
       return;
     }
     if (mode === 'bm') {
@@ -327,18 +345,18 @@ const Steps = (() => {
     $('cpDone').textContent = it.done ? '↺ 안 올림으로' : '✓ 올렸어요';
     renderFav(it);
   }
-  // ⭐ 오키니이리 칸: 표시한 덩어리(이어진 것끼리 한 묶음)를 따로 복사
+  // ⭐ 즐겨찾기 칸: 표시한 덩어리(이어진 것끼리 한 묶음)를 따로 복사
   function renderFav(it) {
     const box = $('cpFav'); if (!box) return;
     const parts = LogConverter.favParts(it);
     box.hidden = !parts.length;
-    box.innerHTML = parts.length ? '<div class="cp-fav-h">⭐ お気に入り 용 <small>편집에서 ⭐ 표시한 곳 · 이어진 칸끼리 한 묶음</small></div>' + parts.map((p, i) =>
+    box.innerHTML = parts.length ? '<div class="cp-fav-h">⭐ 즐겨찾기 표시한 곳 <small>편집에서 ⭐ 표시한 곳 · 이어진 칸끼리 한 묶음 · HTML로 복사</small></div>' + parts.map((p, i) =>
       `<div class="cp-fav"><span class="n">${i + 1}</span><span class="tx">${esc(p.preview)}…<small>${p.n}칸</small></span><button class="btn mini pink" data-fav="${i}">📋 복사</button></div>`).join('') : '';
   }
   document.addEventListener('click', async e => {
     const b = e.target.closest('#cpFav [data-fav]'); if (!b) return;
     const p = LogConverter.favParts(cur())[+b.dataset.fav]; if (!p) return;
-    toast(await copyText(p.html) ? '⭐ 복사 완료! お気に入り 카테고리에 HTML 모드로 붙여넣으세요 ♪' : '⚠️ 복사 실패');
+    toast(await copyText(p.html) ? '⭐ 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사 실패');
   });
   $('cpTitle').onclick = async () => {   // 🏷 첫 상태창 날짜 → {02/03}
     const it = cur(); if (!it) return;

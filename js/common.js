@@ -129,7 +129,7 @@ function pagerHtml(page, pages) {
    · [주소, 이름, 같이 켜질 주소들] · ['-', '이름'] = 칸 나누는 작은 제목
    ========================================================= */
 const SITE_MENU = [
-  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
+  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['fav.html', '⭐ 즐겨찾기'], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
   { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['sketch.html', '📒 스케치북'], ['cal-deco.html', '🎀 캘린더 다꾸']] },
   { name: 'ETC', icon: '🎀', items: [['commands.html', '⌨ 명령어'], ['links.html', '🔗 링크']] },
 ];
@@ -171,3 +171,99 @@ document.addEventListener('keydown', e => {
   const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.readOnly && !t.disabled);
   if (!typing) e.preventDefault();
 }, true);
+
+/* =========================================================
+   ⬆ TOP 버튼 · 💾 저장 공간 보기 (모든 페이지 왼쪽 아래 · 오른쪽 아래는 메모 위젯 자리라서)
+   · 작업대는 전부 이 브라우저(localStorage)에 저장해요 → 보통 5MB쯤이 한계
+   · 80%가 넘으면 페이지 열 때 미리 알려 줘요
+   ========================================================= */
+const Storage = (() => {
+  const LIMIT = 5 * 1024 * 1024;   // 글자 수 기준 대략 한계
+  const NAMES = [   // [이름 앞부분, 보이는 이름, 지워도 다시 불러와지는지]
+    ['wb.drawer', '🗄 서랍 (담아 둔 로그)'], ['lab.snaps', '🎨 실험실 스냅샷'], ['lab.cur', '🎨 실험실 지금 작업 중'], ['lab.orig', '🎨 실험실 원본'],
+    ['lab.imgs', '🖼 실험실 이미지 갤러리'], ['lab.stickers', '🎀 실험실 스티커'], ['lab.snips', '✂ 실험실 코드 조각'], ['lab.repo.', '📦 저장소 폴더 목록', 1],
+    ['lab.', '🎨 실험실 설정'], ['emoji.list', '🖼 이모지 목록', 1], ['tpl.list', '🧾 틀 목록', 1], ['journal.tpls', '📔 일지 틀 목록', 1],
+    ['journal.', '📔 일지 입력칸'], ['2ch.', '📺 2ch'], ['news.', '📰 뉴스'], ['vault.index', '🗂 보관함 목록', 1], ['vault.cfg', '🔑 보관함 연결 (토큰)'],
+    ['caldeco.draft', '🎀 캘린더 다꾸 임시 저장'], ['fav.', '⭐ 즐겨찾기 (보관함에도 있어요)'], ['sketch.', '📒 스케치북'], ['links.', '🔗 링크'], ['fontlib.', '🔤 폰트'], ['lib:', '🔤 폰트 파일', 1],
+    ['wb.', '🧺 작업대 입력칸·설정'], ['meta', '📇 작업대 정보'], ['ed.', '✏ 편집 설정'], ['tpl.', '🧾 틀 설정'], ['repo.', '📦 저장소 설정'], ['xp.', '📸 발췌 설정'], ['ky_', '쿄냐통신 미리보기']
+  ];
+  const label = k => { const n = NAMES.find(x => k === x[0] || k.startsWith(x[0])); return n ? { name: n[1], cache: !!n[2] } : { name: k, cache: false }; };
+  function list() {
+    const out = []; let total = 0;
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k) || ''; const n = k.length + v.length; total += n; out.push({ k, n, ...label(k) }); } } catch (e) {}
+    return { items: out.sort((a, b) => b.n - a.n), total };
+  }
+  const kb = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(2) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+  function pct() { return Math.round(list().total / LIMIT * 100); }
+
+  async function show() {
+    const { items, total } = list(), p = Math.min(100, Math.round(total / LIMIT * 100));
+    const drawer = store.json('wb.drawer', []) || [], up = drawer.filter(x => x.done).length;
+    const snaps = store.json('lab.snaps', []) || [];
+    const rows = items.slice(0, 14).map(x => {
+      const w = Math.max(1, Math.round(x.n / Math.max(items[0].n, 1) * 100));
+      let act = '';
+      if (x.k === 'wb.drawer') act = `<button class="btn mini pink" data-act="drawer" ${up ? '' : 'disabled'}>올린 글 ${up}개 정리</button>`;
+      else if (x.k === 'vault.cfg') act = '';
+      else act = `<button class="btn mini white" data-del="${esc(x.k)}">${x.cache ? '비우기' : '지우기'}</button>`;
+      return `<div class="sg-row"><div class="sg-n">${esc(x.name)}${x.cache ? ' <small>(다시 불러와져요)</small>' : ''}${x.k === 'lab.snaps' && Array.isArray(snaps) ? ` <small>${snaps.length}개</small>` : ''}${x.k === 'wb.drawer' ? ` <small>${drawer.length}개</small>` : ''}</div>
+        <div class="sg-bar"><i style="width:${w}%"></i></div><div class="sg-kb">${kb(x.n)}</div><div class="sg-a">${act}</div></div>`;
+    }).join('');
+    const html = `<div class="sg-top"><b>${kb(total)}</b> / 약 5MB 사용 중 <span class="${p >= 80 ? 'warn' : ''}">(${p}%)</span></div>
+      <div class="sg-all"><i style="width:${p}%" class="${p >= 80 ? 'warn' : ''}"></i></div>
+      <div class="sg-list">${rows || '<p class="md-msg">저장된 게 없어요</p>'}</div>
+      <p class="sg-hint">💡 큰 것부터 위에 있어요 · 「다시 불러와져요」는 지워도 다음에 저절로 다시 받아 와요 · 지우면 페이지를 새로고침해요</p>`;
+    const ov = Modal.open({ title: '💾 저장 공간 보기', html, buttons: [{ label: '닫기', value: null, cls: 'white', primary: true }] });
+    setTimeout(() => {
+      const box = document.querySelector('.md-box'); if (!box) return;
+      box.classList.add('sg-box');
+      box.addEventListener('click', async e => {
+        const d = e.target.closest('[data-del]'), a = e.target.closest('[data-act="drawer"]');
+        if (d) {
+          const k = d.dataset.del, l = label(k);
+          if (!await Modal.confirm(`「${esc(l.name)}」을(를) 지울까요?` + (l.cache ? '<br><small>다음에 열 때 다시 불러와져요</small>' : '<br><small>⚠ 되돌릴 수 없어요</small>'), { ok: '지울래요' })) return show();
+          store.remove(k); toast('🧽 지웠어요'); setTimeout(() => location.reload(), 500);
+        }
+        if (a) {
+          if (document.getElementById('drawerClear')) { document.querySelector('.md-overlay .md-x')?.click(); document.getElementById('drawerClear').click(); return; }
+          if (!await Modal.confirm(`✓ 올렸어요 표시한 글 ${up}개를 서랍에서 지울까요?<br><small>💾 보관함에 저장한 건 깃허브에 그대로 남아요</small>`, { ok: '정리할래요' })) return show();
+          store.setJson('wb.drawer', drawer.filter(x => !x.done)); toast('🧽 정리했어요'); setTimeout(() => location.reload(), 500);
+        }
+      });
+    }, 30);
+    return ov;
+  }
+  return { list, pct, show, kb };
+})();
+
+(function floatBtns() {
+  const st = document.createElement('style');
+  st.textContent = `
+    .fl-btns{position:fixed;left:14px;bottom:14px;z-index:900;display:flex;flex-direction:column;gap:6px}
+    .fl-btns button{width:42px;height:42px;padding:0;font:11px/1.1 var(--title-font,Mona12);background:#fff;border:1px solid var(--line,#333);box-shadow:2px 2px 0 var(--pink-bg,#fbeef5);cursor:pointer;color:#333}
+    .fl-btns button:hover{background:var(--pink-pale,#fff6fa)}
+    .fl-btns button.warn{background:#ffe3ea;border-color:#e07fa3;color:#b4436f}
+    .fl-btns .fl-top{opacity:0;pointer-events:none;transition:opacity .2s}
+    .fl-btns .fl-top.on{opacity:1;pointer-events:auto}
+    .sg-box{width:min(620px,94vw)!important;max-width:none!important}
+    .sg-top{font-size:13px;margin-bottom:6px}.sg-top b{font-size:16px}.sg-top .warn{color:#d3446f}
+    .sg-all{height:10px;border:1px solid #333;background:#fff;margin-bottom:12px}.sg-all i{display:block;height:100%;background:#9fd3f0}.sg-all i.warn{background:#f2a0bb}
+    .sg-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+    .sg-row{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 58px auto;gap:8px;align-items:center;font-size:12px}
+    .sg-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg-n small{color:#999;font-size:10px}
+    .sg-bar{height:8px;background:#f3f3f3}.sg-bar i{display:block;height:100%;background:#f2b8cb}
+    .sg-kb{text-align:right;font-size:11px;color:#666}
+    .sg-hint{font-size:11px;color:#888;margin:10px 0 0}`;
+  document.head.appendChild(st);
+  const box = document.createElement('div'); box.className = 'fl-btns';
+  box.innerHTML = '<button class="fl-sg" title="저장 공간 보기">💾<br>저장</button><button class="fl-top" title="맨 위로">▲<br>TOP</button>';
+  document.body.appendChild(box);
+  const top = box.querySelector('.fl-top'), sg = box.querySelector('.fl-sg');
+  const onScroll = () => top.classList.toggle('on', scrollY > 300);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  sg.onclick = () => Storage.show();
+  const p = Storage.pct();
+  if (p >= 80) { sg.classList.add('warn'); sg.innerHTML = `💾<br>${p}%`;
+    if (!sessionStorage.getItem('sg.warned')) { sessionStorage.setItem('sg.warned', '1'); setTimeout(() => toast(`⚠️ 저장 공간이 ${p}% 찼어요! 왼쪽 아래 💾에서 정리해 주세요`), 800); } }
+})();

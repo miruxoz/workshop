@@ -296,7 +296,13 @@ const Drawer = (() => {
   $('drawerClear').onclick = async () => {
     const n = items.filter(x => x.done).length;
     if (!n) return toast('✓ 올렸어요 표시한 글이 없어요');
-    if (!await Modal.confirm(`올린 글 ${n}개를 서랍에서 지울까요?`, { ok: '정리할래요' })) return;
+    const fv = window.Fav ? Fav.fromDrawer(items.filter(x => x.done), true) : 0;
+    if (fv) {   // ⭐ 표시만 하고 즐겨찾기엔 아직 안 담은 곳이 있으면 먼저 옮기기
+      const r = await Modal.open({ title: '⭐ 잠깐만요!', html: `<p class="md-msg">지울 글 안에 <b>⭐ 표시만 하고 즐겨찾기엔 안 담은 곳 ${fv}개</b>가 있어요.<br>서랍에서 지우면 같이 사라져요!</p>`,
+        buttons: [{ label: '취소', value: null, cls: 'white' }, { label: '그냥 지우기', value: 'skip', cls: 'white' }, { label: '⭐ 옮기고 정리', value: 'move', cls: 'pink', primary: true }] });
+      if (!r) return;
+      if (r === 'move') toast(`⭐ ${Fav.fromDrawer(items.filter(x => x.done))}개 즐겨찾기로 옮겼어요`);
+    } else if (!await Modal.confirm(`올린 글 ${n}개를 서랍에서 지울까요?`, { ok: '정리할래요' })) return;
     items = items.filter(x => !x.done); save(); render();
   };
 

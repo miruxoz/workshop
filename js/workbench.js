@@ -92,12 +92,14 @@ const Workbench = (() => {
       fit();
       frame.contentDocument.querySelectorAll('img').forEach(img => img.addEventListener('load', fit));
       setTimeout(fit, 600);
+      // ⭐ 드래그하면 즐겨찾기 담기 버튼
+      if (window.Fav) Fav.attach(frame.contentDocument.body, () => ({ ...lastCtx }), { frame });
     };
     frame.srcdoc = `<!DOCTYPE html><html><head>${PREVIEW_HEAD}</head><body>${html}</body></html>`;
   }
 
   /* ---------- 변환 ---------- */
-  let lastHtml = '';
+  let lastHtml = '', lastCtx = {};
   function show(text, ttl, label, showToast) {
     if (!text.trim()) {
       if (showToast) toast('붙여넣은 로그가 없어요 (｡•́︿•̀｡)');
@@ -106,6 +108,7 @@ const Workbench = (() => {
     }
     const { html, stats } = LogConverter.convert(text, { title: ttl });
     lastHtml = html;
+    lastCtx = { title: (ttl || '').trim(), date: (typeof Classifier !== 'undefined' && Classifier.headerDate(text)) || '' };
     $('resultLabel').textContent = label ? ' — ' + label : '';
     $('stats').innerHTML =
       `<span>상태창<b>${stats.status}</b>개</span>` +
