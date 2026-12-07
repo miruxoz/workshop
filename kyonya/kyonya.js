@@ -411,7 +411,7 @@
       all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,2).forEach(function(p){ it.push('<b>[뉴스]</b> '+esc(strip(p.title))); });
       var cl=all.filter(function(p){ return (p.cat||'').indexOf(CLUB)>=0; })[0]; if(cl) it.push('<b>[同好会]</b> '+esc(strip(cl.title)));
       if(KY.TICKER) it=it.concat([].concat(KY.TICKER));
-      if(it.length) el.innerHTML=it.join(' ♥ ')+' ♥ ';
+      if(it.length) KY.TICK_SET(it.join(' ♥ ')+' ♥ ');
     };
     build(); if(KY.CAL_SCHED) KY.CAL_SCHED(build);
   };
@@ -448,7 +448,10 @@
   drawOnline();
   on('onBtn','click',function(e){ e.stopPropagation(); $('onList').classList.toggle('show'); });
   /* =========================== 흐르는 띠·인기 검색어·패밀리 =========================== */
-  if($('tickTx') && KY.TICKER) $('tickTx').innerHTML=[].concat(KY.TICKER).join(' ♥ ');
+  /* 흐르는 속도는 글 길이와 상관없이 일정하게 — 1초에 TICK_SPEED px (kyonya-data.js 에서 바꿀 수 있어요 · 작을수록 느려요) */
+  KY.TICK_SET=function(html){ var el=$('tickTx'); if(!el) return; el.innerHTML=html;
+    requestAnimationFrame(function(){ el.style.animationDuration=Math.max(10,el.scrollWidth/(KY.TICK_SPEED||45))+'s'; }); };
+  if($('tickTx') && KY.TICKER) KY.TICK_SET([].concat(KY.TICKER).join(' ♥ '));
   /* 🔍 실시간 검색어 — 처음엔 kyonya-data.js HOT, 뉴스 글에 [실시간 검색어] 가 있으면 그걸로 바꿔요 */
   var hotRI=0, hotTimer=null;
   KY.HOT_DRAW=function(L){

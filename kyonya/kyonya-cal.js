@@ -55,10 +55,14 @@
     var out = [];
     if (KY.CAL_SEASON_BAR) (KY.SEASON_DEF || []).forEach(function (x) { if (x.from) out.push({ from: x.from, to: x.to, t: x.t, c: x.c || '#fce6f2' }); });
     EPS.forEach(function (x) { out.push({ from: x.from, to: x.to, t: '🎞 ' + x.t, c: x.c }); });
+    var ends = [];   // 겹치지 않는 띠는 같은 줄에 (띠가 바뀌어도 아래로 안 내려가게)
+    out.sort(function (a, b) { return a.from < b.from ? -1 : 1; }).forEach(function (b) {
+      for (var l = 0; l < ends.length; l++) if (ends[l] < b.from) break;
+      b.lane = l; ends[l] = b.to; });
     return out;
   }
   var BARS = [];
-  function barsOn(k) { var o = []; BARS.forEach(function (b, i) { if (k >= b.from && k <= b.to) o[i] = b; }); return o; }
+  function barsOn(k) { var o = []; BARS.forEach(function (b) { if (k >= b.from && k <= b.to) o[b.lane] = b; }); return o; }   // 줄 번호 → 띠
   /* 그날 = [하루 띠(매년 같은 날), 일정 글씨들] */
   function dayOf(y, m, d) {
     var all = DAY(y, m, d).slice(), fix = (KY.CAL_DAYS || {})[m + '-' + d], an = null;
@@ -182,20 +186,22 @@
   /* ---------- 데일리 팝업 ---------- */
   function openPop() {
     var y = sel[0], m = sel[1], d = sel[2], x = new Date(y, m - 1, d), k = K(y, m, d), lg = POSTS[k] || [], dy = dayOf(y, m, d), nt = NOTE(y, m, d), hp = HAP(y, m, d);
-    var h = '<div class="ph"><b>' + m + '.' + (d < 10 ? '0' : '') + d + '</b><span>' + YB[x.getDay()] + '曜日 · 旧 ' + lunar(x) + '</span><i data-x>✕</i></div>' +
+    var h = '<div class="tt"><span>📁 일정정보 ｜ ' + m + '月 ' + d + '日 (' + YB[x.getDay()] + ')</span><i data-x>✕</i></div>' +
       '<div class="tb"><a data-t="d" class="' + (ptab === 'd' ? 'on' : '') + '">오늘</a><a data-t="l" class="' + (ptab === 'l' ? 'on' : '') + '">로그</a><a data-t="n" class="' + (ptab === 'n' ? 'on' : '') + '">메모</a></div><div class="bd">';
     var link = function (p) { return '<a href="' + esc(p.href) + '">' + esc(p.t) + '</a>'; };
     if (ptab === 'd') {
       var bb = ''; barsOn(k).forEach(function (b) { if (b) bb += '<span class="kc-bar" style="background:' + b.c + '">' + emo(b.t) + '</span>'; });
       if (dy.an) bb += '<span class="kc-bar ' + anCls(dy.an) + '">' + emo(dy.an) + '</span>';
       var ev = dy.ev.map(function (v) { return emo(v[0]) + (v[1] ? '<small>' + esc(v[1]) + '</small>' : ''); }).join('<br>');
+      var sb = KY.CAL_BAND ? KY.CAL_BAND(y, m, d) : null;
+      h += '<span class="lb">시즌</span><div class="it">' + (sb ? emo(sb.t) : '<span class="emp">-</span>') + '<small>旧 ' + lunar(x) + '</small></div>';
       h += '<span class="lb">일정</span><div class="it">' + (bb + (bb && ev ? '<br>' : '') + ev || '<span class="emp">없음</span>') + '</div>';
       if (nt.length) h += '<span class="lb">구단 전달사항</span><div class="it">' + nt.map(emo).join('<br>') + '</div>';
       h += '<span class="lb">이 날 로그</span><div class="it">' + (lg.length ? lg.slice(0, 3).map(link).join('<br>') : '<span class="emp">' + (loading ? '모으는 중…' : '아직 없어요') + '</span>') +
         (lg.length > 3 ? '<br><a data-t="l" style="color:var(--pkd);text-decoration:none">전체보기 (' + lg.length + ') ›</a>' : '') + '</div>';
     } else if (ptab === 'l') h += '<span class="lb">이 날 로그 · ' + lg.length + '개</span><div class="it">' + (lg.map(link).join('<br>') || '<span class="emp">아직 없어요</span>') + '</div>';
     else h += '<span class="lb">🎲 해프닝 추천</span><div class="it">' + (hp.map(emo).join('<br>') || '<span class="emp">없어요</span>') + '</div>';
-    h += '</div><div class="pf"><a data-mv="-1">‹ 전날</a><span>' + y + '</span><a data-mv="1">다음날 ›</a></div>';
+    h += '</div><div class="pf"><a data-mv="-1">◀ 전날</a><span class="clk">' + y + '.' + (m < 10 ? '0' : '') + m + '.' + (d < 10 ? '0' : '') + d + '</span><a data-mv="1">다음날 ▶</a></div>';
     pop.innerHTML = h; pop.classList.add('on');
   }
   pop.addEventListener('click', function (e) {
