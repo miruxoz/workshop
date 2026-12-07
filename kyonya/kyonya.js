@@ -651,6 +651,38 @@
       };
       KY.MICRO_SET();
 
+      /* ⭐ 즐겨찾기 쇼트케이크 — 작업대 「⭐ 즐겨찾기」에서 🌐 켠 장면이 랜덤으로 (kyonya-fav.js · 저장하고 1~2분 뒤 반영)
+           · KY.FAV_WIDGET:false 면 예전 세이의 한마디 그대로 / KY.FAV_CAT 을 적으면 「全部見る」가 그 카테고리로 */
+      (function favCake(){
+        var box=document.querySelector('.mbk .mbk-in'); if(!box || KY.FAV_WIDGET===false) return;
+        var last=-1, L=[];
+        // 로그 제목 → 블로그 글 주소 (최근 글 목록에서 같은 제목을 찾고, 없으면 검색)
+        var url=function(f){ if(f.u) return f.u; var t=String(f.t||'').replace(/\s+/g,''); if(!t) return '';
+          for(var i=0;i<all.length;i++){ if(String(all[i].title).replace(/\s+/g,'').indexOf(t)>=0) return all[i].link; }
+          return '/search/'+encodeURIComponent(f.t); };
+        var line=function(l){ var s=l.trim(); if(!s) return '<p class="e"></p>';
+          if(/^\*.*\*$/.test(s)) return '<p class="n">'+esc(s.slice(1,-1))+'</p>';
+          var m=s.match(/^([^｜|「」]{1,12})\s*[｜|]\s*(.*)$/);
+          if(m) return '<p class="d"><b>'+esc(m[1])+'</b>'+esc(m[2])+'</p>';
+          return '<p'+(/「|」|『/.test(s)?' class="d"':'')+'>'+esc(s)+'</p>'; };
+        function draw(){
+          if(!L.length){ box.innerHTML='<div class="mbk-th">【お気に入り】名場面 ⭐</div><div class="fvk-none">아직 담은 장면이 없어요 ♡<br><small>작업대 「⭐ 즐겨찾기」에서 담으면 여기에 떠요</small></div>'; return; }
+          var i=L.length<2?0:Math.floor(Math.random()*L.length); if(L.length>1 && i===last) i=(i+1)%L.length; last=i;
+          var f=L[i], u=url(f), who=(f.w||[]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
+          box.innerHTML='<div class="mbk-th">【お気に入り】名場面 ⭐ <small>('+(i+1)+'/'+L.length+')</small></div>'+
+            '<a class="fvk-q"'+(u?' href="'+esc(u)+'"':'')+' title="이 장면이 나온 로그 보기">'+String(f.b||'').split('\n').map(line).join('')+'</a>'+
+            (f.c?'<div class="fvk-memo">'+esc(f.c)+'</div>':'')+
+            '<div class="fvk-src">'+(f.t?'📖 '+esc(f.t):'')+(f.d?' <time>'+esc(f.d)+'</time>':'')+(who?'<span class="fvk-who">'+who+'</span>':'')+'</div>'+
+            '<div class="mbk-bt fvk-bt"><a href="#" class="fvk-sh">🔀 다른 장면</a>'+(u?'<a href="'+esc(u)+'">この話を読む ▸</a>':'')+
+            (KY.FAV_CAT?'<a href="/category/'+encodeURIComponent(KY.FAV_CAT)+'">全部見る</a>':'')+'</div>';
+          box.querySelector('.fvk-sh').onclick=function(e){ e.preventDefault(); box.classList.remove('fvk-pop'); void box.offsetWidth; draw(); box.classList.add('fvk-pop'); };
+        }
+        var go=function(){ L=(KY.FAVS||[]).filter(function(f){return f && f.b;}); draw(); };
+        if(KY.FAVS) return go();
+        var sc=document.createElement('script'); sc.src=(KY.FAV_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-fav.js')+'?t='+Math.floor(Date.now()/60000);
+        sc.onload=sc.onerror=go; document.body.appendChild(sc);
+      })();
+
             /* 새 소식 (푸딩) — 최근 글 7개 · 이틀 안에 쓴 글은 NEW */
       var pl=$('pudList');
       if(pl) pl.innerHTML=all.slice(0,4).map(function(p){ var top=p.cat.split('/')[0], L=(KY.CAT_LABEL||{})[top]||[top||'글',''], x=prefix(p.title);
