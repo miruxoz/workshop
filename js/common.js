@@ -239,12 +239,12 @@ const Storage = (() => {
 (function floatBtns() {
   const st = document.createElement('style');
   st.textContent = `
-    .fl-btns{position:fixed;left:14px;bottom:14px;z-index:900;display:flex;flex-direction:column;gap:6px}
-    .fl-btns button{width:42px;height:42px;padding:0;font:11px/1.1 var(--title-font,Mona12);background:#fff;border:1px solid var(--line,#333);box-shadow:2px 2px 0 var(--pink-bg,#fbeef5);cursor:pointer;color:#333}
-    .fl-btns button:hover{background:var(--pink-pale,#fff6fa)}
-    .fl-btns button.warn{background:#ffe3ea;border-color:#e07fa3;color:#b4436f}
-    .fl-btns .fl-top{opacity:0;pointer-events:none;transition:opacity .2s}
-    .fl-btns .fl-top.on{opacity:1;pointer-events:auto}
+    .wbf-btns{position:fixed;left:14px;bottom:14px;z-index:900;padding:0;border:0;background:none;display:flex;flex-direction:column;gap:6px}
+    .wbf-btns button{width:42px;height:42px;padding:0;font:11px/1.1 var(--title-font,Mona12);background:#fff;border:1px solid var(--line,#333);box-shadow:2px 2px 0 var(--pink-bg,#fbeef5);cursor:pointer;color:#333}
+    .wbf-btns button:hover{background:var(--pink-pale,#fff6fa)}
+    .wbf-btns button.warn{background:#ffe3ea;border-color:#e07fa3;color:#b4436f}
+    .wbf-btns .wbf-top{opacity:0;pointer-events:none;transition:opacity .2s}
+    .wbf-btns .wbf-top.on{opacity:1;pointer-events:auto}
     .sg-box{width:min(620px,94vw)!important;max-width:none!important}
     .sg-top{font-size:13px;margin-bottom:6px}.sg-top b{font-size:16px}.sg-top .warn{color:#d3446f}
     .sg-all{height:10px;border:1px solid #333;background:#fff;margin-bottom:12px}.sg-all i{display:block;height:100%;background:#9fd3f0}.sg-all i.warn{background:#f2a0bb}
@@ -255,10 +255,10 @@ const Storage = (() => {
     .sg-kb{text-align:right;font-size:11px;color:#666}
     .sg-hint{font-size:11px;color:#888;margin:10px 0 0}`;
   document.head.appendChild(st);
-  const box = document.createElement('div'); box.className = 'fl-btns';
-  box.innerHTML = '<button class="fl-sg" title="저장 공간 보기">💾<br>저장</button><button class="fl-top" title="맨 위로">▲<br>TOP</button>';
+  const box = document.createElement('div'); box.className = 'wbf-btns';
+  box.innerHTML = '<button class="wbf-sg" title="저장 공간 보기">💾<br>저장</button><button class="wbf-top" title="맨 위로">▲<br>TOP</button>';
   document.body.appendChild(box);
-  const top = box.querySelector('.fl-top'), sg = box.querySelector('.fl-sg');
+  const top = box.querySelector('.wbf-top'), sg = box.querySelector('.wbf-sg');
   const onScroll = () => top.classList.toggle('on', scrollY > 300);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
