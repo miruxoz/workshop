@@ -62,7 +62,7 @@
     function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
-      var v='?v=1203a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
+      var v='?v=1207a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cal); else cal();
     /* 🎌 同好会 목록이면 동호회 포털 파일을 불러요 */
@@ -351,32 +351,43 @@
       var seen={};   // 같은 일정이 두 군데 적혀 있으면 한 번만
       return [].concat(fix?[[fix[0]+' '+fix[1],'']]:[], ONE[k]||[], EVX[k]||[], SCH[k]||[]).filter(function(x){ var q=String(x[0]).replace(/\s+/g,''); if(seen[q]) return false; seen[q]=1; return true; }); };
     /* 「주간 일정」 글 읽기 — 줄마다 「02/11 ⚾ 연습경기 | vs 이글스 · 13:00」 */
-    KY.CAL_PARSE=function(t){ t=String(t).split(/^\s*🎲.*$/m)[0]; var out={}, y0=(KY.CAL_FROM||[2014])[0], ym=String(t).match(/(20\d\d)\s*[\/.년-]/); if(ym) y0=+ym[1];
+    /* 「주간 일정」 글 → {ev 일정, note 구단 전달사항, hap 🎲 해프닝} (날짜 키마다)
+         일정 줄 「02/11 (화) ⚾ 연습경기 | vs 이글스 · 13:00」
+         📋 구단 전달사항 아래 줄 「02/11 · 버스 07:00 출발」 · 🎲 해프닝 추천 아래 줄 「1. 02/13 · 비가 와서…」 */
+    KY.CAL_PARSE_X=function(t){ var o={ev:{},note:{},hap:{}}, sec='ev', y0=(KY.CAL_FROM||[2014])[0], ym=String(t).match(/(20\d\d)\s*[\/.년-]/); if(ym) y0=+ym[1];
       String(t).replace(/\r/g,'').split('\n').forEach(function(l){
-        var m=l.match(/^\s*[-*•]?\s*(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?\s*(?:[(（][^)）]*[)）])?\s*[:：]?\s*(.+?)\s*$/); if(!m) return;
-        var body=m[3].split(/\s*[|｜]\s*/), k=K(y0,+m[1],+m[2]); if(!body[0]) return;
-        (out[k]=out[k]||[]).push([body[0],body.slice(1).join(' · ')]); });
-      return out; };
+        if(/^\s*🎲/.test(l)){ sec='hap'; return; }
+        if(/^\s*📋?\s*\[?\s*구단\s*전달\s*사항/.test(l)){ sec='note'; return; }
+        var m=l.match(/^\s*(?:\d+\s*[.)]\s*)?[-*•]?\s*(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?\s*(?:[(（][^)）]*[)）])?\s*[:：·・\-]?\s*(.+?)\s*$/); if(!m) return;
+        var k=K(y0,+m[1],+m[2]), body=m[3];
+        if(sec==='ev'){ var b=body.split(/\s*[|｜]\s*/); if(b[0]) (o.ev[k]=o.ev[k]||[]).push([b[0],b.slice(1).join(' · ')]); }
+        else (o[sec][k]=o[sec][k]||[]).push(body); });
+      return o; };
+    KY.CAL_PARSE=function(t){ return KY.CAL_PARSE_X(t).ev; };
     var CK='ky_calsched', CAT=KY.CAL_CAT||'カレンダー', busy=null;
-    function use(ev){ SCH={}; for(var k in ev) SCH[k]=ev[k]; }
-    try{ var c0=JSON.parse(localStorage.getItem(CK)||'null'); if(c0) use(c0.ev); }catch(e){}
+    var NOTE={}, HAP={};
+    function use(ev,note,hap){ SCH={}; for(var k in ev) SCH[k]=ev[k]; NOTE=note||{}; HAP=hap||{}; }
+    KY.CAL_NOTE=function(y,m,d){ return NOTE[K(y,m,d)]||[]; };
+    KY.CAL_HAP=function(y,m,d){ return HAP[K(y,m,d)]||[]; };
+    try{ var c0=JSON.parse(localStorage.getItem(CK)||'null'); if(c0) use(c0.ev,c0.note,c0.hap); }catch(e){}
     KY.CAL_SCHED=function(cb,force){
       var c=null; try{ c=JSON.parse(localStorage.getItem(CK)||'null'); }catch(e){}
-      if(c && !force && Date.now()-c.at<10*60e3){ use(c.ev); if(cb) cb(); return; }
-      if(PREVIEW){ if(KY.DEMO_SCHED) use(KY.CAL_PARSE(KY.DEMO_SCHED)); if(cb) cb(); return; }
+      if(c && !force && Date.now()-c.at<10*60e3){ use(c.ev,c.note,c.hap); if(cb) cb(); return; }
+      if(PREVIEW){ if(KY.DEMO_SCHED){ var dx=KY.CAL_PARSE_X(KY.DEMO_SCHED); use(dx.ev,dx.note,dx.hap); } if(cb) cb(); return; }
       if(!busy) busy=new Promise(function(ok){
         var links=[], seen={};
         function page(n){ return fetch('/category/'+encodeURIComponent(CAT)+'?page='+n,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
             var doc=new DOMParser().parseFromString(h,'text/html'), got=0;
             [].forEach.call(doc.querySelectorAll('.la-list li a'),function(a){ var u=a.getAttribute('href'); if(u && !seen[u]){ seen[u]=1; links.push(u); got++; } });
             return got && n<20 ? page(n+1) : links; }).catch(function(){ return links; }); }
-        page(1).then(function(L){ var ev={};
+        page(1).then(function(L){ var ev={}, note={}, hap={};
           return Promise.all(L.map(function(u){ return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
             var doc=new DOMParser().parseFromString(h,'text/html'), b=doc.querySelector('.la-post .la-body'); if(!b) return;
             var pre=b.querySelector('pre.cal-wk'), t=pre?pre.textContent:(KY.PLAIN?KY.PLAIN(b):b.textContent);
             if(!/주간\s*일정/.test(t.slice(0,200))) return;
-            var one=KY.CAL_PARSE(t); for(var k in one) ev[k]=(ev[k]||[]).concat(one[k]); }).catch(function(){}); })).then(function(){ return ev; });
-        }).then(function(ev){ use(ev); try{ localStorage.setItem(CK,JSON.stringify({at:Date.now(),ev:ev})); }catch(e){} ok(); });
+            var one=KY.CAL_PARSE_X(t); [['ev',ev],['note',note],['hap',hap]].forEach(function(q){ for(var k in one[q[0]]) q[1][k]=(q[1][k]||[]).concat(one[q[0]][k]); });
+            }).catch(function(){}); })).then(function(){ return [ev,note,hap]; });
+        }).then(function(r){ use(r[0],r[1],r[2]); try{ localStorage.setItem(CK,JSON.stringify({at:Date.now(),ev:r[0],note:r[1],hap:r[2]})); }catch(e){} ok(); });
       });
       busy.then(function(){ busy=null; if(cb) cb(); });
     };

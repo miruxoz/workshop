@@ -28,7 +28,7 @@ const Drawer = (() => {
   const POST = { journal: '研究室 › 観察日記', exp: '研究室 › 実験レポート', pap: '研究室 › 学会論文', kim: '研究室 › 機密文書', cal: 'カレンダー', club: '同好会', news: 'にゃにゃニュース', ch2: '401ch' };
   const OPEN = { journal: ['journal.input', 'journal.html', '📔 일지'], news: ['news.input', 'news.html', '📰 뉴스'], ch2: ['2ch.input', '2ch.html', '📺 2ch'] };
   const rawOf = it => { let t = it.text.replace(/\r/g, '');
-    if (it.type === 'cal') t = t.split(/^\s*🎲.*$/m)[0];   // 📅 🎲 해프닝 추천은 플레이 참고용이라 블로그 글에선 빼요
+    // 📅 🎲 해프닝 추천도 같이 올려요 (블로그 글에선 자동으로 숨고, 캘린더 위클리·데일리에만 보여요)
     return t.split('\n').filter(l => !/^\s*```/.test(l) && !(it.type === 'ch2' && /^\s*\[스레\s*한\s*줄\s*요약\]/.test(l))).join('\n').trim(); };   // 2ch 한줄 요약은 장부용이라 블로그 글에선 빼요
   const ymd = s => { const m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? { m: +m[2], d: +m[3] } : null; };
   const p2 = n => String(n).padStart(2, '0');
