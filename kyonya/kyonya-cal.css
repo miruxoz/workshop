@@ -109,27 +109,27 @@ body.cal-mode>:not(#calScreen):not(.kc-pop):not(script):not(style):not(link){dis
 .kc-stk .em{display:block;font-family:"Mona12 Emoji",sans-serif;text-align:center}
 .kc-stk.w{font:13px DenkiChip,Mona12;color:var(--pkd);white-space:nowrap}
 
-/* 데일리 팝업 — 창 모양 (제목줄 · 폴더 탭 · 별 무늬 · 아래 날짜줄) */
-.kc-pop{position:fixed;left:50%;top:50%;width:360px;max-width:92vw;transform:translate(-50%,-50%);z-index:9999;display:none;background:#fff;border:1px solid #eab3c7;
-  box-shadow:4px 4px 0 rgba(234,179,199,.35);font:12px/1.6 Umdot12,Mona12,sans-serif;color:#333;text-align:left;--pk:#e88fb0;--pkd:#d3668f}
+/* 데일리 팝업 (연한 회색) — 창 모양 (제목줄 · 폴더 탭 · 별 무늬 · 아래 날짜줄) */
+.kc-pop{position:fixed;left:50%;top:50%;width:360px;max-width:92vw;transform:translate(-50%,-50%);z-index:9999;display:none;background:#fff;border:1px solid #d2d2d2;
+  box-shadow:4px 4px 0 rgba(0,0,0,.08);font:12px/1.6 Umdot12,Mona12,sans-serif;color:#333;text-align:left;--pk:#999;--pkd:#666}
 .kc-pop.on{display:block;animation:kcPop .2s ease-out}
 @keyframes kcPop{from{transform:translate(-50%,-46%);opacity:0}}
-.kc-pop .tt{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 4px 10px;font:13px Mona12;color:#a04a6c;background:linear-gradient(#fff6f9,#fbdde8);border-bottom:1px solid #eab3c7}
-.kc-pop .tt i{font-style:normal;width:18px;height:18px;font:11px/16px Mona12;text-align:center;color:#c77893;background:#fff;border:1px solid #eab3c7;cursor:pointer}
-.kc-pop .tb{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid #f3cfdc}
-.kc-pop .tb a{flex:1;text-align:center;padding:3px 0 2px;font:12px Mona12;color:#c9a6b3;cursor:pointer;background:#fdf4f7;border:1px solid #f7dfe8;border-bottom:0;border-radius:6px 6px 0 0}
-.kc-pop .tb a.on{color:#a04a6c;background:#fff;border-color:#f3cfdc;position:relative;top:1px}
+.kc-pop .tt{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 4px 10px;font:13px Mona12;color:#555;background:linear-gradient(#fbfbfb,#ececec);border-bottom:1px solid #d2d2d2}
+.kc-pop .tt i{font-style:normal;width:18px;height:18px;font:11px/16px Mona12;text-align:center;color:#888;background:#fff;border:1px solid #d2d2d2;cursor:pointer}
+.kc-pop .tb{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid #e2e2e2}
+.kc-pop .tb a{flex:1;text-align:center;padding:3px 0 2px;font:12px Mona12;color:#b5b5b5;cursor:pointer;background:#f6f6f6;border:1px solid #ebebeb;border-bottom:0;border-radius:6px 6px 0 0}
+.kc-pop .tb a.on{color:#555;background:#fff;border-color:#e2e2e2;position:relative;top:1px}
 .kc-pop .bd{padding:14px 16px 16px;min-height:230px;max-height:52vh;overflow:auto;
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M70 10l1.8 3.8 4.2.5-3.1 2.8.9 4.1-3.8-2.2-3.8 2.2.9-4.1-3.1-2.8 4.2-.5z' fill='%23fde6ee'/%3E%3Cpath d='M22 55l1.8 3.8 4.2.5-3.1 2.8.9 4.1-3.8-2.2-3.8 2.2.9-4.1-3.1-2.8 4.2-.5z' fill='%23fde6ee'/%3E%3C/svg%3E") 0 0/90px}
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M70 10l1.8 3.8 4.2.5-3.1 2.8.9 4.1-3.8-2.2-3.8 2.2.9-4.1-3.1-2.8 4.2-.5z' fill='%23f0f0f0'/%3E%3Cpath d='M22 55l1.8 3.8 4.2.5-3.1 2.8.9 4.1-3.8-2.2-3.8 2.2.9-4.1-3.1-2.8 4.2-.5z' fill='%23f0f0f0'/%3E%3C/svg%3E") 0 0/90px}
 .kc-pop .lb{display:block;font:10px Mona12;color:var(--pk);margin:12px 0 2px}
 .kc-pop .lb:first-child{margin-top:0}
 .kc-pop .it{font-size:12px;line-height:1.85}
 .kc-pop .it small{color:#aaa;margin-left:6px;font-size:10.5px}
 .kc-pop .it .kc-bar{display:inline-block;height:auto;padding:0 8px;font:11px/18px Mona12;border-radius:2px;margin:0 4px 3px 0}
-.kc-pop .it a{color:#a04a6c;text-decoration:underline;cursor:pointer}
+.kc-pop .it a{color:#555;text-decoration:underline;cursor:pointer}
 .kc-pop .emp{color:#bbb}
-.kc-pop .pf{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-top:1px solid #f3cfdc;background:#fdf4f7;font:11px Mona12;color:#c77893}
-.kc-pop .pf a{cursor:pointer;color:#c77893}
+.kc-pop .pf{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-top:1px solid #e2e2e2;background:#f6f6f6;font:11px Mona12;color:#888}
+.kc-pop .pf a{cursor:pointer;color:#888}
 .kc-pop .pf .clk{font:12px TerrarumSansBitmap,Mona12;letter-spacing:.1em;color:#aaa}
 
 /* 📱 좁은 화면 */

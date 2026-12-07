@@ -197,6 +197,7 @@ var KY = {
     '1-12':['🎂','료 생일'], '4-1':['🎂','쿄헤이 생일'], '9-14':['🎂','이쿠토 생일'], '12-5':['🎂','타케루 생일'],
     '3-3':['🎎','ひな祭り'], '3-14':['🍬','화이트데이'], '12-25':['🎄','레이 생일 · 크리스마스']
   },
+    CAL_EP_COLORS:['#fdeef4','#eaf3fb','#fff8dc','#edf7e8','#f3eefa'],   // 🎞 에피소드 띠: 핑크 → 하늘 → 노랑 → 연두 → 보라
     // 🔢 방문자 카운터 숫자 gif (0~9 순서)
   CNT_DIGITS:['https://i.postimg.cc/XqMhGNk3/image.gif','https://i.postimg.cc/NF1n1hdG/1.gif','https://i.postimg.cc/7P7jv7wV/2.gif','https://i.postimg.cc/DfsRVsn9/3.gif','https://i.postimg.cc/HsgRTxLL/4.gif',
               'https://i.postimg.cc/HsgRTxLw/5.gif','https://i.postimg.cc/xT3782ky/6.gif','https://i.postimg.cc/dVQfTxdz/7.gif','https://i.postimg.cc/W1pyJHgb/8.gif','https://i.postimg.cc/cLDb7BBr/9.gif'],

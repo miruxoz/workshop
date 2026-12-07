@@ -401,15 +401,15 @@
     var build=function(){
       var it=[], s=KY.STORY, WD='日月火水木金土';
       if(s && KY.CAL_DAY){ var y=s.getFullYear(), m=s.getMonth()+1, d=s.getDate(), ev=KY.CAL_DAY(y,m,d).slice(0,2).map(function(x){return esc(x[0])});
-        if(ev.length) it.push('<b>[오늘]</b> '+m+'/'+d+'('+WD[s.getDay()]+') '+ev.join(' · '));
-        var nt=KY.CAL_NOTE?KY.CAL_NOTE(y,m,d):[]; if(nt.length) it.push('<b>[구단 공지]</b> '+nt.map(esc).join(' · '));
+        if(ev.length) it.push('[오늘] '+m+'/'+d+'('+WD[s.getDay()]+') '+ev.join(' · '));
+        var nt=KY.CAL_NOTE?KY.CAL_NOTE(y,m,d):[]; if(nt.length) it.push('[구단 공지] '+nt.map(esc).join(' · '));
         var nx=null, today=new Date(y,m-1,d);
         (KY.SEASON_DEF||[]).forEach(function(x){ if(!x.d) return; var t=new Date(x.d+'T00:00:00'); if(t>today && (!nx || t<nx.t)) nx={t:t,x:x}; });
-        if(nx){ var n=Math.round((nx.t-today)/864e5); it.push('<b>[D-'+n+']</b> '+esc(nx.x.t)+'까지'); } }
+        if(nx){ var n=Math.round((nx.t-today)/864e5); it.push('[D-'+n+'] '+esc(nx.x.t)+'까지'); } }
       var mine=all.filter(function(p){ var c=p.cat||''; return c.indexOf(NEWS)<0 && c.indexOf(MICRO)<0 && c.indexOf(CAL)<0 && c.indexOf(CLUB)<0; }).slice(0,2);
-      mine.forEach(function(p){ it.push('<b>[NEW]</b> '+esc(strip(p.title))+' 업데이트!'); });
-      all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,2).forEach(function(p){ it.push('<b>[뉴스]</b> '+esc(strip(p.title))); });
-      var cl=all.filter(function(p){ return (p.cat||'').indexOf(CLUB)>=0; })[0]; if(cl) it.push('<b>[同好会]</b> '+esc(strip(cl.title)));
+      mine.forEach(function(p){ it.push('[NEW] '+esc(strip(p.title))+' 업데이트!'); });
+      all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,2).forEach(function(p){ it.push('[뉴스] '+esc(strip(p.title))); });
+      var cl=all.filter(function(p){ return (p.cat||'').indexOf(CLUB)>=0; })[0]; if(cl) it.push('[同好会] '+esc(strip(cl.title)));
       if(KY.TICKER) it=it.concat([].concat(KY.TICKER));
       if(it.length) KY.TICK_SET(it.join(' ♥ ')+' ♥ ');
     };
