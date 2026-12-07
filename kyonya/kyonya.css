@@ -440,24 +440,35 @@ input.f:focus{border-color:var(--hot)}
 .mbk-bt{margin-top:4px;padding-top:3px;border-top:1px solid #d5bca2;font-size:11px}
 .mbk-bt a{color:#00f;margin-right:6px}
 
-/* ⭐ 즐겨찾기 쇼트케이크 (세이의 한마디 자리) */
-.fvk-q{display:block;max-height:230px;overflow-y:auto;padding:6px 4px 4px;color:#000;text-decoration:none;font-size:12px;line-height:1.9;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-.fvk-q[href]:hover{background:#fff5fa}
-.fvk-q::-webkit-scrollbar{width:6px}.fvk-q::-webkit-scrollbar-thumb{background:#fcd3d6}
-.fvk-q p{margin:0}
-.fvk-q p.e{height:.6em}
-.fvk-q p.d{color:#c2185b}
-.fvk-q p.d b{font-weight:normal;color:#ff002a;margin-right:4px}
-.fvk-q p.d b:after{content:"｜";color:#e8b4c6;margin-left:3px}
-.fvk-q p.n{color:#777;font-style:italic}
-.fvk-memo{margin:6px 2px 0;padding:4px 9px;font-size:11px;background:#fffbe0;border:1px solid #ecd58a;border-radius:9px;color:#5a4a10}
-.fvk-memo:before{content:"💬 "}
-.fvk-src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:8px;font-size:11px;color:#8a7766}
-.fvk-src time{font:10px Mona12;color:#a08560}
+/* ♡ これ好き 쇼트케이크 (세이의 한마디 자리 · 작업대 ⭐ 즐겨찾기 랜덤) */
+.mbk:not(.fvk-off) .mbk-in:not(.fvk-ready){visibility:hidden}   /* 예전 한마디가 잠깐 보이는 것 막기 (CSS라 페이지 뜨자마자) → 다 그리면 보여요 */
+.mbk.fvk-on .mbk-body{display:flex;flex-direction:column;padding-top:42px}   /* 42px: 클수록 내용 박스+간판이 아래로 (레이스 안 가리게) */
+.mbk.fvk-on .mbk-in{position:relative;flex:1;display:flex;flex-direction:column;padding:20px 10px 8px}
+/* 초코 간판 — 내용 박스 윗변 가운데에 걸치게 (-27px: 작을수록 박스 안쪽으로) · z 60: 휘핑크림 스티커(50) 위 */
+.fvk-sign{position:absolute;left:50%;top:-27px;z-index:60;width:200px;margin-left:-100px;padding:6px 0;text-align:center;color:#fff;font:14px Mona12,sans-serif;letter-spacing:1px;
+  background:#7d5d4f;border:2px solid #5e4339;border-radius:4px;box-shadow:inset 0 0 0 2px #9a7362,inset 0 0 0 3px #5e4339,0 3px 0 #d8c3b0}
+.fvk-sign em{font-style:normal;color:#ffd2e1;margin-left:3px}
+.fvk-sign small{font-size:10px;color:#e8d5c8;margin-left:6px;letter-spacing:0}
+/* 본문 — 누를 수 없음 · 남는 높이를 채우고 넘치면 스크롤 (아래 스펀지가 길어지지 않게) */
+.fvk-q{flex:1 1 0;min-height:130px;overflow-y:auto;padding:2px 4px 2px 2px;font-size:12px;line-height:1.95;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.fvk-q::-webkit-scrollbar{width:6px}.fvk-q::-webkit-scrollbar-thumb{background:#e7d3c4;border-radius:3px}
+.fvk-q p{margin:0 0 4px}
+.fvk-q p.e{height:.5em;margin:0}
+.fvk-q p.jp{font-family:Mona12,sans-serif}                     /* 일본어 줄 */
+.fvk-q p.d{color:#000}
+.fvk-q p.d b{font-weight:normal;color:#7d5d4f;margin-right:3px}
+.fvk-q p.n{color:#555}
+.fvk-memo{margin:8px 2px 0;padding:4px 9px;font-size:11px;background:#fffbe9;border:1px dashed #d9b79a;border-radius:9px;color:#6a4b3f}
+.fvk-memo:before{content:"♡ ";color:#e8a0bb}
+.fvk-src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:10px;font:11px Mona12,sans-serif;color:#8a7766}
 .fvk-who{display:inline-flex;gap:3px;margin-left:auto}
-.fvk-who span{font:10px/15px Mona12;padding:0 6px;border-radius:8px;background:#fbcfe0;color:#000}
-.fvk-bt{display:flex;flex-wrap:wrap;gap:2px 8px}
-.fvk-none{padding:30px 6px;text-align:center;font-size:12px;color:#8a7766}
+.fvk-who span{font-size:10px;padding:0 7px;border:1px solid #d5bca2;border-radius:3px;background:#fffbe9;color:#6a4b3f}
+/* 아래 버튼 — 회색 레이스 리본 글씨 */
+.fvk-bt{display:flex;justify-content:flex-end;gap:14px;margin-top:10px}
+.fvk-bt a{color:#888;text-decoration:none;font:11px Mona12,sans-serif;border-bottom:1px dotted #bbb}
+.fvk-bt a:before{content:"♡ ";color:#bbb}
+.fvk-bt a:hover{color:#555;border-bottom-color:#888}
+.fvk-none{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 6px;text-align:center;font:12px Mona12,sans-serif;color:#8a7766}
 .fvk-none small{font-size:10px;color:#b9a593}
 .mbk-in.fvk-pop .fvk-q{animation:fvkPop .35s ease}
 @keyframes fvkPop{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}

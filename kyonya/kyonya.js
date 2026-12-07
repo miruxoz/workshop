@@ -613,6 +613,50 @@
       if(wk && KY.CAL_SCHED) KY.CAL_SCHED(drawWeek);   // 📅 カレンダー의 「주간 일정」 글 → 띠
     })();
 
+    /* ---- ♡ これ好き (세이의 한마디 자리) — 작업대 「⭐ 즐겨찾기」에서 🌐 켠 장면이 랜덤으로 ----
+         · kyonya-fav.js 를 읽어요 (작업대에서 담고 1~2분 뒤 반영)
+         · KY.FAV_WIDGET:false 면 예전 세이의 한마디 그대로 / KY.FAV_CAT 을 적으면 「全部見る」가 그 카테고리로
+         · 블로그 글 목록을 안 기다리고 바로 그려요 (예전 한마디가 잠깐 보였다 사라지는 것 방지) */
+    (function favCake(){
+      var cake=document.querySelector('.mbk'), box=cake&&cake.querySelector('.mbk-in'); if(!box) return;
+      if(KY.FAV_WIDGET===false){ cake.classList.add('fvk-off'); return; }
+      cake.classList.add('fvk-on');
+      var last=-1, L=[], POSTS=[], cur=null;
+      // 로그 제목 → 블로그 글 주소 (직접 넣은 주소 > 최근 글 중 같은 제목 > 블로그 검색)
+      var url=function(f){ if(f.u) return f.u; var t=String(f.t||'').replace(/\s+/g,''); if(!t) return '';
+        for(var i=0;i<POSTS.length;i++){ if(String(POSTS[i].title).replace(/\s+/g,'').indexOf(t)>=0) return POSTS[i].link; }
+        return '/search/'+encodeURIComponent(f.t); };
+      var JP=/[぀-ヿｦ-ﾟ]/;   // 히라가나·가타카나가 있는 줄 = 일본어 → Mona12
+      var line=function(l){ var s=l.trim(); if(!s) return '<p class="e"></p>';
+        var jp=JP.test(s)?' jp':'';
+        if(/^\*.*\*$/.test(s)) return '<p class="n'+jp+'">'+esc(s.slice(1,-1))+'</p>';
+        var m=s.match(/^([^｜|「」]{1,12})\s*[｜|]\s*(.*)$/);
+        if(m) return '<p class="d'+jp+'"><b>'+esc(m[1])+'</b>'+esc(m[2])+'</p>';
+        return '<p class="'+(/「|」|『/.test(s)?'d':'n')+jp+'">'+esc(s)+'</p>'; };
+      function bt(){ var u=cur?url(cur):'';
+        return '<a href="#" class="fvk-sh">もう一枚</a>'+(u?'<a href="'+esc(u)+'" class="fvk-go">この話へ</a>':'')+
+          (KY.FAV_CAT?'<a href="/category/'+encodeURIComponent(KY.FAV_CAT)+'">全部見る</a>':''); }
+      function draw(){
+        if(!L.length){ cur=null; box.innerHTML='<div class="fvk-sign">これ好き<em>♡</em></div><div class="fvk-none">아직 담은 장면이 없어요 ♡<br><small>작업대 「⭐ 즐겨찾기」에서 담으면 여기에 떠요</small></div>'; box.classList.add('fvk-ready'); return; }
+        var i=L.length<2?0:Math.floor(Math.random()*L.length); if(L.length>1 && i===last) i=(i+1)%L.length; last=i;
+        var f=cur=L[i], who=(f.w||[]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
+        box.innerHTML='<div class="fvk-sign">これ好き<em>♡</em><small>'+(i+1)+'/'+L.length+'</small></div>'+
+          '<div class="fvk-q">'+String(f.b||'').split('\n').map(line).join('')+'</div>'+
+          (f.c?'<div class="fvk-memo">'+esc(f.c)+'</div>':'')+
+          '<div class="fvk-src">'+(f.t?'<span class="t">📖 '+esc(f.t)+(f.d?' · '+esc(f.d):'')+'</span>':'')+(who?'<span class="fvk-who">'+who+'</span>':'')+'</div>'+
+          '<div class="fvk-bt">'+bt()+'</div>';
+        box.classList.add('fvk-ready');
+      }
+      box.addEventListener('click',function(e){ if(!e.target.closest('.fvk-sh')) return; e.preventDefault();
+        box.classList.remove('fvk-pop'); void box.offsetWidth; draw(); box.classList.add('fvk-pop'); });
+      KY.FAV_RELINK=function(all){ POSTS=all||[]; var b=box.querySelector('.fvk-bt'); if(b && cur) b.innerHTML=bt(); };
+      var go=function(){ L=(KY.FAVS||[]).filter(function(f){return f && f.b;}); draw(); };
+      setTimeout(function(){ if(!box.classList.contains('fvk-ready')) go(); },4000);   // 파일이 늦으면 4초 뒤 그냥
+      if(KY.FAVS) return go();
+      var sc=document.createElement('script'); sc.src=(KY.FAV_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-fav.js')+'?t='+Math.floor(Date.now()/60000);
+      sc.onload=sc.onerror=function(){ if(!box.classList.contains('fvk-ready')) go(); }; document.body.appendChild(sc);
+    })();
+
     /* ---- 글 불러오기 (티스토리 RSS) ---- */
     function ago(ms){ var m=Math.floor(ms/60000); if(m<60) return Math.max(m,1)+'분 전'; var h=Math.floor(m/60); if(h<24) return h+'시간 전';
       var d=Math.floor(h/24); return d<7? d+'일 전' : ''; }
@@ -651,37 +695,7 @@
       };
       KY.MICRO_SET();
 
-      /* ⭐ 즐겨찾기 쇼트케이크 — 작업대 「⭐ 즐겨찾기」에서 🌐 켠 장면이 랜덤으로 (kyonya-fav.js · 저장하고 1~2분 뒤 반영)
-           · KY.FAV_WIDGET:false 면 예전 세이의 한마디 그대로 / KY.FAV_CAT 을 적으면 「全部見る」가 그 카테고리로 */
-      (function favCake(){
-        var box=document.querySelector('.mbk .mbk-in'); if(!box || KY.FAV_WIDGET===false) return;
-        var last=-1, L=[];
-        // 로그 제목 → 블로그 글 주소 (최근 글 목록에서 같은 제목을 찾고, 없으면 검색)
-        var url=function(f){ if(f.u) return f.u; var t=String(f.t||'').replace(/\s+/g,''); if(!t) return '';
-          for(var i=0;i<all.length;i++){ if(String(all[i].title).replace(/\s+/g,'').indexOf(t)>=0) return all[i].link; }
-          return '/search/'+encodeURIComponent(f.t); };
-        var line=function(l){ var s=l.trim(); if(!s) return '<p class="e"></p>';
-          if(/^\*.*\*$/.test(s)) return '<p class="n">'+esc(s.slice(1,-1))+'</p>';
-          var m=s.match(/^([^｜|「」]{1,12})\s*[｜|]\s*(.*)$/);
-          if(m) return '<p class="d"><b>'+esc(m[1])+'</b>'+esc(m[2])+'</p>';
-          return '<p'+(/「|」|『/.test(s)?' class="d"':'')+'>'+esc(s)+'</p>'; };
-        function draw(){
-          if(!L.length){ box.innerHTML='<div class="mbk-th">【お気に入り】名場面 ⭐</div><div class="fvk-none">아직 담은 장면이 없어요 ♡<br><small>작업대 「⭐ 즐겨찾기」에서 담으면 여기에 떠요</small></div>'; return; }
-          var i=L.length<2?0:Math.floor(Math.random()*L.length); if(L.length>1 && i===last) i=(i+1)%L.length; last=i;
-          var f=L[i], u=url(f), who=(f.w||[]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
-          box.innerHTML='<div class="mbk-th">【お気に入り】名場面 ⭐ <small>('+(i+1)+'/'+L.length+')</small></div>'+
-            '<a class="fvk-q"'+(u?' href="'+esc(u)+'"':'')+' title="이 장면이 나온 로그 보기">'+String(f.b||'').split('\n').map(line).join('')+'</a>'+
-            (f.c?'<div class="fvk-memo">'+esc(f.c)+'</div>':'')+
-            '<div class="fvk-src">'+(f.t?'📖 '+esc(f.t):'')+(f.d?' <time>'+esc(f.d)+'</time>':'')+(who?'<span class="fvk-who">'+who+'</span>':'')+'</div>'+
-            '<div class="mbk-bt fvk-bt"><a href="#" class="fvk-sh">🔀 다른 장면</a>'+(u?'<a href="'+esc(u)+'">この話を読む ▸</a>':'')+
-            (KY.FAV_CAT?'<a href="/category/'+encodeURIComponent(KY.FAV_CAT)+'">全部見る</a>':'')+'</div>';
-          box.querySelector('.fvk-sh').onclick=function(e){ e.preventDefault(); box.classList.remove('fvk-pop'); void box.offsetWidth; draw(); box.classList.add('fvk-pop'); };
-        }
-        var go=function(){ L=(KY.FAVS||[]).filter(function(f){return f && f.b;}); draw(); };
-        if(KY.FAVS) return go();
-        var sc=document.createElement('script'); sc.src=(KY.FAV_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-fav.js')+'?t='+Math.floor(Date.now()/60000);
-        sc.onload=sc.onerror=go; document.body.appendChild(sc);
-      })();
+      if(KY.FAV_RELINK) KY.FAV_RELINK(all);   // ⭐ これ好き: 최근 글 목록이 오면 「この話へ」를 그 글 주소로
 
             /* 새 소식 (푸딩) — 최근 글 7개 · 이틀 안에 쓴 글은 NEW */
       var pl=$('pudList');
