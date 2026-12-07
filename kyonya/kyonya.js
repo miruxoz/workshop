@@ -422,8 +422,10 @@
   /* =========================== 🔍 실시간 검색어 (뉴스 글의 [실시간 검색어]) ===========================
        뉴스 OOC 끝에 붙는 「1. 검색어 | ▲2」 10줄 → 제일 최근 뉴스 글에서 읽어요 (없으면 kyonya-data.js HOT 그대로) */
   KY.HOT_PARSE=function(t){ var m=String(t).split(/\[\s*실시간\s*검색어\s*\]/)[1]; if(!m) return null; var L=[];
-    m.split('\n').some(function(l){ l=l.trim(); if(!l) return false; if(/^\[/.test(l) || /^```/.test(l)) return L.length>0;
-      var x=l.match(/^(\d+)\s*[.)]?\s*(.+?)\s*(?:[|｜]\s*(\S+))?\s*$/); if(x) L.push([x[2],x[3]||'-']); return L.length>=10; });
+    // 「1. 검색어 | ▲2」 — 티스토리가 「1.」을 번호 목록으로 바꿔서 숫자가 사라져도 「검색어 | ▲2」면 읽어요
+    m.split('\n').some(function(l){ l=l.replace(/\u00a0/g,' ').trim(); if(!l) return false; if(/^\[/.test(l) || /^```/.test(l)) return L.length>0;
+      var x=l.match(/^(?:(\d+)\s*[.)．]\s*)?(.+?)\s*[|｜]\s*(\S+)\s*$/) || l.match(/^(\d+)\s*[.)．]\s*(.+?)\s*$/);
+      if(!x) return L.length>0; L.push([x[2],x[3]||'-']); return L.length>=10; });
     return L.length?L:null; };
   KY.HOT_LOAD=function(all){
     if(!$('hotList') && !$('hotRoll')) return;
@@ -434,7 +436,7 @@
     (function next(i){ if(i>=news.length) return;
       fetch(news[i].link,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
         var doc=new DOMParser().parseFromString(h,'text/html'), b=doc.querySelector('.la-post .la-body'), L=b?KY.HOT_PARSE(KY.PLAIN?KY.PLAIN(b):b.textContent):null;
-        if(!L) return next(i+1);
+        if(!L){ console.log('[실검] '+news[i].link+' 에서 [실시간 검색어]를 못 찾았어요'); return next(i+1); }
         KY.HOT_DRAW(L); try{ localStorage.setItem('ky_hot',JSON.stringify({link:news[0].link,list:L})); }catch(e){} }).catch(function(){ next(i+1); });
     })(0);
   };
