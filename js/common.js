@@ -130,7 +130,7 @@ function pagerHtml(page, pages) {
    ========================================================= */
 const SITE_MENU = [
   { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
-  { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['sketch.html', '📒 스케치북']] },
+  { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['sketch.html', '📒 스케치북'], ['cal-deco.html', '🎀 캘린더 다꾸']] },
   { name: 'ETC', icon: '🎀', items: [['commands.html', '⌨ 명령어'], ['links.html', '🔗 링크']] },
 ];
 (function siteMenu() {

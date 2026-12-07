@@ -63,7 +63,10 @@
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
       var v='?v=1207a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); }
+      // 🎀 작업대에서 저장한 다꾸(kyonya-deco.js)를 먼저 — 깃허브 페이지 주소라 저장하고 1~2분 뒤면 반영돼요
+      var go=function(){ var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); };
+      var dk=document.createElement('script'); dk.src=(KY.DECO_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-deco.js')+'?t='+Math.floor(Date.now()/60000);
+      dk.onload=dk.onerror=go; document.body.appendChild(dk); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cal); else cal();
     /* 🎌 同好会 목록이면 동호회 포털 파일을 불러요 */
     function club(){ var n=KY.CLUB_CAT||'同好会', p=decodeURIComponent(location.pathname);
@@ -199,6 +202,7 @@
   var zTop=90;
   function openWin(w){ w.classList.add('show'); w.style.zIndex=++zTop; }
   document.querySelectorAll('.win').forEach(function(w){
+    if(!w.querySelector('.tt')) return;   // 작업대 페이지의 .win 은 건너뛰기
     w.addEventListener('mousedown',function(){ w.style.zIndex=++zTop; });
     w.querySelector('.tt').addEventListener('mousedown',function(e){ if(e.target.classList.contains('x')) return;
       var r=w.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top;

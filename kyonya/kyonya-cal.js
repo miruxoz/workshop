@@ -19,7 +19,15 @@
   var KY = window.KY || {};
   var CAT = KY.CAL_CAT || 'カレンダー';
   var path = decodeURIComponent(location.pathname);
-  if (path.indexOf('/category/' + CAT) < 0) { document.documentElement.classList.remove('cal-wait'); return; }
+  var EMBED = window.KC_EMBED;   // 작업대 「캘린더 다꾸」 안에 들어갈 때 (그 상자 id)
+  if (!EMBED && path.indexOf('/category/' + CAT) < 0) { document.documentElement.classList.remove('cal-wait'); return; }
+  /* 다꾸 데이터 = kyonya-data.js (CAL_DECO · CAL_BG · CAL_THEME · CAL_MEMO) + 작업대에서 저장한 kyonya-deco.js (CAL_DECO_SAVED · 이쪽이 우선) */
+  function pick(a, b) { var o = {}, q; for (q in (a || {})) o[q] = a[q]; for (q in (b || {})) o[q] = b[q]; return o; }
+  function SV() { return KY.CAL_DECO_SAVED || {}; }
+  function DECO() { return pick(KY.CAL_DECO, SV().deco); }
+  function CBG() { return pick(KY.CAL_BG, SV().bg); }
+  function MEMO() { return pick(KY.CAL_MEMO, SV().memo); }
+  function THEMES() { return pick(KY.CAL_THEME, SV().theme); }
 
   var F = KY.CAL_FROM || [2014, 2], T = KY.CAL_TO || [2014, 12];
   var YB = '日月火水木金土'.split('');
@@ -27,7 +35,7 @@
   var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
   var EPC = KY.CAL_EP_COLORS || ['#fdeef4', '#edf7e8', '#eaf3fb', '#f3eefa', '#fff8dc', '#fff0e6'];   // 🎞 에피소드 띠 색 (차례대로 돌아가며)
   /* 🎨 기본 테마 — 달마다 바꾸려면 kyonya-data.js 에 CAL_THEME:{'2014-3':{on:'#dff1d8', …}} (안 적은 칸은 기본 그대로) */
-  var THEME0 = { bg: 'https://i.postimg.cc/L8D7TG8s/bglovecats.gif', bgc: '#f6f6f6', on: '#fce6f2', onb: '#fcd4ea', hov: '#fef4f9', wd: '#ededed' };
+  var THEME0 = { bg: 'https://i.postimg.cc/L8D7TG8s/bglovecats.gif', bgc: '#f6f6f6', on: '#fce6f2', onb: '#fcd4ea', hov: '#fef4f9', wd: '#ededed', tx: '#444444', su: '#e0566f', tm: '#222222' };   // tx 날짜·글씨 · su 일요일 · tm 제목의 「2月」
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var EMO = /(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[⌀-⏿☀-➿⬀-⯿])(?:️|‍(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[☀-➿]))*/g;
   var emo = function (t) { return esc(t).replace(EMO, '<i class="kc-e">$&</i>'); };
@@ -80,8 +88,8 @@
     '<div class="kc-spread" id="kcSp"><span class="kc-load" id="kcLoad">글 모으는 중…</span><div class="kc-pg kc-L" id="kcL"></div><div class="kc-pg kc-R" id="kcR"></div><div class="kc-layer" id="kcLayer"></div></div>' +
     '<div class="kc-idx" id="kcIdx"></div></div>';
   var pop = document.createElement('div'); pop.className = 'kc-pop'; pop.id = 'kcPop';
-  document.body.appendChild(scr); document.body.appendChild(pop);
-  document.body.classList.add('cal-mode');
+  if (EMBED) { document.getElementById(EMBED).appendChild(scr); document.body.appendChild(pop); }
+  else { document.body.appendChild(scr); document.body.appendChild(pop); document.body.classList.add('cal-mode'); }
   var $ = function (i) { return document.getElementById(i); };
 
   /* ---------- 먼슬리 ---------- */
@@ -99,13 +107,13 @@
       dy.ev.forEach(function (e) { h += '<span class="ev">' + emo(e[0]) + '</span>'; });
       if (POSTS[k]) h += '<span class="lg">📝' + POSTS[k].length + '</span>';
     }
-    var bg = (KY.CAL_BG || {})[k];
+    var bg = CBG()[k];
     return '<div class="kc-c' + (o ? ' o' : '') + (dw === 0 ? ' su' : '') + (!o && isT(y, mm, dd) ? ' td' : '') + (!o && bg ? ' ' + esc(bg) : '') + '" data-k="' + y + '-' + mm + '-' + dd + '">' +
       '<div class="kc-hd"><span class="d">' + dd + '</span><span class="lu">' + lunar(x) + '</span></div>' + h + '</div>';
   }
   function monthHTML() {
     var y = cur[0], m = cur[1], first = new Date(y, m - 1, 1).getDay(), last = new Date(y, m, 0).getDate(), rows = Math.ceil((first + last) / 7);
-    var LC = 'grid-template-columns:.8fr repeat(7,1fr)', memo = ((KY.CAL_MEMO || {})[y + '-' + m] || []).slice();
+    var LC = 'grid-template-columns:.8fr repeat(7,1fr)', memo = (MEMO()[y + '-' + m] || []).slice();
     var mk = K(y, m, 1), me = K(y, m, last);   // 이 달에 걸친 시즌 → MEMO 칸 맨 위
     (KY.SEASON_DEF || []).forEach(function (x) { if (x.from && x.from <= me && x.to >= mk) memo.unshift(x.t + ' ' + (+x.from.slice(5, 7)) + '/' + (+x.from.slice(8)) + '~' + (+x.to.slice(5, 7)) + '/' + (+x.to.slice(8))); });
     var h = '<div class="kc-wd" style="' + LC + '"><div class="mm">MEMO</div>';
@@ -143,21 +151,22 @@
 
   /* ---------- 그리기 ---------- */
   function theme(y, m) {
-    var t = {}, TH = KY.CAL_THEME || {}, a = TH[0] || TH['0'] || {}, b = TH[y + '-' + m] || TH[m] || {};
+    var t = {}, TH = THEMES(), a = TH[0] || TH['0'] || {}, b = TH[y + '-' + m] || TH[m] || {};
     [THEME0, a, b].forEach(function (o) { for (var q in o) t[q] = o[q]; });
     var st = scr.style; st.setProperty('--t-on', t.on); st.setProperty('--t-onb', t.onb); st.setProperty('--t-hov', t.hov); st.setProperty('--t-wd', t.wd);
+    st.setProperty('--t-tx', t.tx); st.setProperty('--t-su', t.su); st.setProperty('--t-tm', t.tm);
     pop.style.setProperty('--t-hov', t.hov);
-    var bs = document.body.style; bs.setProperty('background-color', t.bgc || '#f6f6f6', 'important'); bs.setProperty('background-image', t.bg ? 'url("' + t.bg + '")' : 'none', 'important');
+    var bs = EMBED ? scr.style : document.body.style; bs.setProperty('background-color', t.bgc || '#f6f6f6', 'important'); bs.setProperty('background-image', t.bg ? 'url("' + t.bg + '")' : 'none', 'important');
   }
   function stickers() {
-    var D = (KY.CAL_DECO || {})[view === 'm' ? cur[0] + '-' + cur[1] : 'w-' + K(wk.getFullYear(), wk.getMonth() + 1, wk.getDate())] || [];
+    var D = DECO()[view === 'm' ? cur[0] + '-' + cur[1] : 'w-' + K(wk.getFullYear(), wk.getMonth() + 1, wk.getDate())] || [];
     var R0 = 'https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/stickers/';
-    $('kcLayer').innerHTML = D.map(function (s) {
+    $('kcLayer').innerHTML = D.map(function (s, i) {
       var img = s.img && s.img.indexOf('@/') === 0 ? R0 + s.img.slice(2) : s.img;
-      var sty = 'left:' + s.x + '%;top:' + s.y + '%;transform:rotate(' + (s.r || 0) + 'deg);';
-      return img ? '<div class="kc-stk" style="' + sty + 'width:' + (s.s || 60) + 'px"><img src="' + esc(img) + '" alt=""></div>'
-        : s.t ? '<div class="kc-stk" style="' + sty + '"><span class="em" style="font-size:' + (s.s || 30) + 'px">' + esc(s.t) + '</span></div>'
-        : '<div class="kc-stk w" style="' + sty + 'font-size:' + (s.s || 13) + 'px">' + esc(s.w || '') + '</div>';
+      var sty = 'left:' + s.x + '%;top:' + s.y + '%;transform:rotate(' + (s.r || 0) + 'deg);' + (s.c ? 'color:' + s.c + ';' : '') + (s.z ? 'z-index:' + s.z + ';' : '');
+      return img ? '<div class="kc-stk" data-i="' + i + '" style="' + sty + 'width:' + (s.s || 60) + 'px"><img src="' + esc(img) + '" alt=""></div>'
+        : s.t ? '<div class="kc-stk" data-i="' + i + '" style="' + sty + '"><span class="em" style="font-size:' + (s.s || 30) + 'px">' + esc(s.t) + '</span></div>'
+        : '<div class="kc-stk w" data-i="' + i + '" style="' + sty + 'font-size:' + (s.s || 13) + 'px">' + esc(s.w || '') + '</div>';
     }).join('');
   }
   function draw() {
@@ -175,6 +184,7 @@
     $('kcPrev').classList.toggle('off', view === 'm' && idx(cur[0], cur[1]) <= idx(F[0], F[1]));
     $('kcNext').classList.toggle('off', view === 'm' && idx(cur[0], cur[1]) >= idx(T[0], T[1]));
     theme(y, m); stickers();
+    if (window.KC && window.KC.after) window.KC.after();   // 작업대 다꾸용
   }
   function go(dir, change) {   // 달·주 바꿀 때 부드럽게
     var sp = $('kcSp'); change(); touched = true;
@@ -214,6 +224,7 @@
   /* ---------- 누르기 ---------- */
   scr.addEventListener('click', function (e) {
     var c = e.target.closest('.kc-c,.kc-r');
+    if (c && c.dataset.k && !c.classList.contains('o') && window.KC.onCell) { window.KC.onCell(c.dataset.k, c); return; }   // 작업대 다꾸 중
     if (c && c.dataset.k && !c.classList.contains('o')) { var p = c.dataset.k.split('-'); sel = [+p[0], +p[1], +p[2]]; ptab = 'd'; openPop(); return; }
     var a = e.target.closest('[data-tab],[data-v],#kcPrev,#kcNext'); if (!a) return; e.preventDefault();
     if (a.dataset.tab) { var q = a.dataset.tab.split('-'), nm = [+q[0], +q[1]], d = idx(nm[0], nm[1]) - idx(cur[0], cur[1]);
@@ -264,10 +275,14 @@
     if (KY.STORY_FROM) KY.STORY_FROM(list.map(function (p) { return p.t; }));
   }
 
+  /* 작업대에서 쓰는 손잡이 */
+  window.KC = { draw: draw, el: scr, sp: function () { return $('kcSp'); }, cur: function () { return cur.slice(); }, onCell: null,
+    go: function (y, m) { view = 'm'; cur = [y, m]; draw(); } };
+
   /* ---------- 시작 ---------- */
   BARS = bars();
   draw();
-  scrollTo(0, 0);
+  if (!EMBED) scrollTo(0, 0);
   document.documentElement.classList.remove('cal-wait');
   var done = 0, fin = function () {
     if (++done < 2) return; loading = false; var l = $('kcLoad'); if (l) l.remove();
@@ -275,6 +290,6 @@
     draw();
   };
   if (KY.CAL_SCHED) KY.CAL_SCHED(function () { draw(); fin(); }); else fin();
-  (window.KY_PREVIEW && KY.DEMO_RSS ? Promise.resolve(KY.DEMO_RSS.map(function (x) { return { href: '#', t: x.title }; })) : fetchAll())
+  (EMBED ? Promise.resolve(KY.KC_POSTS || []) : window.KY_PREVIEW && KY.DEMO_RSS ? Promise.resolve(KY.DEMO_RSS.map(function (x) { return { href: '#', t: x.title }; })) : fetchAll())
     .then(function (L) { usePosts(L); fin(); });
 })();
