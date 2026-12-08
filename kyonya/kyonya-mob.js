@@ -137,7 +137,7 @@
     /* ── 머리 스티커 자리 옮기기: 흰 고양이 → 로고 ニ 위 · 고양이 셋 → ♡ 메뉴 위 ──
          KY.MOB_STK 로 바꿀 수 있어요: {at:'원래 left 값', to:'logo'|'tab', left:'…', top:'…'} */
     var logo=$('.hd .logo');
-    var STK=KY.MOB_STK||[{at:'9.68%',to:'logo',left:'calc(35% - 15px)',top:'20%'},{at:'37.6%',to:'tab',left:'calc(50% - 21px)',top:'-14px'}];
+    var STK=KY.MOB_STK||[{at:'9.68%',to:'logo',left:'calc(33% - 15px)',top:'6%'},{at:'37.6%',to:'tab',left:'calc(50% - 21px)',top:'-20px'}];
     if(logo){ logo.style.position='relative'; undo(function(){ logo.style.position=''; }); }
     tab.style.position='relative';
     $$('.hd>.ky-stk').forEach(function(im){

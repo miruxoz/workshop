@@ -238,7 +238,7 @@ input.f:focus{border-color:var(--hot)}
 .omj:before{content:"";position:absolute;inset:4px;z-index:-1;      /* 4px: 배경이 바깥에서 얼마나 안쪽에서 시작할지 */
   background:url("https://i.postimg.cc/mkbCg86b/1.png") 0 0/127px #fff}
 .omj:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
-  border:9px solid transparent;border-image:url("https://i.postimg.cc/RhJCpKqH/testborder3.png") 15 / 9px / 0 round}
+  border:9px solid transparent;border-image:url("../frames/header.png") 15 / 9px / 0 round}
 .omj svg{display:block}
 .oj-e{font-family:"Mona12 Emoji",Mona12,sans-serif}
 /* 간판: 今日のおみくじ */
@@ -352,7 +352,7 @@ input.f:focus{border-color:var(--hot)}
 
 /* ◀ 소개 칸 (분홍 하트 + 레이스 테두리) */
 .main{position:relative;height:365px;padding:12px 14px;font-family:entergal;
-  border:9px solid transparent;border-image:url("https://i.postimg.cc/RhJCpKqH/testborder3.png") 15 / 9px / 0 round;
+  border:9px solid transparent;border-image:url("../frames/header.png") 15 / 9px / 0 round;
   background:url(https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/heart-tile%403x.png) 0 0/34px}
 .m-hi{position:relative}
 .ky-duo{display:flex;align-items:center;gap:4px;margin:-10px 0 10px}
@@ -420,7 +420,7 @@ input.f:focus{border-color:var(--hot)}
 .mbk-lace{display:block;width:100%;height:auto;transform:rotate(180deg);position:relative;z-index:3;margin-bottom:-22px;pointer-events:none}  /* -22px: 숫자가 클수록 내용창을 더 덮어요 */
 .mbk-body{flex:1;padding:16px;border-left:1px solid #d5bca2;border-right:1px solid #d5bca2;
   background:repeating-linear-gradient(#fff5cb 0 38px,#fff 50px 62px,#fff5cb 74px)}  /* 노랑 스펀지 ↔ 흰 크림 (부드럽게) */
-.mbk-in{background:#fff;padding:8px;border:9px solid transparent;border-image:url("https://i.postimg.cc/RhJCpKqH/testborder3.png") 15 / 9px / 0 round}
+.mbk-in{background:#fff;padding:8px;border:9px solid transparent;border-image:url("../frames/header.png") 15 / 9px / 0 round}
 .mbk-bot{height:10px;background:var(--choco)}
 .mbk-th{margin:0 0 4px;font-size:13px;font-weight:bold;color:#ff002a}
 .mbk-th small{font-size:11px;font-weight:normal;color:#000}

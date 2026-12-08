@@ -976,7 +976,7 @@ body[contenteditable]{outline:none}`;
     ['흰 바탕 흰 레이스', 'https://i.ibb.co/B2V1n8Nh/tumblr-4b6c9c0de67b030673c1e73b3bb9355b-d5e71ae6-1280-3.png', 30, 18, false, 'round'],
     ['식탁보', 'https://i.ibb.co/7dQ5p0W7/site-lace-alt-2.png', 15, 20, true, 'round'],
     ['그레이 프레임 (회색 올록볼록)', GH + '%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png', 8, 7, true, 'round'],
-    ['헤더용 프레임 (진함)', 'https://i.postimg.cc/RhJCpKqH/testborder3.png', 15, 9, false, 'round'],
+    ['헤더용 프레임 (진함)', 'https://miruxoz.github.io/workshop/frames/header.png', 15, 9, false, 'round'],
     ['손수건 (옅음)', 'https://i.postimg.cc/jdM6yh46/qoxgh5.png', 8, 9, false, 'round'],
     ['흰 레이스', 'https://cdn.jsdelivr.net/gh/dearcoeur/coeur-assets@main/media/borders/renda-bg.png', 18, 26, false, 'repeat'],
     ['모카 #1', 'https://mocha.crd.co/assets/images/gallery10/11b35e57.png?v=667e73fe', 16, 9, false, 'round'],
