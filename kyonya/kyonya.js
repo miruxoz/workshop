@@ -311,12 +311,17 @@
   function sendMany(msgs){   // 여러 줄 → 입력 중… 끼워서 차례로
     busy=true; var name=who().name, i=0;
     (function next(){
-      if(i>=msgs.length){ busy=false; if(queue.length) sendMany(queue.shift()); return; }
+      if(i>=msgs.length){ busy=false; if(queue.length) sendMany(queue.shift()); else pokeLater(); return; }
       var m=msgs[i++]; $('typing').innerHTML=name+' 님이 입력 중…';
       setTimeout(function(){ $('typing').innerHTML=''; say(false,esc(m)); setTimeout(next, 250+Math.random()*500); }, Math.min(2600, 700+m.length*45+Math.random()*600));
     })();
   }
   function reply(msgs){ if(busy) queue.push(msgs); else sendMany(msgs); }
+  /* 📨 씹혀도 선톡 — 쿄헤이가 말한 뒤 세이가 답이 없으면 40~80초 뒤 @선톡 (창이 열려 있을 때 · 연달아 최대 3번) */
+  var pokeT=null, pokeN=0;
+  function pokeLater(){ clearTimeout(pokeT); var Z=S(); if(!Z || !Z.pk || !Z.pk.length || pokeN>=3) return;
+    pokeT=setTimeout(function(){ var w=$('wChat'); if(!w || !w.classList.contains('show') || busy){ pokeLater(); return; }
+      pokeN++; reply(pickV('pk',Z.pk)); }, 40000+Math.random()*40000); }
 
   on('openChat','click',function(e){ e.preventDefault(); $('chatT').innerHTML='💬 쿄냐톡 · '+who().name; openWin($('wChat'));
     loadSeal(function(){
@@ -324,7 +329,7 @@
         if(sealOn() && S().hi && S().hi.length) reply(pickV('hi',S().hi)); else say(false,who().hello); }
     }); $('chatIn').focus(); });
   function send(){ var t=$('chatIn').value.trim(); if(!t) return; $('chatIn').value='';
-    say(true,esc(t));
+    say(true,esc(t)); clearTimeout(pokeT); pokeN=0;
     if(sealOn()){ setTimeout(function(){ reply(sealReply(t)); }, 300+Math.random()*700); return; }
     var c=who(), rep=null;
     c.re.forEach(function(r){ if(!rep && r[0].test(t)) rep=r[1]; });
