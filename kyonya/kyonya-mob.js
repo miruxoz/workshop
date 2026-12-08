@@ -115,9 +115,12 @@
     /* ── 초코 메뉴 (홈만): MENU → ホーム · ログ コミュニティ 情報 만 ── */
     var lab=$('.m2 .mlabel');
     if(lab){ var old=lab.innerHTML; lab.innerHTML='<a href="/">ホーム</a>'; undo(function(){ lab.innerHTML=old; }); }
-    var KEEP=KY.MOB_MENU||['ログ','コミュニティ','情報'];
+    var lastMi=null, KEEP=KY.MOB_MENU||['ログ','コミュニティ','情報','あそび'];   // 앞글자만 맞으면 돼요 (あそび → あそびば)
     $$('.m2 .mi').forEach(function(mi){ var t=(mi.firstElementChild&&mi.firstElementChild.textContent||'').trim();
-      if(KEEP.indexOf(t)<0){ mi.classList.add('mob-hide'); undo(function(){ mi.classList.remove('mob-hide'); }); } });
+      if(KEEP.some(function(k){ return t.indexOf(k)===0; })) lastMi=mi;
+      else { mi.classList.add('mob-hide'); undo(function(){ mi.classList.remove('mob-hide'); }); } });
+
+    if(lastMi){ lastMi.classList.add('mob-r'); undo(function(){ lastMi.classList.remove('mob-r'); }); }   // 맨 끝 버튼의 하위 메뉴는 오른쪽 맞춤
 
     /* ── 본문 (홈) ── */
     if(isHome){
@@ -130,6 +133,19 @@
       if(opt){ var tn=null; [].some.call(opt.childNodes,function(n){ if(n.nodeType===3 && /PC/.test(n.nodeValue)){ tn=n; return true; } });
         if(tn){ var ov=tn.nodeValue; tn.nodeValue=' 모바일 대응중…?'; undo(function(){ tn.nodeValue=ov; }); } }
     }
+
+    /* ── 머리 스티커 자리 옮기기: 흰 고양이 → 로고 ニ 위 · 고양이 셋 → ♡ 메뉴 위 ──
+         KY.MOB_STK 로 바꿀 수 있어요: {at:'원래 left 값', to:'logo'|'tab', left:'…', top:'…'} */
+    var logo=$('.hd .logo');
+    var STK=KY.MOB_STK||[{at:'9.68%',to:'logo',left:'calc(35% - 15px)',top:'20%'},{at:'37.6%',to:'tab',left:'calc(50% - 21px)',top:'-14px'}];
+    if(logo){ logo.style.position='relative'; undo(function(){ logo.style.position=''; }); }
+    tab.style.position='relative';
+    $$('.hd>.ky-stk').forEach(function(im){
+      STK.forEach(function(c){ if(im.style.left!==c.at) return;
+        var host=c.to==='tab'?tab:logo; if(!host) return;
+        var css=im.style.cssText; move(im,host); undo(function(){ im.style.cssText=css; });
+        im.style.left=c.left; im.style.top=c.top; im.style.pointerEvents='none'; });
+    });
 
     /* ── 화면 밖으로 나가는 스티커 숨기기 ── */
     var stk=function(){ var W=document.documentElement.clientWidth;

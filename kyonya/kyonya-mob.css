@@ -17,16 +17,20 @@
   .topbar{position:sticky;top:calc(var(--mob-hd,0px) * -1);z-index:80;margin:0 -10px}
   .hd{height:auto;flex-direction:column;flex-wrap:nowrap;gap:10px;padding:14px 10px 12px}
   .logo img{width:min(62vw,240px)}
+  .hd .logo img.ky-stk{width:auto;height:auto;max-width:none}   /* 로고 위 스티커는 원래 크기 */
   .clock{display:none}
   .menu{flex:none;width:auto;margin:0;overflow:visible;justify-content:center}
   body:not(#tt-body-index) .menu{display:none}
-  .m2:before,.m2:after{width:30px;height:26px;margin:0 -4px}
+  .m2:before,.m2:after{width:26px;height:24px;margin:0 -6px}
   .m2 .mlabel{padding:0}
-  .m2 .mlabel a{display:block;padding:6px 10px;color:var(--choco);text-decoration:none}
-  .m2 .mi>a{padding:6px 10px}
+  .m2 .mlabel a{display:block;padding:6px 8px;color:var(--choco);text-decoration:none}
+  .m2 .mi>a{padding:6px 8px}
+  .m2 .mi .choc-dd{z-index:90}
+  .m2 .mi.mob-r .choc-dd{left:auto;right:-1px}
   .m2 .mi.mob-hide{display:none}
   .m2 .mi:not(.mob-hide):nth-last-child(1 of :not(.mob-hide))>a{border-right:0}
 
+  .page>.tick{margin:0 -10px}                             /* NEWS 줄 화면 끝까지 */
   .stbar{position:relative;padding:0 0 0 10px;overflow:visible;height:26px}
   .stbar>span{padding:0 7px}
   .stbar>span.mob-src{display:none}
