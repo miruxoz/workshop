@@ -75,6 +75,15 @@
       var v='?v=1204a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-club.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-club.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',club); else club();
+    /* 📮 メール 목록이면 메일함 화면 · 다른 페이지는 로그인했을 때 홈 메일 팝업 목록용으로 불러요 */
+    function mail(){ var n=KY.MAIL_CAT||'メール', p=decodeURIComponent(location.pathname), pg=p.indexOf('/category/'+n)>-1, li=false;
+      try{ li=!!localStorage.getItem('ky_login'); }catch(e){}
+      if(!base || window.KyMail || !(pg || (li && document.getElementById('mList')))) return;
+      if(pg){ document.documentElement.classList.add('mail-wait'); setTimeout(function(){ document.documentElement.classList.remove('mail-wait'); },3000); }
+      var v='?v=1208a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
+    KY.MAIL_LOAD=mail;
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
     function unwait(){ document.documentElement.classList.remove('ky-wait'); }
@@ -244,7 +253,7 @@
     if(id.toLowerCase()==='sei' && pw!==KY.SEI_PW){ $('lgPw').value=''; pop('로그인','🙀','비밀번호가 틀렸어요!'); return; }
     $('lgPw').value='';   // 비번은 바로 지움 — 어디에도 저장·전송 안 함
     pop('로그인','⏳','<span class="dots">로그인 중</span>',false);
-    setTimeout(function(){ var msg=setUser(id); store.set('ky_login',id); if(typeof drawOnline==='function') drawOnline(); pop('로그인 성공','🎉',msg); },1200);
+    setTimeout(function(){ var msg=setUser(id); store.set('ky_login',id); if(KY.MAIL_POP) KY.MAIL_POP(); else if(KY.MAIL_LOAD) KY.MAIL_LOAD(); if(typeof drawOnline==='function') drawOnline(); pop('로그인 성공','🎉',msg); },1200);
   });
   on('lgPw','keydown',function(e){ if(e.key==='Enter') $('lgBtn').click(); });
   on('lgOut','click',function(e){ e.preventDefault(); me=null; store.set('ky_login','');
@@ -258,12 +267,13 @@
 
   /* 메일 */
   function drawMail(){
+    if(KY.MAIL_POP && KY.MAIL_POP()) return;   // 📮 진짜 메일(メール 카테고리)이 있으면 그걸로 (kyonya-mail.js)
     $('mList').innerHTML=mails.map(function(m,i){
       return '<li data-i="'+i+'" class="'+(m.unread?'unread':'')+'"><b>'+(m.unread?'● ':'')+m.from+'</b><span>'+m.sub+'</span><time>'+m.date+'</time></li>'; }).join('');
     var n=mails.filter(function(m){return m.unread}).length;
     $('mailN').innerHTML=n; $('mailN').style.display=n?'':'none';
   }
-  on('mList','click',function(e){ var li=e.target.closest('li'); if(!li) return;
+  on('mList','click',function(e){ var li=e.target.closest('li'); if(!li || li.dataset.mail) return;   // 📮 진짜 메일은 kyonya-mail.js 가 처리
     var m=mails[li.dataset.i]; m.unread=false;
     var read=mails.map(function(x,i){return x.unread?null:i}).filter(function(x){return x!==null});
     store.set('ky_read_'+(store.get('ky_login')||''),read.join(','));
