@@ -91,6 +91,10 @@
       var v='?v=1208d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
+    /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
+    function mock(){ var m=(location.search.match(/[?&]mock=([a-z0-9_-]+)/i)||[])[1]; if(!m || !base) return;
+      var sc=document.createElement('script'); sc.src=base+'mock/'+m+'.js?t='+Math.floor(Date.now()/60000); document.body.appendChild(sc); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(mock,300); }); else setTimeout(mock,300);
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
     function unwait(){ document.documentElement.classList.remove('ky-wait'); }
