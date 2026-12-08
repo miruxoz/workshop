@@ -129,7 +129,7 @@ function pagerHtml(page, pages) {
    · [주소, 이름, 같이 켜질 주소들] · ['-', '이름'] = 칸 나누는 작은 제목
    ========================================================= */
 const SITE_MENU = [
-  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['fav.html', '⭐ 즐겨찾기'], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
+  { name: '작업대', icon: '🧺', items: [['index.html', '🧺 작업대'], ['index.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['fav.html', '⭐ 즐겨찾기'], ['chat-seal.html', '💌 대사 봉인함'], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
   { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['sketch.html', '📒 스케치북'], ['cal-deco.html', '🎀 캘린더 다꾸']] },
   { name: 'ETC', icon: '🎀', items: [['commands.html', '⌨ 명령어'], ['links.html', '🔗 링크']] },
 ];
@@ -184,7 +184,7 @@ const Storage = (() => {
     ['lab.imgs', '🖼 실험실 이미지 갤러리'], ['lab.stickers', '🎀 실험실 스티커'], ['lab.snips', '✂ 실험실 코드 조각'], ['lab.repo.', '📦 저장소 폴더 목록', 1],
     ['lab.', '🎨 실험실 설정'], ['emoji.list', '🖼 이모지 목록', 1], ['tpl.list', '🧾 틀 목록', 1], ['journal.tpls', '📔 일지 틀 목록', 1],
     ['journal.', '📔 일지 입력칸'], ['2ch.', '📺 2ch'], ['news.', '📰 뉴스'], ['vault.index', '🗂 보관함 목록', 1], ['vault.cfg', '🔑 보관함 연결 (토큰)'],
-    ['caldeco.draft', '🎀 캘린더 다꾸 임시 저장'], ['fav.', '⭐ 즐겨찾기 (보관함에도 있어요)'], ['sketch.', '📒 스케치북'], ['links.', '🔗 링크'], ['fontlib.', '🔤 폰트'], ['lib:', '🔤 폰트 파일', 1],
+    ['caldeco.draft', '🎀 캘린더 다꾸 임시 저장'], ['fav.', '⭐ 즐겨찾기 (보관함에도 있어요)'], ['chatseal', '💌 대사 봉인함 (깃허브에도 있어요)'], ['sketch.', '📒 스케치북'], ['links.', '🔗 링크'], ['fontlib.', '🔤 폰트'], ['lib:', '🔤 폰트 파일', 1],
     ['wb.', '🧺 작업대 입력칸·설정'], ['meta', '📇 작업대 정보'], ['ed.', '✏ 편집 설정'], ['tpl.', '🧾 틀 설정'], ['repo.', '📦 저장소 설정'], ['xp.', '📸 발췌 설정'], ['ky_', '쿄냐통신 미리보기']
   ];
   const label = k => { const n = NAMES.find(x => k === x[0] || k.startsWith(x[0])); return n ? { name: n[1], cache: !!n[2] } : { name: k, cache: false }; };

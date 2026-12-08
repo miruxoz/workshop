@@ -276,10 +276,57 @@
     var n=new Date(), tm=n.getHours()+':'+('0'+n.getMinutes()).slice(-2);
     d.innerHTML=(mine?'':'<div class="ca">'+who().av+'</div>')+'<p>'+t+'</p><small>'+tm+'</small>';
     $('chatLog').appendChild(d); $('chatLog').scrollTop=1e5; }
+
+  /* 💌 봉인된 쿄헤이 대사 (작업대 「💌 대사 봉인함」 → kyonya-chat.js) — 세이로 로그인했을 때만
+       · 「지금 단계」 묶음에서 골라요 · // 로 나뉜 대사는 「입력 중…」 사이사이 하나씩 */
+  var SEAL=null, XK='kyonya-seal';
+  function unseal(str){ try{ var s=atob(str), b=new Uint8Array(s.length);
+      for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i)^XK.charCodeAt(i%XK.length);
+      return JSON.parse(new TextDecoder().decode(b)); }catch(e){ return null; } }
+  function loadSeal(cb){
+    if(SEAL!==null){ cb&&cb(); return; }
+    var go=function(){ var c=KY.CHAT_SEAL||{}, st=c.st||{};
+      SEAL={ sei: st[c.cur]?unseal(st[c.cur]):null, guest: st['손님']?unseal(st['손님']):null }; cb&&cb(); };
+    if(KY.CHAT_SEAL) return go();
+    var sc=document.createElement('script'); sc.src=(KY.CHAT_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-chat.js')+'?t='+Math.floor(Date.now()/60000);
+    sc.onload=sc.onerror=go; document.body.appendChild(sc);
+  }
+  // 세이 로그인 = 지금 단계 묶음 · 다른 계정(쿄헤이랑 채팅) = 👥 손님용 묶음 · 없으면 예전 기본 대사
+  var S=function(){ if(!SEAL || me.chatWith!=='kyohei') return null; return (store.get('ky_login')||'').toLowerCase()==='sei' ? SEAL.sei : SEAL.guest; };
+  var sealOn=function(){ return !!S(); };
+  var lastPick={};
+  function pickV(key,arr){ if(!arr||!arr.length) return null; var i=Math.floor(Math.random()*arr.length);
+    if(arr.length>1 && i===lastPick[key]) i=(i+1)%arr.length; lastPick[key]=i; return arr[i]; }
+  function timeKey(){ var h=new Date().getHours(); return h<5?'새벽':h<11?'아침':h<17?'낮':h<21?'저녁':'밤'; }
+  var timeUsed=0;
+  function sealReply(t){
+    var low=t.toLowerCase(), hit=null, best=0;
+    var Z=S(); Z.re.forEach(function(r,ri){ r[0].forEach(function(k){ if(k && low.indexOf(k.toLowerCase())>-1 && k.length>best){ best=k.length; hit=ri; } }); });
+    if(hit!==null) return pickV('r'+hit,Z.re[hit][1]);
+    var tk=timeKey(), tl=Z.tm&&Z.tm[tk];
+    if(tl && tl.length && Date.now()-timeUsed>10*60000 && Math.random()<.4){ timeUsed=Date.now(); return pickV('t'+tk,tl); }
+    return pickV('def',Z.def) || ['…'];
+  }
+  var busy=false, queue=[];
+  function sendMany(msgs){   // 여러 줄 → 입력 중… 끼워서 차례로
+    busy=true; var name=who().name, i=0;
+    (function next(){
+      if(i>=msgs.length){ busy=false; if(queue.length) sendMany(queue.shift()); return; }
+      var m=msgs[i++]; $('typing').innerHTML=name+' 님이 입력 중…';
+      setTimeout(function(){ $('typing').innerHTML=''; say(false,esc(m)); setTimeout(next, 250+Math.random()*500); }, Math.min(2600, 700+m.length*45+Math.random()*600));
+    })();
+  }
+  function reply(msgs){ if(busy) queue.push(msgs); else sendMany(msgs); }
+
   on('openChat','click',function(e){ e.preventDefault(); $('chatT').innerHTML='💬 쿄냐톡 · '+who().name; openWin($('wChat'));
-    if(!chatOpened){ chatOpened=true; say(false,who().hello); } $('chatIn').focus(); });
+    loadSeal(function(){
+      if(!chatOpened){ chatOpened=true;
+        if(sealOn() && S().hi && S().hi.length) reply(pickV('hi',S().hi)); else say(false,who().hello); }
+    }); $('chatIn').focus(); });
   function send(){ var t=$('chatIn').value.trim(); if(!t) return; $('chatIn').value='';
-    say(true,esc(t)); var c=who(), rep=null;
+    say(true,esc(t));
+    if(sealOn()){ setTimeout(function(){ reply(sealReply(t)); }, 300+Math.random()*700); return; }
+    var c=who(), rep=null;
     c.re.forEach(function(r){ if(!rep && r[0].test(t)) rep=r[1]; });
     if(!rep) rep=c.def[Math.floor(Math.random()*c.def.length)];
     $('typing').innerHTML=c.name+' 님이 입력 중…';
