@@ -389,9 +389,9 @@ input.f:focus{border-color:var(--hot)}
   text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
 .upd{position:relative;width:220px;height:210px;margin-top:-15px;padding:15px 0 0 6px;overflow-y:auto;font-size:12px;
   border:18px solid transparent;border-image:url(https://i.ibb.co/B2V1n8Nh/tumblr-4b6c9c0de67b030673c1e73b3bb9355b-d5e71ae6-1280-3.png) 30 fill / 18px / 0 round}
-.upd::-webkit-scrollbar{width:6px}.upd::-webkit-scrollbar-thumb{background:var(--cocoa)}
-.upd div{padding:1px 0}
-.upd time{font:10px Mona12;color:#888;margin-right:6px}
+.upd{scrollbar-width:none}.upd::-webkit-scrollbar{display:none}          /* 스크롤바 숨김 (스크롤은 그대로 돼요) */
+.upd div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline;padding:1px 0}   /* 날짜 칸 | 내용 칸 */
+.upd time{font:10px Mona12;color:#888}
 .upd .n{font:10px Mona12;color:#fff;background:#f3b9d8;padding:0 3px;margin-left:4px;animation:newbl 1.2s steps(1) infinite}
 /* 투두 바깥 영역 — 배경은 여기서 바꿔요 */
 .todo-area{width:260px;padding:16px 0;display:flex;justify-content:center}
@@ -471,6 +471,8 @@ input.f:focus{border-color:var(--hot)}
 .fvk-bt a:hover{color:#555;border-bottom-color:#888}
 .fvk-none{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 6px;text-align:center;font:12px Mona12,sans-serif;color:#8a7766}
 .fvk-none small{font-size:10px;color:#b9a593}
+/* これ好き 위젯은 글자 전부 Mona12 (12/08) */
+.mbk.fvk-on .mbk-in,.mbk.fvk-on .mbk-in *:not(.efont){font-family:Mona12,"Mona12 Emoji",sans-serif!important}
 .mbk-in.fvk-pop .fvk-q{animation:fvkPop .35s ease}
 @keyframes fvkPop{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 

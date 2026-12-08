@@ -578,7 +578,7 @@
   if(isHome){
     /* 갱신내역·알림 */
         if($('updList')) $('updList').innerHTML=(KY.UPDATES||[]).map(function(u){
-      return '<div><time>'+u.d+'</time>'+u.t+(u.new?'<span class="n">NEW</span>':'')+'</div>'; }).join('');
+      return '<div><time>'+u.d+'</time><span class="tx">'+u.t+(u.new?'<span class="n">NEW</span>':'')+'</span></div>'; }).join('');   // 날짜 칸 | 내용 칸 따로 (두 줄이 돼도 날짜 밑으로 안 내려가요)
           /* 투두 — kyonya-data.js 의 TODO */
     if($('todoList')) $('todoList').innerHTML=(KY.TODO||[]).map(function(t){
       return '<li'+(t[1]?' class="done"':'')+'>'+t[0]+'</li>'; }).join('') || '<li>할 일 없음 ♡</li>';
