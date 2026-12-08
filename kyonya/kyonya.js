@@ -278,7 +278,10 @@
     var read=mails.map(function(x,i){return x.unread?null:i}).filter(function(x){return x!==null});
     store.set('ky_read_'+(store.get('ky_login')||''),read.join(','));
     $('mRead').innerHTML='<h4>'+m.sub+'</h4><small>보낸 사람: '+m.from+' · '+m.date+'</small><br><br>'+m.body; drawMail(); });
-  on('openMail','click',function(e){ e.preventDefault(); openWin($('wMail')); });
+  // 📮 로그인 카드 「메일」 버튼 → 메일함 페이지 (예전 팝업 창을 쓰고 싶으면 kyonya-data.js 에 MAIL_POPUP:true)
+  on('openMail','click',function(e){ e.preventDefault();
+    if(KY.MAIL_POPUP) return openWin($('wMail'));
+    location.href='/category/'+encodeURIComponent(KY.MAIL_CAT||'メール'); });
 
   /* 채팅 */
   function who(){ return CHAT[me.chatWith]||CHAT.kyohei; }
