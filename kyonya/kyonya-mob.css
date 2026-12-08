@@ -1,0 +1,119 @@
+/* =========================================================
+   쿄냐통신 — kyonya-mob.css  📱 폰 화면 (12/08)
+   폭 780px 이하에서만 켜져요 · 움직이는 부분은 kyonya-mob.js
+   ========================================================= */
+.mob-tab,.mob-menu,.mob-date,.mob-dim{display:none}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+
+@media (max-width:780px){
+  /* ① 옆으로 밀리는 것 막기 */
+  html,body{overflow-x:clip;max-width:100%}
+  .sidem,.totop{display:none!important}                 /* 찻주전자 메뉴 · TOP 리본 숨김 */
+  .left{display:none!important}                          /* 왼쪽 단 → ♡ 메뉴 안으로 이사 */
+  .ky-stk.mob-out{display:none!important}                /* 화면 밖으로 나가는 스티커 */
+
+  /* ② 머리 부분: 로고 → 초코 메뉴(홈만) → 날짜 줄(♡ 메뉴) — 날짜 줄만 위에 붙어 다녀요 */
+  .page{padding:0 10px 30px}
+  .topbar{position:sticky;top:calc(var(--mob-hd,0px) * -1);z-index:80;margin:0 -10px}
+  .hd{height:auto;flex-direction:column;flex-wrap:nowrap;gap:10px;padding:14px 10px 12px}
+  .logo img{width:min(62vw,240px)}
+  .clock{display:none}
+  .menu{flex:none;width:auto;margin:0;overflow:visible;justify-content:center}
+  body:not(#tt-body-index) .menu{display:none}
+  .m2:before,.m2:after{width:30px;height:26px;margin:0 -4px}
+  .m2 .mlabel{padding:0}
+  .m2 .mlabel a{display:block;padding:6px 10px;color:var(--choco);text-decoration:none}
+  .m2 .mi>a{padding:6px 10px}
+  .m2 .mi.mob-hide{display:none}
+  .m2 .mi:not(.mob-hide):nth-last-child(1 of :not(.mob-hide))>a{border-right:0}
+
+  .stbar{position:relative;padding:0 0 0 10px;overflow:visible;height:26px}
+  .stbar>span{padding:0 7px}
+  .stbar>span.mob-src{display:none}
+  .stbar>span.mob-date{display:inline;border:0;padding-left:0}
+  .stbar>span .text-emoji{height:1em;margin:0 1px}
+  .stbar .onlist{left:auto;right:-60px}
+  .mob-tab{display:flex;align-items:center;gap:4px;margin-left:auto;align-self:stretch;padding:0 12px 0 11px;
+    font:12px Mona12;color:#e0437f;background:#fff;border-left:1px solid var(--choco);cursor:pointer;user-select:none;white-space:nowrap}
+  .mob-tab i{font-style:normal;font-size:9px;transition:transform .25s}
+  .mob-tab.on{background:#fbe7ef}
+  .mob-tab.on i{transform:rotate(180deg)}
+  .mob-tab .dt{display:none;width:7px;height:7px;border-radius:50%;background:#ff4f7e;box-shadow:0 0 0 1px #fff;margin-left:-1px;animation:newbl 1.2s steps(1) infinite}
+  .mob-tab.new .dt{display:inline-block}
+
+  /* ♡ 메뉴 (위에서 아래로 내려와요) */
+  .mob-dim{display:block;position:fixed;inset:0;z-index:70;background:rgba(80,50,40,.22);opacity:0;pointer-events:none;transition:opacity .25s}
+  .mob-dim.on{opacity:1;pointer-events:auto}
+  .mob-menu{display:block;position:absolute;left:0;right:0;top:100%;z-index:81;
+    max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;
+    background:#fff url(https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/heart-tile%403x.png) 0 0/34px;
+    border-bottom:1px solid var(--choco);box-shadow:0 4px 0 rgba(125,93,79,.12);
+    transform:translateY(-8px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility 0s .25s}
+  .mob-menu.on{transform:none;opacity:1;visibility:visible;transition:transform .25s,opacity .25s}
+  .mob-tabs{display:flex;gap:6px;padding:14px 14px 0;border-bottom:1px solid #c79ab0}
+  .mob-tabs b{flex:1;text-align:center;padding:7px 0 6px;font:12px Mona12;font-weight:normal;color:#8a6a5b;cursor:pointer;
+    background:#fbeef3;border:1px solid #c79ab0;border-bottom:0;margin-bottom:-1px}
+  .mob-tabs b.on{background:#fff;color:#e0437f;padding-bottom:7px}
+  .mob-pn{display:none;padding:18px 14px 22px;background:#fff}
+  .mob-pn.on{display:block}
+  .mob-pn .sbox,.mob-pn .kc,.mob-pn .nav,.mob-pn .omj{margin:0 0 18px;box-shadow:none}
+  .mob-pn>*:last-child{margin-bottom:0}
+  .mob-pn .sbox{border-color:#e3c8d4}
+  .mob-pn .sbox .srch input{font-size:16px}               /* 아이폰 자동 확대 막기 */
+  .mob-pn .nav-ttl{font-size:16px;margin-bottom:8px}
+  .mob-pn .nav li a{padding:8px 4px;font-size:13px}
+  .mob-pn .omj{margin-top:6px}
+  .mob-pn input.ip{font-size:16px}
+  .mob-h{margin:0 0 8px 2px;font:16px/1 Mamemoji,Mona12;letter-spacing:2px;color:#222}
+  .mob-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 20px}
+  .mob-grid a{display:block;text-align:center;padding:9px 4px;font:12px Mona12;color:#fff;text-decoration:none;
+    background:linear-gradient(#9b7a6a,#8a6a5b);border:1px solid #6b4c3f;box-shadow:inset 1px 1px 0 rgba(255,255,255,.25);text-shadow:1px 1px 0 var(--choco2)}
+  .mob-grid a.wc{background:linear-gradient(#fffaf0,#f1e4cb);color:var(--choco);text-shadow:1px 1px 0 #fff;border-color:#d8c6a6}
+  .mob-sub{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 2px;font:11px Mona12;color:#8a6a5b}
+  .mob-sub>span{width:100%}
+  .mob-sub a{padding:5px 10px;font:12px Mona12;color:var(--choco);background:#fbeef3;border:1px solid #e3c8d4;text-decoration:none;text-shadow:none}
+  .mob-foot{display:flex;justify-content:center;gap:8px;margin-top:20px;padding-top:14px;border-top:1px dashed #e3c8d4}
+  .mob-foot a{font:12px Mona12;color:var(--choco);text-decoration:none;padding:6px 12px;border:1px solid #e3c8d4;background:#fff}
+  .mob-foot a.on{color:#e0437f;border-color:#e0437f}
+  .mob-pn .mob-hint{margin:0 0 14px;font:11px Mona12;color:#999;text-align:center}
+
+  /* ③ 본문 */
+  .cols{display:block;margin-top:14px}
+  .main-row{display:block;margin-bottom:22px}
+  .main{height:auto;padding:14px 12px 16px}
+  .ky-duo img{width:40px;height:auto;margin-left:6px!important}
+  .ky-bub{max-width:none;flex:1;margin-right:4px!important}
+  .clap-wrap{margin-top:10px}
+  .side{margin-top:22px}
+  .m-log{margin:0 auto}
+  /* TO DO | 오늘 일정 나란히 */
+  .mob-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin:18px 0 26px}
+  .mob-pair .todo-area{width:auto;padding:0}
+  .mob-pair .todo{width:100%;height:auto;min-height:150px}
+  .mob-pair #todoList{max-height:140px}
+  .mob-pair .kwk{margin:0}
+  .mob-pair .kwk-hd{gap:4px 6px;margin-bottom:6px;padding:0}
+  .mob-pair .kwk-week{display:none}
+  .mob-pair .kwk-day{display:flex}
+  .mob-pair .kwk-tb{grid-template-columns:1fr}
+  .mob-pair .kwk-c{display:none}
+  .mob-pair .kwk-c.show{display:block;border-left:0}
+  .mob-pair .kwk-ssn{order:-1;width:100%;font-size:10px;line-height:1.4;white-space:normal}
+  .mob-pair .kwk-more{order:9;width:100%;text-align:right;font-size:10px}
+  .mob-pair .kwk-c ul{padding:0 8px}
+  .mob-pair .kwk-c li{font-size:11px}
+  .duo{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:40px}
+  .duo>*{width:100%;max-width:360px}
+  /* 3단 → 본문 아래: 고객센터 → LINK → 광고 → 방문자 */
+  aside.right{display:flex;flex-direction:column;margin-top:24px}
+  aside.right>.box{order:2}
+  aside.right>.ad3{order:3;margin-top:10px}
+  aside.right>.kcnt{order:4}
+  aside.right>*{max-width:100%}
+  .gbx{margin-top:56px}
+  .gbframe{height:170px}
+  .ad3 .adv{overflow:hidden}
+
+  /* ④ 창 */
+  .win.kw{width:94vw!important;left:3vw!important;right:auto!important;top:76px!important;max-height:calc(100dvh - 96px);overflow:auto}
+}

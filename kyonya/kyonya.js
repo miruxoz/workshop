@@ -84,6 +84,13 @@
       var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
     KY.MAIL_LOAD=mail;
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
+    /* 📱 폰 화면 (폭 780px 이하일 때만 바뀌어요 · 작은 창 안에서는 안 불러요) */
+    function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
+      var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
+      if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
+      var v='?v=1208a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
     function unwait(){ document.documentElement.classList.remove('ky-wait'); }

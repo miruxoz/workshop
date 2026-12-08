@@ -154,8 +154,8 @@ var KY = {
     MENU: [
     { t:'ホーム', u:'/' },
     { t:'ログ', sub:[ {t:'아카이브',link:'archive'}, {t:'즐겨찾기',link:'fav'}, {t:'수첩',link:'note'}, {t:'연구실',link:'lab'} ] },
-    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'동호회',link:'club'}, {t:'세이의 일기',link:'seiDiary'}, {t:'쿄헤이의 일기',link:'kyoDiary'}] },
-    { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'쿄냐 위키',link:'wiki'}, {t:'랭킹',link:'hot'} ] },
+    { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'동호회',link:'club'}] },
+    { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'WIKI',link:'wiki'}, {t:'랭킹',link:'hot'} ] },
     { t:'あそびば', sub:[ {t:'게임',link:'game'}, {t:'앨범',link:'album'} ] },
     { t:'お問い合わせ', link:'cs' }
   ],
