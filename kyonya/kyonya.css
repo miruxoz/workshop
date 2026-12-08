@@ -1366,17 +1366,16 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body,html.mob-wait body{visibi
 
 
 /* =========================================================
-   📱 2×2 그림 키패드 + 今日の予定 (12/08 F안)
+   📱 2×2 그림 키패드 + 今日の予定 (12/08 F안) · 폰에서만 보여요 (PC는 투두·이번 주 띠 그대로)
    ========================================================= */
-.todo-area{display:none}                                          /* 투두는 이제 안 보여요 */
-.kyq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;width:220px;height:220px;margin:18px auto 0;padding:10px;
+.kyq{display:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;width:220px;height:220px;margin:18px auto 0;padding:10px;
   border-radius:14px;border:1px solid #e6dde2;background:#fff;box-shadow:inset 0 2px 0 #fff,0 2px 0 #ece3e7}
 .kyq a{position:relative;display:block;overflow:hidden;border-radius:12px;box-shadow:0 3px 0 #d9cdd2,0 4px 6px rgba(0,0,0,.1);transition:transform .08s}
 .kyq a:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cdd2,0 2px 3px rgba(0,0,0,.08)}
 .kyq .pic{position:absolute;inset:0;background:center/cover no-repeat}
 .kyq a:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;     /* 반짝이 + 아래 그림자 */
   background:linear-gradient(rgba(255,255,255,.45) 0,rgba(255,255,255,.12) 42%,transparent 43%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.8)}
-/* 今日の予定 카드 (PC에서는 아래 「今週の予定」가 대신 보여요) */
+/* 今日の予定 카드 */
 .kyd{display:none;position:relative;min-width:0;font:12px/1.5 Mona12,sans-serif;color:#000;background:#fff;
   border:9px solid transparent;border-image:url("../frames/header.png") 15 / 9px / 0 round;background-clip:padding-box;padding:12px 6px 6px}
 .kyd-rb{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1px solid #c79ab0;color:#8a6a5b;
@@ -1391,16 +1390,3 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body,html.mob-wait body{visibi
 .kyd li em{font:10px Mona12;font-style:normal;color:#c4577a;flex:none}
 .kyd-none{color:#aaa;font:11px Mona12;padding-top:4px}
 .kyd-more{display:block;text-align:right;font:10px Mona12;color:#555;text-decoration:underline;margin-top:6px}
-/* 💻 PC: 이번 주 띠를 같은 레이스 카드로 (今週の予定 = 이번 주 일정) */
-@media (min-width:781px){
-  .home-only #kWeek{position:relative;margin:34px 0 34px;padding:16px 12px 12px;background:#fff;
-    border:9px solid transparent;border-image:url("../frames/header.png") 15 / 9px / 0 round;background-clip:padding-box;
-    --kd:#8a6a5b;--grid:#f0cfdc;--rule:#f8e9ef;--hdbg:#fff5f9;--today:#fffafc;--tdot:#f9d2e1;--tnum:#c4577a}
-  .home-only #kWeek:before{content:"♡ 今週の予定 ♡";position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;
-    background:#fff;border:1px solid #c79ab0;color:#8a6a5b;font:11px Mona12;padding:2px 12px;box-shadow:2px 2px 0 #fbe0ea}
-  .home-only #kWeek .kwk-h{border-bottom:1px dashed var(--grid)}
-  .home-only #kWeek .kwk-nav{width:auto;height:auto;border:0;background:none;font-size:9px;color:#c79ab0;padding:0 3px}
-  .home-only #kWeek .kwk-ttl{font-size:12px}
-  .home-only #kWeek .kwk-ssn{font-family:Mona12;color:#993556}
-  .home-only #kWeek .kwk-c li{font-family:Mona12,"Mona12 Emoji",sans-serif}
-}

@@ -88,7 +88,7 @@
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
-      var v='?v=1208e', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var v='?v=1208f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
