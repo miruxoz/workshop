@@ -330,13 +330,16 @@
     })();
   }
   function reply(msgs){ if(busy) queue.push(msgs); else sendMany(msgs); }
-  /* 📨 씹혀도 선톡 — 쿄헤이가 말한 뒤 세이가 답이 없으면 40~80초 뒤 @선톡 (창이 열려 있을 때 · 연달아 최대 3번) */
+  /* 📨 씹혀도 선톡 — 쿄헤이가 말한 뒤 세이가 답이 없으면 @선톡 (창이 열려 있을 때)
+       kyonya-data.js 에서 바꾸기: POKE_MIN:40, POKE_MAX:80 (초) · POKE_TIMES:3 (연달아 최대 몇 번 · 0 = 끄기) */
   var pokeT=null, pokeN=0;
-  function pokeLater(){ clearTimeout(pokeT); var Z=S(); if(!Z || !Z.pk || !Z.pk.length || pokeN>=3) return;
+  function pokeLater(){ clearTimeout(pokeT); var Z=S(), lim=KY.POKE_TIMES!=null?KY.POKE_TIMES:3;
+    if(!Z || !Z.pk || !Z.pk.length || pokeN>=lim) return;
+    var lo=(KY.POKE_MIN||40)*1000, hi=Math.max(lo,(KY.POKE_MAX||80)*1000);
     pokeT=setTimeout(function(){ var w=$('wChat'); if(!w || !w.classList.contains('show') || busy){ pokeLater(); return; }
-      pokeN++; reply(pickV('pk',Z.pk)); }, 40000+Math.random()*40000); }
+      pokeN++; reply(pickV('pk',Z.pk)); }, lo+Math.random()*(hi-lo)); }
 
-  on('openChat','click',function(e){ e.preventDefault(); $('chatT').innerHTML='💬 쿄냐톡 · '+who().name; openWin($('wChat'));
+  on('openChat','click',function(e){ e.preventDefault(); $('chatT').innerHTML='💬 '+(KY.CHAT_TITLE||'CHAT')+' · '+who().name; openWin($('wChat'));
     loadSeal(function(){
       if(!chatOpened){ chatOpened=true;
         if(sealOn() && S().hi && S().hi.length) reply(pickV('hi',S().hi)); else say(false,who().hello); }

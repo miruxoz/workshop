@@ -12,7 +12,6 @@
     letter: { ic: '💌', name: '편지', desc: '쿄헤이 → 세이 · 긴 편지 · 📎 사진 첨부 · 추신' },
     fan:    { ic: '💐', name: '팬레터', desc: '팬 → 쿄헤이 (to:kyohei)' },
     draft:  { ic: '💾', name: '임시보관함', desc: '쿄헤이가 써 놓고 안 보낸 메일' },
-    club:   { ic: '🎌', name: '同好会 알림', desc: '새 활동 보고 · 가입 승인 같은 알림' },
     spam:   { ic: '🗑', name: '스팸', desc: '2000년대 스팸 메일 패러디' }
   };
   let D = store.json(KEY, null) || { mode: 'mix', pick: 'letter', n: 2, list: [] };
@@ -44,7 +43,6 @@
     letter: `💌 편지: 쿄헤이가 세이에게 보내는 메일. 쿄냐톡보다 훨씬 긴 편지(문단 4~8개). 쿄헤이 문자 말투 그대로 — 이모지 듬뿍, 카오모지도 섞고, ㅋㅋ·ㅎㅎ 같은 자음 웃음은 쓰지 않는다. 본문 중간에 [📎 첨부: 파일명.jpg — 사진 설명] 줄을 1~2개 넣고, 끝에 P.S.를 여러 개 붙인다. 받는이 sei.`,
     fan: `💐 팬레터: 블루윙스 팬이 쿄헤이에게 보내는 응원 메일. 보낸이는 팬 닉네임(매번 다르게). 팬 시점의 말투로, 경기·플레이·사생활 목격담 등. 롤플에서 실제로 공개된 일만 알 수 있다. 받는이 kyohei.`,
     draft: `💾 임시보관함: 쿄헤이가 세이에게 쓰다가 보내지 않은 메일. 지우다 만 문장, 망설임, 끝맺지 못한 글이 있어도 된다. 현재 호감도 단계에서 쿄헤이가 실제로 느낄 수 있는 만큼만 쓰고, 자각하지 못한 감정을 자각한 것처럼 쓰지 않는다. 보낸이 쿄헤이, 받는이 sei.`,
-    club: `🎌 同好会 알림: 쿄냐통신의 동호회(同好会) 서비스가 보내는 자동 알림 메일. 새 활동 보고가 올라왔다, 가입이 승인되었다, 회보가 발행되었다 등. 보낸이는 「同好会 · 모임 이름」 꼴. 알림 문구는 짧고 정중하게, 그 아래에 활동 내용을 2~4줄 요약. 받는이는 내용에 맞게 sei / kyohei / all.`,
     spam: `🗑 스팸: 2000년대 스팸 메일 패러디. ★☆★ 같은 특수문자, 과장된 광고 문구, 수상한 당첨·할인·행운의 편지 등. 블루윙스 굿즈, 401채널, 쿄냐통신 세계관 소재를 섞어서 웃기게. 보낸이는 수상한 이름. 받는이 all.`
   };
   function OOC() {
@@ -60,7 +58,7 @@ ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
 - 지금까지 롤플에서 나온 관계, 사건, 호칭, 말버릇을 반영한다. 아직 일어나지 않은 관계 변화나 고백을 앞서 쓰지 않는다.
 - 출력 형식: 메일마다 아래 모양 그대로. 앞뒤 설명 없이 이 덩어리들만 쓴다.
 === MAIL ===
-종류: 편지 / 팬레터 / 임시보관함 / 동호회 / 스팸 중 하나
+종류: 편지 / 팬레터 / 임시보관함 / 스팸 중 하나
 날짜: 02/18
 보낸이: 이름
 받는이: sei 또는 kyohei 또는 all
@@ -73,7 +71,7 @@ ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
   $('mdCopy').onclick = async () => toast(await copyText($('mdOoc').value) ? '📋 메일 ㅇㅇㄷ 복사했어요' : '⚠️ 복사 실패');
 
   /* ---------- 붙여넣기 → 메일 나누기 ---------- */
-  const KIND = { '편지': 'letter', '팬레터': 'fan', '임시보관함': 'draft', '임시': 'draft', '동호회': 'club', '同好会': 'club', '스팸': 'spam' };
+  const KIND = { '편지': 'letter', '팬레터': 'fan', '임시보관함': 'draft', '임시': 'draft', '스팸': 'spam' };   // 종류를 빼거나 더하려면 위 TYPES · RULE 와 여기
   function parse(text) {
     const out = [];
     String(text || '').replace(/\r/g, '').split(/^\s*=+\s*MAIL\s*=+\s*$/mi).slice(1).forEach(chunk => {
@@ -81,7 +79,7 @@ ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
       const get = k => { const m = chunk.match(new RegExp('^\\s*' + k + '\\s*[:：]\\s*(.*)$', 'm')); return m ? m[1].trim() : ''; };
       const bi = chunk.search(/^\s*본문\s*[:：]/m);
       const body = bi < 0 ? '' : chunk.slice(bi).replace(/^\s*본문\s*[:：]\s*/, '').trim();
-      const kind = KIND[(get('종류').match(/편지|팬레터|임시보관함|임시|동호회|同好会|스팸/) || [''])[0]] || 'letter';
+      const kind = KIND[(get('종류').match(/편지|팬레터|임시보관함|임시|스팸/) || [''])[0]] || 'letter';
       const dm = get('날짜').match(/(\d{1,2})\s*[\/.\-월]\s*(\d{1,2})/);
       let to = get('받는이').toLowerCase().replace(/세이/g, 'sei').replace(/쿄헤이/g, 'kyohei').replace(/전체/g, 'all');
       to = (to.match(/sei|kyohei|all/g) || [kind === 'fan' ? 'kyohei' : kind === 'spam' ? 'all' : 'sei']);
