@@ -97,22 +97,29 @@
      ========================================================= */
   KY.MAIL_POP = function () {
     var ul = document.getElementById('mList'), id = login(); if (!ul || !id) return false;
+    var win = ul.closest('.win, .kw') || ul.parentNode, box = document.getElementById('kymPop');
+    if (!box) {   // 창 테두리·제목줄은 그대로 · 안쪽만 새 팝업으로
+      box = document.createElement('div'); box.id = 'kymPop'; box.className = 'kym-pop ' + (id === 'sei' ? 'kym-pk' : 'kym-sky');
+      ul.parentNode.insertBefore(box, ul);
+      ul.classList.add('kym-hide'); var rd0 = document.getElementById('mRead'); if (rd0) rd0.classList.add('kym-hide');
+      box.addEventListener('click', function (e) { var li = e.target.closest('li[data-mail]'); if (!li) return; e.stopPropagation(); location.href = '/category/' + encodeURIComponent(CAT) + '#mail=' + li.dataset.mail; });
+    }
+    box.className = 'kym-pop ' + (id === 'sei' ? 'kym-pk' : 'kym-sky');
+    var go = '<a class="kym-pop-btn" href="/category/' + encodeURIComponent(CAT) + '">📮 메일함으로 가기 ›</a>';
+    var line1 = function (m) { if (m.lock) return '🔒 비밀 메일이에요'; var d = document.createElement('div'); d.innerHTML = m.body || ''; return d.textContent.replace(/\s+/g, ' ').trim().slice(0, 60); };
     var draw = function (list) {
-      var L = mine(list, id).filter(function (m) { return m.fo !== 'spam'; }), st = getSt(id);
-      L = L.filter(function (m) { return !st.del[m.id]; });
-      if (!L.length) return;   // 진짜 메일이 없으면 예전 목록 그대로
-      ul.innerHTML = L.slice(0, 5).map(function (m) {
-        var nw = !st.read[m.id];
-        return '<li class="' + (nw ? 'unread' : '') + '" data-mail="' + esc(m.id) + '"><b>' + (nw ? '● ' : '') + esc(m.from) + '</b><span>' + (m.fo === 'lock' ? '🔒 ' : '') + esc(m.sub) + '</span><time>' + esc(dShort(m)) + '</time></li>';
-      }).join('');
-      var n = L.filter(function (m) { return !st.read[m.id]; }).length, nb = document.getElementById('mailN');
-      if (nb) { nb.innerHTML = n; nb.style.display = n ? '' : 'none'; }
-      var rd = document.getElementById('mRead');
-      if (rd) rd.innerHTML = '<div class="kym-pop-go">' + (n ? '새 메일 <b>' + n + '</b>통이 도착했어요 ♡<br>' : '') + '<a href="/category/' + encodeURIComponent(CAT) + '">📮 메일함으로 가기 ›</a></div>';
-      ul.onclick = function (e) { var li = e.target.closest('li[data-mail]'); if (!li) return; e.stopPropagation(); location.href = '/category/' + encodeURIComponent(CAT) + '#mail=' + li.dataset.mail; };
+      var st = getSt(id), L = mine(list, id).filter(function (m) { return m.fo !== 'spam' && !st.del[m.id] && !sentBy(m, id); });
+      var n = L.filter(function (m) { return !st.read[m.id]; }).length;
+      box.innerHTML = '<div class="kym-pop-nb">' + (n ? '새 메일 <b>' + n + '</b>통이 도착했어요 ♡' : L.length ? '새 메일은 없어요 ✉' : '아직 받은 메일이 없어요 ✉') + '</div>' +
+        (L.length ? '<ul class="kym-pop-list">' + L.slice(0, 4).map(function (m) {
+          var nw = !st.read[m.id];
+          return '<li class="' + (nw ? 'new' : '') + '" data-mail="' + esc(m.id) + '"><b>' + esc(m.from) + '<time>' + esc(dShort(m)) + '</time></b><span class="s">' + esc(m.sub) + '</span><span class="p">' + esc(line1(m)) + '</span></li>';
+        }).join('') + '</ul>' : '') + go;
+      var nb = document.getElementById('mailN'); if (nb) { nb.innerHTML = n; nb.style.display = n ? '' : 'none'; }
     };
-    if (cache) draw(cache); load().then(draw);
-    return !!cache;
+    if (cache) draw(cache); else box.innerHTML = '<div class="kym-pop-nb">📥 메일 확인 중…</div>' + go;
+    load().then(draw);
+    return true;
   };
   if (!onPage) { if (document.getElementById('mList') && login()) KY.MAIL_POP(); return; }
 

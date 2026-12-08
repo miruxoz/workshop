@@ -105,9 +105,21 @@ body.mail-mode>:not(#kyMail):not(script):not(style):not(link):not(.kym-toast){di
 .kym-rf a{color:#999}
 .kym-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:9999;padding:6px 16px;font:12px Mona12;color:#fff;background:rgba(60,60,60,.85);border-radius:14px}
 
-/* 🏠 홈 메일 팝업: 아래 「메일함으로 가기」 */
-.kym-pop-go{text-align:center;padding:14px 0;font:12px Mona12;line-height:2}
-.kym-pop-go b{color:#c04c87;font-weight:normal}
-.kym-pop-go a{display:inline-block;margin-top:4px;padding:2px 14px;color:#4a7398;background:#f3f8fc;text-decoration:none;border:2px solid;border-color:#fff #cbc5c2 #cbc5c2 #fff}
+/* 🏠 홈 메일 팝업 (창 테두리는 블로그 그대로 · 안쪽만) */
+.kym-pop{--kd:#4a7398;--k5:#f3f8fc;--kl:#dfe8f1;font:12px Mona12,sans-serif;color:#000}
+.kym-pop.kym-pk{--kd:#7d6158;--k5:#fff6f9;--kl:#f3dde5}
+.kym-pop-nb{padding:10px 12px 6px;font-size:12px}
+.kym-pop-nb b{color:#c04c87;font-weight:normal}
+.kym-pop-list{list-style:none;margin:0;padding:0 8px}
+.kym-pop-list li{padding:7px 6px;border-bottom:1px dotted var(--kl);cursor:pointer;line-height:1.55}
+.kym-pop-list li:hover{background:var(--k5)}
+.kym-pop-list li b{display:flex;font-weight:normal;font-size:11px;color:var(--kd)}
+.kym-pop-list li b time{margin-left:auto;font-size:10px;color:#aaa}
+.kym-pop-list li.new b:before{content:"● ";color:#e05b9a;margin-right:2px}
+.kym-pop-list li .s{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kym-pop-list li.new .s{font-weight:bold}
+.kym-pop-list li .p{display:block;font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kym-pop-btn{display:block;margin:10px 12px 12px;padding:3px 0;text-align:center;font-size:12px;color:var(--kd)!important;background:var(--k5);text-decoration:none;border:2px solid;border-color:#fff #cbc5c2 #cbc5c2 #fff}
+.kym-pop-btn:active{border-color:#cbc5c2 #fff #fff #cbc5c2}
 
 @media(max-width:700px){#kyMail{padding:8px}#kyMail .kym-body,.kym-body{grid-template-columns:1fr}.kym-home{display:none}.kym-fold ul{display:flex;flex-wrap:wrap}.kym-ad,.kym-quota{display:none}.kym-list .c2{width:80px}.kym-cols{grid-template-columns:1fr}.kym-sec:nth-child(odd):not(.full){border-right:0}}

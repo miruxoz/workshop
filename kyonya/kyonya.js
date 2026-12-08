@@ -80,7 +80,7 @@
       try{ li=!!localStorage.getItem('ky_login'); }catch(e){}
       if(!base || window.KyMail || !(pg || (li && document.getElementById('mList')))) return;
       if(pg){ document.documentElement.classList.add('mail-wait'); setTimeout(function(){ document.documentElement.classList.remove('mail-wait'); },3000); }
-      var v='?v=1208b', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
+      var v='?v=1208c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
     KY.MAIL_LOAD=mail;
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
