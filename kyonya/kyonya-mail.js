@@ -119,11 +119,9 @@
   /* =========================================================
      📮 메일 페이지
      ========================================================= */
-  var listBox = document.querySelector('.la-list');
+  // 화면 전체를 메일함으로 (블로그 화면은 숨기고 · ✕ / 로고 = 홈으로)
   var host = document.createElement('div'); host.id = 'kyMail';
-  if (listBox) { listBox.parentNode.insertBefore(host, listBox); listBox.classList.add('kym-hide'); }
-  else (document.querySelector('.la-main, main, #content') || document.body).appendChild(host);
-  document.querySelectorAll('.la-pager, .la-paging, .paging').forEach(function (p) { p.classList.add('kym-hide'); });
+  document.body.appendChild(host); document.body.classList.add('mail-mode');
 
   var id = login(), fo = 'inbox', pg = 1, all = [];
   var F = [['inbox', '📥', '받은편지함'], ['star', '⭐', '중요 메일'], ['mag', '📰', '메일 매거진'], ['lock', '🔒', '비밀 메일'], ['sent', '📤', '보낸편지함'], ['spam', '🚫', '스팸함'], ['trash', '🗑', '휴지통']];
@@ -132,8 +130,8 @@
 
   function frame(inner) {
     var me = id ? esc(id) + '@kyonya.com 님' : '로그인 전';
-    host.innerHTML = '<div class="kym-win"><div class="kym-mh"><div class="kym-logo">📮 <b>kyonya</b>mail<small>쿄냐통신 메일 서비스</small></div>' +
-      '<div class="kym-quota">사용량 <i></i> 12MB / 100MB</div><div class="kym-who">' + me + '</div><span class="kym-x" title="닫기">✕</span></div>' +
+    host.innerHTML = '<div class="kym-win"><div class="kym-mh"><a class="kym-logo" href="/" title="쿄냐통신 홈으로">📮 <b>kyonya</b>mail<small>쿄냐통신 메일 서비스</small></a>' +
+      '<div class="kym-quota">사용량 <i></i> 12MB / 100MB</div><div class="kym-who">' + me + '</div><a class="kym-home" href="/">🏠 쿄냐통신</a><span class="kym-x" title="닫고 홈으로">✕</span></div>' +
       '<div class="kym-tb"><button data-act="get">📥 받기</button><button data-act="fake">✏ 쓰기</button><button data-act="del">🗑 삭제</button><button data-act="fake">🚫 스팸 신고</button><button data-act="star">⭐ 중요 표시</button><span class="sp"></span><input id="kymQ" placeholder="🔍 메일 검색"></div>' +
       '<div class="kym-body"><div class="kym-fold"><span class="kym-wr" data-act="fake">✏ 메일 쓰기</span><ul id="kymFold"></ul>' +
       '<div class="kym-ad"><b>♡ 쿄냐메일 프리미엄</b>용량 무제한 · 쿄헤이 이모티콘 300종<br>지금 가입하면 첫 달 무료!</div></div>' +

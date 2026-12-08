@@ -6,6 +6,13 @@
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 html.mail-wait body{visibility:hidden}
 .kym-hide{display:none!important}
+/* 화면 전체 = 메일함 */
+body.mail-mode{margin:0!important;padding:0!important;min-width:0!important;
+  background:#eef6fd!important;background-image:linear-gradient(90deg,rgba(255,255,255,.7) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.7) 50%,transparent 50%)!important;background-size:16px 16px!important}
+body.mail-mode>:not(#kyMail):not(script):not(style):not(link):not(.kym-toast){display:none!important}
+#kyMail{max-width:1200px;margin:0 auto;padding:22px 18px 30px}
+#kyMail .kym-win{min-height:calc(100vh - 52px);display:flex;flex-direction:column}
+#kyMail .kym-body{flex:1;grid-template-columns:180px 1fr}
 
 .kym{--k5:#f3f8fc;--kd:#4a7398;--kl:#dfe8f1;--pat:url(https://miruxoz.github.io/workshop/pattern/3.jpg) 0 0/160px auto;--hl:#fff;--sh:#cbc5c2;
   margin:0 0 20px;color:#000}
@@ -18,7 +25,8 @@ html.mail-wait body{visibility:hidden}
 /* 제목줄 (무늬) */
 .kym-mh{display:flex;align-items:center;gap:14px;margin:-4px -4px 4px;padding:5px 6px 5px 10px;background:var(--pat),var(--k5);border-bottom:2px solid #ddd8d6;color:var(--kd);
   text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
-.kym-logo{font-size:13px;letter-spacing:1px}
+.kym-logo{font-size:14px;letter-spacing:1px;color:inherit;text-decoration:none}
+.kym-home{font-size:11px;color:var(--kd);text-decoration:none;padding:1px 8px;background:var(--k5);border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl);text-shadow:none}
 .kym-logo b{font-weight:normal}
 .kym-logo small{font-size:10px;opacity:.7;margin-left:6px;letter-spacing:0}
 .kym-quota{display:flex;align-items:center;gap:6px;font-size:10px}
@@ -102,4 +110,4 @@ html.mail-wait body{visibility:hidden}
 .kym-pop-go b{color:#c04c87;font-weight:normal}
 .kym-pop-go a{display:inline-block;margin-top:4px;padding:2px 14px;color:#4a7398;background:#f3f8fc;text-decoration:none;border:2px solid;border-color:#fff #cbc5c2 #cbc5c2 #fff}
 
-@media(max-width:700px){.kym-body{grid-template-columns:1fr}.kym-fold ul{display:flex;flex-wrap:wrap}.kym-ad,.kym-quota{display:none}.kym-list .c2{width:80px}.kym-cols{grid-template-columns:1fr}.kym-sec:nth-child(odd):not(.full){border-right:0}}
+@media(max-width:700px){#kyMail{padding:8px}#kyMail .kym-body,.kym-body{grid-template-columns:1fr}.kym-home{display:none}.kym-fold ul{display:flex;flex-wrap:wrap}.kym-ad,.kym-quota{display:none}.kym-list .c2{width:80px}.kym-cols{grid-template-columns:1fr}.kym-sec:nth-child(odd):not(.full){border-right:0}}

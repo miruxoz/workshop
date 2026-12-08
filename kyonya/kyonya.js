@@ -80,7 +80,7 @@
       try{ li=!!localStorage.getItem('ky_login'); }catch(e){}
       if(!base || window.KyMail || !(pg || (li && document.getElementById('mList')))) return;
       if(pg){ document.documentElement.classList.add('mail-wait'); setTimeout(function(){ document.documentElement.classList.remove('mail-wait'); },3000); }
-      var v='?v=1208a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
+      var v='?v=1208b', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
     KY.MAIL_LOAD=mail;
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
@@ -278,10 +278,10 @@
     var read=mails.map(function(x,i){return x.unread?null:i}).filter(function(x){return x!==null});
     store.set('ky_read_'+(store.get('ky_login')||''),read.join(','));
     $('mRead').innerHTML='<h4>'+m.sub+'</h4><small>보낸 사람: '+m.from+' · '+m.date+'</small><br><br>'+m.body; drawMail(); });
-  // 📮 로그인 카드 「메일」 버튼 → 메일함 페이지 (예전 팝업 창을 쓰고 싶으면 kyonya-data.js 에 MAIL_POPUP:true)
+  // 📮 로그인 카드 「메일」 버튼 → 메일 팝업 (진짜 메일 목록 · 「메일함으로 가기」) · 바로 메일함으로 가려면 kyonya-data.js 에 MAIL_DIRECT:true
   on('openMail','click',function(e){ e.preventDefault();
-    if(KY.MAIL_POPUP) return openWin($('wMail'));
-    location.href='/category/'+encodeURIComponent(KY.MAIL_CAT||'メール'); });
+    if(KY.MAIL_DIRECT) return location.href='/category/'+encodeURIComponent(KY.MAIL_CAT||'メール');
+    if(KY.MAIL_POP) KY.MAIL_POP(); openWin($('wMail')); });
 
   /* 채팅 */
   function who(){ return CHAT[me.chatWith]||CHAT.kyohei; }
