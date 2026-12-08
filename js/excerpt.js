@@ -28,7 +28,7 @@ const Excerpt = (() => {
     mona:  { label: 'Mona12',     css: '"Mona12"' },
     thin:  { label: '얇은물마루', css: '"ThinMulmaru"' },
     umdot: { label: 'Umdot12',    css: '"Umdot12"' },
-    sans:  { label: '기본 고딕',  css: 'sans-serif' },
+    sans:  { label: '기본 고딕 (폰 기본 글꼴)', css: '-apple-system, "Apple SD Gothic Neo", sans-serif' },
     serif: { label: '기본 명조',  css: 'serif' }
   };
   // 🔤 폰트 모음(FontLib) 의 폰트는 'lib:이름' 으로 골라요
@@ -42,9 +42,10 @@ const Excerpt = (() => {
   const fontOk = k => { k = OLD_KEY[k] || k; return k.startsWith('lib:') ? (!hasLib() || !!FontLib.get(k.slice(4))) : !!FONTS[k]; };
   const fontLabel = k => { k = OLD_KEY[k] || k; return k.startsWith('lib:') ? k.slice(4) : (FONTS[k] || {}).label; };
   const fontSelectHtml = sel => hasLib()
-    ? FontLib.optionsHtml(OLD_KEY[sel] || sel, [['sans', '기본 고딕'], ['serif', '기본 명조']])
+    ? FontLib.optionsHtml(OLD_KEY[sel] || sel, [['sans', '기본 고딕 (폰 기본 글꼴)'], ['serif', '기본 명조']])
     : Object.entries(FONTS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.label}</option>`).join('');
-  const FS = [24, 30, 36, 42, 48];
+  const FS = [30, 32, 34, 36, 38, 40, 42, 44, 46, 48];          // 글자 크기 고르기 (2px 간격)
+  const FIT = [24, 26, 28].concat(FS);                          // 「한 장에 맞추기」는 28·26·24 까지 줄여 봐요
   // 형광펜 색 = ② 편집 형광펜과 같은 3색
   const HL = ['#ffebf6', '#fcfade', '#eaf3fb'];
   // 줄 종류별 글자 모양
@@ -329,7 +330,9 @@ const Excerpt = (() => {
       }
       if (l.sep) {
         g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게) g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText('·   ·   ♡   ·   ·', x0 + maxW / 2, mid);
+        // 글자 하나씩 따로 가운데 맞춰 찍기 (폰에서 ♡ 폭을 잘못 재서 한쪽으로 쏠리는 것 방지)
+        const cx = x0 + maxW / 2, gap = Math.round(fs * .62);
+        ['·', '·', '♡', '·', '·'].forEach((c, i) => g.fillText(c, cx + (i - 2) * gap, mid));
         y += l.h; return;
       }
       // 양쪽 맞춤 = 남는 공간을 글자 사이마다 조금씩 (한·일 조판 방식, 띄어쓰기에 몰지 않음)
@@ -381,7 +384,7 @@ const Excerpt = (() => {
     let fs = opt.fs, lay = layout(meas, paras, maxW, fs, fam, opt.align);
     if (sz.h && opt.fit) {
       const room = sz.h - padY * 2;
-      for (const f of FS.filter(f => f < opt.fs).reverse()) {
+      for (const f of FIT.filter(f => f < opt.fs).reverse()) {
         if (lay.height <= room) break;
         fs = f; lay = layout(meas, paras, maxW, fs, fam, opt.align);
       }
@@ -536,6 +539,7 @@ const Excerpt = (() => {
     const TPLS = typeof Templates !== 'undefined' ? Templates.cached() : [];
     const tplObj = () => TPLS.find(t => t.file === opt.tplFile) || null;
     if (!SIZES[opt.size]) opt.size = 'tall';
+    if (!FS.includes(opt.fs)) opt.fs = FS.reduce((a, f) => Math.abs(f - opt.fs) < Math.abs(a - opt.fs) ? f : a, FS[0]);   // 예전 크기(24 등) → 가까운 칸
     opt.font = OLD_KEY[opt.font] || opt.font;
     if (!fontOk(opt.font)) opt.font = 'lib:Mona12';
     const secOn = Object.assign(Object.fromEntries(SECTIONS.map(s => [s[0], true])), store.json('xp.sec', {}));
