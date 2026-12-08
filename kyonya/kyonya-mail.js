@@ -6,6 +6,7 @@
        태그  from:보낸이   (아무 이름이나 · 없으면 쿄냐통신)
              to:sei · to:kyohei · to:all   (세이·쿄헤이 한글도 OK · 여러 개 OK · 없으면 전체)
              mag = 📰 매거진 · lock = 🔒 비밀 · spam = 🗑 스팸함 · star = ⭐ 중요
+             draft = 💾 임시보관함 (안 보낸 메일 · 보낸이 계정으로 로그인했을 때만 보여요)
        보호글이면 자동으로 🔒 비밀 메일 (열기 → 비밀번호 화면)
    · 화면: 목록 ↔ 읽기 전환 (#mail=글번호) · 기본 하늘 아카이브 창 / 세이 로그인 = 💗 분홍
    · 홈 메일 팝업은 디자인 그대로, 목록만 진짜 메일로 (누르면 메일함으로)
@@ -55,7 +56,7 @@
     var t = it.title, m = t.match(DATE), d = null;
     if (m) { d = [+(m[1] || Y0), +m[2], +m[3]]; t = t.replace(DATE, ''); }
     var from = '', mm = t.match(/^([^｜|]{1,16})\s*[｜|]\s*(.+)$/); if (mm) { from = mm[1].trim(); t = mm[2].trim(); }
-    var to = [], fo = 'inbox', star = false;
+    var to = [], fo = 'inbox', star = false, draft = false;
     (p.tags || []).forEach(function (g) {
       var k = g.toLowerCase(), v;
       if ((v = k.match(/^from\s*[:：]\s*(.+)$/))) from = g.replace(/^from\s*[:：]\s*/i, '');
@@ -64,10 +65,11 @@
       else if (k === 'spam' || k === '스팸') fo = 'spam';
       else if (k === 'lock' || k === '비밀') fo = 'lock';
       else if (k === 'star' || k === '중요') star = true;
+      else if (k === 'draft' || k === '임시보관함' || k === '임시') draft = true;
     });
     if (it.lock) { fo = 'lock'; if (!to.length) to = KY.MAIL_LOCK_TO || ['sei']; }   // 보호글은 태그가 안 보여서 → 기본 받는 사람 = 세이
     var no = (it.href.match(/(\d+)(?:[?#].*)?$/) || [])[1] || it.href;
-    return { id: String(no), href: it.href, sub: t || '(제목 없음)', from: from || (fo === 'lock' ? '🔒' : '쿄냐통신'), to: to.length ? to : ['all'], fo: fo, star: star, d: d, w: it.w, body: p.body || '', lock: it.lock };
+    return { id: String(no), href: it.href, sub: t || '(제목 없음)', from: from || (fo === 'lock' ? '🔒' : '쿄냐통신'), to: to.length ? to : ['all'], fo: fo, star: star, draft: draft, d: d, w: it.w, body: p.body || '', lock: it.lock };
   }
   var cache = null;
   function load(force) {
@@ -80,9 +82,9 @@
   // 이 계정이 받는 메일
   function mine(list, id) {
     var nm = NAMES[id] || [id];
-    return list.filter(function (m) { return m.to.some(function (t) { t = t.toLowerCase(); return t === 'all' || t === '전체' || nm.indexOf(t) > -1; }); });
+    return list.filter(function (m) { return sentBy(m, id) || (!m.draft && m.to.some(function (t) { t = t.toLowerCase(); return t === 'all' || t === '전체' || nm.indexOf(t) > -1; })); });
   }
-  var sentBy = function (m, id) { var nm = NAMES[id] || [id]; return nm.indexOf(String(m.from).toLowerCase()) > -1; };
+  function sentBy(m, id) { var nm = NAMES[id] || [id]; return nm.indexOf(String(m.from).toLowerCase()) > -1; }
   // 읽음 · 중요 · 휴지통 (이 브라우저에 계정별로)
   var stK = function (id) { return 'mail.st.' + id; };
   var getSt = function (id) { return ls.get(stK(id)) || { read: {}, star: {}, del: {} }; };
@@ -108,7 +110,7 @@
     var go = '<a class="kym-pop-btn" href="/category/' + encodeURIComponent(CAT) + '">📮 메일함으로 가기 ›</a>';
     var line1 = function (m) { if (m.lock) return '🔒 비밀 메일이에요'; var d = document.createElement('div'); d.innerHTML = m.body || ''; return d.textContent.replace(/\s+/g, ' ').trim().slice(0, 60); };
     var draw = function (list) {
-      var st = getSt(id), L = mine(list, id).filter(function (m) { return m.fo !== 'spam' && !st.del[m.id] && !sentBy(m, id); });
+      var st = getSt(id), L = mine(list, id).filter(function (m) { return m.fo !== 'spam' && !m.draft && !st.del[m.id] && !sentBy(m, id); });
       var n = L.filter(function (m) { return !st.read[m.id]; }).length;
       box.innerHTML = '<div class="kym-pop-nb">' + (n ? '새 메일 <b>' + n + '</b>통이 도착했어요 ♡' : L.length ? '새 메일은 없어요 ✉' : '아직 받은 메일이 없어요 ✉') + '</div>' +
         (L.length ? '<ul class="kym-pop-list">' + L.slice(0, 4).map(function (m) {
@@ -131,7 +133,7 @@
   document.body.appendChild(host); document.body.classList.add('mail-mode');
 
   var id = login(), fo = 'inbox', pg = 1, all = [];
-  var F = [['inbox', '📥', '받은편지함'], ['star', '⭐', '중요 메일'], ['mag', '📰', '메일 매거진'], ['lock', '🔒', '비밀 메일'], ['sent', '📤', '보낸편지함'], ['spam', '🚫', '스팸함'], ['trash', '🗑', '휴지통']];
+  var F = [['inbox', '📥', '받은편지함'], ['star', '⭐', '중요 메일'], ['mag', '📰', '메일 매거진'], ['lock', '🔒', '비밀 메일'], ['sent', '📤', '보낸편지함'], ['draft', '💾', '임시보관함'], ['spam', '🚫', '스팸함'], ['trash', '🗑', '휴지통']];
   var TAG = { mag: ['mz', '매거진'], lock: ['lk', '🔒 비밀'], spam: ['sp', '광고'] };
   host.className = 'kym ' + (id === 'sei' ? 'kym-pk' : 'kym-sky');
 
@@ -147,10 +149,12 @@
   function inF(m, f, st) {
     if (f === 'trash') return !!st.del[m.id];
     if (st.del[m.id]) return false;
+    if (m.draft) return f === 'draft';                     // 💾 안 보낸 메일은 임시보관함에만
+    if (f === 'draft') return false;
     if (f === 'star') return m.star || !!st.star[m.id];
     if (f === 'sent') return sentBy(m, id);
     if (f === 'inbox') return m.fo !== 'spam' && !sentBy(m, id);
-    return m.fo === f;
+    return m.fo === f && !sentBy(m, id);
   }
   var q = '';
   function L() { var st = getSt(id); return all.filter(function (m) { return inF(m, fo, st) && (!q || (m.sub + ' ' + m.from).toLowerCase().indexOf(q) > -1); }); }
@@ -158,7 +162,7 @@
     var st = getSt(id);
     document.getElementById('kymFold').innerHTML = F.map(function (f) {
       var n = all.filter(function (m) { return inF(m, f[0], st) && !st.read[m.id]; }).length;
-      return '<li class="' + (f[0] === fo ? 'on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' ' + f[2] + (n && f[0] !== 'trash' && f[0] !== 'sent' ? '<em>' + n + '</em>' : '') + '</li>';
+      return '<li class="' + (f[0] === fo ? 'on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' ' + f[2] + (n && f[0] !== 'trash' && f[0] !== 'sent' && f[0] !== 'draft' ? '<em>' + n + '</em>' : '') + '</li>';
     }).join('');
   }
   var sel = {};
@@ -202,6 +206,7 @@
     else body = '<div class="kym-rb">' + m.body + '</div>';
     document.getElementById('kymView').innerHTML =
       '<div class="kym-nav"><button data-back>◀ 목록으로</button><button' + (prev ? ' data-go="' + esc(prev.id) + '"' : ' disabled') + '>▲ 이전 메일</button><button' + (next ? ' data-go="' + esc(next.id) + '"' : ' disabled') + '>▼ 다음 메일</button><span class="sp"></span><button data-act="fake">↩ 답장</button><button data-act="star1" data-id="' + esc(m.id) + '">' + (m.star || st.star[m.id] ? '★' : '☆') + ' 중요</button><button data-act="del1" data-id="' + esc(m.id) + '">🗑 삭제</button></div>' +
+      (m.draft ? '<div class="kym-draft">💾 보내지 않은 메일 · 임시보관함에 저장됨</div>' : '') +
       '<div class="kym-rh"><h2>' + (tg ? '<span class="kym-tag ' + tg[0] + '">' + tg[1] + '</span>' : '') + esc(m.sub) + '</h2><dl><dt>보낸 사람</dt><dd>' + esc(m.from) + '</dd><dt>받는 사람</dt><dd>' +
         m.to.map(function (t) { return /^(all|전체)$/i.test(t) ? '쿄냐통신 회원 전체' : esc(t) + '@kyonya.com'; }).join(', ') + '</dd><dt>날짜</dt><dd>' + esc(dLong(m)) + '</dd></dl></div>' +
       body + '<div class="kym-rf">이 메일은 쿄냐메일(kyonya mail)로 보내졌습니다 · <a href="' + esc(m.href) + '">원본 글 보기</a></div>';
