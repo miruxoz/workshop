@@ -88,7 +88,7 @@
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
-      var v='?v=1208c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var v='?v=1208d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
@@ -490,7 +490,8 @@
       all.filter(function(p){ return (p.cat||'').indexOf(NEWS)>=0; }).slice(0,2).forEach(function(p){ it.push('[뉴스] '+esc(strip(p.title))); });
       var cl=all.filter(function(p){ return (p.cat||'').indexOf(CLUB)>=0; })[0]; if(cl) it.push('[同好会] '+esc(strip(cl.title)));
       if(KY.TICKER) it=it.concat([].concat(KY.TICKER));
-      if(it.length) KY.TICK_SET(it.join(' ♥ ')+' ♥ ');
+      if(it.length){ var h=it.join(' ♥ ')+' ♥ '; KY.TICK_SET(h);
+        try{ localStorage.setItem('ky_tick',JSON.stringify({h:h,t:Date.now()})); }catch(e){} }   // 다른 페이지에서도 같은 띠가 흐르게 저장
     };
     build(); if(KY.CAL_SCHED) KY.CAL_SCHED(build);
   };
@@ -552,6 +553,22 @@
   on('famGo','click',function(){ var v=$('famSel').value; if(!v){ pop('패밀리 사이트','🔗','갈 곳을 골라 주세요!'); return; } window.open(v,'_blank'); });
 
 
+
+  /* 📰🔍 홈이 아닌 페이지: 홈에서 만들어 둔 흐르는 띠 · 실시간 검색어를 꺼내 보여요
+         저장된 게 없거나 30분이 지났으면 RSS를 한 번만 읽어서 새로 만들어요 */
+  if(!isHome && !PREVIEW){
+    var tc=null; try{ tc=JSON.parse(localStorage.getItem('ky_tick')||'null'); }catch(e){}
+    if(tc && tc.h) KY.TICK_SET(tc.h);
+    try{ var hc=JSON.parse(localStorage.getItem('ky_hot')||'null'); if(hc && hc.list && KY.HOT_DRAW) KY.HOT_DRAW(hc.list); }catch(e){}
+    if(!tc || Date.now()-(+tc.t||0)>30*60000)
+      fetch('/rss').then(function(r){return r.text()}).then(function(xml){
+        var doc=new DOMParser().parseFromString(xml,'text/xml'), ta=document.createElement('textarea'), un=function(t){ ta.innerHTML=t; return ta.value; };
+        var all=[].map.call(doc.querySelectorAll('item'),function(it){ var g=function(q){ var e=it.querySelector(q); return e?e.textContent:''; };
+          return {title:un(g('title')),link:g('link'),cat:un(g('category')),date:new Date(g('pubDate'))}; });
+        if(KY.TICK_BUILD) KY.TICK_BUILD(all);
+        if(KY.HOT_LOAD) KY.HOT_LOAD(all);
+      }).catch(function(){});
+  }
 
   /* =========================== 홈 전용 =========================== */
   if(isHome){

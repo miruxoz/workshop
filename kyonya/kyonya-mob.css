@@ -15,7 +15,7 @@
   /* ② 머리 부분: 로고 → 초코 메뉴(홈만) → 날짜 줄(♡ 메뉴) — 날짜 줄만 위에 붙어 다녀요 */
   .page{padding:0 10px 30px}
   .topbar{position:sticky;top:calc(var(--mob-hd,0px) * -1);z-index:80;margin:0 -10px}
-  .hd{height:auto;flex-direction:column;flex-wrap:nowrap;gap:10px;padding:14px 10px 12px}
+  .hd{height:auto;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:14px 10px 9px}   /* gap: 로고 ↔ 초코 메뉴 */
   .logo img{width:min(62vw,240px)}
   .hd .logo img.ky-stk{width:auto;height:auto;max-width:none}   /* 로고 위 스티커는 원래 크기 */
   .clock{display:none}
