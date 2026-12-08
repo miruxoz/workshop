@@ -90,22 +90,15 @@
   .clap-wrap{margin-top:10px}
   .side{margin-top:22px}
   .m-log{margin:0 auto}
-  /* TO DO | 오늘 일정 나란히 */
-  .mob-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin:18px 0 26px}
-  .mob-pair .todo-area{width:auto;padding:0}
-  .mob-pair .todo{width:100%;height:auto;min-height:150px}
-  .mob-pair #todoList{max-height:140px}
-  .mob-pair .kwk{margin:0}
-  .mob-pair .kwk-hd{gap:4px 6px;margin-bottom:6px;padding:0}
-  .mob-pair .kwk-week{display:none}
-  .mob-pair .kwk-day{display:flex}
-  .mob-pair .kwk-tb{grid-template-columns:1fr}
-  .mob-pair .kwk-c{display:none}
-  .mob-pair .kwk-c.show{display:block;border-left:0}
-  .mob-pair .kwk-ssn{order:-1;width:100%;font-size:10px;line-height:1.4;white-space:normal}
-  .mob-pair .kwk-more{order:9;width:100%;text-align:right;font-size:10px}
-  .mob-pair .kwk-c ul{padding:0 8px}
-  .mob-pair .kwk-c li{font-size:11px}
+  /* UPDATE LOG 꽉 차게 */
+  .side{width:100%}
+  .m-log{width:100%}
+  .m-log .upd{width:calc(100% - 20px)}
+  #kWeek{display:none}                                     /* 폰은 今日の予定 카드로 */
+  /* 그림 키패드 | 今日の予定 나란히 */
+  .mob-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch;margin:24px 0 30px}
+  .mob-pair .kyq{width:auto;height:auto;min-height:172px;margin:0;padding:9px;gap:8px}
+  .mob-pair .kyd{display:block}
   .duo{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:40px}
   .duo>*{width:100%;max-width:360px}
   /* 3단 → 본문 아래: 고객센터 → LINK → 광고 → 방문자 */

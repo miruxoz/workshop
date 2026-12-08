@@ -88,7 +88,7 @@
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
-      var v='?v=1208d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var v='?v=1208e', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
@@ -582,6 +582,38 @@
           /* 투두 — kyonya-data.js 의 TODO */
     if($('todoList')) $('todoList').innerHTML=(KY.TODO||[]).map(function(t){
       return '<li'+(t[1]?' class="done"':'')+'>'+t[0]+'</li>'; }).join('') || '<li>할 일 없음 ♡</li>';
+    /* 📱 2×2 그림 키패드 + 今日の予定 카드 (12/08 F안)
+         키패드 그림·주소는 kyonya-data.js 의 KY.QUICK:[{t:'이름', u:'주소', img:'그림 주소'}, …] 로 바꿀 수 있어요
+         PC: 오른쪽 칸(UPDATE LOG 밑)에 키패드 · 폰: 키패드 | 今日の予定 나란히 (kyonya-mob.js 가 옮겨요) */
+    (function(){
+      var side=document.querySelector('.main-row .side'); if(!side) return;
+      var Q=KY.QUICK||[
+        {t:'아카이브',u:'/category/アーカイブ',img:'https://i.pinimg.com/736x/2e/03/b8/2e03b88de9a84f6165f9c731b2396ed3.jpg'},
+        {t:'연구실',u:'/category/研究室',img:'https://i.pinimg.com/736x/72/f4/eb/72f4eb5fa428f048457f37f02aac808f.jpg'},
+        {t:'401채널',u:'/category/401ch',img:'https://i.pinimg.com/736x/3d/a9/00/3da9006a04355d4bf3e5310f8a0a2d5f.jpg'},
+        {t:'쿄헤이 폰 (준비 중)',u:'#soon',img:'https://i.pinimg.com/1200x/7b/a2/fb/7ba2fb543eaf2f33fcda24ad12d549ab.jpg'}];
+      var kp=document.createElement('div'); kp.className='kyq';
+      kp.innerHTML=Q.map(function(q){ return '<a href="'+esc(q.u||'#soon')+'" title="'+esc(q.t)+'" aria-label="'+esc(q.t)+'"><span class="pic" style="background-image:url(\''+esc(q.img)+'\')"></span></a>'; }).join('');
+      var day=document.createElement('div'); day.className='kyd'; day.id='kDay';
+      side.appendChild(kp); side.appendChild(day);
+      var wk=$('kWeek');
+      function paint(){ if(!wk) return;
+        var g=function(s){ var e=wk.querySelector(s); return e?e.textContent:''; };
+        var m=g('.kwk-day .kwk-ttl').match(/(\d+)月\s*(\d+)日\s*\(([^)]+)\)/), col=wk.querySelector('.kwk-c.show')||wk.querySelector('.kwk-c.today');
+        if(!m) return;
+        var li=col?[].filter.call(col.querySelectorAll('li'),function(x){ return x.textContent.trim() && !x.classList.contains('kwk-mr'); }).map(function(x){
+          var e=x.querySelector('.kwk-e'), em=e?e.textContent:'', tm=(x.getAttribute('data-t')||'').match(/\d{1,2}:\d{2}/);
+          return '<li><i>'+esc(em)+'</i>'+(tm?'<em>'+tm[0]+'</em>':'')+'<span>'+esc(x.textContent.replace(em,'').trim())+'</span></li>'; }).join(''):'';
+        var more=wk.querySelector('.kwk-more'), ssn=g('.kwk-ssn').trim();
+        day.innerHTML='<span class="kyd-rb">♡ 今日の予定 ♡</span>'+
+          '<div class="kyd-day"><span class="kyd-nv" data-x="-1" title="전날">◁</span><span>'+m[1]+'/'+m[2]+' ('+esc(m[3])+')</span><span class="kyd-nv" data-x="1" title="다음 날">▷</span></div>'+
+          (ssn?'<div class="kyd-ssn">'+esc(ssn)+'</div>':'')+
+          (li?'<ul>'+li+'</ul>':'<div class="kyd-none">일정 없음 ♡</div>')+
+          '<a class="kyd-more" href="'+esc(more?more.getAttribute('href'):'/category/カレンダー')+'">カレンダー →</a>'; }
+      day.addEventListener('click',function(e){ var n=e.target.closest('.kyd-nv'); if(!n||!wk) return;
+        var r=wk.querySelector('.kwk-day .kwk-nav[data-x="'+n.dataset.x+'"]'); if(r) r.click(); });
+      if(wk){ new MutationObserver(paint).observe(wk,{childList:true,subtree:true}); paint(); }
+    })();
     if($('ntcD') && KY.NOTICE){ $('ntcD').innerHTML=KY.NOTICE.d; $('ntcT').innerHTML=KY.NOTICE.t; }
 
         /* ---- 🗓 달력 (2014 이야기 달력) — 제목 맨 앞 【2/14】 를 읽어서 스티커 ---- */

@@ -124,10 +124,15 @@
 
     /* ── 본문 (홈) ── */
     if(isHome){
-      // TO DO | 오늘 일정 나란히
-      var td=$('.todo-area'), wk=document.getElementById('kWeek'), row=$('.main-row');
-      if(td && wk && row){ var pr=made(document.createElement('div')); pr.className='mob-pair';
-        row.parentNode.insertBefore(pr,row.nextSibling); move(td,pr); move(wk,pr); }
+      // 그림 키패드 | 今日の予定 나란히 (UPDATE LOG 바로 밑)
+      var kq=$('.kyq'), kd=$('.kyd'), row=$('.main-row');
+      if(kq && kd && row){ var pr=made(document.createElement('div')); pr.className='mob-pair';
+        row.parentNode.insertBefore(pr,row.nextSibling); move(kq,pr); move(kd,pr); }
+      // UPDATE LOG 레이스(190px 두 줄): 반 크기로 줄여서 똑같은 걸 하나 더 옆에
+      $$('.m-log .ky-stk').forEach(function(st){ if(parseInt(st.style.width,10)!==190) return;
+        var w0=st.style.width, c=st.cloneNode(true);
+        st.style.width='calc((100% - 50px) / 2)'; c.style.width=st.style.width; c.style.left='calc('+st.style.left+' + (100% - 50px) / 2)';
+        st.parentNode.insertBefore(c,st.nextSibling); made(c); undo(function(){ st.style.width=w0; }); });
       // PC 화면 최적화 → 모바일 대응중…?
       var opt=$('.m-txt .opt');
       if(opt){ var tn=null; [].some.call(opt.childNodes,function(n){ if(n.nodeType===3 && /PC/.test(n.nodeValue)){ tn=n; return true; } });
