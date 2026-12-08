@@ -640,7 +640,7 @@
       function draw(){
         if(!L.length){ cur=null; box.innerHTML='<div class="fvk-sign">これ好き<em>♡</em></div><div class="fvk-none">아직 담은 장면이 없어요 ♡<br><small>작업대 「⭐ 즐겨찾기」에서 담으면 여기에 떠요</small></div>'; box.classList.add('fvk-ready'); return; }
         var i=L.length<2?0:Math.floor(Math.random()*L.length); if(L.length>1 && i===last) i=(i+1)%L.length; last=i;
-        var f=cur=L[i], who=(f.w||[]).map(function(w){return '<span>'+esc(w)+'</span>';}).join('');
+        var f=cur=L[i], who='';   // 누가 딱지는 안 보여요
         box.innerHTML='<div class="fvk-sign">これ好き<em>♡</em><small>'+(i+1)+'/'+L.length+'</small></div>'+
           '<div class="fvk-q">'+String(f.b||'').split('\n').map(line).join('')+'</div>'+
           (f.c?'<div class="fvk-memo">'+esc(f.c)+'</div>':'')+
