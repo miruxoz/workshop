@@ -73,11 +73,11 @@
   }
   var cache = null;
   function load(force) {
-    if (!force) { var c = ls.get('mail.list'); if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(cache = c.list); }
+    if (!force) { var c = ls.get('mail.list3'); if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(cache = c.list); }
     if (force) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mail.b.') === 0) localStorage.removeItem(k); }); } catch (e) {} }
     if (window.KY_PREVIEW && KY.DEMO_MAIL) return Promise.resolve(cache = KY.DEMO_MAIL);
     return listPages().then(function (list) { return Promise.all(list.map(function (it) { return readPost(it).then(function (p) { return toMail(it, p); }); })); })
-      .then(function (a) { cache = a; ls.set('mail.list', { at: Date.now(), list: a }); return a; });
+      .then(function (a) { cache = a; ls.set('mail.list3', { at: Date.now(), list: a }); return a; });
   }
   // 이 계정이 받는 메일
   function mine(list, id) {

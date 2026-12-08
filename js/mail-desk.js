@@ -41,21 +41,27 @@
   /* ---------- ㅇㅇㄷ ---------- */
   const RULE = {
     letter: `💌 편지: 쿄헤이가 세이에게 보내는 메일. 쿄냐톡보다 훨씬 긴 편지(문단 4~8개). 쿄헤이 문자 말투 그대로 — 이모지 듬뿍, 카오모지도 섞고, ㅋㅋ·ㅎㅎ 같은 자음 웃음은 쓰지 않는다. 본문 중간에 [📎 첨부: 파일명.jpg — 사진 설명] 줄을 1~2개 넣고, 끝에 P.S.를 여러 개 붙인다. 받는이 sei.`,
-    fan: `💐 팬레터: 블루윙스 팬이 쿄헤이에게 보내는 응원 메일. 보낸이는 팬 닉네임(매번 다르게). 팬 시점의 말투로, 경기·플레이·사생활 목격담 등. 롤플에서 실제로 공개된 일만 알 수 있다. 받는이 kyohei.`,
+    fan: `💐 팬레터: 블루윙스 팬이 쿄헤이에게 보내는 응원 메일. 보낸이는 팬 닉네임(매번 다르게). 팬 시점의 말투로, 경기·연습경기·팬 이벤트에서 본 모습, 응원, 선물·편지 이야기 등. 아래 [모브가 아는 것]을 지킨다. 받는이 kyohei.`,
     draft: `💾 임시보관함: 쿄헤이가 세이에게 쓰다가 보내지 않은 메일. 지우다 만 문장, 망설임, 끝맺지 못한 글이 있어도 된다. 현재 호감도 단계에서 쿄헤이가 실제로 느낄 수 있는 만큼만 쓰고, 자각하지 못한 감정을 자각한 것처럼 쓰지 않는다. 보낸이 쿄헤이, 받는이 sei.`,
-    spam: `🗑 스팸: 2000년대 스팸 메일 패러디. ★☆★ 같은 특수문자, 과장된 광고 문구, 수상한 당첨·할인·행운의 편지 등. 블루윙스 굿즈, 401채널, 쿄냐통신 세계관 소재를 섞어서 웃기게. 보낸이는 수상한 이름. 받는이 all.`
+    spam: `🗑 스팸: 2000년대 스팸 메일 패러디. ★☆★ 같은 특수문자, 과장된 광고 문구, 수상한 당첨·할인·행운의 편지 등. 블루윙스 굿즈, 401채널, 쿄냐통신 세계관 소재를 섞어서 웃기게. 아래 [모브가 아는 것]을 지킨다. 보낸이는 수상한 이름. 받는이 all.`
   };
   function OOC() {
     const stage = $('mdStage').value.trim();
     const kinds = D.mode === 'mix' ? Object.keys(TYPES) : [D.pick];
     const count = D.mode === 'mix' ? '3~5통. 아래 종류를 골고루 섞는다.' : `${D.n}통. 모두 아래 종류로.`;
+    const mob = kinds.some(k => k === 'fan' || k === 'spam') ? `
+- [모브가 아는 것 — 팬레터·스팸에 꼭 적용]
+  · 알 수 있는 것: 공식 일정(경기·연습경기·캠프 공개 훈련·팬 이벤트·사인회·방송 출연), 구단 공식 발표, 언론 보도·기록, 누구나 볼 수 있는 공개된 자리에서 벌어진 일
+  · 모르는 것: 선수끼리의 다툼·말싸움·신경전, 라커룸·숙소·버스·식당 같은 비공개 장소의 일, 사적인 대화·연락·관계, 속마음. 롤플에서 실제로 일어난 일이라도 공개된 자리가 아니었으면 절대 모른다
+  · 세이 비중은 거의 0: 세이 이야기는 쓰지 않는 것이 기본` : '';
     return `[OOC: 쿄냐메일 메일 뽑기 — 롤플 진행 멈추고 메일만 출력]
 - 상황: 가짜 포털 「쿄냐통신」의 메일 서비스 「쿄냐메일」에 도착하는 메일을 쓴다.
 - 분량: ${count}
 - 종류:
 ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
 - 날짜: 지금 롤플 속 날짜(가장 최근 장면의 날짜)를 기준으로, 메일마다 그 무렵의 날짜를 자연스럽게 정한다. 아래 형식은 모양만 보여 주는 것이니 숫자를 따라 쓰지 않는다.${stage ? `\n- 현재 관계·호감도 단계: ${stage}` : ''}
-- 지금까지 롤플에서 나온 관계, 사건, 호칭, 말버릇을 반영한다. 아직 일어나지 않은 관계 변화나 고백을 앞서 쓰지 않는다.
+- 지금까지 롤플에서 나온 관계, 사건, 호칭, 말버릇을 반영한다. 아직 일어나지 않은 관계 변화나 고백을 앞서 쓰지 않는다.${mob}
+- 본문: 문단, [📎 첨부] 줄, P.S. 줄 사이마다 빈 줄을 하나씩 넣는다.
 - 출력 형식: 메일마다 아래 모양 그대로. 앞뒤 설명 없이 이 덩어리들만 쓴다.
 === MAIL ===
 종류: 편지 / 팬레터 / 임시보관함 / 스팸 중 하나
@@ -94,11 +100,13 @@ ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
   const tagsOf = m => [`from:${m.from}`, ...m.to.map(t => `to:${t}`), ...(m.kind === 'spam' ? ['spam'] : m.kind === 'draft' ? ['draft'] : [])].join(', ');
   // 본문 → 티스토리 HTML (문단 · 줄바꿈 · 📎 첨부 줄은 상자로)
   const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const htmlOf = m => m.body.split(/\n\s*\n/).map(p => {
-    p = p.trim(); if (!p) return '';
-    if (/^\[?📎/.test(p)) return `<p style="padding:4px 10px;border:1px dashed #cbc5c2;font-size:11px;color:#666;display:inline-block">${escH(p.replace(/^\[|\]$/g, ''))}</p>`;
-    return '<p>' + escH(p).replace(/\n/g, '<br>') + '</p>';
-  }).join('\n');
+  // 줄마다 따로 문단 · 문단 · 📎 첨부 · P.S. 사이마다 빈 줄 하나 (티스토리에 엔터 친 것처럼)
+  const parts = m => m.body.split(/\n/).map(l => l.trim()).filter(Boolean);
+  const htmlOf = m => parts(m).map(p => {
+    if (/^\[?📎/.test(p)) return `<p><span style="display:inline-block;padding:4px 10px;border:1px dashed #cbc5c2;font-size:11px;color:#666">${escH(p.replace(/^\[|\]$/g, ''))}</span></p>`;
+    return '<p>' + escH(p) + '</p>';
+  }).join('\n<p>&nbsp;</p>\n');
+  const textOf = m => parts(m).join('\n\n');
 
   const box = $('mdPaste');
   box.addEventListener('paste', e => { setTimeout(take, 0); });
@@ -129,7 +137,7 @@ ${kinds.map(k => '  · ' + RULE[k]).join('\n')}
     const m = D.list.find(x => x.id === c.dataset.id); if (!m) return;
     const b = e.target.closest('[data-cp]');
     if (b) {
-      const v = { title: titleOf(m), tags: tagsOf(m), html: htmlOf(m), text: m.body }[b.dataset.cp];
+      const v = { title: titleOf(m), tags: tagsOf(m), html: htmlOf(m), text: textOf(m) }[b.dataset.cp];
       toast(await copyText(v) ? '📋 복사했어요' : '⚠️ 복사 실패'); return;
     }
     if (e.target.closest('[data-del]')) {
