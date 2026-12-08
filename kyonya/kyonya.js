@@ -632,6 +632,7 @@
         if(/^\*.*\*$/.test(s)) return '<p class="n'+jp+'">'+esc(s.slice(1,-1))+'</p>';
         var m=s.match(/^([^｜|「」]{1,12})\s*[｜|]\s*(.*)$/);
         if(m) return '<p class="d'+jp+'"><b>'+esc(m[1])+'</b>'+esc(m[2])+'</p>';
+        if(/^[(（].*[)）]$/.test(s)) return '<p class="d">'+esc(s)+'</p>';   // 괄호 해석 줄 = 대사랑 같은 색
         return '<p class="'+(/「|」|『/.test(s)?'d':'n')+jp+'">'+esc(s)+'</p>'; };
       function bt(){ var u=cur?url(cur):'';
         return '<a href="#" class="fvk-sh">もう一枚</a>'+(u?'<a href="'+esc(u)+'" class="fvk-go">この話へ</a>':'')+
@@ -1007,3 +1008,18 @@
   var t; new MutationObserver(function(){ if(busy) return; clearTimeout(t); t=setTimeout(fix,30); })
     .observe(document.querySelector('.gb-page')||B,{childList:true,subtree:true});
 })();
+
+/* ---- 🐾 탭 제목 장난 — 다른 탭으로 가면 「戻ってきて…」, 돌아오면 「おかえり♡」 (2초 뒤 원래 제목) ----
+     · 문구는 kyonya-data.js 에서 KY.TAB_AWAY / KY.TAB_BACK 으로 바꿀 수 있어요 (여러 개 넣으면 랜덤)
+     · KY.TAB_PLAY:false 면 꺼져요 */
+(function(){
+  var KY=window.KY||{}, orig='', tm=null;
+  var pick=function(a,d){ a=a&&a.length?a:d; return a[Math.floor(Math.random()*a.length)]; };
+  document.addEventListener('visibilitychange',function(){
+    if(KY.TAB_PLAY===false) return;
+    clearTimeout(tm);
+    if(document.hidden){ orig=orig||document.title; document.title=pick(KY.TAB_AWAY,['戻ってきて…']); }
+    else if(orig){ document.title=pick(KY.TAB_BACK,['おかえり♡']); tm=setTimeout(function(){ document.title=orig; orig=''; },2000); }
+  });
+})();
+
