@@ -589,7 +589,7 @@ const Excerpt = (() => {
             <div class="xs-row xs-txt"><span class="xs-lb">글</span>
               <button class="ed-mode" id="xsPaste">📋 붙여넣기</button>
               <button class="ed-mode" id="xsWipe">🧹 전체 비우기</button>
-              <small class="xs-tip">*지문* · \`속마음\` 은 붙여 넣으면 알아서 바뀌어요</small>
+              <small class="xs-tip">*지문* · \`속마음\` 은 붙여 넣으면 알아서 바뀌어요 (*지문*만 붙이면 진하게) · 바꾸고 싶으면 그 줄에 커서 두고 줄 종류 버튼</small>
             </div>
             <div class="xs-row xs-txt"><span class="xs-lb">형광펜</span>
               <span class="ed-colors">${HL.map(c => `<button class="ed-color" data-hl="${c}" style="background:${c}" title="드래그한 곳 칠하기"></button>`).join('')}</span>
@@ -695,11 +695,60 @@ const Excerpt = (() => {
     /* --- 편집기 --- */
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
     ed.addEventListener('input', () => { keepDraft(); soon(); });
+    /* 🧹 붙여넣기 뒤 정리 — 브라우저가 몰래 붙인 글자색(span style) 을 걷어내고, 줄마다 <p data-k> 로 감싸요
+       (이게 남아 있으면 줄 종류 버튼을 눌러도 색이 안 바뀌었어요) */
+    const tidy = () => {
+      const s = window.getSelection(), r = selIn();
+      const keep = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset];
+      ed.querySelectorAll('span, font, b, strong, i, em').forEach(n => {
+        if (n.dataset && n.dataset.hl) { n.setAttribute('style', 'background:' + n.dataset.hl); return; }
+        n.replaceWith(...n.childNodes);
+      });
+      ed.querySelectorAll('[style]:not([data-hl])').forEach(n => n.removeAttribute('style'));
+      let loose = null;
+      [...ed.childNodes].forEach(c => {
+        if (c.nodeType === 1 && /^(P|DIV)$/.test(c.tagName)) {
+          loose = null;
+          if (c.tagName === 'DIV') { const p = document.createElement('p'); p.dataset.k = c.dataset.k || 'talk'; c.before(p); p.append(...c.childNodes); c.remove(); }
+          else if (!c.dataset.k) c.dataset.k = 'talk';
+          return;
+        }
+        if (c.nodeType === 3 && !c.nodeValue.trim() && !loose) { c.remove(); return; }
+        if (!loose) { loose = document.createElement('p'); loose.dataset.k = 'talk'; c.before(loose); }
+        loose.appendChild(c);
+      });
+      if (keep) try { s.setBaseAndExtent(...keep); } catch (e) {}
+    };
+    const curPara = () => { const r = selIn(); if (!r) return null; let n = r.startContainer; while (n && n.parentNode !== ed) n = n.parentNode; return n && n.nodeType === 1 ? n : null; };
+
     ed.addEventListener('paste', e => {          // 붙여넣기는 글자만 · 여러 줄이면 대사/지문 나눠서 (번역 줄은 대사에 붙여요)
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text/plain');
-      if (!/\n/.test(t) && !/class\s*=\s*["']cl-/.test(t) && !/^\s*[*`]/.test(t)) { document.execCommand('insertText', false, t.replace(/\*([^*]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1')); return; }
-      document.execCommand('insertHTML', false, toHtml(rawToParas(t)));
+      const lines = t.replace(/\r\n?/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);
+      // *지문* 만 붙여 넣었을 때 → 지문 서식 말고 대사처럼 진하게 (지문만 발췌하고 싶을 때)
+      const STAR = /^\*+\s*([^*]+?)\s*\*+$/;
+      const onlyStar = lines.length && !/class\s*=\s*["']cl-/.test(t) && lines.every(s => STAR.test(s));
+      if (lines.length <= 1 && !/class\s*=\s*["']cl-/.test(t)) {   // 한 줄 → 지금 줄에 글자만 넣어요
+        const p0 = curPara(), wasEmpty = !p0 || !p0.textContent.trim();
+        const s1 = (lines[0] || '').replace(/\*([^*]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/^[*`]+|[*`]+$/g, '').trim();
+        document.execCommand('insertText', false, s1);
+        tidy();
+        const p1 = curPara();
+        if (p1 && wasEmpty && p1.dataset.k !== 'sep') p1.dataset.k = onlyStar ? 'talk' : lineToPara(lines[0] || '').k;
+      } else {
+        const paras = onlyStar ? lines.map(s => ({ k: 'talk', runs: [{ t: s.match(STAR)[1], hl: '' }] })) : rawToParas(t);
+        // 여러 줄 → 지금 줄 다음에 새 줄들로 (지금 줄과 섞이지 않게 · 빈 줄이면 그 자리에)
+        tidy();
+        const box = document.createElement('div'); box.innerHTML = toHtml(paras);
+        const nodes = [...box.childNodes], p0 = curPara();
+        if (!ed.textContent.trim()) ed.replaceChildren(...nodes);
+        else if (p0 && !p0.textContent.trim()) p0.replaceWith(...nodes);
+        else if (p0) p0.after(...nodes);
+        else ed.append(...nodes);
+        const last = nodes[nodes.length - 1];
+        if (last) { const r = document.createRange(); r.selectNodeContents(last); r.collapse(false); const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r); }
+      }
+      keepDraft(); soon();
     });
     ed.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); }
@@ -760,6 +809,7 @@ const Excerpt = (() => {
     ov.querySelectorAll('.xs-k').forEach(b => {
       b.addEventListener('mousedown', e => e.preventDefault());
       b.onclick = () => {
+        if (selIn()) tidy();                          // 줄로 안 감싸진 글자·몰래 붙은 글자색 정리부터
         const ps = parasInSel();
         if (!ps.length && b.dataset.k === 'memo') {   // 커서 없이 📝 메모 → 맨 끝에 새 메모 쪽지
           const m = document.createElement('p'); m.dataset.k = 'memo'; m.textContent = '메모'; ed.appendChild(m);
