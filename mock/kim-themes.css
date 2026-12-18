@@ -131,3 +131,30 @@
 .kvb-seal{width:38px;height:38px;border:2px solid var(--ac);border-radius:50%;color:var(--ac);font:12px/14px DenkiChip,Mona12;text-align:center;display:flex;align-items:center;justify-content:center;rotate:-12deg;opacity:.85}
 
 .kvb-st{display:flex;justify-content:space-between;padding:6px 18px;border-top:1px solid var(--ln);background:var(--chip);font:10px DenkiChip,Mona12;color:#666}
+
+/* ===== 세 칸 모양 4가지 (하지 않은 것 · 무의식 신호 · 거짓말) ===== */
+.kvb-cd small,.kvb-qt small,.kvb-fl small{display:block;font-size:10px;line-height:1.6;color:var(--ac);letter-spacing:.04em}
+.kvb .a{color:#000}
+.kvb .m{color:#555}
+.kvb .b:not(.m){color:#000}
+/* ① 표 */
+.kvb-tw{width:100%;border-collapse:collapse;margin:10px 0}
+.kvb-tw th{padding:5px 10px;text-align:left;font-weight:normal;font-size:11px;color:var(--ac);border-bottom:1px solid #000;background:var(--soft)}
+.kvb-tw td{width:50%;padding:12px 10px;vertical-align:top;border-bottom:1px solid var(--sep)}
+.kvb-tw td+td,.kvb-tw th+th{border-left:1px solid var(--sep)}
+.kvb-tw tr:last-child td{border-bottom:0}
+@container (max-width:460px){.kvb-tw,.kvb-tw tbody,.kvb-tw tr,.kvb-tw td{display:block;width:auto}.kvb-tw tr:first-child{display:none}.kvb-tw td+td{border-left:0;padding-top:0}.kvb-tw tr{border-bottom:1px solid var(--sep)}.kvb-tw tr:last-child{border-bottom:0}.kvb-tw td{border-bottom:0}}
+/* ② 카드 (위: 한 것 · 아래: 뜻, 연한 색) */
+.kvb-cds{display:flex;flex-direction:column;gap:12px;padding:12px 0}
+.kvb-cd{border:1px solid #000}
+.kvb-cd .t{padding:10px 14px}
+.kvb-cd .u{padding:10px 14px;background:var(--soft);border-top:1px dashed #9a9a9a}
+/* ③ 인용 (왼쪽 굵은 띠) */
+.kvb-qt blockquote{margin:0;padding:8px 12px;border-left:3px solid var(--bar);background:var(--soft)}
+.kvb-qt .u{padding:8px 0 0 15px}
+/* ④ 화살표 (왼쪽 → 오른쪽) */
+.kvb-fl{display:grid;grid-template-columns:1fr 22px 1fr;align-items:stretch}
+.kvb-fl>div{border:1px solid #000;padding:10px 12px}
+.kvb-fl>div.u{background:var(--soft)}
+.kvb-fl>i{align-self:center;text-align:center;font-style:normal;color:var(--ac)}
+@container (max-width:460px){.kvb-fl{grid-template-columns:1fr}.kvb-fl>i{rotate:90deg;padding:2px 0}}

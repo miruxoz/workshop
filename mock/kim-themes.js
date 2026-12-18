@@ -26,7 +26,14 @@
     const P = (name, ext, L, inner, wide) => `<div class="kvb-p${wide ? ' w' : ''}" id="kvb-${name}"><div class="kvb-h"><span>${name}${ext ? '.' + ext : ''}</span><small>${E(NM)}</small></div><div class="kvb-c">${inner}</div></div>`;
     // 머리표 + 굵은 줄 + 설명 (머리표와 첫 줄 높이를 맞춰요)
     const row = (tag, b, p, lab) => `<div class="kvb-it kvb-row${lab ? ' lab' : ''}"><span>${tag}</span><div>${b ? `<b>${b}</b>` : ''}${p ? `<p>${p}</p>` : ''}</div></div>`;
-    const pr = (k1, a, k2, b, flip) => `<div class="kvb-it kvb-pr"><span>${k1}</span><p${flip ? ' class="m"' : ''}>${a}</p><span class="k2">${k2}</span><p${flip ? '' : ' class="m"'}>${b}</p></div>`;   // flip: 두 번째 줄을 진하게 (거짓말 칸)
+    // 세 칸(하지 않은 것 · 무의식 신호 · 거짓말) 공통 — 모양은 opt.three 로 골라요 · em: 두 번째 줄을 진하게 (거짓말)
+    const three = (items, k1, k2, em) => {
+      const A = it => `<p class="a${em ? ' m' : ''}">${it.a}</p>`, Bq = it => `<p class="b${em ? '' : ' m'}">${it.b}</p>`;
+      if (opt.three === 'tbl') return `<table class="kvb-tw"><tr><th>${k1}</th><th>${k2}</th></tr>` + items.map(it => `<tr><td>${A(it)}</td><td>${Bq(it)}</td></tr>`).join('') + '</table>';
+      if (opt.three === 'card') return '<div class="kvb-cds">' + items.map(it => `<div class="kvb-cd"><div class="t"><small>${k1}</small>${A(it)}</div><div class="u"><small>${k2}</small>${Bq(it)}</div></div>`).join('') + '</div>';
+      if (opt.three === 'flow') return '<div class="kvb-cds">' + items.map(it => `<div class="kvb-fl"><div><small>${k1}</small>${A(it)}</div><i>→</i><div class="u"><small>${k2}</small>${Bq(it)}</div></div>`).join('') + '</div>';
+      return items.map(it => `<div class="kvb-it kvb-qt"><blockquote><small>${k1}</small>${A(it)}</blockquote><div class="u"><small>${k2}</small>${Bq(it)}</div></div>`).join('');   // quote
+    };
     const R = {
       '한줄총평': L => P('Notes', 'txt', L, `<span class="kvb-note">Summary</span><p class="kvb-it">${L.map(I).join(' ')}</p>`, 1),
       '변곡점': L => P('Turning', 'log', L.length + ' points', L.map(l => { const c = pipe(l); return row(I(c[0]), I(c[1] || ''), I(c.slice(2).join(' '))); }).join(''), 1),
@@ -37,9 +44,9 @@
         return `<div class="kvb-it kvb-vs"><div class="ab"><span class="${w[0] ? 'win' : ''}">${I(ab[0] || '')}</span><i>vs</i><span class="${w[1] ? 'win' : ''}">${I(ab[1] || '')}</span></div><p>${I(tx)}</p></div>`; }).join(''), 1),
       '방어기제': L => P('Defense', 'sys', L.length + ' active', L.map(l => { const c = pipe(l); return row(I(c[0]), '', I(c.slice(1).join(' ')), 1); }).join('')),
       '애착유형': L => { const c = pipe(L[0] || ''); return P('Attach', 'cfg', 'radio', `<div class="kvb-it"><div class="kvb-rad">${ATT.map(t => `<span class="${(c[0] || '').includes(t) ? 'on' : ''}">${t}</span>`).join('')}</div><p>${I(c.slice(1).join(' '))}</p></div>`); },
-      '하지않은것': L => P('Undone', 'tmp', L, L.map((l, j) => { const c = pipe(l); return row('0' + (j + 1), I(c[0]), I(c.slice(1).join(' '))); }).join('')),
-      '무의식신호': L => P('Signal', 'bmp', L, L.map((l, j) => { const c = pipe(l); return row('0' + (j + 1), I(c[0]), I(c.slice(1).join(' '))); }).join('')),
-      '스스로에게하는거짓말': L => P('Lies', 'bak', L, L.map((l, j) => { const c = arrow(l); return row('0' + (j + 1), I(c[0]), '<span class="kvb-arr">→ 진짜</span>' + I(c.slice(1).join(' → '))); }).join('')),
+      '하지않은것': L => P('Undone', 'tmp', L, three(L.map(l => { const c = pipe(l); return { a: I(c[0]), b: I(c.slice(1).join(' ')) }; }), '안 한 것', '보여 주는 것')),
+      '무의식신호': L => P('Signal', 'bmp', L, three(L.map(l => { const c = pipe(l); return { a: I(c[0]), b: I(c.slice(1).join(' ')) }; }), '신호', '드러내는 것')),
+      '스스로에게하는거짓말': L => P('Lies', 'bak', L, three(L.map(l => { const c = arrow(l); return { a: I(c[0]), b: I(c.slice(1).join(' → ')) }; }), '명분', '진실', 1)),
       '만약': L => P('IF', 'sim', 'simulate', L.map(l => { const c = arrow(l); return `<div class="kvb-it kvb-if"><b>${I(c[0])}</b><p>${I(c.slice(1).join(' → '))}</p></div>`; }).join('')),
       '호감도': L => P('Affection', 'ini', 'status', '<table class="kvb-ini">' + L.map(l => { const m = l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m ? `<tr><th>${E(m[1])}</th><td>${I(m[2])}</td></tr>` : `<tr><td colspan="2">${I(l)}</td></tr>`; }).join('') + '</table>', 1),
       '분석관소견': L => P('Analyst', 'memo', L, L.map(l => `<p class="kvb-it">${I(l)}</p>`).join(''), 1),
