@@ -6,8 +6,7 @@
 <title>쿄냐통신 시안 · 기밀문서 새 양식</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css">
 <link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218a">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&family=Mrs+Saint+Delafield&display=swap">
-<link rel="stylesheet" href="mock/kim-themes.css?v=1218b">
+<link rel="stylesheet" href="mock/kim-themes.css?v=1218d">
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
@@ -136,17 +135,18 @@ h1{margin:0 0 4px;font:22px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 </head>
 <body>
 <h1>🔒 機密文書 · 새 양식 시안</h1>
-<p class="lead">B·C는 「넓게」로도 봐 주세요 · 보내 주신 04月 23日 보고서를 그대로 넣었어요 (불안 줄만 시안 확인용으로 넣음) ♡</p>
+<p class="lead">보내 주신 04月 23日 보고서를 그대로 넣었어요 (불안 줄만 시안 확인용으로 넣음) ♡</p>
 
-<div class="sw" data-sw="mode"><b>보기</b><button data-v="now">지금 (줄글)</button><button data-v="rec">추천안</button><button data-v="B">B 윈도우</button><button data-v="C" class="on">C 메모장 (새 사진)</button></div>
-<div class="sw" data-sw="color"><b>B·C 색</b><button data-v="mono">기본</button><button data-v="sky" class="on">🩵 하늘색 + 검정</button></div>
-<div class="sw" data-sw="w"><b>화면</b><button data-v="pc" class="on">🖥 PC (지금 연구실 폭)</button><button data-v="wide">🖥 넓게</button><button data-v="mob">📱 폰</button></div>
-<div class="sw" data-sw="font"><b>B·C 글꼴</b><button data-v="umdot" class="on">Umdot12</button><button data-v="mona">Mona12</button></div>
+<div class="sw" data-sw="mode"><b>보기</b><button data-v="now">지금 (줄글)</button><button data-v="rec">추천안</button><button data-v="B" class="on">B 새 디자인</button></div>
+<div class="sw" data-sw="color"><b>색</b><button data-v="mono">흑백 + 분홍</button><button data-v="sky" class="on">🩵 하늘색 + 검정</button></div>
+<div class="sw" data-sw="bg"><b>바탕</b><button data-v="tint" class="on">연한 색 바탕</button><button data-v="white">흰 바탕</button></div>
+<div class="sw" data-sw="lay"><b>칸 배치</b><button data-v="two" class="on">한 줄에 두 개 (높이 맞춤)</button><button data-v="one">한 줄에 하나</button></div>
+<div class="sw" data-sw="w"><b>화면</b><button data-v="wide" class="on">🖥 PC</button><button data-v="mob">📱 폰</button></div>
+<div class="sw" data-sw="font"><b>글꼴</b><button data-v="umdot" class="on">Umdot12</button><button data-v="mona">Mona12</button></div>
 <div class="sw" data-sw="toc"><b>목차</b><button data-v="on" class="on">켜기</button><button data-v="off">끄기</button></div>
-<div class="sw" data-sw="lie"><b>거짓말 칸</b><button data-v="pen" class="on">✒ 빨간펜 교정</button><button data-v="tbl">▦ 표</button></div>
 
-<div class="stage" id="stage" data-w="pc"><p>불러오는 중…</p></div>
-<p class="note">B·C는 블로그 연구실 화면 전체를 갈아엎는 안이에요 · 「지금」은 블로그 연구실 코드를 그대로 불러와서 그려요 · 「추천안」은 새 칸만 바꿔 끼운 모양이에요</p>
+<div class="stage" id="stage" data-w="wide"><p>불러오는 중…</p></div>
+<p class="note">B는 PC에서 기밀문서만 넓게(820px) 보여 주는 안이에요 · 「지금」은 블로그 연구실 코드를 그대로 불러와서 그려요 · 「추천안」은 새 칸만 바꿔 끼운 모양이에요</p>
 
 <script type="text/plain" id="sample">기밀 문서
 제목: 04月 23日 새벽 응급실의 무장해제와 무조건적 수용
@@ -204,11 +204,11 @@ T739 | 세이가 얼굴을 가린 채 무엇을 바라냐고 물은 순간 | 능
 [한 줄 총평]
 상처투성이 고양이의 할큄 속에서도 끝내 손을 거두지 않고, 자신의 가장 단단한 갑옷인 농담마저 벗어던진 채 새벽을 지새운 남자의 무장해제.</script>
 
-<script src="mock/kim-themes.js?v=1218b"></script>
+<script src="mock/kim-themes.js?v=1218d"></script>
 <script>
 (async () => {
   const stage = document.getElementById('stage');
-  const opt = { mode: 'C', w: 'pc', toc: 'on', lie: 'pen', font: 'umdot', color: 'sky' };
+  const opt = { mode: 'B', w: 'wide', toc: 'on', lie: 'pen', font: 'umdot', color: 'sky', bg: 'tint', lay: 'two' };
 
   /* 블로그 연구실 코드(kyonya-lab.js)에서 기밀 문서 부분만 꺼내 써요 → 「지금」은 실제와 똑같아요 */
   const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
@@ -243,7 +243,7 @@ T739 | 세이가 얼굴을 가린 채 무엇을 바라냐고 물은 순간 | 능
 
   function draw() {
     const o = K.parseKimitsu(document.getElementById('sample').textContent);
-    if (opt.mode === 'B' || opt.mode === 'C') { stage.innerHTML = window.KV[opt.mode](o, K, opt); return; }
+    if (opt.mode === 'B') { stage.innerHTML = window.KV[opt.mode](o, K, opt); return; }
     stage.innerHTML = '<div class="lb-kim">' + K.kimitsuHTML(o) + '</div>';
     if (opt.mode !== 'rec') return;
     stage.querySelectorAll('.kpane').forEach((pane, di) => {

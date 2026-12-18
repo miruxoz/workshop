@@ -1,206 +1,124 @@
 /* =========================================================
-   🔒 機密文書 새 디자인 시안 — B 윈도우 (.kvb) · C 메모장 (.kvc)
-   mock-kim.html 에서만 써요 · 클래스는 전부 kvb- / kvc- 접두어
+   🔒 機密文書 새 디자인 시안 — B (.kvb)
+   mock-kim.html 에서만 써요 · 클래스는 전부 kvb- 접두어
    ========================================================= */
 @font-face{font-family:DenkiChip;src:url(https://cdn.jsdelivr.net/gh/hicchicc/x8y12pxDenkiChip@main/fonts/woff2/x8y12pxDenkiChip.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Umdot12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2) format("woff2")}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 
-/* 공통: 글꼴 스위치 (기본 Umdot12) */
-.kvb,.kvc{--f:Umdot12,Mona12,monospace}
-.kvb[data-font="mona"],.kvc[data-font="mona"]{--f:Mona12,monospace}
-.kvb *,.kvc *{box-sizing:border-box}
-.kvb p,.kvc p{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-
-/* =========================================================
-   B · 윈도우 (2번 사진) — 회색 창 · 탭 · 타임라인 자 · 파일 이름 칸
-   ========================================================= */
-.kvb{--ink:#222;--mute:#8a8a8a;--ln:#b9b9b9;--bg:#f3f3f3;--pk:#e0437f;--pkbg:#fbe9f0;--bar:#555;
-  container-type:inline-size;background:var(--bg);color:var(--ink);font:12px/1.75 var(--f);border:1px solid #9a9a9a;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.kvb mark{background:var(--pkbg);color:#000;border-bottom:1px solid var(--pk);padding:0 1px}
+/* 색은 변수로만 · 기본 = 흑백 + 쿨핑크 */
+.kvb{--f:Umdot12,Mona12,monospace;--ink:#111;--mute:#8a8a8a;--sep:#e4e4e4;
+  --ln:#000;--bg:#f4f4f4;--card:#fff;--ac:#e0437f;--hl:#fbe3ee;--bar:#555;--bartop:#e0437f;--chip:#efefef;
+  container-type:inline-size;background:var(--bg);color:var(--ink);font:12px/1.85 var(--f);border:1px solid var(--ln)}
+.kvb[data-font="mona"]{--f:Mona12,monospace}
+.kvb[data-color="sky"]{--ac:#3f7fc8;--hl:#d6e8fb;--bg:#eaf3fd;--bar:#9ec5f0;--bartop:#000;--chip:#dbeafb}
+.kvb[data-bg="white"]{--bg:#fff}
+.kvb *{box-sizing:border-box}
+.kvb p{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.kvb mark{background:var(--hl);color:#000;padding:0 2px}       /* 강조 = 형광펜만 */
 .kvb .kg{font-style:normal;color:var(--mute);font-size:.9em}
-.kvb-tb{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--ln);background:linear-gradient(#fff,#ececec)}
-.kvb-tb h1{margin:0;font:13px DenkiChip,Mona12;font-weight:normal;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kvb-tb h1:before{content:"▸ ";color:#666}
-.kvb-btn{display:flex;gap:3px;flex:none}
-.kvb-btn i{width:14px;height:13px;border:1px solid #999;background:#f7f7f7;font:9px/11px DenkiChip,Mona12;font-style:normal;text-align:center;color:#666}
-.kvb-tabs{display:flex;gap:4px;padding:6px 10px 0;border-bottom:1px solid var(--ln);background:#e9e9e9}
-.kvb-tabs span{padding:3px 22px 2px;border:1px solid var(--ln);border-bottom:0;background:#e2e2e2;font:11px DenkiChip,Mona12;color:#666;margin-bottom:-1px}
+
+/* 탭 · 타임라인 */
+.kvb-tabs{display:flex;gap:4px;padding:10px 18px 0;border-bottom:1px solid var(--ln)}
+.kvb-tabs span{padding:4px 22px 3px;border:1px solid var(--ln);border-bottom:0;background:var(--chip);font:11px DenkiChip,Mona12;color:#555;margin-bottom:-1px}
 .kvb-tabs span.on{background:var(--bg);color:#000}
-.kvb-rl{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--ln);background:#fafafa;font:10px DenkiChip,Mona12;color:#555}
-.kvb-rl b{font-weight:normal;padding:0 5px;border:1px solid #aaa;background:#fff}
-.kvb-rul{position:relative;flex:1;height:18px;border:1px solid #bbb;background:#fff repeating-linear-gradient(90deg,#bbb 0 1px,transparent 1px 10px) 0 100%/100% 5px no-repeat}
-.kvb-rul span{position:absolute;top:-1px;font:9px DenkiChip,Mona12;color:#888;translate:-50% 0}
-.kvb-rul i{position:absolute;top:0;bottom:0;width:2px;background:var(--pk);translate:-1px 0}
-.kvb-rul i:after{content:"";position:absolute;top:-1px;left:-3px;border:4px solid transparent;border-top-color:var(--pk)}
-.kvb-body{display:grid;grid-template-columns:1fr;gap:10px;padding:10px}
-@container (min-width:620px){.kvb-body{grid-template-columns:170px 1fr}}
-.kvb-side{display:flex;flex-direction:column;gap:8px}
-@container (min-width:420px) and (max-width:619px){.kvb-side{display:grid;grid-template-columns:120px 1fr;align-items:start}}
-.kvb-pic{aspect-ratio:1;border:1px solid var(--ln);background:#fff repeating-linear-gradient(45deg,#f2f2f2 0 4px,#fff 4px 8px);display:flex;align-items:center;justify-content:center;flex-direction:column;font:10px DenkiChip,Mona12;color:#999;text-align:center;line-height:1.5}
+.kvb-rl{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--ln);font:10px DenkiChip,Mona12;color:#555}
+.kvb-rl b{font-weight:normal;padding:0 6px;border:1px solid var(--ln);background:var(--card)}
+.kvb-rul{position:relative;flex:1;height:20px;border:1px solid var(--ln);background:var(--card) repeating-linear-gradient(90deg,#bbb 0 1px,transparent 1px 10px) 0 100%/100% 5px no-repeat}
+.kvb-rul span{position:absolute;top:0;font:9px DenkiChip,Mona12;color:#888}
+.kvb-rul span.e{right:4px}
+.kvb-rul span.s{left:4px}
+.kvb-rul i{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);translate:-1px 0}
+.kvb-rul i:after{content:"";position:absolute;top:-1px;left:-3px;border:4px solid transparent;border-top-color:var(--ac)}
+
+/* 몸통: 왼쪽 대상 카드 + 오른쪽 칸들 */
+.kvb-body{display:grid;grid-template-columns:1fr;gap:22px;padding:22px 18px 26px}
+@container (min-width:620px){.kvb-body{grid-template-columns:180px 1fr;gap:24px}}
+.kvb-side{display:flex;flex-direction:column;gap:14px}
+@container (max-width:619px){.kvb-side{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}}
+.kvb-pic{aspect-ratio:1;border:1px solid var(--ln);background:var(--card) repeating-linear-gradient(45deg,var(--chip) 0 4px,var(--card) 4px 8px);display:flex;align-items:center;justify-content:center;flex-direction:column;font:10px DenkiChip,Mona12;color:#999;text-align:center;line-height:1.5}
 .kvb-pic b{font:26px/1 DenkiChip,Mona12;font-weight:normal;color:#bbb}
-.kvb-sel{border:1px solid var(--ln);background:#fff;padding:2px 8px;font:11px DenkiChip,Mona12;display:flex;justify-content:space-between;margin-bottom:6px}
 .kvb-info{width:100%;border-collapse:collapse;font-size:11px}
-.kvb-info th,.kvb-info td{padding:2px 4px;vertical-align:top;text-align:left;font-weight:normal;border-bottom:1px dotted #ccc}
-.kvb-info th{color:var(--mute);white-space:nowrap;width:54px;font-family:DenkiChip,Mona12}
-.kvb-lv{display:inline-block;padding:0 6px;border:1px solid var(--pk);color:var(--pk);background:var(--pkbg)}
-.kvb-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
-.kvb-tags a{padding:0 4px;border:1px solid var(--ln);background:#fff;font:10px DenkiChip,Mona12;color:#555;text-decoration:none;cursor:pointer}
-.kvb-tags a:hover{background:#333;color:#fff}
-.kvb-grid{display:grid;grid-template-columns:1fr;gap:10px;align-content:start}
-@container (min-width:420px){.kvb-grid{grid-template-columns:1fr 1fr}}
+.kvb-info th,.kvb-info td{padding:5px 4px;vertical-align:baseline;text-align:left;font-weight:normal;border-bottom:1px solid var(--sep)}
+.kvb-info th{color:var(--mute);white-space:nowrap;width:50px;font-family:DenkiChip,Mona12}
+.kvb-lv{display:inline-block;padding:0 6px;border:1px solid var(--ac);color:var(--ac);background:var(--hl)}
+.kvb-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.kvb-tags a{padding:1px 6px;border:1px solid var(--ln);background:var(--card);font-size:11px;color:#333;text-decoration:none;cursor:pointer;line-height:1.6}
+.kvb-tags a:hover{background:#111;color:#fff}
+
+/* 칸 */
+.kvb-grid{display:grid;grid-template-columns:1fr;gap:26px 20px;align-content:start;grid-auto-flow:dense}
+@container (min-width:620px){.kvb[data-lay="two"] .kvb-grid{grid-template-columns:1fr 1fr}}
+.kvb-p{display:flex;flex-direction:column;min-width:0}
 .kvb-p.w{grid-column:1/-1}
-.kvb-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 2px;font:12px DenkiChip,Mona12}
+.kvb-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 5px;font:12px DenkiChip,Mona12}
 .kvb-h small{font-size:10px;color:var(--mute)}
-.kvb-c{border:1px solid var(--ln);background:#fff;padding:8px 10px}
-.kvb-c>*+*{margin-top:6px}
-.kvb-note{font:11px DenkiChip,Mona12;color:var(--pk);text-decoration:underline}
-.kvb-ln{display:grid;grid-template-columns:auto 1fr;gap:0 8px}
-.kvb-ln>span{font:11px DenkiChip,Mona12;color:var(--pk)}
-.kvb-ln p{color:#444}
-.kvb-ln b{display:block;font-weight:normal;color:#000}
-/* 감정 지표 — Skills.dat 같은 칸 막대 */
-.kvb-sk{display:grid;grid-template-columns:44px 1fr 30px;align-items:center;gap:6px;font-size:11px}
-.kvb-sk .g{height:9px;border:1px solid #999;background:#fff;padding:1px}
+.kvb-c{flex:1;border:1px solid var(--ln);background:var(--card);padding:6px 16px}
+.kvb-note{display:block;padding-top:8px;font:11px DenkiChip,Mona12;color:var(--ac)}
+
+/* 한 줄 = 한 요소 · 요소 사이 옅은 회색 선 */
+.kvb-it{padding:12px 0;border-bottom:1px solid var(--sep)}
+.kvb-it:last-child{border-bottom:0}
+.kvb-row{display:grid;grid-template-columns:44px 1fr;gap:0 10px;align-items:baseline}   /* 머리표(T730 · 01 · 기제 이름)와 글 첫 줄을 같은 줄에 */
+.kvb-row.lab{grid-template-columns:auto 1fr}
+.kvb-row>span{font-size:11px;color:var(--ac);font-family:DenkiChip,Mona12;white-space:nowrap}
+.kvb-row.lab>span{min-width:56px}
+.kvb-row b{display:block;font-weight:normal;color:#000}
+.kvb-row p{color:#444;margin-top:3px}
+.kvb-row b+p{margin-top:4px}
+
+/* 감정 지표 */
+.kvb-sk{display:grid;grid-template-columns:48px 1fr 34px;align-items:center;gap:8px;font-size:11px;padding:9px 0}
+.kvb-sk .g{height:10px;border:1px solid var(--ln);background:var(--card);padding:1px}
 .kvb-sk .g i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--bar) 0 4px,transparent 4px 5px)}
-.kvb-sk.top .g i{background:repeating-linear-gradient(90deg,var(--pk) 0 4px,transparent 4px 5px)}
+.kvb-sk.top .g i{background:repeating-linear-gradient(90deg,var(--bartop) 0 4px,transparent 4px 5px)}
 .kvb-sk em{font:10px DenkiChip,Mona12;font-style:normal;text-align:right}
+.kvb-skd{border-bottom:1px solid var(--sep)}
+.kvb-skd:last-of-type{border-bottom:0}
 .kvb-skd summary{list-style:none;cursor:pointer}
 .kvb-skd summary::-webkit-details-marker{display:none}
-.kvb-skd p{font-size:11px;color:#666;padding:2px 0 4px 50px}
-.kvb-hint{font:10px DenkiChip,Mona12;color:#aaa;text-align:right}
-/* ini 표 */
+.kvb-skd p{font-size:11px;color:#666;padding:0 0 10px 56px}
+.kvb-hint{font:10px DenkiChip,Mona12;color:#aaa;text-align:right;padding:4px 0 8px}
+
+/* ini 표 (욕구·두려움 · 호감도) */
 .kvb-ini{width:100%;border-collapse:collapse}
-.kvb-ini th,.kvb-ini td{padding:4px 4px;vertical-align:top;text-align:left;font-weight:normal;border-bottom:1px dotted #ccc}
+.kvb-ini th,.kvb-ini td{padding:12px 4px;vertical-align:baseline;text-align:left;font-weight:normal;border-bottom:1px solid var(--sep)}
 .kvb-ini tr:last-child th,.kvb-ini tr:last-child td{border-bottom:0}
-.kvb-ini th{color:var(--mute);white-space:nowrap;width:1%;padding-right:10px;font-family:DenkiChip,Mona12;font-size:11px}
+.kvb-ini th{color:var(--mute);white-space:nowrap;width:1%;padding-right:14px;font-family:DenkiChip,Mona12;font-size:11px}
+
 /* 충돌 */
-.kvb-vs .ab{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;font-size:11px}
-.kvb-vs .ab span{border:1px solid var(--ln);padding:3px 6px;color:#999;background:#fafafa}
-.kvb-vs .ab span.win{color:#000;background:#fff;border-color:#333}
-.kvb-vs .ab span.win:before{content:"[WIN] ";font-family:DenkiChip,Mona12;color:var(--pk)}
-.kvb-vs .ab i{font:10px DenkiChip,Mona12;font-style:normal;color:#999}
-.kvb-vs p{margin-top:4px;color:#444}
-.kvb-vs+.kvb-vs{border-top:1px dotted #ccc;padding-top:8px}
-/* 라디오 · 삭제 · 거짓말 · 만약 */
-.kvb-rad{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:#999}
+.kvb-vs .ab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;font-size:11px;margin-bottom:8px}
+.kvb-vs .ab span{border:1px solid #ccc;padding:5px 8px;color:#999;background:var(--card)}
+.kvb-vs .ab span.win{color:#000;border-color:var(--ln);background:var(--hl)}
+.kvb-vs .ab span.win:before{content:"[WIN] ";font-family:DenkiChip,Mona12;color:var(--ac)}
+.kvb-vs .ab i{align-self:center;font:10px DenkiChip,Mona12;font-style:normal;color:#999}
+.kvb-vs p{color:#444}
+@container (max-width:419px){.kvb-vs .ab{grid-template-columns:1fr}.kvb-vs .ab i{justify-self:center}}
+
+/* 애착 · 삭제 · 거짓말 · 만약 */
+.kvb-rad{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:#999;margin-bottom:6px}
 .kvb-rad span:before{content:"( ) ";font-family:DenkiChip,Mona12}
 .kvb-rad span.on{color:#000}
-.kvb-rad span.on:before{content:"(•) ";color:var(--pk)}
-.kvb-del s{color:#999}
-.kvb-del s:before{content:"[삭제됨] ";text-decoration:none;display:inline-block;font:10px DenkiChip,Mona12;color:var(--pk)}
+.kvb-rad span.on:before{content:"(•) ";color:var(--ac)}
+.kvb-del s{color:#999;text-decoration-color:#999}
+.kvb-del .tag{display:inline-block;margin-right:6px;font:10px DenkiChip,Mona12;color:var(--ac)}
+.kvb-del p{margin-top:4px}
 .kvb-lie .say{color:#999;text-decoration:line-through}
-.kvb-lie .real:before{content:"> ";color:var(--pk);font-family:DenkiChip,Mona12}
-.kvb-btnrow{display:block;border:1px solid #999;background:linear-gradient(#fff,#ececec);padding:4px 8px;font-size:11px}
-.kvb-btnrow b{display:block;font-weight:normal}
-.kvb-btnrow p{color:#555;margin-top:2px}
-/* 처방 — Player.exe 같은 작은 창 */
-.kvb-pl{border:1px solid #999;background:#fff}
-.kvb-pl .t{display:flex;justify-content:space-between;padding:2px 6px;border-bottom:1px solid #999;background:linear-gradient(#fff,#e9e9e9);font:11px DenkiChip,Mona12}
-.kvb-pl .b{padding:8px 10px}
-.kvb-pl .ctl{display:flex;gap:3px;margin-top:8px}
-.kvb-pl .ctl i{flex:1;border:1px solid #aaa;text-align:center;font:10px/16px DenkiChip,Mona12;font-style:normal;background:#f6f6f6}
-.kvb-st{display:flex;justify-content:space-between;padding:3px 10px;border-top:1px solid var(--ln);background:#e9e9e9;font:10px DenkiChip,Mona12;color:#666}
+.kvb-lie .real{margin-top:4px;color:#000}
+.kvb-lie .real:before{content:"> ";color:var(--ac);font-family:DenkiChip,Mona12}
+.kvb-if b{display:block;font-weight:normal;color:#000}
+.kvb-if b:before{content:"IF. ";font:11px DenkiChip,Mona12;color:var(--ac)}
+.kvb-if p{margin-top:4px;color:#444}
 
-/* B 🩵 하늘색 + 검정 */
-.kvb[data-color="sky"]{--pk:#3f7fc8;--pkbg:#e3effc;--ln:#9ec5f0;--bg:#f4f9ff;--bar:#9ec5f0;border-color:#000}
-.kvb[data-color="sky"] .kvb-tb{background:#9ec5f0;border-color:#000}
-.kvb[data-color="sky"] .kvb-tabs{background:#dbeafb}
-.kvb[data-color="sky"] .kvb-tabs span{background:#cfe2f8;border-color:#000}
-.kvb[data-color="sky"] .kvb-tabs span.on{background:var(--bg)}
-.kvb[data-color="sky"] .kvb-c,.kvb[data-color="sky"] .kvb-pl,.kvb[data-color="sky"] .kvb-btnrow{border-color:#000}
-.kvb[data-color="sky"] .kvb-sk.top .g i{background:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 5px)}
-.kvb[data-color="sky"] .kvb-st{background:#dbeafb}
+/* 처방전 — 창 말고 서류 한 장 */
+.kvb-rx{position:relative;border:1px solid var(--ln);background:var(--card);padding:4px}
+.kvb-rx>div{border:1px dashed #999;padding:16px 20px 18px}
+.kvb-rxh{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--ln)}
+.kvb-rxh b{font:italic 22px/1 Georgia,serif;color:var(--ac)}
+.kvb-rxh span{font:12px DenkiChip,Mona12;letter-spacing:.2em}
+.kvb-rxh em{margin-left:auto;font:10px DenkiChip,Mona12;font-style:normal;color:var(--mute)}
+.kvb-rx p{font-size:13px;line-height:2}
+.kvb-rxf{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px;font-size:11px;color:var(--mute)}
+.kvb-seal{width:38px;height:38px;border:2px solid var(--ac);border-radius:50%;color:var(--ac);font:12px/14px DenkiChip,Mona12;text-align:center;display:flex;align-items:center;justify-content:center;rotate:-12deg;opacity:.85}
 
-/* =========================================================
-   C · 메모장 (3번 사진) — 탐색기 창 안에 메모장 창 · 큰 제목 · 밑줄 소제목 · 들여쓰기
-   ========================================================= */
-.kvc{--ink:#111;--ch:#8a8a8a;--chbg:#f2f2f2;--fill:#e9e9e9;--ac:#1d2a8a;--acbg:#ececec;--bar:#111;--sub:#6d6d6d;
-  container-type:inline-size;position:relative;background:var(--chbg);color:var(--ink);font:12px/1.8 var(--f);border:2px solid var(--ch);outline:1px solid var(--ch);outline-offset:-6px;padding:6px}
-.kvc mark{background:var(--acbg);color:#000;padding:0 2px}
-.kvc .kg{font-style:normal;color:var(--sub);font-size:.9em}
-.kvc-tb{position:relative;display:flex;align-items:center;justify-content:center;height:24px;border:1px solid var(--ch);background:#fff;font:12px DenkiChip,Mona12;letter-spacing:.12em;color:#333}
-.kvc-tb:before{content:"";position:absolute;left:3px;top:3px;width:22px;height:16px;border:1px solid var(--ch);background:linear-gradient(transparent 6px,var(--ch) 6px 8px,transparent 8px)}
-.kvc-tb span{position:absolute;right:3px;top:3px;display:flex;gap:2px}
-.kvc-tb span i{width:18px;height:16px;border:1px solid var(--ch);background:var(--fill);font:9px/14px DenkiChip,Mona12;font-style:normal;text-align:center;color:#444}
-.kvc-mn{display:flex;flex-wrap:wrap;gap:4px 22px;padding:4px 10px;border:1px solid var(--ch);border-top:0;background:#fff;font:11px DenkiChip,Mona12;letter-spacing:.1em;color:#999}
-.kvc-mn .on{color:#000;text-decoration:underline;text-underline-offset:3px}
-.kvc-out{display:grid;grid-template-columns:1fr;gap:0 10px;padding:10px 4px 0;border:1px solid var(--ch);border-top:0;background:#fff}
-@container (min-width:700px){.kvc-out{grid-template-columns:1fr 150px}}
-.kvc-side{display:none;padding:4px 4px 10px;font-size:11px}
-@container (min-width:700px){.kvc-side{display:block}}
-.kvc-side h4{margin:0 0 4px;font:12px DenkiChip,Mona12;font-weight:normal;color:#555;text-decoration:underline;text-underline-offset:3px;letter-spacing:.08em}
-.kvc-side a{display:block;color:#555;text-decoration:none;cursor:pointer;line-height:1.9}
-.kvc-side a:hover{background:var(--acbg)}
-.kvc-side p{color:#777;margin-top:10px}
-/* 메모장 창 */
-.kvc-np{container-type:inline-size;border:2px solid var(--ch);outline:1px solid var(--ch);outline-offset:-5px;background:#fff;padding:4px;margin:0 0 10px;box-shadow:3px 3px 0 rgba(0,0,0,.06)}
-.kvc-np .kvc-tb{height:22px}
-.kvc-np .kvc-mn{gap:4px 26px}
-.kvc-pg{padding:6px 12px 14px;border:1px solid var(--ch);border-top:0}
-.kvc-h1{margin:2px 0 10px;font:500 clamp(40px,15cqw,92px)/.95 Archivo,'Helvetica Neue',sans-serif;letter-spacing:-.06em;color:#1a1a1a}
-.kvc-top{display:grid;grid-template-columns:1fr;gap:12px}
-@container (min-width:460px){.kvc-top{grid-template-columns:150px 1fr;gap:16px}}
-.kvc-pic{aspect-ratio:1/1.1;border:1px solid var(--ac);display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff;max-width:180px}
-.kvc-pic b{font:44px/1 DenkiChip,Mona12;color:var(--ac);font-weight:normal}
-.kvc-pic small{font:10px DenkiChip,Mona12;color:#999;letter-spacing:.12em;margin-top:6px}
-.kvc-kv{margin:0 0 10px;padding:0;list-style:none}
-.kvc-kv li{display:flex;gap:6px}
-.kvc-kv b{flex:none;font:12px DenkiChip,Mona12;font-weight:normal;letter-spacing:.06em}
-.kvc-lv{padding:0 6px;border:1px solid #000;background:var(--acbg)}
-/* 본문 칸 */
-.kvc-grid{display:grid;grid-template-columns:1fr;gap:0 22px;margin-top:6px}
-@container (min-width:560px){.kvc-grid{grid-template-columns:1fr 1fr}.kvc-s.w{grid-column:1/-1}}
-.kvc-s{padding-top:18px}
-.kvc-s h3{margin:0 0 4px;font:13px var(--f);font-weight:normal;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
-.kvc-s h3 small{font:10px DenkiChip,Mona12;letter-spacing:.1em;margin-left:6px;text-decoration:none;display:inline-block;color:#aaa}
-.kvc-i{padding-left:28px}
-.kvc-it{margin-bottom:8px}
-.kvc-it:last-child{margin-bottom:0}
-.kvc-it>b{display:block;font-weight:normal;margin-left:-28px}
-.kvc-it>b:after{content:"›";margin-left:2px;color:var(--sub)}
-.kvc-it p{color:#333}
-.kvc-sk{display:grid;grid-template-columns:44px 1fr 26px;gap:6px;align-items:center}
-.kvc-sk .g{height:8px;border:1px solid #000;background:#fff}
-.kvc-sk .g i{display:block;height:100%;background:var(--bar)}
-.kvc-sk em{font:10px DenkiChip,Mona12;font-style:normal;text-align:right}
-.kvc-skc{font-size:11px;color:#666;padding:0 0 4px 50px}
-.kvc-vs{margin-bottom:10px}
-.kvc-vs .ab{color:#999}
-.kvc-vs .ab span.win{color:#000}
-.kvc-vs .ab span.win:after{content:" [✓]";font-family:DenkiChip,Mona12;color:var(--ac)}
-.kvc-vs .ab i{font:10px DenkiChip,Mona12;font-style:normal;color:#999;margin:0 4px}
-.kvc-rad span{margin-right:10px;color:#999;white-space:nowrap}
-.kvc-rad span:before{content:"( ) ";font-family:DenkiChip,Mona12}
-.kvc-rad span.on{color:#000}
-.kvc-rad span.on:before{content:"(•) ";color:var(--ac)}
-.kvc-del{margin-bottom:8px}
-.kvc-del s{color:#999}
-.kvc-cm{font:11px DenkiChip,Mona12;color:#aaa;margin-left:-28px}
-.kvc-lie .say{color:#999;text-decoration:line-through}
-.kvc-lie .real:before{content:"→ ";color:var(--ac)}
-.kvc-sb{display:flex;align-items:center;height:16px;margin-top:12px;border:1px solid var(--ch);background:var(--fill)}
-.kvc-sb i{width:16px;height:100%;border-right:1px solid var(--ch);font:8px/14px DenkiChip,Mona12;font-style:normal;text-align:center;color:#555;background:#fff}
-.kvc-sb i:last-child{margin-left:auto;border-right:0;border-left:1px solid var(--ch)}
-.kvc-sb b{width:28%;height:100%;background:#fff;border-right:1px solid var(--ch)}
-/* 창 밖 (EXPERIENCE 자리) — 소견 · 처방 · 서명 */
-.kvc-ex{position:relative;grid-column:1/-1;padding:4px 10px 18px;min-height:120px;overflow:hidden}
-.kvc-ex h3{margin:0 0 4px;font:13px var(--f);font-weight:normal;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
-.kvc-ex>p{position:relative;z-index:1;max-width:520px}
-.kvc-sig{position:absolute;right:6px;bottom:-14px;font:64px/1 'Mrs Saint Delafield',cursive;color:var(--ch);opacity:.55;white-space:nowrap;pointer-events:none}
-.kvc-dlg{position:relative;z-index:1;max-width:340px;margin:16px 0 0 auto;border:2px solid var(--ch);outline:1px solid var(--ch);outline-offset:-5px;background:#fff;padding:4px}
-.kvc-dlg .kvc-tb{height:20px;font-size:11px}
-.kvc-dlg .b{display:flex;gap:10px;padding:10px 10px 8px;border:1px solid var(--ch);border-top:0}
-.kvc-dlg .ic{flex:none;width:28px;height:28px;border:1px solid #000;border-radius:50%;font:16px/26px DenkiChip,Mona12;text-align:center;background:var(--acbg)}
-.kvc-dlg .ok{display:block;width:70px;margin:8px auto 0;border:1px solid #000;box-shadow:inset -1px -1px 0 var(--ch);text-align:center;font:11px DenkiChip,Mona12;background:var(--fill)}
-.kvc-st{display:flex;gap:6px;margin-top:6px}
-.kvc-st span{border:1px solid var(--ch);background:#fff;padding:0 8px;font:11px DenkiChip,Mona12;color:#888;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kvc-st span:first-child{flex:1}
-/* C 🩵 하늘색 + 검정 */
-.kvc[data-color="sky"]{--ch:#000;--chbg:#bcd8f6;--fill:#9ec5f0;--ac:#3f7fc8;--acbg:#dcebfc;--bar:#9ec5f0;--sub:#3a5f8a}
-.kvc[data-color="sky"] .kvc-tb{background:#9ec5f0;color:#000}
-.kvc[data-color="sky"] .kvc-mn{color:#5a7fa8}
-.kvc[data-color="sky"] .kvc-sk .g i{background:#9ec5f0}
-.kvc[data-color="sky"] .kvc-sig{color:#3f7fc8;opacity:.45}
-.kvc[data-color="sky"] .kvc-out,.kvc[data-color="sky"] .kvc-pg{background:#fff}
-.kvc[data-color="sky"] .kvc-ex{background:#f2f8ff}
+.kvb-st{display:flex;justify-content:space-between;padding:6px 18px;border-top:1px solid var(--ln);background:var(--chip);font:10px DenkiChip,Mona12;color:#666}
