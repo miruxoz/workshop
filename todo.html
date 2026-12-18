@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 할일노트</title>
+  <link rel="stylesheet" href="css/site.css?v=1208a">
+  <style>
+    .text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+    /* 위: 요약 · 거르기 */
+    .td-sum { display: flex; flex-wrap: wrap; gap: 8px; }
+    .td-sum span { flex: 1; min-width: 72px; text-align: center; padding: 6px 2px; font-size: 11px; border: 1px solid var(--line); background: #fff; box-shadow: 2px 2px 0 var(--pink-bg); }
+    .td-sum b { display: block; font-family: var(--title-font); font-size: 20px; font-weight: 400; line-height: 1.2; }
+    .td-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .td-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .td-chips button { padding: 3px 10px; font-size: 11px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; font-family: inherit; color: #000; }
+    .td-chips button.on { background: var(--pink-bg); border-color: var(--pink); color: #b4436f; }
+    .td-row .tx { flex: 1; min-width: 160px; }
+    .td-row .btn { flex: none; }
+    .td-state { font-size: 11px; color: var(--ink-soft); }
+    .td-state.err { color: #c0395f; }
+    /* 묶음 */
+    .td-group > .win-t { cursor: pointer; user-select: none; }
+    .td-group > .win-t small { font-size: 10px; color: var(--ink-soft); margin-left: 6px; }
+    .td-group.fold > .win-b { display: none; }
+    .td-list { display: flex; flex-direction: column; gap: 12px; }
+    .td-empty { font-size: 11px; color: var(--ink-soft); text-align: center; padding: 14px; }
+    /* 카드 */
+    .td-card { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); box-shadow: 3px 3px 0 #eee; }
+    .td-card[data-pri="1"] { border-color: var(--pink); box-shadow: 3px 3px 0 var(--pink-bg); }
+    .td-card[data-pri="3"] { box-shadow: 3px 3px 0 var(--blue-bg); }
+    .td-card.done { opacity: .62; box-shadow: none; }
+    .td-card.done .td-name { text-decoration: line-through; text-decoration-color: #c9a0b3; }
+    .td-ck { width: 18px; height: 18px; margin-top: 2px; accent-color: #e0437f; cursor: pointer; }
+    .td-head { display: flex; align-items: flex-start; gap: 8px; }
+    .td-name { flex: 1; font-family: var(--title-font); font-size: 13.5px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+    .td-btns { flex: none; display: flex; gap: 2px; }
+    .td-btns button { border: 0; background: none; cursor: pointer; font-size: 12px; color: var(--ink-soft); padding: 0 3px; }
+    .td-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+    .td-tags i { font-style: normal; font-size: 10px; padding: 0 7px; border-radius: 8px; border: 1px solid #ddd; background: #fafafa; }
+    .td-tags i.s-blog { border-color: #e9b3c9; background: var(--pink-pale); }
+    .td-tags i.s-log { border-color: #9cc5e6; background: var(--blue-pale); }
+    .td-tags i.s-site { border-color: #b9d9a8; background: #f2faee; }
+    .td-tags i.s-etc { border-color: #e6d49c; background: #fffbea; }
+    .td-tags i.cd { border-color: #bbb; background: #fff; }
+    .td-tags i.dt { border: 0; background: none; color: var(--ink-soft); padding: 0; }
+    .td-why, .td-cl { grid-column: 2; font-size: 11.5px; line-height: 1.75; white-space: pre-wrap; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+    .td-why { color: #333; }
+    .td-why.long { max-height: 5.4em; overflow: hidden; position: relative; cursor: pointer; }
+    .td-why.long:after { content: '…펼치기 ▾'; position: absolute; right: 0; bottom: 0; padding-left: 30px; font-size: 10px; color: #b4436f; background: linear-gradient(90deg, transparent, #fff 40%); }
+    .td-cl { padding: 6px 9px; background: #fffef3; border: 1px dashed #e6d49c; color: #5a4a20; }
+    .td-cl:before { content: '📌 '; }
+    /* 고치기 창 */
+    .td-form { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 10px; align-items: center; font-size: 12px; text-align: left; }
+    .td-form .full { grid-column: 1 / -1; }
+    .td-form textarea.tx { min-height: 70px; }
+    .td-form .rd { display: flex; flex-wrap: wrap; gap: 10px; }
+    .td-form label { display: inline-flex; align-items: center; gap: 4px; }
+    @media (max-width: 560px) { .td-card { padding: 11px 11px; } }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
+    <p>📝 할일노트 ♪ 쿄냐통신 할 일 · 아이디어</p>
+  </header>
+
+  <nav class="menu"></nav>
+
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>📝 할일노트</span><span class="td-state" id="tdState">불러오는 중…</span></div>
+      <div class="win-b" style="display:flex;flex-direction:column;gap:12px">
+        <div class="td-sum" id="tdSum"></div>
+        <div class="td-chips" id="tdSec"></div>
+        <div class="td-row">
+          <input class="tx" id="tdSearch" placeholder="🔍 찾기 (할 일 · 설명 · 메모)">
+          <button class="btn pink" id="tdAdd">＋ 할 일</button>
+        </div>
+        <div class="td-row">
+          <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="tdShowDone"> ✅ 끝낸 것도 보기</label>
+          <span style="flex:1"></span>
+          <button class="btn white mini" id="tdReload">🔄 다시 불러오기</button>
+          <button class="btn white mini" id="tdSave">☁ 지금 저장</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="tdGroups" style="display:flex;flex-direction:column;gap:16px"></div>
+  </main>
+  <footer class="foot">원본은 작업대 저장소의 data/todos.json ♡ 고치면 깃허브에 저절로 저장돼요 (🗂 보관함 토큰 사용) · 클로드 코드도 같은 파일을 고쳐요</footer>
+</div>
+
+<script src="js/common.js?v=1218a"></script>
+<script src="js/repo.js"></script>
+<script src="js/todo.js?v=1218a"></script>
+</body>
+</html>
