@@ -32,12 +32,21 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 .stage[data-br="vn"] .kvb-ch li{padding:7px 26px;text-align:center;border:1px dashed #bbb;color:#aaa;background:#fff}
 .stage[data-br="vn"] .kvb-ch li.kvb-pick{border:1px solid #000;color:#000;background:var(--hl);box-shadow:3px 3px 0 #000;margin-right:3px}
 
-/* B RPG 창: 이중 테두리 창 안에 커서 */
-.stage[data-br="rpg"] .kvb-ch{margin:10px 0 0;padding:22px 12px 8px;border:3px double #000;background:#fff;position:relative}
+/* B RPG 창: 이중 테두리 창 안에 커서 (안쪽 여백 줄임) */
+.stage[data-br^="rpg"] .kvb-ch{margin:10px 0 0;border:3px double #000;background:#fff;position:relative}
+.stage[data-br^="rpg"] .kvb-ch li{padding:2px 0 2px 20px;color:#aaa}
+.stage[data-br^="rpg"] .kvb-ch li.kvb-pick{color:#000}
+.stage[data-br^="rpg"] .kvb-ch li.kvb-pick:after{left:5px}
+/* B: 「어떻게 할까?」가 테두리 위에 */
+.stage[data-br="rpg"] .kvb-ch{padding:12px 8px 4px}
 .stage[data-br="rpg"] .kvb-ch:before{content:"어떻게 할까?";position:absolute;left:8px;top:-9px;padding:0 6px;background:#fff;font-size:11px;color:var(--ac)}
-.stage[data-br="rpg"] .kvb-ch li{padding:3px 0 3px 24px;color:#aaa}
-.stage[data-br="rpg"] .kvb-ch li.kvb-pick{color:#000}
-.stage[data-br="rpg"] .kvb-ch li.kvb-pick:after{left:6px}
+/* B2: 상자 안 첫 줄로 */
+.stage[data-br="rpg2"] .kvb-ch{padding:5px 8px 4px}
+.stage[data-br="rpg2"] .kvb-ch:before{content:"어떻게 할까?";display:block;padding:0 0 3px;font-size:11px;color:var(--ac)}
+/* B3: 상자 안 위쪽 띠로 */
+.stage[data-br="rpg3"] .kvb-ch{padding:0 0 4px}
+.stage[data-br="rpg3"] .kvb-ch:before{content:"어떻게 할까?";display:block;margin:0 0 4px;padding:2px 8px;font-size:11px;background:var(--hl);border-bottom:1px solid #000}
+.stage[data-br="rpg3"] .kvb-ch li{margin:0 8px}
 
 /* C 버튼 나란히: 두 칸, 고른 쪽이 눌린 버튼 */
 .stage[data-br="two"] .kvb-ch{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -58,9 +67,9 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 <p class="lead">실제 연구실 코드로 그린 화면이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
 
 <div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
-<div class="sw" data-sw="br"><b>분기점</b><button data-v="now">지금</button><button data-v="vn" class="on">A 노벨 버튼</button><button data-v="rpg">B RPG 창</button><button data-v="two">C 두 칸 버튼</button><button data-v="msg">D 대사창</button></div>
+<div class="sw" data-sw="br"><b>분기점</b><button data-v="now">지금</button><button data-v="vn">A 노벨 버튼</button><button data-v="rpg" class="on">B 글씨 위</button><button data-v="rpg2">B2 상자 안</button><button data-v="rpg3">B3 안쪽 띠</button><button data-v="two">C 두 칸 버튼</button><button data-v="msg">D 대사창</button></div>
 
-<div class="stage" id="stage" data-w="mob" data-br="vn"><p>불러오는 중…</p></div>
+<div class="stage" id="stage" data-w="mob" data-br="rpg"><p>불러오는 중…</p></div>
 
 <script>
 (async () => {
