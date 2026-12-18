@@ -300,7 +300,8 @@ function kimitsuHTML(o){
       else if(s.key==='관련물증'||s.key==='감정의닻') h=L.map(function(l){var c=kSplit(l);return '<div class="ka"><b>🔖 '+kInl(c[0])+'</b><p>'+kInl(c.slice(1).join(' '))+'</p></div>';}).join('');
       else if(s.key==='호감도') h='<dl class="kd">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/);return m?'<dt>'+kEsc(m[1])+'</dt><dd>'+kInl(m[2])+'</dd>':'<dd>'+kInl(l)+'</dd>';}).join('')+'</dl>';
       else if(s.key==='떡밥') h='<ul class="kf">'+L.map(function(l){return '<li>'+kInl(l.replace(/^(떡밥\s*[:：]|[-•·]|\d+[.)])\s*/,''))+'</li>';}).join('')+'</ul>';
-      else if(s.key==='핵심심리') h=L.filter(function(l){return l.indexOf('|')>-1;}).map(function(l,j){var c=kSplit(l);return '<div class="kp"><div class="kph"><i>'+(j+1)+'</i>'+kInl(c[0])+'</div><blockquote>'+kInl(c[1]||'')+'</blockquote><p>'+kInl(c.slice(2).join(' '))+'</p></div>';}).join('');
+      else if(s.key==='핵심심리') h=L.filter(function(l){return l.indexOf('|')>-1;}).map(function(l,j){var c=kSplit(l), q=c.length>2?c[1]:'';   // 옛 양식: 명제 | 인용 | 해석 · 새 양식(12/18): 명제 | 해석
+        return '<div class="kp"><div class="kph"><i>'+(j+1)+'</i>'+kInl(c[0])+'</div>'+(q?'<blockquote>'+kInl(q)+'</blockquote>':'')+'<p'+(q?'':' style="margin-top:8px"')+'>'+kInl(c.slice(q?2:1).join(' '))+'</p></div>';}).join('');
       else if(s.key==='겉과속') h='<table class="kt kx-in"><tr><th>겉 (한 말·행동)</th><th>속</th></tr>'+L.map(function(l){var c=l.split(/\s*(?:→|->)\s*/);return '<tr><td>'+kInl(c[0])+'</td><td>'+kInl(c.slice(1).join(' → '))+'</td></tr>';}).join('')+'</table>';
       else if(s.key==='무의식행동') h='<ul class="kx-chk">'+L.map(function(l){var m=l.match(/^(.+?)\s*[:：]\s*([☑☐✓✔□]?)\s*(?:\|\s*(.*))?$/); if(!m) return '<li>'+kInl(l)+'</li>'; var on=/[☑✓✔]/.test(m[2]);
         return '<li class="'+(on?'on':'')+'"><span class="bx">'+(on?'✔':'')+'</span><b>'+kEsc(m[1])+'</b>'+kInl(m[3]||'')+'</li>';}).join('')+'</ul>';
