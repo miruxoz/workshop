@@ -329,8 +329,8 @@ function kimitsuHTML(o){
   return '<div class="kmt">'+head+tabs+panes+'<div class="kft"><span>SEI LABORATORY · 機密</span><span>— 無断閲覧禁止 —</span></div></div>';
 }
 /* 🔒 기밀 문서 새 양식 (12/18~) → .kvb  — 변곡점 · 핵심 욕구와 두려움 · 방어기제 … 칸이 있으면 이 모양
-   (디자인 시안: 저장소 맨 위 mock-kim.html) */
-var KVB_KEYS={'변곡점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
+   (디자인 시안: 저장소 맨 위 mock-kim.html · mock-kim2.html) */
+var KVB_KEYS={'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
 function isKimNew(o){ return o.docs.some(function(d){ return d.secs.some(function(s){ return KVB_KEYS[s.key]; }); }); }
 function kimitsuNewHTML(o){
   const I=kInl, E=kEsc, H=o.head, doc=o.docs[0]||{name:'',secs:[]};
@@ -343,7 +343,7 @@ function kimitsuNewHTML(o){
   const meters=L=>{ const r=L.map(l=>l.match(/^(.+?)\s*[:：]\s*(\d+)\s*\/\s*100\s*(?:\|\s*(.*))?$/)).filter(Boolean), mx=Math.max.apply(null,r.map(m=>+m[2])); return r.map(m=>({n:m[1],v:+m[2],c:m[3]||'',top:+m[2]===mx})); };
   const ATT=['안정형','불안형','회피형','혼란형'];
   // 타임라인 자: 분석 범위의 T번호 처음~끝 · 변곡점 턴에 표시
-  const rt=(H['분석범위']||'').match(/T(\d+)\s*[~〜-]\s*T?(\d+)/), tp=sec('변곡점').map(l=>+((l.match(/T(\d+)/)||[])[1])).filter(Boolean);
+  const rt=(H['분석범위']||'').match(/T(\d+)\s*[~〜-]\s*T?(\d+)/), tp=sec('터닝포인트').concat(sec('변곡점')).map(l=>+((l.match(/T(\d+)/)||[])[1])).filter(Boolean);
   let ruler='';
   if(rt){ const a=+rt[1], b=+rt[2], pos=t=>((t-a)/Math.max(1,b-a)*100).toFixed(1)+'%';
     ruler='<span class="s">T'+a+'</span><span class="e">T'+b+'</span>'+tp.map(t=>'<i style="left:'+pos(t)+'" title="T'+t+'"></i>').join(''); }
@@ -355,13 +355,15 @@ function kimitsuNewHTML(o){
   const R={
     '한줄총평':L=>P('Notes','txt','<span class="kvb-note">Summary</span><div class="kvb-it kvb-sum">'+L.map(I).join(' ')+'</div>'),
     '변곡점':L=>P('Turning','log',L.map(l=>{const c=pipe(l);return row(I(c[0]),I(c[1]||''),I(c.slice(2).join(' ')));}).join('')),
+    '분기점':L=>P('Branch','sav',L.map((l,j)=>{const c=pipe(l);   // 상황 | 하지 않은 선택 | 실제로 한 선택 | 의미
+      return '<div class="kvb-it kvb-row kvb-br"><span>'+no(j)+'</span><div><b>'+I(c[0])+'</b><ul class="kvb-ch"><li>'+I(c[1]||'')+'</li><li class="kvb-pick">'+I(c[2]||'')+'</li></ul>'+(c.length>3?'<p>'+I(c.slice(3).join(' '))+'</p>':'')+'</div></div>';}).join('')),
     '감정지표':L=>P('Emotion','dat',meters(L).map(m=>'<details class="kvb-skd"><summary class="kvb-sk'+(m.top?' kvb-top':'')+'"><span>'+E(m.n)+'</span><span class="g"><i style="width:'+Math.min(100,m.v)+'%"></i></span><em>'+m.v+'%</em></summary>'+(m.c?'<div class="kvb-skc">'+I(m.c)+'</div>':'')+'</details>').join('')+'<div class="kvb-hint">▸ 누르면 코멘트</div>'),
-    '핵심욕구와두려움':L=>P('Want_Fear','ini','<table class="kvb-ini"><tr><th>want</th><td>'+I(kv(L,'욕구'))+'</td></tr><tr><th>fear</th><td>'+I(kv(L,'두려움'))+'</td></tr></table>'),
+    '핵심욕구와두려움':L=>P('Want_Fear','ini','<table class="kvb-ini"><tr><th class="kvb-want">want</th><td>'+I(kv(L,'욕구'))+'</td></tr><tr><th>fear</th><td>'+I(kv(L,'두려움'))+'</td></tr></table>'),
     '핵심심리':L=>P('Core','txt',L.filter(l=>l.indexOf('|')>-1).map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '내면의충돌':L=>P('Conflict','cmp',L.map(l=>{const c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx);
       return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'kvb-win':'')+'">'+I(ab[0]||'')+'</span><i>vs</i><span class="'+(w[1]?'kvb-win':'')+'">'+I(ab[1]||'')+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
     '방어기제':L=>P('Defense','sys',L.map(l=>{const c=pipe(l);return row(I(c[0]),'',I(c.slice(1).join(' ')),1);}).join('')),
-    '애착유형':L=>{const c=pipe(L[0]||'');return P('Attach','cfg','<div class="kvb-it"><div class="kvb-rad">'+ATT.map(t=>'<span class="'+((c[0]||'').indexOf(t)>-1?'on':'')+'">'+t+'</span>').join('')+'</div><p>'+I(c.slice(1).join(' ')+(L.length>1?' '+L.slice(1).join(' '):''))+'</p></div>');},
+    '애착유형':L=>{const c=pipe(L[0]||'');return P('Attach','cfg','<div class="kvb-it"><div class="kvb-att">'+ATT.map(t=>'<span class="'+((c[0]||'').indexOf(t)>-1?'kvb-on':'')+'">'+t+'</span>').join('')+'</div><p>'+I(c.slice(1).join(' ')+(L.length>1?' '+L.slice(1).join(' '):''))+'</p></div>');},
     '하지않은것':L=>P('Undone','tmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '무의식신호':L=>P('Signal','bmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '스스로에게하는거짓말':L=>P('Lies','bak',L.map((l,j)=>{const c=arrow(l);return row(no(j),I(c[0]),'<span class="kvb-arr">→ 진실</span>'+I(c.slice(1).join(' → ')));}).join('')),
@@ -373,11 +375,13 @@ function kimitsuNewHTML(o){
         '<div class="kvb-rxh"><b>Rx.</b><span>処方箋 · 처방전</span><em>No.'+(d[1]?('0'+d[1]).slice(-2)+('0'+d[2]).slice(-2):'----')+'</em></div>'+
         '<p>'+L.map(I).join(' ')+'</p><div class="kvb-rxf"><span>쿄냐연구소 심리분석실</span><span class="kvb-seal">分析<br>済</span></div></div></div></div>';}
   };
+  R['터닝포인트']=R['변곡점'];
+  const DISP={'변곡점':'터닝포인트'};   // 옛 글의 「변곡점」도 화면에선 터닝포인트로
   // 한 줄 총평(Notes)을 맨 위에 · 나머지는 양식 순서대로 · 모르는 칸은 글만
   const secs=doc.secs.slice().sort((a,b)=>(b.key==='한줄총평')-(a.key==='한줄총평'));
-  const ids=[], panels=secs.map((s,i)=>{ NM=s.name; const h=R[s.key]?R[s.key](s.lines):P('Sec'+i,'txt',s.lines.map(l=>'<p class="kvb-it">'+I(l)+'</p>').join('')); ids.push((h.match(/id="kvb-([^"]+)"/)||[])[1]); return h; }).join('');
+  const ids=[], panels=secs.map((s,i)=>{ NM=DISP[s.key]||s.name; const h=R[s.key]?R[s.key](s.lines):P('Sec'+i,'txt',s.lines.map(l=>'<p class="kvb-it">'+I(l)+'</p>').join('')); ids.push((h.match(/id="kvb-([^"]+)"/)||[])[1]); return h; }).join('');
   const stage=kv(sec('호감도'),'현재단계');
-  const toc=secs.map((s,i)=>'<li><a data-go="kvb-'+ids[i]+'">'+E(s.name)+'</a></li>').join('');
+  const toc=secs.map((s,i)=>'<li><a data-go="kvb-'+ids[i]+'">'+E(DISP[s.key]||s.name)+'</a></li>').join('');
   return '<div class="kvb">'+
     '<div class="kvb-tabs">'+o.docs.map((d,i)=>'<span class="'+(i?'':'on')+'">'+E(d.name)+'</span>').join('')+'</div>'+
     (rt?'<div class="kvb-rl"><b>Timeline</b><div class="kvb-rul">'+ruler+'</div></div>':'')+
