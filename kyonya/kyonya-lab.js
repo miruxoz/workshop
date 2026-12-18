@@ -332,6 +332,7 @@ function kimitsuHTML(o){
    (디자인 시안: 저장소 맨 위 mock-kim.html · mock-kim2.html) */
 var KVB_KEYS={'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
 // 🧠 무의식 열람 (12/18~) — 기밀 문서 글 안에 「■ 사쿠라바 쿄헤이 무의식 열람」 으로 이어 붙이면 옆 탭으로
+var KIMG=window.KVB_IMG||'https://miruxoz.github.io/workshop/kyonya/img/';   // 뇌·몸 그림 있는 곳
 var UNC_KEYS={'무의식관계키워드':1,'머릿속점유율':1,'몸이기억하는것':1,'세이사용설명서':1,'메모':1,'계획':1,'검색기록':1,'미발송메시지':1,'위시리스트':1,'수면기록':1,'꿈기록':1};
 function isUnc(d){ return /무의식/.test(d.name)||d.secs.some(function(s){ return UNC_KEYS[s.key]; }); }
 function isKimNew(o){ return o.docs.some(function(d){ return isUnc(d)||d.secs.some(function(s){ return KVB_KEYS[s.key]; }); }); }
@@ -389,25 +390,29 @@ function kimitsuNewHTML(o){
     // 「무의식이 세이에게 하고 싶은 말」 줄은 블로그에선 안 보여요 (OOC 에는 그대로)
     '무의식관계키워드':L=>{ const kw=L.filter(l=>!/하고\s*싶은\s*말/.test(l)).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
       return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'); },
-    // 머릿속 점유율 = 옆얼굴 속 뇌 칸 · 많은 항목일수록 큰 칸 · 누르면 아래에 코멘트
-    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean).map((m,j)=>({n:m[1],v:+m[2],c:m[3]||'',j})).sort((a,b)=>b.v-a.v);
-      const RG=[[84,62,70,52],[78,30,62,28],[88,120,54,28],[46,58,34,42],[158,58,22,50],[146,118,26,26]];   // 큰 칸부터
-      const svg='<svg viewBox="0 0 200 230" aria-hidden="true"><path class="hd" d="M70 228 L70 198 C70 190 64 186 56 186 L44 186 C38 186 35 182 35 176 L35 170 C31 169 30 165 33 162 C30 159 30 155 34 153 L32 148 C27 145 23 141 22 137 C21 132 24 128 28 122 C31 116 30 108 30 98 C30 52 66 20 112 20 C158 20 190 52 190 98 C190 128 178 150 160 166 C152 174 150 186 150 198 L150 228"/>'+
-        RG.map((g,k)=>{ const m=r[k]; return '<g class="rg'+(m?' b'+Math.min(k,3)+(k?'':' on'):'')+'"'+(m?' data-bi="'+k+'"':'')+'><rect x="'+g[0]+'" y="'+g[1]+'" width="'+g[2]+'" height="'+g[3]+'" rx="13"/>'+(m?'<text x="'+(g[0]+g[2]/2)+'" y="'+(g[1]+g[3]/2+4)+'">'+m.v+'%</text>':'')+'</g>'; }).join('')+'</svg>';
+    // 머릿속 점유율 = 옆얼굴 그림(img/kvb-head.png) 속 생각 칸 · 많은 항목일수록 큰 칸 · 누르면 아래에 코멘트
+    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean).map(m=>({n:m[1],v:+m[2],c:m[3]||''})).sort((a,b)=>b.v-a.v);
+      const RG=[[[122,122],[248,118],[262,165],[248,212],[132,216],[110,170]],[[112,48],[200,30],[272,52],[258,106],[124,108],[96,80]],[[42,112],[98,96],[106,158],[100,212],[50,208],[30,160]],
+                [[286,78],[328,112],[336,170],[318,204],[276,198],[270,130]],[[132,228],[240,224],[250,260],[204,286],[142,280],[120,254]],[[264,216],[302,214],[310,252],[278,272],[256,248]]];   // 큰 칸부터
+      const blob=P=>{ const n=P.length, g=i=>P[(i+n)%n]; let d='M'+P[0].join(' ');   // 꼭짓점을 부드럽게 이어서 말랑한 칸으로
+        for(let i=0;i<n;i++){ const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2); d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(v=>v.toFixed(1)).join(' '); } return d+'Z'; };
+      const mid=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
+      const svg='<svg viewBox="0 0 400 493" aria-hidden="true"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+
+        RG.map((g,k)=>{ const m=r[k], c=mid(g); return '<g class="rg'+(m?' b'+Math.min(k,3)+(k?'':' on'):'')+'"'+(m?' data-bi="'+k+'"':'')+'><path d="'+blob(g)+'"/>'+(m?'<text x="'+c[0].toFixed(0)+'" y="'+(c[1]+6).toFixed(0)+'">'+m.v+'%</text>':'')+'</g>'; }).join('')+'</svg>';
       return P('Brain','dat','<div class="kvb-it kvb-brn">'+svg+
         '<div class="kvb-bl">'+r.map((m,k)=>'<span data-bi="'+k+'" class="b'+Math.min(k,3)+(k?'':' on')+'"><i></i>'+I(m.n)+' <em>'+m.v+'%</em></span>').join('')+'</div>'+
         r.map((m,k)=>'<div class="kvb-bc'+(k?'':' on')+'" data-bi="'+k+'"><b>'+I(m.n)+'</b><p>'+I(m.c)+'</p></div>').join('')+'<div class="kvb-hint">▸ 칸을 누르면 코멘트</div></div>'); },
-    // 몸이 기억하는 것 = 사람 그림 위에 번호 점 (오른쪽 = 쿄헤이 기준 · 그림에선 왼쪽)
-    '몸이기억하는것':L=>{ const SP=[[/손목/,[23,114]],[/손|검지|엄지|손가락|손끝/,[19,140]],[/팔꿈치|팔뚝|팔/,[27,84]],[/어깨/,[36,55]],[/가슴|심장/,[60,68]],[/배|명치/,[60,98]],[/허리/,[60,116]],[/등/,[60,82]],[/목덜미|목/,[60,44]],[/입술|입/,[60,33]],[/볼|뺨/,[53,28]],[/귀/,[46,24]],[/눈/,[60,22]],[/이마|머리|정수리/,[60,10]],[/허벅지/,[44,156]],[/무릎/,[45,182]],[/발/,[43,226]]];
+    // 몸이 기억하는 것 = 사람 그림(img/kvb-body.png)만 · 해당 부위 점을 누르면 아래에 코멘트 (오른쪽 = 쿄헤이 기준 · 그림에선 왼쪽)
+    '몸이기억하는것':L=>{ const SP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
       const dots=[];
       L.forEach((l,j)=>{ const part=pipe(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
-        part.split(/과|와|,|·|및|\s+/).forEach(w=>{ const hit=SP.find(x=>x[0].test(w)); if(!hit) return; const [x,y]=hit[1], mid=x===60;
-          (mid?[x]:side===2?[x,120-x]:side===1?[120-x]:[x]).forEach(X=>{ if(dots.some(d=>d.j===j&&d.x0===X&&d.y0===y)) return; const k=dots.filter(d=>d.x0===X&&d.y0===y).length;   // 같은 곳에 또 있으면 조금 위로 비켜서
-            dots.push({j,x0:X,y0:y,x:X,y:y-k*13}); }); }); });
-      const half='M54 40 L54 47 C46 49 36 50 31 55 C27 60 26 68 25 78 L21 118 C19 126 16 136 17 142 C18 147 22 146 23 141 L26 130 L29 118 L33 84 C34 92 36 104 37 116 C37 124 35 130 35 138 L37 180 L38 222 C38 230 47 230 48 224 L52 176 L57 142 L60 138';
-      const svg='<svg viewBox="0 0 120 236" aria-hidden="true"><g class="bd"><ellipse cx="60" cy="22" rx="13" ry="16"/><path d="'+half+'"/><path d="'+half+'" transform="translate(120 0) scale(-1 1)"/></g>'+
-        dots.map(d=>'<g class="dt" data-bi="'+d.j+'"><circle cx="'+d.x+'" cy="'+d.y+'" r="6"/><text x="'+d.x+'" y="'+(d.y+3)+'">'+(d.j+1)+'</text></g>').join('')+'</svg>';
-      return P('Body','log','<div class="kvb-it kvb-bdy">'+svg+'</div>'+L.map((l,j)=>{const c=pipe(l);return row('<i class="kvb-bn">'+(j+1)+'</i>',I(c[0]),I(c.slice(1).join(' ')));}).join('')); },
+        part.split(/과|와|,|·|및|\s+/).forEach(w=>{ const hit=SP.find(x=>x[0].test(w)); if(!hit) return; const [x,y]=hit[1];
+          (x===120?[x]:side===2?[x,240-x]:side===1?[240-x]:[x]).forEach(X=>{ if(dots.some(d=>d.j===j&&d.x0===X&&d.y0===y)) return; const k=dots.filter(d=>d.x0===X&&d.y0===y).length;   // 같은 곳에 또 있으면 조금 위로 비켜서
+            dots.push({j,x0:X,y0:y,x:X,y:y-k*26}); }); }); });
+      const svg='<svg viewBox="0 0 240 764" aria-hidden="true"><image href="'+KIMG+'kvb-body.png" width="240" height="764"/>'+
+        dots.map(d=>'<g class="dt'+(d.j?'':' on')+'" data-bi="'+d.j+'"><circle class="hit" cx="'+d.x+'" cy="'+d.y+'" r="24"/><circle cx="'+d.x+'" cy="'+d.y+'" r="11"/><text x="'+d.x+'" y="'+(d.y+5)+'">'+(d.j+1)+'</text></g>').join('')+'</svg>';
+      return P('Body','log','<div class="kvb-it kvb-brn kvb-bdy">'+svg+
+        L.map((l,j)=>{const c=pipe(l);return '<div class="kvb-bc'+(j?'':' on')+'" data-bi="'+j+'"><b>'+(j+1)+'. '+I(c[0])+'</b><p>'+I(c.slice(1).join(' '))+'</p></div>';}).join('')+'<div class="kvb-hint">▸ 점을 누르면 코멘트</div></div>'); },
     // 세이 사용설명서 = 문제 해결표 (이럴 땐 / 이렇게)
     '세이사용설명서':L=>P('Manual','txt',L.map((l,j)=>{const c=arrow(l);return '<div class="kvb-it kvb-man"><div class="kvb-mq"><span>CASE '+no(j)+'</span>'+I(c[0])+'</div><div class="kvb-ma"><span>이렇게</span><p>'+I(c.slice(1).join(' → '))+'</p></div></div>';}).join('')),
     '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div>';}).join('')),
