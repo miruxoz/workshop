@@ -386,16 +386,31 @@ function kimitsuNewHTML(o){
   const OCC=['kvb-c0','kvb-c1','kvb-c2','kvb-c3','kvb-c3'];
   const U={
     '한줄총평':R['한줄총평'],
-    '무의식관계키워드':L=>{ const q=L.find(l=>/하고\s*싶은\s*말/.test(l))||'', kw=L.filter(l=>l!==q).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
-      return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'+
-        (q?'<div class="kvb-it kvb-wsp"><small>무의식이 세이에게 하고 싶은 말</small><p>「'+I(lab(q).replace(/^\s*「|」\s*$/g,''))+'」</p></div>':'')); },
-    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean);
-      let acc=0; const pie=r.map((m,j)=>{ const a=acc; acc+=+m[2]; return 'var(--'+['bartop','bar','hl','sep','sep'][j]+') '+a+'% '+acc+'%'; }).join(',');
-      return P('Brain','dat','<div class="kvb-it kvb-occ" style="--pie:conic-gradient('+pie+')"><div class="kvb-ocb">'+r.map((m,j)=>'<i class="'+OCC[j]+'" style="width:'+m[2]+'%"></i>').join('')+'</div><div class="kvb-ocp"></div></div>'+
-        r.map((m,j)=>'<div class="kvb-it kvb-row kvb-oc"><span><i class="'+OCC[j]+'"></i>'+m[2]+'%</span><div><b>'+I(m[1])+'</b><span class="kvb-ocg"><i class="'+OCC[j]+'" style="width:'+m[2]+'%"></i></span>'+(m[3]?'<p>'+I(m[3])+'</p>':'')+'</div></div>').join('')); },
-    '몸이기억하는것':L=>P('Body','log',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
-    '세이사용설명서':L=>P('Manual','txt','<div class="kvb-mnh">取扱説明書 <small>· 사용설명서 · 쿄헤이만 아는 것</small></div>'+L.map((l,j)=>{const c=arrow(l);return row(no(j),I(c[0]),'<span class="kvb-arr">→</span>'+I(c.slice(1).join(' → ')));}).join('')),
-    '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-it"><div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div></div>';}).join('')),
+    // 「무의식이 세이에게 하고 싶은 말」 줄은 블로그에선 안 보여요 (OOC 에는 그대로)
+    '무의식관계키워드':L=>{ const kw=L.filter(l=>!/하고\s*싶은\s*말/.test(l)).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
+      return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'); },
+    // 머릿속 점유율 = 옆얼굴 속 뇌 칸 · 많은 항목일수록 큰 칸 · 누르면 아래에 코멘트
+    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean).map((m,j)=>({n:m[1],v:+m[2],c:m[3]||'',j})).sort((a,b)=>b.v-a.v);
+      const RG=[[84,62,70,52],[78,30,62,28],[88,120,54,28],[46,58,34,42],[158,58,22,50],[146,118,26,26]];   // 큰 칸부터
+      const svg='<svg viewBox="0 0 200 230" aria-hidden="true"><path class="hd" d="M70 228 L70 198 C70 190 64 186 56 186 L44 186 C38 186 35 182 35 176 L35 170 C31 169 30 165 33 162 C30 159 30 155 34 153 L32 148 C27 145 23 141 22 137 C21 132 24 128 28 122 C31 116 30 108 30 98 C30 52 66 20 112 20 C158 20 190 52 190 98 C190 128 178 150 160 166 C152 174 150 186 150 198 L150 228"/>'+
+        RG.map((g,k)=>{ const m=r[k]; return '<g class="rg'+(m?' b'+Math.min(k,3)+(k?'':' on'):'')+'"'+(m?' data-bi="'+k+'"':'')+'><rect x="'+g[0]+'" y="'+g[1]+'" width="'+g[2]+'" height="'+g[3]+'" rx="13"/>'+(m?'<text x="'+(g[0]+g[2]/2)+'" y="'+(g[1]+g[3]/2+4)+'">'+m.v+'%</text>':'')+'</g>'; }).join('')+'</svg>';
+      return P('Brain','dat','<div class="kvb-it kvb-brn">'+svg+
+        '<div class="kvb-bl">'+r.map((m,k)=>'<span data-bi="'+k+'" class="b'+Math.min(k,3)+(k?'':' on')+'"><i></i>'+I(m.n)+' <em>'+m.v+'%</em></span>').join('')+'</div>'+
+        r.map((m,k)=>'<div class="kvb-bc'+(k?'':' on')+'" data-bi="'+k+'"><b>'+I(m.n)+'</b><p>'+I(m.c)+'</p></div>').join('')+'<div class="kvb-hint">▸ 칸을 누르면 코멘트</div></div>'); },
+    // 몸이 기억하는 것 = 사람 그림 위에 번호 점 (오른쪽 = 쿄헤이 기준 · 그림에선 왼쪽)
+    '몸이기억하는것':L=>{ const SP=[[/손목/,[23,114]],[/손|검지|엄지|손가락|손끝/,[19,140]],[/팔꿈치|팔뚝|팔/,[27,84]],[/어깨/,[36,55]],[/가슴|심장/,[60,68]],[/배|명치/,[60,98]],[/허리/,[60,116]],[/등/,[60,82]],[/목덜미|목/,[60,44]],[/입술|입/,[60,33]],[/볼|뺨/,[53,28]],[/귀/,[46,24]],[/눈/,[60,22]],[/이마|머리|정수리/,[60,10]],[/허벅지/,[44,156]],[/무릎/,[45,182]],[/발/,[43,226]]];
+      const dots=[];
+      L.forEach((l,j)=>{ const part=pipe(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
+        part.split(/과|와|,|·|및|\s+/).forEach(w=>{ const hit=SP.find(x=>x[0].test(w)); if(!hit) return; const [x,y]=hit[1], mid=x===60;
+          (mid?[x]:side===2?[x,120-x]:side===1?[120-x]:[x]).forEach(X=>{ if(dots.some(d=>d.j===j&&d.x0===X&&d.y0===y)) return; const k=dots.filter(d=>d.x0===X&&d.y0===y).length;   // 같은 곳에 또 있으면 조금 위로 비켜서
+            dots.push({j,x0:X,y0:y,x:X,y:y-k*13}); }); }); });
+      const half='M54 40 L54 47 C46 49 36 50 31 55 C27 60 26 68 25 78 L21 118 C19 126 16 136 17 142 C18 147 22 146 23 141 L26 130 L29 118 L33 84 C34 92 36 104 37 116 C37 124 35 130 35 138 L37 180 L38 222 C38 230 47 230 48 224 L52 176 L57 142 L60 138';
+      const svg='<svg viewBox="0 0 120 236" aria-hidden="true"><g class="bd"><ellipse cx="60" cy="22" rx="13" ry="16"/><path d="'+half+'"/><path d="'+half+'" transform="translate(120 0) scale(-1 1)"/></g>'+
+        dots.map(d=>'<g class="dt" data-bi="'+d.j+'"><circle cx="'+d.x+'" cy="'+d.y+'" r="6"/><text x="'+d.x+'" y="'+(d.y+3)+'">'+(d.j+1)+'</text></g>').join('')+'</svg>';
+      return P('Body','log','<div class="kvb-it kvb-bdy">'+svg+'</div>'+L.map((l,j)=>{const c=pipe(l);return row('<i class="kvb-bn">'+(j+1)+'</i>',I(c[0]),I(c.slice(1).join(' ')));}).join('')); },
+    // 세이 사용설명서 = 문제 해결표 (이럴 땐 / 이렇게)
+    '세이사용설명서':L=>P('Manual','txt',L.map((l,j)=>{const c=arrow(l);return '<div class="kvb-it kvb-man"><div class="kvb-mq"><span>CASE '+no(j)+'</span>'+I(c[0])+'</div><div class="kvb-ma"><span>이렇게</span><p>'+I(c.slice(1).join(' → '))+'</p></div></div>';}).join('')),
+    '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div>';}).join('')),
     '계획':L=>P('Plan','cal',L.map(l=>{const c=pipe(l);return '<div class="kvb-it kvb-plan"><i></i><div><em>'+I(c[0])+'</em><span>'+I(c.slice(1).join(' '))+'</span></div></div>';}).join('')),
     '검색기록':L=>P('Search','his','<div class="kvb-it"><div class="kvb-sbx"><div class="kvb-sin"><span class="kvb-mg"></span><span class="kvb-cur"></span></div><ul>'+L.map(l=>{const c=pipe(l);return '<li><span class="kvb-mg"></span><span>'+I(c.slice(1).join(' '))+'</span><em>'+I(c[0])+'</em></li>';}).join('')+'</ul></div></div>'),
     '미발송메시지':L=>P('Unsent','msg',L.map(l=>{const c=pipe(l), st=(c[3]||'').trim();
@@ -427,6 +442,7 @@ function kimitsuNewHTML(o){
     '<div class="kvb-st"><span>KYONYA LAB · 無断閲覧禁止</span><span class="kvb-fn">'+panes.map((d,i)=>'<span data-kt="'+i+'" class="'+(i?'':'on')+'">'+d.n+' files</span>').join('')+'</span></div></div>';
 }
 function mountKimitsu(box){ box.addEventListener('click',function(e){
+  var bi=e.target.closest('.kvb-brn [data-bi]'); if(bi){ bi.closest('.kvb-brn').querySelectorAll('[data-bi]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-bi')===bi.getAttribute('data-bi')); }); return; }   // 뇌 칸 누르면 코멘트
   var t=e.target.closest('.kvb-tabs [data-kt]'); if(t){ box.querySelectorAll('.kvb [data-kt]').forEach(function(x){ var on=x.dataset.kt===t.dataset.kt; x.classList.toggle(x.classList.contains('kvb-pane')?'kvb-show':'on',on); }); return; }   // 보고서 ↔ 무의식 열람 탭
   var g=e.target.closest('.kvb [data-go]'); if(g){ var t=box.querySelector('#'+g.dataset.go); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); return; }   // 새 양식 목차
   var b=e.target.closest('.ktabs button'); if(!b) return;

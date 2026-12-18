@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿄냐통신 시안 · 기밀문서 무의식 열람</title>
-<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218g">
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218h">
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
@@ -20,15 +20,6 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 .stage{margin:22px auto 0;background:#fff;border:1px solid #000;padding:14px}
 .stage[data-w="pc"]{max-width:860px}
 .stage[data-w="mob"]{max-width:390px;padding:8px}
-
-/* ===== 머릿속 점유율 ===== */
-/* B 칸마다 막대 */
-.stage[data-occ="row"] .kvb-occ{display:none}
-.stage[data-occ="row"] .kvb-ocg{display:block;height:8px;border:1px solid #000;padding:1px;margin-top:6px;background:#fff}
-.stage[data-occ="row"] .kvb-ocg i{display:block;height:100%}
-/* C 원그래프 */
-.stage[data-occ="pie"] .kvb-ocb{display:none}
-.stage[data-occ="pie"] .kvb-ocp{display:block;width:120px;height:120px;margin:4px auto;border:1px solid #000;border-radius:50%;background:var(--pie)}
 
 /* ===== 검색 기록 ===== */
 .stage[data-srch="list"] .kvb-sin{display:none}
@@ -49,11 +40,10 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 <p class="lead">감정선 분석 보고서 옆에 생기는 새 탭이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
 
 <div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
-<div class="sw" data-sw="occ"><b>머릿속 점유율</b><button data-v="bar" class="on">A 한 줄 막대</button><button data-v="row">B 칸마다 막대</button><button data-v="pie">C 원그래프</button></div>
 <div class="sw" data-sw="srch"><b>검색 기록</b><button data-v="box" class="on">A 검색창</button><button data-v="list">B 목록만</button></div>
 <div class="sw" data-sw="msg"><b>미발송 메시지</b><button data-v="bub" class="on">A 말풍선</button><button data-v="note">B 쪽지</button></div>
 
-<div class="stage" id="stage" data-w="mob" data-occ="bar" data-srch="box" data-msg="bub"><p>불러오는 중…</p></div>
+<div class="stage" id="stage" data-w="mob" data-srch="box" data-msg="bub"><p>불러오는 중…</p></div>
 
 <script type="text/plain" id="unc">
 ■ 사쿠라바 쿄헤이 무의식 열람
