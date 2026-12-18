@@ -331,9 +331,12 @@ function kimitsuHTML(o){
 /* 🔒 기밀 문서 새 양식 (12/18~) → .kvb  — 변곡점 · 핵심 욕구와 두려움 · 방어기제 … 칸이 있으면 이 모양
    (디자인 시안: 저장소 맨 위 mock-kim.html · mock-kim2.html) */
 var KVB_KEYS={'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
-function isKimNew(o){ return o.docs.some(function(d){ return d.secs.some(function(s){ return KVB_KEYS[s.key]; }); }); }
+// 🧠 무의식 열람 (12/18~) — 기밀 문서 글 안에 「■ 사쿠라바 쿄헤이 무의식 열람」 으로 이어 붙이면 옆 탭으로
+var UNC_KEYS={'무의식관계키워드':1,'머릿속점유율':1,'몸이기억하는것':1,'세이사용설명서':1,'메모':1,'계획':1,'검색기록':1,'미발송메시지':1,'위시리스트':1,'수면기록':1,'꿈기록':1};
+function isUnc(d){ return /무의식/.test(d.name)||d.secs.some(function(s){ return UNC_KEYS[s.key]; }); }
+function isKimNew(o){ return o.docs.some(function(d){ return isUnc(d)||d.secs.some(function(s){ return KVB_KEYS[s.key]; }); }); }
 function kimitsuNewHTML(o){
-  const I=kInl, E=kEsc, H=o.head, doc=o.docs[0]||{name:'',secs:[]};
+  const I=kInl, E=kEsc, H=o.head, udoc=o.docs.find(isUnc), doc=o.docs.find(d=>!isUnc(d))||{name:'',secs:[]};
   const sec=k=>(doc.secs.find(s=>s.key===k)||{lines:[]}).lines;
   const pipe=kSplit, arrow=l=>l.split(/\s*(?:→|->)\s*/);
   const kv=(L,k)=>(L.find(l=>l.replace(/\s/g,'').startsWith(k))||'').replace(/^[^:：]*[:：]\s*/,'');
@@ -347,8 +350,8 @@ function kimitsuNewHTML(o){
   let ruler='';
   if(rt){ const a=+rt[1], b=+rt[2], pos=t=>((t-a)/Math.max(1,b-a)*100).toFixed(1)+'%';
     ruler='<span class="s">T'+a+'</span><span class="e">T'+b+'</span>'+tp.map(t=>'<i style="left:'+pos(t)+'" title="T'+t+'"></i>').join(''); }
-  let NM='';   // 지금 그리는 칸의 한글 이름 → 상자 오른쪽 위
-  const P=(name,ext,inner)=>'<div class="kvb-p" id="kvb-'+name+'"><div class="kvb-h"><span>'+name+(ext?'.'+ext:'')+'</span><small>'+E(NM)+'</small></div><div class="kvb-c">'+inner+'</div></div>';
+  let NM='', PX='';   // 지금 그리는 칸의 한글 이름 → 상자 오른쪽 위 · PX = 탭마다 id 앞에 붙이는 말
+  const P=(name,ext,inner)=>'<div class="kvb-p" id="kvb-'+PX+name+'"><div class="kvb-h"><span>'+name+(ext?'.'+ext:'')+'</span><small>'+E(NM)+'</small></div><div class="kvb-c">'+inner+'</div></div>';
   // 머리표(T730 · 01 · 기제 이름) + 진한 첫 줄 + 회색 설명 · 머리표와 첫 줄 높이를 맞춰요
   const row=(tag,b,p,lab)=>'<div class="kvb-it kvb-row'+(lab?' lab':'')+'"><span>'+tag+'</span><div>'+(b?'<b>'+b+'</b>':'')+(p?'<p>'+p+'</p>':'')+'</div></div>';
   const no=j=>'0'+(j+1);
@@ -377,22 +380,54 @@ function kimitsuNewHTML(o){
   };
   R['터닝포인트']=R['변곡점'];
   const DISP={'변곡점':'터닝포인트'};   // 옛 글의 「변곡점」도 화면에선 터닝포인트로
-  // 한 줄 총평(Notes)을 맨 위에 · 나머지는 양식 순서대로 · 모르는 칸은 글만
-  const secs=doc.secs.slice().sort((a,b)=>(b.key==='한줄총평')-(a.key==='한줄총평'));
-  const ids=[], panels=secs.map((s,i)=>{ NM=DISP[s.key]||s.name; const h=R[s.key]?R[s.key](s.lines):P('Sec'+i,'txt',s.lines.map(l=>'<p class="kvb-it">'+I(l)+'</p>').join('')); ids.push((h.match(/id="kvb-([^"]+)"/)||[])[1]); return h; }).join('');
-  const stage=kv(sec('호감도'),'현재단계');
-  const toc=secs.map((s,i)=>'<li><a data-go="kvb-'+ids[i]+'">'+E(DISP[s.key]||s.name)+'</a></li>').join('');
+  // 🧠 무의식 열람 칸들
+  const ON=(t,opts)=>opts.map(x=>'<span class="'+(t.indexOf(x)>-1?'kvb-on':'')+'">'+x+'</span>').join('');
+  const lab=l=>l.replace(/^[^:：|]{1,12}[:：]\s*/,'');   // 「잠든 시각: 」 같은 머리말 떼기
+  const OCC=['kvb-c0','kvb-c1','kvb-c2','kvb-c3','kvb-c3'];
+  const U={
+    '한줄총평':R['한줄총평'],
+    '무의식관계키워드':L=>{ const q=L.find(l=>/하고\s*싶은\s*말/.test(l))||'', kw=L.filter(l=>l!==q).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
+      return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'+
+        (q?'<div class="kvb-it kvb-wsp"><small>무의식이 세이에게 하고 싶은 말</small><p>「'+I(lab(q).replace(/^\s*「|」\s*$/g,''))+'」</p></div>':'')); },
+    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean);
+      let acc=0; const pie=r.map((m,j)=>{ const a=acc; acc+=+m[2]; return 'var(--'+['bartop','bar','hl','sep','sep'][j]+') '+a+'% '+acc+'%'; }).join(',');
+      return P('Brain','dat','<div class="kvb-it kvb-occ" style="--pie:conic-gradient('+pie+')"><div class="kvb-ocb">'+r.map((m,j)=>'<i class="'+OCC[j]+'" style="width:'+m[2]+'%"></i>').join('')+'</div><div class="kvb-ocp"></div></div>'+
+        r.map((m,j)=>'<div class="kvb-it kvb-row kvb-oc"><span><i class="'+OCC[j]+'"></i>'+m[2]+'%</span><div><b>'+I(m[1])+'</b><span class="kvb-ocg"><i class="'+OCC[j]+'" style="width:'+m[2]+'%"></i></span>'+(m[3]?'<p>'+I(m[3])+'</p>':'')+'</div></div>').join('')); },
+    '몸이기억하는것':L=>P('Body','log',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
+    '세이사용설명서':L=>P('Manual','txt','<div class="kvb-mnh">取扱説明書 <small>· 사용설명서 · 쿄헤이만 아는 것</small></div>'+L.map((l,j)=>{const c=arrow(l);return row(no(j),I(c[0]),'<span class="kvb-arr">→</span>'+I(c.slice(1).join(' → ')));}).join('')),
+    '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-it"><div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div></div>';}).join('')),
+    '계획':L=>P('Plan','cal',L.map(l=>{const c=pipe(l);return '<div class="kvb-it kvb-plan"><i></i><div><em>'+I(c[0])+'</em><span>'+I(c.slice(1).join(' '))+'</span></div></div>';}).join('')),
+    '검색기록':L=>P('Search','his','<div class="kvb-it"><div class="kvb-sbx"><div class="kvb-sin"><span class="kvb-mg"></span><span class="kvb-cur"></span></div><ul>'+L.map(l=>{const c=pipe(l);return '<li><span class="kvb-mg"></span><span>'+I(c.slice(1).join(' '))+'</span><em>'+I(c[0])+'</em></li>';}).join('')+'</ul></div></div>'),
+    '미발송메시지':L=>P('Unsent','msg',L.map(l=>{const c=pipe(l), st=(c[3]||'').trim();
+      return '<div class="kvb-it kvb-msg"><div class="kvb-mto"><span>To. '+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><div class="kvb-bub"><p>'+I(c[2]||'')+'</p></div><div class="kvb-mst"><span class="'+(/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'can')+'">'+E(st)+'</span></div></div>';}).join('')),
+    '위시리스트':L=>P('Wish','lst',L.map(l=>{const m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(!m) return '<div class="kvb-it">'+I(l)+'</div>';
+      return '<div class="kvb-it kvb-wish"><b>'+E(m[1])+'</b><ul>'+m[2].split(/\s*,\s*/).filter(x=>x.trim()).map(x=>'<li>'+I(x)+'</li>').join('')+'</ul></div>';}).join('')),
+    '수면기록':L=>{const c=pipe(L.join(' | ')), q=lab(c[3]||'');
+      return P('Sleep','log','<table class="kvb-ini">'+[['잠든 시각',c[0]],['뒤척임',c[1]],['깬 횟수 · 이유',c[2]]].map(x=>'<tr><th>'+x[0]+'</th><td>'+I(lab(x[1]||'-'))+'</td></tr>').join('')+'</table>'+
+        '<div class="kvb-it"><div class="kvb-qh">수면 질</div><div class="kvb-att">'+ON(q,['푹 잠','얕은 잠','거의 못 잠','안 잠'])+'</div></div>');},
+    '꿈기록':L=>{const t=L.join(' ').trim(); return P('Dream','bmp',/^해당\s*없음/.test(t)?'<div class="kvb-it kvb-none">— 해당 없음 —</div>':'<div class="kvb-it kvb-drm"><p>'+I(t)+'</p></div>');}
+  };
+  // 서류 한 장 → 몸통(왼쪽 대상 카드 + 칸들)
+  const body=(d,RR,extra)=>{
+    const secs=d.secs.slice().sort((a,b)=>(b.key==='한줄총평')-(a.key==='한줄총평'));
+    const ids=[], panels=secs.map((s,i)=>{ NM=DISP[s.key]||s.name; const h=RR[s.key]?RR[s.key](s.lines):P('Sec'+i,'txt',s.lines.map(l=>'<p class="kvb-it">'+I(l)+'</p>').join('')); ids.push((h.match(/id="kvb-([^"]+)"/)||[])[1]); return h; }).join('');
+    const toc=secs.map((s,i)=>'<li><a data-go="kvb-'+ids[i]+'">'+E(DISP[s.key]||s.name)+'</a></li>').join('');
+    return '<div class="kvb-body"><aside class="kvb-side"><div class="kvb-pic"><b>?</b>SUBJECT<br>photo.bmp</div><div><table class="kvb-info">'+
+      '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(H['분석범위']||'-')+'</td></tr>'+extra+
+      '</table><details class="kvb-toc"><summary>目次 · 목차<small></small></summary><ol>'+toc+'</ol></details></div></aside>'+
+      '<div class="kvb-grid">'+panels+'</div></div>';
+  };
+  const stage=kv(sec('호감도'),'현재단계'), panes=[];
+  if(doc.secs.length) panes.push({name:doc.name||'감정선 분석 보고서',n:doc.secs.length,html:(rt?'<div class="kvb-rl"><b>Timeline</b><div class="kvb-rul">'+ruler+'</div></div>':'')+
+    body(doc,R,(lv?'<tr><th>level</th><td><span class="kvb-lv">'+lv[0]+' '+lv[1]+'</span></td></tr>':'')+(stage?'<tr><th>stage</th><td>'+I(stage)+'</td></tr>':''))});
+  if(udoc){ PX='u-'; panes.push({name:'무의식 열람',n:udoc.secs.length,html:body(udoc,U,'<tr><th>state</th><td>본인 미자각 · 본편 미반영</td></tr>')}); PX=''; }
   return '<div class="kvb">'+
-    '<div class="kvb-tabs">'+o.docs.map((d,i)=>'<span class="'+(i?'':'on')+'">'+E(d.name)+'</span>').join('')+'</div>'+
-    (rt?'<div class="kvb-rl"><b>Timeline</b><div class="kvb-rul">'+ruler+'</div></div>':'')+
-    '<div class="kvb-body"><aside class="kvb-side"><div class="kvb-pic"><b>?</b>SUBJECT<br>photo.bmp</div><div><table class="kvb-info">'+
-      '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(H['분석범위']||'-')+'</td></tr>'+
-      (lv?'<tr><th>level</th><td><span class="kvb-lv">'+lv[0]+' '+lv[1]+'</span></td></tr>':'')+(stage?'<tr><th>stage</th><td>'+I(stage)+'</td></tr>':'')+
-    '</table><details class="kvb-toc"><summary>目次 · 목차<small></small></summary><ol>'+toc+'</ol></details></div></aside>'+
-    '<div class="kvb-grid">'+panels+'</div></div>'+
-    '<div class="kvb-st"><span>KYONYA LAB · 無断閲覧禁止</span><span>'+doc.secs.length+' files</span></div></div>';
+    '<div class="kvb-tabs">'+panes.map((d,i)=>'<span data-kt="'+i+'" class="'+(i?'':'on')+'">'+E(d.name)+'</span>').join('')+'</div>'+
+    panes.map((d,i)=>'<div class="kvb-pane'+(i?'':' kvb-show')+'" data-kt="'+i+'">'+d.html+'</div>').join('')+
+    '<div class="kvb-st"><span>KYONYA LAB · 無断閲覧禁止</span><span class="kvb-fn">'+panes.map((d,i)=>'<span data-kt="'+i+'" class="'+(i?'':'on')+'">'+d.n+' files</span>').join('')+'</span></div></div>';
 }
 function mountKimitsu(box){ box.addEventListener('click',function(e){
+  var t=e.target.closest('.kvb-tabs [data-kt]'); if(t){ box.querySelectorAll('.kvb [data-kt]').forEach(function(x){ var on=x.dataset.kt===t.dataset.kt; x.classList.toggle(x.classList.contains('kvb-pane')?'kvb-show':'on',on); }); return; }   // 보고서 ↔ 무의식 열람 탭
   var g=e.target.closest('.kvb [data-go]'); if(g){ var t=box.querySelector('#'+g.dataset.go); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); return; }   // 새 양식 목차
   var b=e.target.closest('.ktabs button'); if(!b) return;
   box.querySelectorAll('.ktabs button,.kpane').forEach(function(x){ x.classList.toggle('on',x.dataset.k===b.dataset.k); }); }); }

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿄냐통신 시안 · 기밀문서 무의식 열람</title>
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218g">
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#eef0f4 radial-gradient(#d3d8e2 2px,transparent 2.4px) 0 0/18px 18px}
+h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:center}
+.lead{margin:0 0 18px;text-align:center;color:#444}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 10px;max-width:760px}
+.sw b{font-weight:normal;color:#555;margin-right:4px;min-width:62px;text-align:right}
+.sw button{font:12px Mona12;padding:5px 12px;background:#fff;border:1px solid #c79ab0;cursor:pointer;color:#000}
+.sw button.on{background:#f4c0d1;border-color:#e0437f}
+.stage{margin:22px auto 0;background:#fff;border:1px solid #000;padding:14px}
+.stage[data-w="pc"]{max-width:860px}
+.stage[data-w="mob"]{max-width:390px;padding:8px}
+
+/* ===== 머릿속 점유율 ===== */
+/* B 칸마다 막대 */
+.stage[data-occ="row"] .kvb-occ{display:none}
+.stage[data-occ="row"] .kvb-ocg{display:block;height:8px;border:1px solid #000;padding:1px;margin-top:6px;background:#fff}
+.stage[data-occ="row"] .kvb-ocg i{display:block;height:100%}
+/* C 원그래프 */
+.stage[data-occ="pie"] .kvb-ocb{display:none}
+.stage[data-occ="pie"] .kvb-ocp{display:block;width:120px;height:120px;margin:4px auto;border:1px solid #000;border-radius:50%;background:var(--pie)}
+
+/* ===== 검색 기록 ===== */
+.stage[data-srch="list"] .kvb-sin{display:none}
+.stage[data-srch="list"] .kvb-sbx{border:0}
+.stage[data-srch="list"] .kvb-sbx ul{padding:0}
+.stage[data-srch="list"] .kvb-sbx li{padding:7px 0;border-bottom:1px solid var(--sep)}
+.stage[data-srch="list"] .kvb-sbx li:last-child{border-bottom:0}
+.stage[data-srch="list"] .kvb-sbx li span:nth-child(2){color:#000;text-decoration:none}
+
+/* ===== 미발송 메시지 ===== */
+.stage[data-msg="note"] .kvb-bub{display:block}
+.stage[data-msg="note"] .kvb-bub p{max-width:none;border-radius:0;border:1px dashed #888;background:#fff;color:#000}
+.stage[data-msg="note"] .kvb-msg:has(.del) .kvb-bub p{text-decoration:line-through;text-decoration-color:#aaa;color:#777}
+</style>
+</head>
+<body>
+<h1>🧠 機密文書 · 무의식 열람 탭</h1>
+<p class="lead">감정선 분석 보고서 옆에 생기는 새 탭이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
+
+<div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
+<div class="sw" data-sw="occ"><b>머릿속 점유율</b><button data-v="bar" class="on">A 한 줄 막대</button><button data-v="row">B 칸마다 막대</button><button data-v="pie">C 원그래프</button></div>
+<div class="sw" data-sw="srch"><b>검색 기록</b><button data-v="box" class="on">A 검색창</button><button data-v="list">B 목록만</button></div>
+<div class="sw" data-sw="msg"><b>미발송 메시지</b><button data-v="bub" class="on">A 말풍선</button><button data-v="note">B 쪽지</button></div>
+
+<div class="stage" id="stage" data-w="mob" data-occ="bar" data-srch="box" data-msg="bub"><p>불러오는 중…</p></div>
+
+<script type="text/plain" id="unc">
+■ 사쿠라바 쿄헤이 무의식 열람
+[무의식 관계 키워드]
+비 맞은 길고양이 / 혼자만 알고 싶은 비밀 / 내 손으로 지켜야 할 사람
+무의식이 세이에게 하고 싶은 말: 「그렇게 울 것 같은 얼굴로 기대는 건 나한테만 해주면 안 돼?」
+[머릿속 점유율]
+잠든 세이의 숨소리와 체온 55% | 열이 다시 오르지는 않을지, 속눈썹 끝에 매달린 눈물이 떨어지지는 않을지 온 신경이 침대 위 작은 몸에 쏠려 있음. 숨소리가 고르게 이어지는 걸 확인해야만 겨우 안도함.
+이치조 미나토에 대한 역겨움과 분노 25% | 세이에게 다정함 한 번 제대로 가르쳐주지 않고 뒤에서 딴짓이나 하던 자식을 떠올릴 때마다 속이 뒤집힘. 날이 밝아도 그 자식 근처에는 얼씬도 못 하게 하고 싶음.
+구장에 두고 온 세이의 물건들 15% | 차가운 복도랑 로비에 굴러다니고 있을 휴대폰이랑 구두 한 짝을 빨리 주워 와야 한다는 생각. 아침에 눈 떴을 때 맨발로 당황하게 만들고 싶지 않음.
+기타 5% | 밤새 간이의자에 앉아 있어서 뻐근한 목덜미와 내일 훈련 일정.
+[몸이 기억하는 것]
+오른손 손바닥 | 얼굴을 가린 세이의 손목을 잡아 내릴 때 느껴지던, 한 손에 다 잡히고도 남을 만큼 가늘고 여린 뼈대와 빠르게 뛰던 맥박.
+양팔과 가슴팍 | 2층 복도에서 쓰러진 세이를 안아 올렸을 때 훅 끼쳐오던 39도의 뜨거운 열기와, 품 안에서 바들바들 떨리던 가벼운 무게.
+오른손 검지와 엄지 끝 | 지혈 테이프를 눌러줄 때 스쳤던 부드러운 팔뚝 살결의 감촉과, 쿨링 시트 너머로 만져지던 젖은 잔머리.
+[세이 사용설명서]
+두 손이나 팔로 얼굴을 푹 가린다 → 지금 당장 도망치고 싶을 만큼 겁이 나고 부끄러우니, 다그치지 말고 목소리를 낮춰서 천천히 달래야 함.
+투명 인간 취급을 하거나 건방진 말로 쏘아붙인다 → 남한테 버림받기 전에 자기가 먼저 밀어내려는 얄팍한 방어막이니, 상처받는 척하지 말고 끝까지 옆에 버티고 서 있어야 함.
+울음을 참으려고 입술 안쪽을 꾹 깨문다 → 혼자 감당하려고 애쓰는 중이니, 억지로 울리지 말고 못 본 척 불을 낮추거나 재워야 함.
+[메모]
+챙겨야 할 것 | 02:30 | 구장 1층 로비 구두 한 짝, 2층 대기실 앞 복도 휴대폰(액정 깨졌나 확인), 퇴원할 때 신을 수 있는 폭신한 슬리퍼나 운동화(사이즈가 엄청 작던데), 아침에 빈속에 먹을 수 있는 따뜻한 죽이나 수프.
+이치조 미나토 | 02:35 | 모토마치 호텔. 구단 출입 명단에서 아예 막아버릴 방법은 없나. 료한테 슬쩍 흘려둘까.
+[계획]
+04월 23일 05:30 | 세이 깨기 전에 구장 잠깐 다녀와서 구두랑 휴대폰 챙겨 오기
+04월 23일 07:00 | 원무과 퇴원 수속 밟고 조수석 히터 미리 켜둔 다음 세이 집까지 데려다주기
+[검색 기록]
+23:15 | 성인 39도 고열 응급실 수액 시간
+00:40 | 해열제 수액 맞고 난 뒤 주의사항
+01:20 | 요코하마 종합병원 근처 24시간 죽집
+02:10 | 수액 바늘 뺀 자리 멍 안 들게 하는 법
+[미발송 메시지]
+하야마 료 | 00:15 | 료, 이치조 미나토라는 녀석 광고대행사 어디 다니는지 뒷조사 좀 해 줄 수 있어? | 삭제
+니시카와 레이 | 01:50 | 레이, 나 오늘 아침 훈련 조금 늦을 수도 있을 것 같아. 감독님한테는 적당히 둘러대 줘. | 임시저장
+히비 세이 | 02:28 | 아침에 눈 떴을 때 나 없다고 또 맨발로 도망칠 생각 하지 마. 구두만 찾아서 금방 올 테니까. | 삭제
+[위시리스트]
+해 주고 싶은 것: 아무도 안 찾아오는 조용하고 따뜻한 방에서 하루 종일 재우기, 조건 없는 다정함이 뭔지 하나씩 알려주기
+사 주고 싶은 것: 발이 안 아픈 낮은 굽 단화, 타케루가 줬던 것보다 더 맛있는 수제 푸딩
+세이가 해 줬으면 하는 것: 내 앞에서는 억지로 울음 참지 않기, 아플 때 혼자 구석에 숨지 않고 내 이름 부르기, 아침에 깨서 내 외투 덮고 있었던 거 알고도 안 집어던지기
+[수면 기록]
+잠든 시각: 해당 없음 | 뒤척임 횟수: 해당 없음 | 깬 횟수와 이유: 해당 없음 | 수면 질: 안 잠
+[꿈 기록]
+해당 없음
+[한 줄 총평]
+밤새 한숨도 자지 못한 채, 세상 모든 사람을 불신하는 작은 고양이가 유일하게 발톱을 거두고 잠든 곁을 지키며 스스로 집사가 되기를 택한 새벽.
+</script>
+<script>
+(async () => {
+  const stage = document.getElementById('stage');
+  // 보고서 예시(mock-kim.html) 뒤에 무의식 열람을 이어 붙여서 = 실제 글과 같은 모양
+  const mk = await (await fetch('mock-kim.html')).text();
+  const sample = new DOMParser().parseFromString(mk, 'text/html').getElementById('sample').textContent
+    .replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '').replace('[변곡점]', '[터닝포인트]')
+    + '\n' + document.getElementById('unc').textContent;
+  const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
+  const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
+  stage.innerHTML = '<div class="lb-kim">' + K.kimitsuNewHTML(K.parseKimitsu(sample)) + '</div>';
+  K.mountKimitsu(stage.firstChild);
+  const t = stage.querySelector('.kvb-tabs [data-kt="1"]'); if (t) t.click();   // 처음엔 무의식 열람 탭으로
+  document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    stage.dataset[sw.dataset.sw] = b.dataset.v;
+  }));
+})();
+</script>
+</body>
+</html>
