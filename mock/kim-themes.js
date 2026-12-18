@@ -1,5 +1,5 @@
 /* =========================================================
-   🔒 機密文書 새 디자인 시안 — A 타자기 · B 윈도우
+   🔒 機密文書 새 디자인 시안 — B 윈도우 · C 메모장
    mock-kim.html 이 parseKimitsu 결과(o)를 넘겨주면 HTML 을 돌려줘요
    ========================================================= */
 (function () {
@@ -14,47 +14,70 @@
   const ATT = ['안정형', '불안형', '회피형', '혼란형'];
   const EN = { '변곡점': 'turning point', '감정지표': 'emotion meter', '핵심심리': 'core psyche', '핵심욕구와두려움': 'want & fear', '내면의충돌': 'inner conflict', '방어기제': 'defense', '애착유형': 'attachment', '하지않은것': 'not done', '무의식신호': 'unconscious', '스스로에게하는거짓말': 'self-lies', '만약': 'what if', '호감도': 'affection', '분석관소견': 'important', '처방': 'prescription', '한줄총평': 'summary' };
 
-  /* ===================== A · 타자기 ===================== */
-  function A(o, K, opt) {
+  /* ===================== C · 메모장 (3번 사진) ===================== */
+  function C(o, K, opt) {
     const { kInl: I, kEsc: E } = K, H = o.head, lv = lvOf((H['위험등급'] || '').trim());
     const doc = o.docs[0] || { name: '', secs: [] };
-    const ti = (H['제목'] || '').match(/^(\S+月\s*\S+日)\s*(.*)$/) || [0, '', H['제목'] || ''];
-    const rg = I(H['분석범위'] || '').replace(/(\d{1,2}:\d{2})/g, '<mark>$1</mark>');
+    const tot = sec(o, '한줄총평'), stage = kv(sec(o, '호감도'), '현재단계');
+    const it = (b, p) => `<div class="kvc-it"><b>${b}</b><p>${p}</p></div>`;
     const R = {
-      '변곡점': L => L.map(l => { const c = pipe(l); return `<div class="kva-row"><span class="kva-t">${I(c[0])}</span><b>${I(c[1] || '')}</b><p>${I(c.slice(2).join(' '))}</p></div>`; }).join(''),
-      '감정지표': L => meters(L).map(m => `<div class="kva-bar${m.top ? ' top' : ''}"><span>${E(m.n)}</span><span class="g"><i style="width:${Math.min(100, m.v)}%"></i></span><em>${m.v}</em>${m.c ? `<p>${I(m.c)}</p>` : ''}</div>`).join(''),
-      '핵심심리': L => L.filter(l => l.includes('|')).map((l, j) => { const c = pipe(l); return `<div class="kva-core"><h3><i>No.${j + 1}</i>${I(c[0])}</h3><p>${I(c.slice(1).join(' '))}</p></div>`; }).join(''),
-      '핵심욕구와두려움': L => `<div class="kva-2"><div class="kva-box"><h4>WANT :<small>욕구</small></h4><p>${I(kv(L, '욕구'))}</p></div><div class="kva-box"><h4>FEAR :<small>두려움</small></h4><p>${I(kv(L, '두려움'))}</p></div></div>`,
+      '변곡점': L => L.map(l => { const c = pipe(l); return it(`${I(c[0])} · ${I(c[1] || '')}`, I(c.slice(2).join(' '))); }).join(''),
+      '감정지표': L => meters(L).map(m => `<div class="kvc-sk"><span>${E(m.n)}</span><span class="g"><i style="width:${Math.min(100, m.v)}%"></i></span><em>${m.v}</em></div>${m.c ? `<p class="kvc-skc">${I(m.c)}</p>` : ''}`).join(''),
+      '핵심심리': L => L.filter(l => l.includes('|')).map((l, j) => { const c = pipe(l); return it(`0${j + 1} ${I(c[0])}`, I(c.slice(1).join(' '))); }).join(''),
+      '핵심욕구와두려움': L => it('WANT', I(kv(L, '욕구'))) + it('FEAR', I(kv(L, '두려움'))),
       '내면의충돌': L => L.map(l => { const c = pipe(l), ab = c[0].split(/\s+vs\.?\s+/i), tx = c.slice(1).join(' '), w = winner(ab, tx);
-        return `<div class="kva-vs"><div class="ab"><span class="${w[0] ? 'win' : ''}">${I(ab[0] || '')}</span><i>— VS —</i><span class="${w[1] ? 'win' : ''}">${I(ab[1] || '')}</span></div><p>${I(tx)}</p></div>`; }).join(''),
-      '방어기제': L => L.map(l => { const c = pipe(l); return `<div class="kva-dm"><span class="kva-tag">${I(c[0])}</span><p>${I(c.slice(1).join(' '))}</p></div>`; }).join(''),
-      '애착유형': L => { const c = pipe(L[0] || ''); return `<div class="kva-at">${ATT.map(t => `<span class="${(c[0] || '').includes(t) ? 'on' : ''}">${t}</span>`).join('')}</div><p>${I(c.slice(1).join(' '))}</p>`; },
-      '하지않은것': L => L.map(l => { const c = pipe(l); return `<div class="kva-row kva-no"><s>${I(c[0])}</s><p>${I(c.slice(1).join(' '))}</p></div>`; }).join(''),
-      '무의식신호': L => L.map(l => { const c = pipe(l); return `<div class="kva-row kva-sig"><b>${I(c[0])}</b><p>${I(c.slice(1).join(' '))}</p></div>`; }).join(''),
-      '스스로에게하는거짓말': L => L.map(l => { const c = arrow(l); return `<div class="kva-row kva-lie"><p class="say">${I(c[0])}</p><p class="real">${I(c.slice(1).join(' → '))}</p></div>`; }).join(''),
-      '만약': L => L.map(l => { const c = arrow(l); return `<div class="kva-row kva-if"><span class="c">if (</span> ${I(c[0])} <span class="c">) {</span><p>${I(c.slice(1).join(' → '))}</p><span class="c">}</span></div>`; }).join(''),
-      '호감도': L => '<dl class="kva-dl">' + L.map(l => { const m = l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m ? `<dt>${E(m[1])}</dt><dd>${I(m[2])}</dd>` : `<dd>${I(l)}</dd>`; }).join('') + '</dl>'
+        return `<div class="kvc-vs"><p class="ab"><span class="${w[0] ? 'win' : ''}">${I(ab[0] || '')}</span><i>&lt;-vs-&gt;</i><span class="${w[1] ? 'win' : ''}">${I(ab[1] || '')}</span></p><p>${I(tx)}</p></div>`; }).join(''),
+      '방어기제': L => L.map(l => { const c = pipe(l); return it(I(c[0]), I(c.slice(1).join(' '))); }).join(''),
+      '애착유형': L => { const c = pipe(L[0] || ''); return `<p class="kvc-rad">${ATT.map(t => `<span class="${(c[0] || '').includes(t) ? 'on' : ''}">${t}</span>`).join('')}</p><p>${I(c.slice(1).join(' '))}</p>`; },
+      '하지않은것': L => '<p class="kvc-cm">&lt;--끝내 안 한 것--&gt;</p>' + L.map(l => { const c = pipe(l); return `<div class="kvc-del"><s>${I(c[0])}</s><p>${I(c.slice(1).join(' '))}</p></div>`; }).join(''),
+      '무의식신호': L => L.map(l => { const c = pipe(l); return it(I(c[0]), I(c.slice(1).join(' '))); }).join(''),
+      '스스로에게하는거짓말': L => L.map(l => { const c = arrow(l); return `<div class="kvc-del kvc-lie"><p class="say">${I(c[0])}</p><p class="real">${I(c.slice(1).join(' → '))}</p></div>`; }).join(''),
+      '만약': L => L.map(l => { const c = arrow(l); return it('if ' + I(c[0]), I(c.slice(1).join(' → '))); }).join(''),
+      '호감도': L => L.map(l => { const m = l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m ? it(E(m[1]), I(m[2])) : `<p>${I(l)}</p>`; }).join('')
     };
-    let n = 0, body = '', toc = [];
-    doc.secs.forEach(s => {
-      n++; const id = 'kva-' + n, no = ('0' + n).slice(-2);
-      toc.push(`<a data-go="${id}">${no} ${E(s.name)}</a>`);
-      if (s.key === '분석관소견') { body += `<section class="kva-imp" id="${id}"><h2>IMPORTANT</h2><span class="sub">${no} · ${E(s.name)}</span>${s.lines.map(l => `<p>${I(l)}</p>`).join('')}</section>`; return; }
-      if (s.key === '처방') { body += `<section class="kva-s" id="${id}"><span class="kva-tag">${no} · prescription</span><h2>${E(s.name)}</h2></section><div class="kva-rx"><b>Rx.</b>${s.lines.map(l => `<p>${I(l)}</p>`).join('')}</div>`; return; }
-      if (s.key === '한줄총평') { body += `<section class="kva-tot" id="${id}"><span class="kva-tag">${no} · summary</span><p style="margin-top:12px">“ ${s.lines.map(I).join(' ')} ”</p></section>`; return; }
+    const WIDE = { '변곡점': 1, '감정지표': 1, '핵심심리': 1, '내면의충돌': 1, '스스로에게하는거짓말': 1, '만약': 1, '호감도': 1 };
+    const OUT = { '분석관소견': 1, '처방': 1, '한줄총평': 1 };   // 메모장 밖으로
+    let n = 0;
+    const idx = [], body = doc.secs.map(s => { n++; const id = 'kvc-' + n;
+      idx.push(`<a data-go="${OUT[s.key] ? 'kvc-ex' : id}">${('0' + n).slice(-2)} ${E(s.name)}</a>`);
+      if (OUT[s.key]) return '';
       const f = R[s.key];
-      body += `<section class="kva-s" id="${id}"><span class="kva-tag">${no} · ${E(EN[s.key] || s.name)}</span><h2>${E(s.name)}</h2>${f ? f(s.lines) : s.lines.map(l => `<p>${I(l)}</p>`).join('')}</section>`;
-    });
-    return `<div class="kva" data-font="${opt.font}">
-      <div class="kva-ban">CONFIDENTIAL FILE · 무단 열람 금지 ✕ 쿄냐연구소 심리분석실 →</div>
-      <div class="kva-nav"><span class="kva-logo">Kyonya Lab</span>${lv ? `<span class="kva-lv ${lv[2]}">${lv[0]} · ${lv[1]}</span>` : ''}</div>
-      <header class="kva-hero"><span class="kva-tag">psychological report</span><h1>Confidential</h1><p class="kva-jp">機密文書 · ${E(doc.name)}</p>
-        <p class="kva-ti"><small>${E(ti[1])}</small>${I(ti[2])}</p>
-        <p class="kva-rg">분석 범위 · ${rg}</p>
-        <span class="kva-pill">대상 · 사쿠라바 쿄헤이 ♡ →</span></header>
-      ${opt.toc === 'on' ? `<nav class="kva-toc">${toc.join('')}</nav>` : ''}
-      ${body}
-      <div class="kva-foot"><span>KYONYA LAB · 機密</span><span>無断閲覧禁止</span></div></div>`;
+      return `<section class="kvc-s${WIDE[s.key] ? ' w' : ''}" id="${id}"><h3>${E(s.name)}:<small>${E((EN[s.key] || '').toUpperCase())}</small></h3><div class="kvc-i">${f ? f(s.lines) : s.lines.map(l => `<p>${I(l)}</p>`).join('')}</div></section>`; }).join('');
+    const note = sec(o, '분석관소견'), rx = sec(o, '처방');
+    const date = ((H['제목'] || '').match(/(\d+)月\s*(\d+)日/) || []);
+    const fname = 'kyohei_' + (date[1] ? date[1].padStart(2, '0') + date[2].padStart(2, '0') : 'file') + '.txt';
+    return `<div class="kvc" data-font="${opt.font}" data-color="${opt.color}">
+      <div class="kvc-tb">FILE EXPLORER-KIMITSU<span><i>▼</i><i>▲</i></span></div>
+      <div class="kvc-mn">${o.docs.map((d, i) => `<span class="${i ? '' : 'on'}">${E(d.name)}</span>`).join('')}</div>
+      <div class="kvc-out">
+        <div class="kvc-np">
+          <div class="kvc-tb">NOTEPAD.EXE-${E(fname)}<span><i>▼</i><i>▲</i></span></div>
+          <div class="kvc-mn"><span>FILE</span><span>OPTIONS</span><span>WINDOW</span><span>HELP</span></div>
+          <div class="kvc-pg">
+            <h1 class="kvc-h1">confidential</h1>
+            <div class="kvc-top">
+              <div class="kvc-pic"><b>?</b><small>SUBJECT.BMP</small></div>
+              <div><ul class="kvc-kv">
+                <li><b>NAME:</b>사쿠라바 쿄헤이</li>
+                <li><b>CASE:</b>${I(H['제목'] || '')}</li>
+                <li><b>RANGE:</b>${I(H['분석범위'] || '-')}</li>
+                ${lv ? `<li><b>LEVEL:</b><span class="kvc-lv">${lv[0]} ${lv[1]}</span></li>` : ''}
+                ${stage ? `<li><b>STAGE:</b>${I(stage)}</li>` : ''}</ul>
+                ${tot.length ? `<p>${tot.map(I).join(' ')}</p>` : ''}</div>
+            </div>
+            <div class="kvc-grid">${body}</div>
+            <div class="kvc-sb"><i>◀</i><b></b><i>▶</i></div>
+          </div>
+        </div>
+        <aside class="kvc-side">${opt.toc === 'on' ? `<h4>INDEX</h4>${idx.join('')}` : ''}<p>쿄냐연구소<br>심리분석실<br><br>열람 제한<br>무단 복제 금지</p></aside>
+        <div class="kvc-ex" id="kvc-ex">
+          ${note.length ? `<h3>분석관 소견:</h3>${note.map(l => `<p>${I(l)}</p>`).join('')}` : ''}
+          ${rx.length ? `<div class="kvc-dlg"><div class="kvc-tb">Rx.EXE<span><i>✕</i></span></div><div class="b"><span class="ic">!</span><p>${rx.map(I).join(' ')}</p></div><span class="ok">OK</span></div>` : ''}
+          <span class="kvc-sig">Sakuraba</span>
+        </div>
+      </div>
+      <div class="kvc-st"><span>C:\\kyonya_lab\\kimitsu\\${E(fname)}</span><span>${doc.secs.length} items</span><span>1 of 1</span></div>
+    </div>`;
   }
 
   /* ===================== B · 윈도우 ===================== */
@@ -91,7 +114,7 @@
     const panels = secs.map(s => R[s.key] ? R[s.key](s.lines) : P(s.name.replace(/\s/g, ''), 'txt', s.lines, s.lines.map(l => `<p>${I(l)}</p>`).join(''), 1)).join('');
     const stage = kv(sec(o, '호감도'), '현재단계');
     const files = secs.map(s => `<a data-go="kvb-${(R[s.key] ? (R[s.key](s.lines).match(/id="kvb-([^"]+)"/) || [])[1] : s.name.replace(/\s/g, ''))}">${E(s.name)}</a>`).join('');
-    return `<div class="kvb" data-font="${opt.font}">
+    return `<div class="kvb" data-font="${opt.font}" data-color="${opt.color}">
       <div class="kvb-tb"><h1>機密文書 (｀・ω・´)</h1><span class="kvb-btn"><i>_</i><i>□</i><i>✕</i></span></div>
       <div class="kvb-tabs">${o.docs.map((d, i) => `<span class="${i ? '' : 'on'}">${E(d.name)}</span>`).join('')}</div>
       ${rt ? `<div class="kvb-rl"><b>Timeline</b><div class="kvb-rul">${ruler}</div></div>` : ''}
@@ -113,7 +136,7 @@
       <div class="kvb-st"><span>KYONYA LAB · 無断閲覧禁止</span><span>${doc.secs.length} files</span></div></div>`;
   }
 
-  window.KV = { A, B };
+  window.KV = { B, C };
   // 목차 누르면 그 칸으로
-  document.addEventListener('click', e => { const a = e.target.closest('.kva [data-go], .kvb [data-go]'); if (!a) return; const t = document.getElementById(a.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  document.addEventListener('click', e => { const a = e.target.closest('.kvc [data-go], .kvb [data-go]'); if (!a) return; const t = document.getElementById(a.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 })();
