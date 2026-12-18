@@ -427,12 +427,15 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-att span.kvb-on:before{width:13px;height:13px;top:-1px;background:var(--bar)}
 /* 첫 줄 ↔ 설명: 설명은 연한 하늘색 상자 · 상자 안 강조는 형광펜 대신 밑줄 */
 .kvb-row b+p,.kvb-if p,.kvb-br p{margin-top:8px;padding:8px 10px;background:var(--soft);color:#444}
-.kvb-row b+p mark,.kvb-if p mark,.kvb-br p mark{background:none;padding:0;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:3px}
+.kvb-row b+p mark,.kvb-if p mark,.kvb-br p mark{background:none;padding:0;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 /* 분기점: 상황(검정) · 안 고른 선택(흐리게) · 고른 선택(하늘색 ▶ — 글자 말고 선으로 그려서 이모지로 안 바뀌어요) */
-.kvb-ch{list-style:none;margin:8px 0 0;padding:0}
-.kvb-ch li{position:relative;padding:2px 0 2px 18px;color:#999}
+@keyframes kvbBlink{50%{opacity:0}}
+.kvb-ch{list-style:none;margin:14px 0 0;padding:12px 8px 4px;border:3px double #000;background:#fff;position:relative}
+.kvb-ch:before{content:"어떻게 할까?";position:absolute;left:8px;top:-9px;padding:0 6px;background:#fff;font-size:11px;line-height:1.5;color:var(--ac)}
+.kvb-ch li{position:relative;padding:2px 0 2px 20px;color:#aaa}
 .kvb-ch li.kvb-pick{color:#000}
-.kvb-ch li.kvb-pick:before{content:"";position:absolute;left:3px;top:.62em;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--ac)}
+.kvb-ch li.kvb-pick:after{content:"";position:absolute;left:5px;top:50%;margin-top:-5px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #000;animation:kvbBlink 1s steps(1) infinite}
+.kvb-br .kvb-ch+p{margin-top:14px}
 .kvb-ini th.kvb-want{color:var(--ac)}
 .kvb-arr{margin-right:6px;font-size:11px;color:var(--ac)}
 .kvb-if b{display:block;font-weight:normal;color:#000}
