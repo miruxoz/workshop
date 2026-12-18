@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿄냐통신 시안 · 기밀문서 다듬기 2</title>
-<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218d">
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218e">
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
@@ -21,78 +21,67 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 .stage[data-w="pc"]{max-width:860px}
 .stage[data-w="mob"]{max-width:390px;padding:8px}
 
-/* ===== 1. 첫 줄(진한 줄) ↔ 설명 구분 — 변곡점 · 핵심 심리 · 무의식 신호 · 하지 않은 것 · 거짓말 · 만약 ===== */
-/* A 크기·색: 첫 줄 크게 · 설명 작고 흐리게 */
-.stage[data-ln="size"] .kvb-row b,.stage[data-ln="size"] .kvb-if b{font-size:13px;line-height:1.7}
-.stage[data-ln="size"] .kvb-row b+p,.stage[data-ln="size"] .kvb-if p{font-size:11px;color:#777;margin-top:6px}
-/* B 설명 왼쪽 선: 설명을 하늘색 세로선으로 묶어요 */
-.stage[data-ln="bar"] .kvb-row b+p,.stage[data-ln="bar"] .kvb-if p{margin-top:8px;padding-left:10px;border-left:2px solid var(--bar);color:#555}
-/* C 첫 줄 형광 밑띠: 첫 줄 아래쪽 절반만 연하게 칠해요 */
-.stage[data-ln="hl"] .kvb-row b,.stage[data-ln="hl"] .kvb-if b{display:inline;background:linear-gradient(transparent 55%,var(--hl) 55%)}
-.stage[data-ln="hl"] .kvb-row b+p,.stage[data-ln="hl"] .kvb-if p{display:block;margin-top:8px;color:#666}
-/* D 설명 상자: 설명을 아주 연한 하늘색 상자에 */
-.stage[data-ln="box"] .kvb-row b+p,.stage[data-ln="box"] .kvb-if p{margin-top:8px;padding:8px 10px;background:var(--soft);color:#444}
+/* ===== 분기점 · 게임 선택지 모양 ===== */
+@keyframes kbBlink{50%{opacity:0}}
+/* 공통: 하늘 세모 커서 (글자 말고 선으로 그려요) */
+.stage:not([data-br="now"]) .kvb-ch li:before{display:none}
+.stage:not([data-br="now"]) .kvb-ch li.kvb-pick:after{content:"";position:absolute;left:10px;top:50%;margin-top:-5px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #000;animation:kbBlink 1s steps(1) infinite}
 
-/* ===== 4. 애착 유형 ===== */
-.stage:not([data-att="now"]) .kvb-rad{display:none}
-.kn-att{display:none}
-.stage:not([data-att="now"]) .kn-att{display:grid}
-/* A 네 칸 */
-.stage[data-att="seg"] .kn-att{grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-bottom:10px}
-.stage[data-att="seg"] .kn-att span{padding:5px 0;text-align:center;color:#aaa;border-left:1px solid #000;font-size:11px}
-.stage[data-att="seg"] .kn-att span:first-child{border-left:0}
-.stage[data-att="seg"] .kn-att span.on{color:#000;background:var(--hl)}
-.stage[data-att="seg"] .kn-att span.on:before{content:"✔ ";color:var(--ac)}
-/* B 알약 */
-.stage[data-att="pill"] .kn-att{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.stage[data-att="pill"] .kn-att span{padding:1px 12px;border:1px solid #ccc;border-radius:20px;color:#aaa;font-size:11px}
-.stage[data-att="pill"] .kn-att span.on{background:#000;border-color:#000;color:#fff}
-/* C 눈금 */
-.stage[data-att="scale"] .kn-att{grid-template-columns:repeat(4,1fr);position:relative;margin:4px 0 12px}
-.stage[data-att="scale"] .kn-att:before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;border-top:1px solid #000}
-.stage[data-att="scale"] .kn-att span{position:relative;text-align:center;font-size:11px;color:#aaa;padding-top:18px}
-.stage[data-att="scale"] .kn-att span:before{content:"";position:absolute;left:50%;top:1px;width:9px;height:9px;translate:-50% 0;border:1px solid #000;border-radius:50%;background:#fff}
-.stage[data-att="scale"] .kn-att span.on{color:#000}
-.stage[data-att="scale"] .kn-att span.on:before{width:13px;height:13px;top:-1px;background:var(--bar)}
+/* A 노벨 버튼: 가운데 정렬 버튼이 위아래로 */
+.stage[data-br="vn"] .kvb-ch{margin:10px 0 0;display:grid;gap:6px}
+.stage[data-br="vn"] .kvb-ch li{padding:7px 26px;text-align:center;border:1px dashed #bbb;color:#aaa;background:#fff}
+.stage[data-br="vn"] .kvb-ch li.kvb-pick{border:1px solid #000;color:#000;background:var(--hl);box-shadow:3px 3px 0 #000;margin-right:3px}
+
+/* B RPG 창: 이중 테두리 창 안에 커서 */
+.stage[data-br="rpg"] .kvb-ch{margin:10px 0 0;padding:22px 12px 8px;border:3px double #000;background:#fff;position:relative}
+.stage[data-br="rpg"] .kvb-ch:before{content:"어떻게 할까?";position:absolute;left:8px;top:-9px;padding:0 6px;background:#fff;font-size:11px;color:var(--ac)}
+.stage[data-br="rpg"] .kvb-ch li{padding:3px 0 3px 24px;color:#aaa}
+.stage[data-br="rpg"] .kvb-ch li.kvb-pick{color:#000}
+.stage[data-br="rpg"] .kvb-ch li.kvb-pick:after{left:6px}
+
+/* C 버튼 나란히: 두 칸, 고른 쪽이 눌린 버튼 */
+.stage[data-br="two"] .kvb-ch{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stage[data-br="two"] .kvb-ch li{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px 6px 22px;text-align:center;border:1px solid #ccc;color:#aaa;background:#fafafa;font-size:11px;line-height:1.5}
+.stage[data-br="two"] .kvb-ch li.kvb-pick{border-color:#000;color:#000;background:var(--hl);box-shadow:inset 2px 2px 0 var(--bar)}
+.stage[data-br="two"] .kvb-ch li.kvb-pick:after{left:8px}
+
+/* D 대사창: 상황이 대사창, 아래에 선택지 버튼 */
+.stage[data-br="msg"] .kvb-br>div>b{display:block;padding:8px 10px;border:1px solid #000;background:#fff;position:relative}
+.stage[data-br="msg"] .kvb-br>div>b:after{content:"";position:absolute;right:8px;bottom:5px;border-style:solid;border-width:5px 4px 0;border-color:var(--ac) transparent transparent;animation:kbBlink 1s steps(1) infinite}
+.stage[data-br="msg"] .kvb-ch{margin:8px 0 0 18px;display:grid;gap:5px}
+.stage[data-br="msg"] .kvb-ch li{padding:4px 12px 4px 26px;border:1px solid #ccc;border-radius:12px;color:#aaa}
+.stage[data-br="msg"] .kvb-ch li.kvb-pick{border-color:#000;color:#000;background:var(--hl)}
 </style>
 </head>
 <body>
-<h1>🔒 機密文書 · 다듬기 2</h1>
+<h1>🔒 機密文書 · 분기점 선택지</h1>
 <p class="lead">실제 연구실 코드로 그린 화면이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
 
 <div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
-<div class="sw" data-sw="ln"><b>① 첫 줄↔설명</b><button data-v="now">지금</button><button data-v="size" class="on">A 크기·색</button><button data-v="bar">B 왼쪽 선</button><button data-v="hl">C 형광 밑띠</button><button data-v="box">D 설명 상자</button></div>
-<div class="sw" data-sw="att"><b>④ 애착 유형</b><button data-v="now">지금</button><button data-v="seg" class="on">A 네 칸</button><button data-v="pill">B 알약</button><button data-v="scale">C 눈금</button></div>
-<div class="sw" data-sw="nm"><b>⑤ 하지 않은 것</b><button data-v="0" class="on">하지 않은 것</button><button data-v="1">삼킨 행동</button><button data-v="2">참아 낸 것</button><button data-v="3">멈춘 손</button><button data-v="4">끝내 안 한 일</button></div>
+<div class="sw" data-sw="br"><b>분기점</b><button data-v="now">지금</button><button data-v="vn" class="on">A 노벨 버튼</button><button data-v="rpg">B RPG 창</button><button data-v="two">C 두 칸 버튼</button><button data-v="msg">D 대사창</button></div>
 
-<div class="stage" id="stage" data-w="mob" data-ln="size" data-att="seg"><p>불러오는 중…</p></div>
+<div class="stage" id="stage" data-w="mob" data-br="vn"><p>불러오는 중…</p></div>
 
 <script>
 (async () => {
   const stage = document.getElementById('stage');
-  const NAMES = [['하지 않은 것', 'Undone.tmp'], ['삼킨 행동', 'Swallowed.log'], ['참아 낸 것', 'Held.back'], ['멈춘 손', 'Hands_off.tmp'], ['끝내 안 한 일', 'Unsent.tmp']];
-  const opt = { nm: 0 };
-  // 보고서 예시는 mock-kim.html 에 있는 것 그대로
+  // 보고서 예시는 mock-kim.html 에 있는 것 그대로 (분기점·터닝포인트로 바꿔서)
   const mk = await (await fetch('mock-kim.html')).text();
-  const sample = new DOMParser().parseFromString(mk, 'text/html').getElementById('sample').textContent.replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '');
-  // 실제 연구실 코드(kyonya-lab.js)에서 기밀 문서 부분만 꺼내 써요
+  const BR = '[분기점]\n새벽에 열이 내려 퇴원이 가능해진 상황 | 세이를 깨워 퇴원시킨다 | 깨우지 않고 다시 재운다 | 자신의 피로 해소보다 세이의 온전한 휴식과 정서적 안정을 우선시함을 보여줌.\n세이의 손목을 잡아 내린 직후 | 손을 계속 잡고 있는다 | 시트 모서리에만 손을 얹는다 | 세이가 강압이나 구속을 느끼지 않도록 배려하면서도 연결감을 놓지 않으려는 절제된 애정을 드러냄.\n\n';
+  const sample = new DOMParser().parseFromString(mk, 'text/html').getElementById('sample').textContent
+    .replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '')
+    .replace('[변곡점]', '[터닝포인트]')
+    .replace(/\[하지 않은 것\][\s\S]*?(?=\[무의식 신호\])/, BR);
   const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
   const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
   function draw() {
     stage.innerHTML = '<div class="lb-kim">' + K.kimitsuNewHTML(K.parseKimitsu(sample)) + '</div>';
     K.mountKimitsu(stage.firstChild);
-    // ④ 애착 유형 시안 줄 (원래 줄 바로 위에 끼워요)
-    const rad = stage.querySelector('.kvb-rad');
-    if (rad) { const d = document.createElement('div'); d.className = 'kn-att'; d.innerHTML = [...rad.children].map(s => `<span class="${s.className}">${s.textContent}</span>`).join(''); rad.after(d); }
-    // ⑤ 이름 바꿔 보기
-    const [ko, en] = NAMES[opt.nm], p = stage.querySelector('#kvb-Undone');
-    if (p) { p.querySelector('.kvb-h span').textContent = en; p.querySelector('.kvb-h small').textContent = ko; }
-    stage.querySelectorAll('.kvb-toc a').forEach(a => { if (a.textContent === '하지 않은 것') a.textContent = ko; });
   }
   document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (sw.dataset.sw === 'nm') { opt.nm = +b.dataset.v; draw(); } else stage.dataset[sw.dataset.sw] = b.dataset.v;
+    stage.dataset[sw.dataset.sw] = b.dataset.v;
   }));
   draw();
 })();
