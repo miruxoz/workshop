@@ -355,11 +355,11 @@ function kimitsuNewHTML(o){
   const R={
     '한줄총평':L=>P('Notes','txt','<span class="kvb-note">Summary</span><p class="kvb-it">'+L.map(I).join(' ')+'</p>'),
     '변곡점':L=>P('Turning','log',L.map(l=>{const c=pipe(l);return row(I(c[0]),I(c[1]||''),I(c.slice(2).join(' ')));}).join('')),
-    '감정지표':L=>P('Emotion','dat',meters(L).map(m=>'<details class="kvb-skd"><summary class="kvb-sk'+(m.top?' top':'')+'"><span>'+E(m.n)+'</span><span class="g"><i style="width:'+Math.min(100,m.v)+'%"></i></span><em>'+m.v+'%</em></summary>'+(m.c?'<p>'+I(m.c)+'</p>':'')+'</details>').join('')+'<div class="kvb-hint">▸ 누르면 코멘트</div>'),
+    '감정지표':L=>P('Emotion','dat',meters(L).map(m=>'<details class="kvb-skd"><summary class="kvb-sk'+(m.top?' kvb-top':'')+'"><span>'+E(m.n)+'</span><span class="g"><i style="width:'+Math.min(100,m.v)+'%"></i></span><em>'+m.v+'%</em></summary>'+(m.c?'<p>'+I(m.c)+'</p>':'')+'</details>').join('')+'<div class="kvb-hint">▸ 누르면 코멘트</div>'),
     '핵심욕구와두려움':L=>P('Want_Fear','ini','<table class="kvb-ini"><tr><th>want</th><td>'+I(kv(L,'욕구'))+'</td></tr><tr><th>fear</th><td>'+I(kv(L,'두려움'))+'</td></tr></table>'),
     '핵심심리':L=>P('Core','txt',L.filter(l=>l.indexOf('|')>-1).map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '내면의충돌':L=>P('Conflict','cmp',L.map(l=>{const c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx);
-      return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'win':'')+'">'+I(ab[0]||'')+'</span><i>vs</i><span class="'+(w[1]?'win':'')+'">'+I(ab[1]||'')+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
+      return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'kvb-win':'')+'">'+I(ab[0]||'')+'</span><i>vs</i><span class="'+(w[1]?'kvb-win':'')+'">'+I(ab[1]||'')+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
     '방어기제':L=>P('Defense','sys',L.map(l=>{const c=pipe(l);return row(I(c[0]),'',I(c.slice(1).join(' ')),1);}).join('')),
     '애착유형':L=>{const c=pipe(L[0]||'');return P('Attach','cfg','<div class="kvb-it"><div class="kvb-rad">'+ATT.map(t=>'<span class="'+((c[0]||'').indexOf(t)>-1?'on':'')+'">'+t+'</span>').join('')+'</div><p>'+I(c.slice(1).join(' ')+(L.length>1?' '+L.slice(1).join(' '):''))+'</p></div>');},
     '하지않은것':L=>P('Undone','tmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),

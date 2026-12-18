@@ -391,7 +391,7 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-sk{display:grid;grid-template-columns:48px 1fr 34px;align-items:center;gap:8px;font-size:11px;padding:9px 0}
 .kvb-sk .g{height:10px;border:1px solid var(--ln);background:var(--card);padding:1px}
 .kvb-sk .g i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--bar) 0 4px,transparent 4px 5px)}
-.kvb-sk.top .g i{background:repeating-linear-gradient(90deg,var(--bartop) 0 4px,transparent 4px 5px)}
+.kvb-sk.kvb-top .g i{background:repeating-linear-gradient(90deg,var(--bartop) 0 4px,transparent 4px 5px)}
 .kvb-sk em{font:10px DenkiChip,Mona12;font-style:normal;text-align:right}
 .kvb-skd{border-bottom:1px solid var(--sep)}
 .kvb-skd:last-of-type{border-bottom:0}
@@ -409,8 +409,9 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 /* 충돌 */
 .kvb-vs .ab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;font-size:11px;margin-bottom:8px}
 .kvb-vs .ab span{border:1px solid #ccc;padding:5px 8px;color:#999;background:var(--card)}
-.kvb-vs .ab span.win{color:#000;border-color:var(--ln);background:var(--soft)}
-.kvb-vs .ab span.win:before{content:"[WIN] ";font-family:DenkiChip,Mona12;color:var(--ac)}
+/* ⚠ .win 은 스킨의 창 숨기기(display:none)와 겹쳐서 kvb-win 으로 */
+.kvb-vs .ab span.kvb-win{color:#000;border-color:var(--ln);background:var(--soft)}
+.kvb-vs .ab span.kvb-win:before{content:"[WIN] ";font-family:DenkiChip,Mona12;color:var(--ac)}
 .kvb-vs .ab i{align-self:center;font:10px DenkiChip,Mona12;font-style:normal;color:#999}
 .kvb-vs p{color:#444}
 @container (max-width:419px){.kvb-vs .ab{grid-template-columns:1fr}.kvb-vs .ab i{justify-self:center}}
