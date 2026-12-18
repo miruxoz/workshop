@@ -6,7 +6,7 @@
 <title>쿄냐통신 시안 · 기밀문서 새 양식</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css">
 <link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218a">
-<link rel="stylesheet" href="mock/kim-themes.css?v=1218e">
+<link rel="stylesheet" href="mock/kim-themes.css?v=1218g">
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
@@ -139,10 +139,10 @@ h1{margin:0 0 4px;font:22px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 
 <div class="sw" data-sw="mode"><b>보기</b><button data-v="now">지금 (줄글)</button><button data-v="rec">추천안</button><button data-v="B" class="on">B 새 디자인</button></div>
 <div class="sw" data-sw="color"><b>색</b><button data-v="mono">흑백 + 분홍</button><button data-v="sky" class="on">🩵 하늘색 + 검정</button></div>
-<div class="sw" data-sw="bg"><b>바탕</b><button data-v="tint" class="on">연한 색 바탕</button><button data-v="white">흰 바탕</button></div>
-<div class="sw" data-sw="lay"><b>칸 배치</b><button data-v="two" class="on">한 줄에 두 개 (높이 맞춤)</button><button data-v="one">한 줄에 하나</button></div>
+<div class="sw" data-sw="bg"><b>바탕</b><button data-v="tint">연한 색 바탕</button><button data-v="white" class="on">흰 바탕</button></div>
+<div class="sw" data-sw="lay"><b>칸 배치</b><button data-v="two">한 줄에 두 개 (높이 맞춤)</button><button data-v="one" class="on">한 줄에 하나</button></div>
 <div class="sw" data-sw="w"><b>화면</b><button data-v="wide" class="on">🖥 PC</button><button data-v="mob">📱 폰</button></div>
-<div class="sw" data-sw="font"><b>글꼴</b><button data-v="umdot" class="on">Umdot12</button><button data-v="mona">Mona12</button></div>
+<div class="sw" data-sw="font"><b>글꼴</b><button data-v="mona" class="on">Mona12</button><button data-v="umdot">Umdot12</button></div>
 <div class="sw" data-sw="toc"><b>목차</b><button data-v="on" class="on">켜기</button><button data-v="off">끄기</button></div>
 
 <div class="stage" id="stage" data-w="wide"><p>불러오는 중…</p></div>
@@ -204,11 +204,11 @@ T739 | 세이가 얼굴을 가린 채 무엇을 바라냐고 물은 순간 | 능
 [한 줄 총평]
 상처투성이 고양이의 할큄 속에서도 끝내 손을 거두지 않고, 자신의 가장 단단한 갑옷인 농담마저 벗어던진 채 새벽을 지새운 남자의 무장해제.</script>
 
-<script src="mock/kim-themes.js?v=1218f"></script>
+<script src="mock/kim-themes.js?v=1218g"></script>
 <script>
 (async () => {
   const stage = document.getElementById('stage');
-  const opt = { mode: 'B', w: 'wide', toc: 'on', lie: 'pen', font: 'umdot', color: 'sky', bg: 'tint', lay: 'two' };
+  const opt = { mode: 'B', w: 'wide', toc: 'on', lie: 'pen', font: 'mona', color: 'sky', bg: 'white', lay: 'one' };
 
   /* 블로그 연구실 코드(kyonya-lab.js)에서 기밀 문서 부분만 꺼내 써요 → 「지금」은 실제와 똑같아요 */
   const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();

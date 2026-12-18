@@ -7,10 +7,10 @@
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 
 /* 색은 변수로만 · 기본 = 흑백 + 쿨핑크 */
-.kvb{--f:Umdot12,Mona12,monospace;--ink:#111;--mute:#8a8a8a;--sep:#e4e4e4;
+.kvb{--f:Mona12,monospace;--ink:#111;--mute:#8a8a8a;--sep:#e4e4e4;
   --ln:#000;--bg:#f4f4f4;--card:#fff;--ac:#e0437f;--hl:#fbe3ee;--soft:#fdf2f7;--bar:#555;--bartop:#e0437f;--chip:#efefef;
   container-type:inline-size;background:var(--bg);color:var(--ink);font:12px/1.85 var(--f);border:1px solid var(--ln)}
-.kvb[data-font="mona"]{--f:Mona12,monospace}
+.kvb[data-font="umdot"]{--f:Umdot12,Mona12,monospace}
 .kvb[data-color="sky"]{--ac:#3f7fc8;--hl:#d6e8fb;--soft:#f0f6fe;--bg:#eaf3fd;--bar:#9ec5f0;--bartop:#000;--chip:#dbeafb}
 .kvb[data-bg="white"]{--bg:#fff}
 .kvb *{box-sizing:border-box}
@@ -114,6 +114,7 @@
 .kvb-pr>span.k2{background:var(--soft)}
 .kvb-pr>p{color:#000}
 .kvb-pr>p.m{color:#555}
+.kvb-arr{margin-right:6px;font-size:11px;color:var(--ac)}
 .kvb-if b{display:block;font-weight:normal;color:#000}
 .kvb-if b:before{content:"IF. ";font:11px DenkiChip,Mona12;color:var(--ac)}
 .kvb-if p{margin-top:4px;color:#444}

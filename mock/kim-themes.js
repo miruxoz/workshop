@@ -22,7 +22,8 @@
     let ruler = '';
     if (rt) { const a = +rt[1], b = +rt[2], pos = t => ((t - a) / Math.max(1, b - a) * 100).toFixed(1) + '%';
       ruler = `<span class="s">T${a}</span><span class="e">T${b}</span>` + tp.map(t => `<i style="left:${pos(t)}" title="T${t}"></i>`).join(''); }
-    const P = (name, ext, L, inner, wide) => `<div class="kvb-p${wide ? ' w' : ''}" id="kvb-${name}"><div class="kvb-h"><span>${name}${ext ? '.' + ext : ''}</span><small>${typeof L === 'string' ? L : kb(L)}</small></div><div class="kvb-c">${inner}</div></div>`;
+    let NM = '';   // 지금 그리는 칸의 한글 이름 → 상자 오른쪽 위에
+    const P = (name, ext, L, inner, wide) => `<div class="kvb-p${wide ? ' w' : ''}" id="kvb-${name}"><div class="kvb-h"><span>${name}${ext ? '.' + ext : ''}</span><small>${E(NM)}</small></div><div class="kvb-c">${inner}</div></div>`;
     // 머리표 + 굵은 줄 + 설명 (머리표와 첫 줄 높이를 맞춰요)
     const row = (tag, b, p, lab) => `<div class="kvb-it kvb-row${lab ? ' lab' : ''}"><span>${tag}</span><div>${b ? `<b>${b}</b>` : ''}${p ? `<p>${p}</p>` : ''}</div></div>`;
     const pr = (k1, a, k2, b, flip) => `<div class="kvb-it kvb-pr"><span>${k1}</span><p${flip ? ' class="m"' : ''}>${a}</p><span class="k2">${k2}</span><p${flip ? '' : ' class="m"'}>${b}</p></div>`;   // flip: 두 번째 줄을 진하게 (거짓말 칸)
@@ -36,21 +37,21 @@
         return `<div class="kvb-it kvb-vs"><div class="ab"><span class="${w[0] ? 'win' : ''}">${I(ab[0] || '')}</span><i>vs</i><span class="${w[1] ? 'win' : ''}">${I(ab[1] || '')}</span></div><p>${I(tx)}</p></div>`; }).join(''), 1),
       '방어기제': L => P('Defense', 'sys', L.length + ' active', L.map(l => { const c = pipe(l); return row(I(c[0]), '', I(c.slice(1).join(' ')), 1); }).join('')),
       '애착유형': L => { const c = pipe(L[0] || ''); return P('Attach', 'cfg', 'radio', `<div class="kvb-it"><div class="kvb-rad">${ATT.map(t => `<span class="${(c[0] || '').includes(t) ? 'on' : ''}">${t}</span>`).join('')}</div><p>${I(c.slice(1).join(' '))}</p></div>`); },
-      '하지않은것': L => P('Undone', 'tmp', 'trash', L.map(l => { const c = pipe(l); return pr('안 한 것', I(c[0]), '의미', I(c.slice(1).join(' '))); }).join('')),
-      '무의식신호': L => P('Signal', 'bmp', L.length + ' frames', L.map(l => { const c = pipe(l); return pr('신호', I(c[0]), '의미', I(c.slice(1).join(' '))); }).join('')),
-      '스스로에게하는거짓말': L => P('Lies', 'bak', 'backup', L.map(l => { const c = arrow(l); return pr('명분', I(c[0]), '진짜', I(c.slice(1).join(' → ')), 1); }).join('')),
+      '하지않은것': L => P('Undone', 'tmp', L, L.map((l, j) => { const c = pipe(l); return row('0' + (j + 1), I(c[0]), I(c.slice(1).join(' '))); }).join('')),
+      '무의식신호': L => P('Signal', 'bmp', L, L.map((l, j) => { const c = pipe(l); return row('0' + (j + 1), I(c[0]), I(c.slice(1).join(' '))); }).join('')),
+      '스스로에게하는거짓말': L => P('Lies', 'bak', L, L.map((l, j) => { const c = arrow(l); return row('0' + (j + 1), I(c[0]), '<span class="kvb-arr">→ 진짜</span>' + I(c.slice(1).join(' → '))); }).join('')),
       '만약': L => P('IF', 'sim', 'simulate', L.map(l => { const c = arrow(l); return `<div class="kvb-it kvb-if"><b>${I(c[0])}</b><p>${I(c.slice(1).join(' → '))}</p></div>`; }).join('')),
       '호감도': L => P('Affection', 'ini', 'status', '<table class="kvb-ini">' + L.map(l => { const m = l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m ? `<tr><th>${E(m[1])}</th><td>${I(m[2])}</td></tr>` : `<tr><td colspan="2">${I(l)}</td></tr>`; }).join('') + '</table>', 1),
       '분석관소견': L => P('Analyst', 'memo', L, L.map(l => `<p class="kvb-it">${I(l)}</p>`).join(''), 1),
       '처방': L => { const d = (H['제목'] || '').match(/(\d+)月\s*(\d+)日/) || [];
-        return `<div class="kvb-p w" id="kvb-Rx"><div class="kvb-h"><span>Prescription</span><small>処方箋</small></div><div class="kvb-rx"><div>
+        return `<div class="kvb-p w" id="kvb-Rx"><div class="kvb-h"><span>Prescription</span><small>${E(NM)}</small></div><div class="kvb-rx"><div>
           <div class="kvb-rxh"><b>Rx.</b><span>処方箋 · 처방전</span><em>No.${d[1] ? d[1].padStart(2, '0') + d[2].padStart(2, '0') : '----'}</em></div>
           <p>${L.map(I).join(' ')}</p>
           <div class="kvb-rxf"><span>쿄냐연구소 심리분석실</span><span class="kvb-seal">分析<br>済</span></div></div></div></div>`; }
     };
     // Notes(총평)를 맨 위에 · 나머지는 양식 순서대로 (두 개씩 둘 땐 빈자리를 채워요)
     const secs = doc.secs.slice().sort((a, b) => (b.key === '한줄총평') - (a.key === '한줄총평'));
-    const panels = secs.map(s => R[s.key] ? R[s.key](s.lines) : P(s.name.replace(/\s/g, ''), 'txt', s.lines, s.lines.map(l => `<p class="kvb-it">${I(l)}</p>`).join(''), 1)).join('');
+    const panels = secs.map(s => (NM = s.name, R[s.key]) ? R[s.key](s.lines) : P(s.name.replace(/\s/g, ''), 'txt', s.lines, s.lines.map(l => `<p class="kvb-it">${I(l)}</p>`).join(''), 1)).join('');
     const stage = kv(sec(o, '호감도'), '현재단계');
     const ids = [...panels.matchAll(/id="kvb-([^"]+)"/g)].map(m => m[1]);
     const files = secs.map((s, i) => `<li><a data-go="kvb-${ids[i]}">${E(s.name)}</a></li>`).join('');
@@ -67,7 +68,7 @@
             ${lv ? `<tr><th>level</th><td><span class="kvb-lv">${lv[0]} ${lv[1]}</span></td></tr>` : ''}
             ${stage ? `<tr><th>stage</th><td>${I(stage)}</td></tr>` : ''}
           </table>
-          ${opt.toc === 'on' ? `<details class="kvb-toc"${opt.w === 'mob' ? '' : ' open'}><summary>目次 · 목차<small></small></summary><ol>${files}</ol></details>` : ''}</div>
+          ${opt.toc === 'on' ? `<details class="kvb-toc"><summary>目次 · 목차<small></small></summary><ol>${files}</ol></details>` : ''}</div>
         </aside>
         <div class="kvb-grid">${panels}</div>
       </div>
