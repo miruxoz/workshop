@@ -353,9 +353,9 @@ function kimitsuNewHTML(o){
   const row=(tag,b,p,lab)=>'<div class="kvb-it kvb-row'+(lab?' lab':'')+'"><span>'+tag+'</span><div>'+(b?'<b>'+b+'</b>':'')+(p?'<p>'+p+'</p>':'')+'</div></div>';
   const no=j=>'0'+(j+1);
   const R={
-    '한줄총평':L=>P('Notes','txt','<span class="kvb-note">Summary</span><p class="kvb-it">'+L.map(I).join(' ')+'</p>'),
+    '한줄총평':L=>P('Notes','txt','<span class="kvb-note">Summary</span><div class="kvb-it kvb-sum">'+L.map(I).join(' ')+'</div>'),
     '변곡점':L=>P('Turning','log',L.map(l=>{const c=pipe(l);return row(I(c[0]),I(c[1]||''),I(c.slice(2).join(' ')));}).join('')),
-    '감정지표':L=>P('Emotion','dat',meters(L).map(m=>'<details class="kvb-skd"><summary class="kvb-sk'+(m.top?' kvb-top':'')+'"><span>'+E(m.n)+'</span><span class="g"><i style="width:'+Math.min(100,m.v)+'%"></i></span><em>'+m.v+'%</em></summary>'+(m.c?'<p>'+I(m.c)+'</p>':'')+'</details>').join('')+'<div class="kvb-hint">▸ 누르면 코멘트</div>'),
+    '감정지표':L=>P('Emotion','dat',meters(L).map(m=>'<details class="kvb-skd"><summary class="kvb-sk'+(m.top?' kvb-top':'')+'"><span>'+E(m.n)+'</span><span class="g"><i style="width:'+Math.min(100,m.v)+'%"></i></span><em>'+m.v+'%</em></summary>'+(m.c?'<div class="kvb-skc">'+I(m.c)+'</div>':'')+'</details>').join('')+'<div class="kvb-hint">▸ 누르면 코멘트</div>'),
     '핵심욕구와두려움':L=>P('Want_Fear','ini','<table class="kvb-ini"><tr><th>want</th><td>'+I(kv(L,'욕구'))+'</td></tr><tr><th>fear</th><td>'+I(kv(L,'두려움'))+'</td></tr></table>'),
     '핵심심리':L=>P('Core','txt',L.filter(l=>l.indexOf('|')>-1).map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '내면의충돌':L=>P('Conflict','cmp',L.map(l=>{const c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx);
@@ -367,7 +367,7 @@ function kimitsuNewHTML(o){
     '스스로에게하는거짓말':L=>P('Lies','bak',L.map((l,j)=>{const c=arrow(l);return row(no(j),I(c[0]),'<span class="kvb-arr">→ 진실</span>'+I(c.slice(1).join(' → ')));}).join('')),
     '만약':L=>P('IF','sim',L.map(l=>{const c=arrow(l);return '<div class="kvb-it kvb-if"><b>'+I(c[0])+'</b><p>'+I(c.slice(1).join(' → '))+'</p></div>';}).join('')),
     '호감도':L=>P('Affection','ini','<table class="kvb-ini">'+L.map(l=>{const m=l.match(/^(.+?)\s*[:：]\s*(.*)$/);return m?'<tr><th>'+E(m[1])+'</th><td>'+I(m[2])+'</td></tr>':'<tr><td colspan="2">'+I(l)+'</td></tr>';}).join('')+'</table>'),
-    '분석관소견':L=>P('Analyst','memo',L.map(l=>'<p class="kvb-it">'+I(l)+'</p>').join('')),
+    '분석관소견':L=>P('Analyst','memo',L.map(l=>'<div class="kvb-it">'+I(l)+'</div>').join('')),
     '처방':L=>{const d=(H['제목']||'').match(/(\d+)月\s*(\d+)日/)||[];
       return '<div class="kvb-p" id="kvb-Rx"><div class="kvb-h"><span>Prescription</span><small>'+E(NM)+'</small></div><div class="kvb-rx"><div>'+
         '<div class="kvb-rxh"><b>Rx.</b><span>処方箋 · 처방전</span><em>No.'+(d[1]?('0'+d[1]).slice(-2)+('0'+d[2]).slice(-2):'----')+'</em></div>'+

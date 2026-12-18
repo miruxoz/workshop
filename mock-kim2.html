@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿄냐통신 시안 · 기밀문서 다듬기 2</title>
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1218d">
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#eef0f4 radial-gradient(#d3d8e2 2px,transparent 2.4px) 0 0/18px 18px}
+h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:center}
+.lead{margin:0 0 18px;text-align:center;color:#444}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 10px;max-width:760px}
+.sw b{font-weight:normal;color:#555;margin-right:4px;min-width:62px;text-align:right}
+.sw button{font:12px Mona12;padding:5px 12px;background:#fff;border:1px solid #c79ab0;cursor:pointer;color:#000}
+.sw button.on{background:#f4c0d1;border-color:#e0437f}
+.stage{margin:22px auto 0;background:#fff;border:1px solid #000;padding:14px}
+.stage[data-w="pc"]{max-width:860px}
+.stage[data-w="mob"]{max-width:390px;padding:8px}
+
+/* ===== 1. 칸 제목 ===== */
+/* A 띠: 제목이 상자 윗부분 하늘색 띠로 붙어요 */
+.stage[data-ttl="bar"] .kvb-h{padding:5px 12px;border:1px solid #000;border-bottom:0;background:var(--chip)}
+.stage[data-ttl="bar"] .kvb-h small{color:#3a5f8a}
+.stage[data-ttl="bar"] .kvb-rx{border-top:1px solid #000}
+/* B 탭: 파일 이름이 서류철 탭처럼 튀어나와요 */
+.stage[data-ttl="tab"] .kvb-h{padding:0;align-items:flex-end}
+.stage[data-ttl="tab"] .kvb-h span{padding:4px 14px 2px;border:1px solid #000;border-bottom:0;background:var(--chip);margin-bottom:-1px;position:relative;z-index:1}
+.stage[data-ttl="tab"] .kvb-h small{padding-bottom:4px}
+/* C 한글 제목: 한글 이름을 크게 · 파일 이름은 작게 오른쪽 */
+.stage[data-ttl="ko"] .kvb-h{flex-direction:row-reverse;padding:0 2px 7px}
+.stage[data-ttl="ko"] .kvb-h small{font:14px/1.3 Mona12;color:#000}
+.stage[data-ttl="ko"] .kvb-h small:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--bar);border:1px solid #000;vertical-align:1px}
+.stage[data-ttl="ko"] .kvb-h span{font-size:10px;color:var(--mute)}
+.stage[data-ttl="ko"] .kvb-grid{gap:34px}
+
+/* ===== 4. 애착 유형 ===== */
+.stage:not([data-att="now"]) .kvb-rad{display:none}
+.kn-att{display:none}
+.stage:not([data-att="now"]) .kn-att{display:grid}
+/* A 네 칸 */
+.stage[data-att="seg"] .kn-att{grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-bottom:10px}
+.stage[data-att="seg"] .kn-att span{padding:5px 0;text-align:center;color:#aaa;border-left:1px solid #000;font-size:11px}
+.stage[data-att="seg"] .kn-att span:first-child{border-left:0}
+.stage[data-att="seg"] .kn-att span.on{color:#000;background:var(--hl)}
+.stage[data-att="seg"] .kn-att span.on:before{content:"✔ ";color:var(--ac)}
+/* B 알약 */
+.stage[data-att="pill"] .kn-att{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.stage[data-att="pill"] .kn-att span{padding:1px 12px;border:1px solid #ccc;border-radius:20px;color:#aaa;font-size:11px}
+.stage[data-att="pill"] .kn-att span.on{background:#000;border-color:#000;color:#fff}
+/* C 눈금 */
+.stage[data-att="scale"] .kn-att{grid-template-columns:repeat(4,1fr);position:relative;margin:4px 0 12px}
+.stage[data-att="scale"] .kn-att:before{content:"";position:absolute;left:12.5%;right:12.5%;top:6px;border-top:1px solid #000}
+.stage[data-att="scale"] .kn-att span{position:relative;text-align:center;font-size:11px;color:#aaa;padding-top:18px}
+.stage[data-att="scale"] .kn-att span:before{content:"";position:absolute;left:50%;top:1px;width:9px;height:9px;translate:-50% 0;border:1px solid #000;border-radius:50%;background:#fff}
+.stage[data-att="scale"] .kn-att span.on{color:#000}
+.stage[data-att="scale"] .kn-att span.on:before{width:13px;height:13px;top:-1px;background:var(--bar)}
+</style>
+</head>
+<body>
+<h1>🔒 機密文書 · 다듬기 2</h1>
+<p class="lead">실제 연구실 코드로 그린 화면이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
+
+<div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
+<div class="sw" data-sw="ttl"><b>① 칸 제목</b><button data-v="now">지금</button><button data-v="bar" class="on">A 하늘색 띠</button><button data-v="tab">B 서류철 탭</button><button data-v="ko">C 한글 제목 크게</button></div>
+<div class="sw" data-sw="att"><b>④ 애착 유형</b><button data-v="now">지금</button><button data-v="seg" class="on">A 네 칸</button><button data-v="pill">B 알약</button><button data-v="scale">C 눈금</button></div>
+<div class="sw" data-sw="nm"><b>⑤ 하지 않은 것</b><button data-v="0" class="on">하지 않은 것</button><button data-v="1">삼킨 행동</button><button data-v="2">참아 낸 것</button><button data-v="3">멈춘 손</button><button data-v="4">끝내 안 한 일</button></div>
+
+<div class="stage" id="stage" data-w="mob" data-ttl="bar" data-att="seg"><p>불러오는 중…</p></div>
+
+<script>
+(async () => {
+  const stage = document.getElementById('stage');
+  const NAMES = [['하지 않은 것', 'Undone.tmp'], ['삼킨 행동', 'Swallowed.log'], ['참아 낸 것', 'Held.back'], ['멈춘 손', 'Hands_off.tmp'], ['끝내 안 한 일', 'Unsent.tmp']];
+  const opt = { nm: 0 };
+  // 보고서 예시는 mock-kim.html 에 있는 것 그대로
+  const mk = await (await fetch('mock-kim.html')).text();
+  const sample = new DOMParser().parseFromString(mk, 'text/html').getElementById('sample').textContent.replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '');
+  // 실제 연구실 코드(kyonya-lab.js)에서 기밀 문서 부분만 꺼내 써요
+  const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
+  const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
+  function draw() {
+    stage.innerHTML = '<div class="lb-kim">' + K.kimitsuNewHTML(K.parseKimitsu(sample)) + '</div>';
+    K.mountKimitsu(stage.firstChild);
+    // ④ 애착 유형 시안 줄 (원래 줄 바로 위에 끼워요)
+    const rad = stage.querySelector('.kvb-rad');
+    if (rad) { const d = document.createElement('div'); d.className = 'kn-att'; d.innerHTML = [...rad.children].map(s => `<span class="${s.className}">${s.textContent}</span>`).join(''); rad.after(d); }
+    // ⑤ 이름 바꿔 보기
+    const [ko, en] = NAMES[opt.nm], p = stage.querySelector('#kvb-Undone');
+    if (p) { p.querySelector('.kvb-h span').textContent = en; p.querySelector('.kvb-h small').textContent = ko; }
+    stage.querySelectorAll('.kvb-toc a').forEach(a => { if (a.textContent === '하지 않은 것') a.textContent = ko; });
+  }
+  document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (sw.dataset.sw === 'nm') { opt.nm = +b.dataset.v; draw(); } else stage.dataset[sw.dataset.sw] = b.dataset.v;
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>

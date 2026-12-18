@@ -374,7 +374,9 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 5px;font:12px DenkiChip,Mona12}
 .kvb-h small{font-size:10px;color:var(--mute)}
 .kvb-c{flex:1;border:1px solid var(--ln);background:var(--card);padding:6px 16px}
-.kvb-note{display:block;padding-top:8px;font:11px DenkiChip,Mona12;color:var(--ac)}
+.kvb-note{display:block;margin:14px 0 0;font:11px DenkiChip,Mona12;color:var(--ac)}
+.kvb-it.kvb-sum{padding:10px 0 16px}                 /* Summary 글씨와 내용 사이 여백 */
+.kvb .kvb-it,.kvb .kvb-skc{text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 
 /* 한 줄 = 한 요소 · 요소 사이 옅은 회색 선 */
 .kvb-it{padding:12px 0;border-bottom:1px solid var(--sep)}
@@ -397,7 +399,7 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-skd:last-of-type{border-bottom:0}
 .kvb-skd summary{list-style:none;cursor:pointer}
 .kvb-skd summary::-webkit-details-marker{display:none}
-.kvb-skd p{font-size:11px;color:#666;padding:0 0 10px 56px}
+.kvb-skc{font-size:11px;color:#666;padding:0 0 14px 56px}   /* 막대-글씨 사이만큼 글씨 아래도 비워요 */
 .kvb-hint{font:10px DenkiChip,Mona12;color:#aaa;text-align:right;padding:4px 0 8px}
 
 /* ini 표 (욕구·두려움 · 호감도) */
