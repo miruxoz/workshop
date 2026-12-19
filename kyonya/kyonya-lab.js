@@ -286,6 +286,10 @@ function parseKimitsu(text){
     var kv=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(kv&&!doc) o.head[kv[1].replace(/\s+/g,'')]=kv[2];
   }); return o; }
 function kSplit(l){ return l.split(/\s*\|\s*/); }
+// 미발송 메시지: 「시각 | 내용 | 상태」(=세이에게) · 「그 외: 받는 사람 | 시각 | 내용 | 상태」 · 예전 4칸도 그대로 → [받는 사람, 시각, 내용, 상태] (해당 없음은 빼요)
+function kMsgs(L){ return L.map(function(l){ var o=/^그\s*외\s*[:：]/.test(l); l=l.replace(/^그\s*외\s*[:：]\s*/,'');
+  if(/^\(.*\)$/.test(l)||/^해당\s*없음/.test(l)) return null; var c=kSplit(l);
+  return c.length<4&&!o?['세이'].concat(c):c; }).filter(Boolean); }
 function kimitsuHTML(o){
   var H=o.head, lv=(H['위험등급']||'').trim(), LV=/위험/.test(lv)?['危険','hi']:/경계/.test(lv)?['警戒','md']:lv?['要注意','lo']:null;
   var ICON={'감정선분석보고서':'📄','동료증언조서':'🗣','미발송메모':'✉'};
@@ -433,7 +437,7 @@ function kimitsuNewHTML(o){
     '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div>';}).join('')),
     '계획':L=>P('Plan','cal',L.map(l=>{const c=pipe(l);return '<div class="kvb-it kvb-plan"><i></i><div><em>'+I(c[0])+'</em><span>'+I(c.slice(1).join(' '))+'</span></div></div>';}).join('')),
     '검색기록':L=>P('Search','his','<div class="kvb-it"><div class="kvb-sbx"><div class="kvb-sin"><span class="kvb-mg"></span><span class="kvb-cur"></span></div><ul>'+L.map(l=>{const c=pipe(l);return '<li><span class="kvb-mg"></span><span>'+I(c.slice(1).join(' '))+'</span><em>'+I(c[0])+'</em></li>';}).join('')+'</ul></div></div>'),
-    '미발송메시지':L=>P('Unsent','msg',L.map(l=>{const c=pipe(l), st=(c[3]||'').trim();
+    '미발송메시지':L=>P('Unsent','msg',kMsgs(L).map(c=>{const st=(c[3]||'').trim();
       return '<div class="kvb-it kvb-msg"><div class="kvb-mto"><span>To. '+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><div class="kvb-bub"><p>'+I(c[2]||'')+'</p></div><div class="kvb-mst"><span class="'+(/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'can')+'">'+E(st)+'</span></div></div>';}).join('')),
     '위시리스트':L=>P('Wish','lst',L.map(l=>{const m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(!m) return '<div class="kvb-it">'+I(l)+'</div>';
       return '<div class="kvb-it kvb-wish"><b>'+E(m[1])+'</b><ul>'+m[2].split(/\s*,\s*/).filter(x=>x.trim()).map(x=>'<li>'+I(x)+'</li>').join('')+'</ul></div>';}).join('')),
@@ -515,7 +519,7 @@ function kimitsuCtx(o){
     memo:U('메모').map(function(l){ var c=pipe(l); return {title:I(c[0]),time:I(c[1]||''),text:I(c.slice(2).join(' '))}; }),
     plan:U('계획').map(function(l){ var c=pipe(l); return {when:I(c[0]),what:I(c.slice(1).join(' '))}; }),
     search:U('검색기록').map(function(l){ var c=pipe(l); return {time:I(c[0]),q:I(c.slice(1).join(' '))}; }),
-    msg:U('미발송메시지').map(function(l){ var c=pipe(l), st=(c[3]||'').trim(); return {to:I(c[0]),time:I(c[1]||''),text:I(c[2]||''),status:kEsc(st),cls:/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'can'}; }),
+    msg:kMsgs(U('미발송메시지')).map(function(c){ var st=(c[3]||'').trim(); return {to:I(c[0]),time:I(c[1]||''),text:I(c[2]||''),status:kEsc(st),cls:/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'can'}; }),
     wish:U('위시리스트').map(function(l){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m?{label:kEsc(m[1]),items:m[2].split(/\s*,\s*/).filter(function(x){return x.trim();}).map(function(x){return {text:I(x)};})}:{label:'',items:[{text:I(l)}]}; }),
     sleep:{at:I(lab(sl[0]||'-')),toss:I(lab(sl[1]||'-')),wake:I(lab(sl[2]||'-')),q:I(sq),opts:['푹 잠','얕은 잠','거의 못 잠','안 잠'].map(function(t){return {name:t,on:sq.indexOf(t)>-1?'on':''};})},
     dream:/^해당\s*없음/.test(dream)?'':I(dream)
