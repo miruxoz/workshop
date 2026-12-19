@@ -24,8 +24,8 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 /* =========================================================
    📁 기밀문서 보관함 (전용 페이지) — 접두어 kd-
    ========================================================= */
-.kd{--ln:#000;--sky:#d6e8fb;--sky2:#9cc3e6;--mute:#8a8a8a;--sheetH:520px;
-  display:grid;grid-template-columns:170px 1fr;gap:22px;max-width:800px;margin:0 auto;font:12px/1.7 Mona12,monospace;color:#111}
+.kd{--ln:#000;--sky:#d6e8fb;--sky2:#9cc3e6;--mute:#8a8a8a;--sheetH:414px;
+  display:grid;grid-template-columns:150px 1fr;gap:18px;max-width:736px;margin:0 auto;font:12px/1.7 Mona12,monospace;color:#111}
 .kd-ttl{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--ln)}
 .kd-ttl b{font:16px ThinMulmaru,Mona12;font-weight:normal;letter-spacing:2px}
 .kd-ttl small{color:var(--mute);font-size:10px}
@@ -89,8 +89,11 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
   .kd-no{padding:4px 12px}
   .kd-cv .kvb-side{grid-template-columns:96px 1fr;gap:14px}
 }
-.stage[data-h="s"] .kd{--sheetH:440px}
-.stage[data-h="l"] .kd{--sheetH:600px}
+.stage[data-ls="top"] .kd{grid-template-columns:1fr;gap:10px}   /* 목록을 위로 → 서류가 736px 폭을 다 써요 */
+.stage[data-ls="top"] .kd-list{margin-right:34px}
+.stage[data-ls="top"] .kd-list ul{max-height:160px}
+.stage[data-h="s"] .kd{--sheetH:360px}
+.stage[data-h="l"] .kd{--sheetH:480px}
 </style>
 </head>
 <body>
@@ -99,9 +102,10 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 
 <div class="sw" data-sw="w"><b>화면</b><button data-v="pc" class="on">PC</button><button data-v="mob">📱 폰</button></div>
 <div class="sw" data-sw="per"><b>한 장에</b><button data-v="g" class="on">📎 묶음</button><button data-v="1">칸 1개</button><button data-v="2">칸 2개</button></div>
+<div class="sw" data-sw="ls"><b>문서 목록</b><button data-v="side" class="on">왼쪽</button><button data-v="top">위에 접기</button></div>
 <div class="sw" data-sw="h"><b>서류 높이</b><button data-v="s">낮게</button><button data-v="m" class="on">보통</button><button data-v="l">높게</button></div>
 
-<div class="stage" id="stage" data-w="pc" data-h="m"><p style="text-align:center;color:#888">불러오는 중…</p></div>
+<div class="stage" id="stage" data-w="pc" data-h="m" data-ls="side"><p style="text-align:center;color:#888">불러오는 중…</p></div>
 
 <script>
 (async () => {
@@ -230,7 +234,7 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
     const b = e.target.closest('button'); if (!b) return;
     sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     if (sw.dataset.sw === 'per') { per = b.dataset.v === 'g' ? 'g' : +b.dataset.v; cur = 0; build(); }
-    else { stage.dataset[sw.dataset.sw] = b.dataset.v; if (sw.dataset.sw === 'w') stage.querySelector('.kd-list').open = b.dataset.v === 'pc'; }
+    else { stage.dataset[sw.dataset.sw] = b.dataset.v; if (sw.dataset.sw === 'w' || sw.dataset.sw === 'ls') stage.querySelector('.kd-list').open = stage.dataset.w === 'pc' && stage.dataset.ls !== 'top'; }
   }));
   build();
 })();
