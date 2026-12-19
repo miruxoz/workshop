@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿄냐통신 시안 · 기밀문서 전용 페이지 (넘기기)</title>
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1219d">
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#eef0f4 radial-gradient(#d3d8e2 2px,transparent 2.4px) 0 0/18px 18px}
+h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:center}
+.lead{margin:0 0 18px;text-align:center;color:#444}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 10px;max-width:760px}
+.sw b{font-weight:normal;color:#555;margin-right:4px;min-width:62px;text-align:right}
+.sw button{font:12px Mona12;padding:5px 12px;background:#fff;border:1px solid #9cc3e6;cursor:pointer;color:#000}
+.sw button.on{background:#d6e8fb;border-color:#000}
+.stage{margin:22px auto 0;background:#fff;border:1px solid #000;padding:20px;container-type:inline-size}
+.stage[data-w="pc"]{max-width:1000px}
+.stage[data-w="mob"]{max-width:390px;padding:10px}
+
+/* =========================================================
+   📁 기밀문서 보관함 (전용 페이지) — 접두어 kd-
+   ========================================================= */
+.kd{--ln:#000;--sky:#d6e8fb;--sky2:#9cc3e6;--mute:#8a8a8a;--sheetH:620px;
+  display:grid;grid-template-columns:190px 1fr;gap:26px;font:12px/1.7 Mona12,monospace;color:#111}
+.kd-ttl{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--ln)}
+.kd-ttl b{font:16px ThinMulmaru,Mona12;font-weight:normal;letter-spacing:2px}
+.kd-ttl small{color:var(--mute);font-size:10px}
+
+/* 문서 목록 */
+.kd-list{margin:0;padding:0;list-style:none;border:1px solid var(--ln);align-self:start}
+.kd-list summary{list-style:none;padding:5px 10px;background:var(--sky);border-bottom:1px solid var(--ln);font-size:11px;cursor:pointer}
+.kd-list summary::-webkit-details-marker{display:none}
+.kd-list ul{margin:0;padding:0;list-style:none;max-height:var(--sheetH);overflow-y:auto}
+.kd-list li{padding:8px 10px;border-bottom:1px solid #e4e4e4;cursor:pointer}
+.kd-list li:last-child{border-bottom:0}
+.kd-list li small{display:block;color:var(--mute);font-size:10px}
+.kd-list li span{display:block;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.kd-list li.on{background:var(--sky)}
+.kd-list li.on small{color:#000}
+
+/* 서류 + 꼬리표 */
+.kd-main{min-width:0}
+.kd-wrap{position:relative;margin-right:34px}          /* 오른쪽에 꼬리표 자리 */
+.kd-sheet{position:relative;height:var(--sheetH);border:1px solid var(--ln);background:#fff;overflow:hidden;z-index:2}
+.kd-pg{position:absolute;inset:0;overflow-y:auto;padding:0;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.kd-pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+.kd-pg.back{transform:translateX(-18px)}
+.kd-in{padding:20px 22px 26px}
+.kd-in>.kvb-p+.kvb-p{margin-top:26px}
+.kd-pg .kvb-body{padding:20px 22px 26px}
+.kd-cv .kvb-rl{background:#fff}
+.kd-cv .kvb-side{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start}   /* 표지: 사진 | 신상 카드 */
+.kd-cv .kvb-pic{max-width:170px}
+.kd-no{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;padding:4px 22px;font-size:10px;color:var(--mute);background:#fff;border-bottom:1px dashed #e4e4e4}
+
+/* 꼬리표 (서류 오른쪽 가장자리) */
+.kd-tabs{position:absolute;top:18px;right:-34px;display:flex;flex-direction:column;gap:6px;z-index:1}
+.kd-tab{width:34px;padding:10px 0;writing-mode:vertical-rl;letter-spacing:2px;font-size:11px;text-align:center;cursor:pointer;
+  border:1px solid var(--ln);border-left:0;background:var(--c);color:#333;transform:translateX(-8px);transition:transform .18s}
+.kd-tab.on{transform:none;color:#000;z-index:3;position:relative;box-shadow:2px 2px 0 #000}
+.kd-tab[data-part="r"]{--c:var(--sky)}
+.kd-tab[data-part="u"]{--c:#e9e9e9}
+
+/* 아래 넘기기 줄 */
+.kd-nav{display:flex;align-items:center;gap:10px;margin:10px 34px 0 0}
+.kd-nav button{font:12px Mona12;padding:4px 14px;background:#fff;border:1px solid var(--ln);cursor:pointer;color:#000}
+.kd-nav button:disabled{opacity:.3;cursor:default}
+.kd-nav .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.kd-nav select{font:11px Mona12;max-width:100%;padding:2px 4px;border:1px solid var(--sky2);background:#fff}
+.kd-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.kd-dots i{width:6px;height:6px;border:1px solid #000;background:#fff;cursor:pointer}
+.kd-dots i.u{border-color:#999}
+.kd-dots i.on{background:#000}
+
+/* 📱 좁을 때: 목록은 위로 접히고 · 꼬리표는 서류 위쪽 가장자리로 */
+@container (max-width:640px){
+  .kd{grid-template-columns:1fr;gap:12px;--sheetH:calc(100dvh - 250px)}
+  .kd-list ul{max-height:220px}
+  .kd-wrap{margin:30px 0 0}
+  .kd-tabs{top:-30px;right:auto;left:10px;flex-direction:row}
+  .kd-tab{writing-mode:horizontal-tb;width:auto;height:30px;padding:5px 14px;letter-spacing:0;border:1px solid var(--ln);border-bottom:0;transform:translateY(8px)}
+  .kd-tab.on{transform:none;box-shadow:2px -2px 0 #000}
+  .kd-nav{margin-right:0}
+  .kd-in,.kd-pg .kvb-body{padding:14px 12px 20px}
+  .kd-no{padding:4px 12px}
+  .kd-cv .kvb-side{grid-template-columns:96px 1fr;gap:14px}
+}
+.stage[data-h="s"] .kd{--sheetH:520px}
+.stage[data-h="l"] .kd{--sheetH:720px}
+</style>
+</head>
+<body>
+<h1>📁 機密文書 · 전용 페이지 시안</h1>
+<p class="lead">기밀문서(機密文書) 카테고리를 누르면 이 화면이 떠요 · 서류를 ◀ ▶ 로 넘기거나 폰에선 옆으로 밀기 · 오른쪽 꼬리표 = 책갈피</p>
+
+<div class="sw" data-sw="w"><b>화면</b><button data-v="pc" class="on">PC</button><button data-v="mob">📱 폰</button></div>
+<div class="sw" data-sw="per"><b>한 장에</b><button data-v="1" class="on">칸 1개</button><button data-v="2">칸 2개</button></div>
+<div class="sw" data-sw="h"><b>서류 높이</b><button data-v="s">낮게</button><button data-v="m" class="on">보통</button><button data-v="l">높게</button></div>
+
+<div class="stage" id="stage" data-w="pc" data-h="m"><p style="text-align:center;color:#888">불러오는 중…</p></div>
+
+<script>
+(async () => {
+  window.KVB_IMG = 'kyonya/img/';
+  const stage = document.getElementById('stage');
+  const sample = await (await fetch('kimitsu/sample.txt?t=' + Date.now())).text();
+  const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
+  const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
+  const o = K.parseKimitsu(sample);
+
+  // 시안용 가짜 목록 (실제로는 機密文書 카테고리 글 목록)
+  const DOCS = [
+    { no: '03', d: '2014.04.23', t: '새벽 응급실의 무장해제와 무조건적 수용' },
+    { no: '02', d: '2014.04.15', t: '(예시) 비 오는 날 우산을 나눠 쓴 하교길' },
+    { no: '01', d: '2014.04.02', t: '(예시) 첫 만남 직후의 경계와 호기심' }
+  ];
+  let per = 1, cur = 0, pages = [];
+
+  function build() {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = K.kimitsuNewHTML(o);
+    const kvb = tmp.querySelector('.kvb'), panes = kvb.querySelectorAll('.kvb-pane');
+    const foot = kvb.querySelector('.kvb-st');
+    pages = [];
+    panes.forEach((pane, pi) => {
+      const part = pi ? 'u' : 'r';
+      // 표지 = 타임라인 + 신상 카드
+      const rl = pane.querySelector('.kvb-rl'), side = pane.querySelector('.kvb-side');
+      pages.push({ part, name: pi ? '표지 · 무의식 열람' : '표지 · 감정선 분석', html: '<div class="kd-cv">' + (rl ? rl.outerHTML : '') + '<div class="kvb-body" style="grid-template-columns:1fr">' + side.outerHTML + '</div></div>' });
+      const ps = [...pane.querySelectorAll('.kvb-grid > .kvb-p')];
+      for (let i = 0; i < ps.length; i += per) {
+        const g = ps.slice(i, i + per);
+        pages.push({ part, name: g.map(p => p.querySelector('.kvb-h span').textContent).join(' · '), html: '<div class="kd-in">' + g.map(p => p.outerHTML).join('') + '</div>' });
+      }
+    });
+    const tot = pages.length, rN = pages.filter(p => p.part === 'r').length;
+    stage.innerHTML = `
+      <div class="kd">
+        <div class="kd-ttl"><b>機密文書 保管庫</b><small>きみつぶんしょ ほかんこ · 기밀문서 보관함</small></div>
+        <details class="kd-list" open><summary>📂 문서 목록 · ${DOCS.length}건</summary><ul>
+          ${DOCS.map((d, i) => `<li class="${i ? '' : 'on'}"><small>No.${d.no} · ${d.d}</small><span>${d.t}</span></li>`).join('')}
+        </ul></details>
+        <div class="kd-main">
+          <div class="kd-wrap">
+            <div class="kd-tabs">
+              <span class="kd-tab" data-part="r" data-go="0">감정선 분석</span>
+              <span class="kd-tab" data-part="u" data-go="${rN}">무의식 열람</span>
+            </div>
+            <div class="kvb kd-sheet">${pages.map((p, i) => `<section class="kd-pg" data-i="${i}"><div class="kd-no"><span>${p.part === 'r' ? '감정선 분석 보고서' : '무의식 열람'}</span><span>${i + 1} / ${tot}</span></div>${p.html}</section>`).join('')}</div>
+          </div>
+          <div class="kd-nav">
+            <button data-mv="-1">◀</button>
+            <div class="mid">
+              <select>${pages.map((p, i) => `<option value="${i}">${i + 1}. ${p.name}</option>`).join('')}</select>
+              <div class="kd-dots">${pages.map((p, i) => `<i class="${p.part}" data-go="${i}"></i>`).join('')}</div>
+            </div>
+            <button data-mv="1">▶</button>
+          </div>
+        </div>
+      </div>`;
+    K.mountKimitsu(stage.querySelector('.kd-sheet'));
+    go(Math.min(cur, tot - 1), true);
+  }
+
+  function go(i, quiet) {
+    const pgs = stage.querySelectorAll('.kd-pg'); if (i < 0 || i >= pgs.length) return;
+    const fwd = i >= cur;
+    pgs.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('back', k !== i && (fwd ? k < i : k > i)); });
+    pgs[i].scrollTop = 0;
+    cur = i;
+    const part = pages[i].part;
+    stage.querySelectorAll('.kd-tab').forEach(t => t.classList.toggle('on', t.dataset.part === part));
+    stage.querySelectorAll('.kd-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    stage.querySelector('.kd-nav select').value = i;
+    stage.querySelector('[data-mv="-1"]').disabled = i === 0;
+    stage.querySelector('[data-mv="1"]').disabled = i === pgs.length - 1;
+  }
+
+  stage.addEventListener('click', e => {
+    const m = e.target.closest('[data-mv]'); if (m) return go(cur + +m.dataset.mv);
+    const g = e.target.closest('.kd-tab[data-go], .kd-dots [data-go]'); if (g) return go(+g.dataset.go);
+    const li = e.target.closest('.kd-list li'); if (li) { stage.querySelectorAll('.kd-list li').forEach(x => x.classList.toggle('on', x === li)); go(0); }
+  });
+  // 표지의 目次(목차)를 누르면 → 그 칸이 있는 페이지로 넘기기
+  stage.addEventListener('click', e => {
+    const g = e.target.closest('.kd-sheet [data-go]'); if (!g) return;
+    const t = stage.querySelector('.kd-sheet #' + g.dataset.go); if (!t) return;
+    e.stopPropagation(); go(+t.closest('.kd-pg').dataset.i);
+  }, true);
+  stage.addEventListener('change', e => { if (e.target.matches('.kd-nav select')) go(+e.target.value); });
+  // 📱 옆으로 밀어서 넘기기 (위아래 스크롤이랑 헷갈리지 않게 가로로 충분히 밀었을 때만)
+  let tx = 0, ty = 0;
+  stage.addEventListener('touchstart', e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (!e.target.closest('.kd-sheet')) return; const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); });
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+  document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (sw.dataset.sw === 'per') { per = +b.dataset.v; cur = 0; build(); }
+    else { stage.dataset[sw.dataset.sw] = b.dataset.v; if (sw.dataset.sw === 'w') stage.querySelector('.kd-list').open = b.dataset.v === 'pc'; }
+  }));
+  build();
+})();
+</script>
+</body>
+</html>
