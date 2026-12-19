@@ -416,8 +416,10 @@ const Excerpt = (() => {
         g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게)
         g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
         // 글자 하나씩 따로 가운데 맞춰 찍기 (폰에서 ♡ 폭을 잘못 재서 한쪽으로 쏠리는 것 방지)
-        const cx = x0 + maxW / 2, gap = Math.round(fs * 1.05);   // 점 간격 넉넉하게
-        ['·', '·', '♡', '·', '·'].forEach((c, i) => g.fillText(c, cx + (i - 2) * gap, mid));
+        const cx = x0 + maxW / 2, gap = Math.round(fs * .75), len = Math.round(Math.min(maxW * .2, fs * 5));   // ─── ♡ ─── 직선
+        g.fillText('♡', cx, mid);
+        const lw = Math.max(1, Math.round(fs / 22)), ly = Math.round(mid - lw / 2);
+        g.fillRect(cx - gap - len, ly, len, lw); g.fillRect(cx + gap, ly, len, lw);
         y += l.h; return;
       }
       // 양쪽 맞춤 = 남는 공간을 글자 사이마다 조금씩 (한·일 조판 방식, 띄어쓰기에 몰지 않음)
