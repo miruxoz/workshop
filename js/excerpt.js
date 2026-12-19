@@ -364,7 +364,7 @@ const Excerpt = (() => {
         const w = Math.max(...ls.map(t => ctx.measureText(t).width)) + BPX * 2, h = Math.round(ls.length * BF * 1.45 + BPY * 2);
         return { ...b, ls, w, h };
       });
-      l.room = l.bubs.reduce((a, b) => a + b.h + TAIL + GAP, 0) + Math.round(fs * .1);
+      l.room = l.bubs.reduce((a, b) => a + b.h + TAIL + GAP, 0) - GAP - Math.round(fs * .25);
       l.h += l.room;
       l.bf = { font: bfont, BF, BPX, BPY, TAIL, GAP };
     });
@@ -433,7 +433,8 @@ const Excerpt = (() => {
       const segEnd = i => { const ps = pos[i], cs = chars[i]; return ps.length ? ps[ps.length - 1] + cs[cs.length - 1].w : segX[i]; };
       g.textAlign = 'left'; g.textBaseline = 'middle';
       if (l0.bubs) {   // 💬 말풍선 (꼬리는 이 줄에서 그 부분 가운데를 가리켜요)
-        let by = yb + Math.round(fs * .1);
+        const S = l0.bubs.reduce((a, b) => a + b.h + l0.bf.TAIL + l0.bf.GAP, 0) - l0.bf.GAP;
+        let by = Math.max(yb - Math.round(fs * .35), Math.round(mid - fs * .74 - S));   // 꼬리 끝이 글자 바로 위에 오게 (줄 위 여백까지 써요)
         l0.bubs.forEach(b => {
           const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
           const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
