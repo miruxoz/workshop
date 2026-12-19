@@ -1141,8 +1141,6 @@
           if(/신고|링크복사/.test(li.textContent)) li.classList.add('cs-hide');
         });
       }
-      var wr=!FRAME && box.querySelector('.tt-area-write'), tw=document.querySelector('#csTop .la-tw, .cs-top .la-tw');
-      if(wr && tw && tw.parentNode!==wr){ tw.classList.add('cs-in'); wr.insertBefore(tw,wr.firstChild); }   // 窓口·受付時間·担当 표를 문의 양식 박스 안으로
       if(CS.opFrom) box.querySelectorAll('.tt-link-user').forEach(function(u){   // 블로그 주인 이름 → 상담원 이름
         if(u.textContent.trim()===CS.opFrom) u.textContent=CS.op;
       });

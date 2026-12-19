@@ -116,7 +116,7 @@ var KY = {
     opFrom:'babyblue',               // ← 블로그 닉네임을 그대로 적어 주세요 (주인 답글 이름이 「야옹이 🐱」로 바뀌어요)
     info:[
       ['窓口','쿄냐통신 고객센터 <span class="cs-stamp">お客様サポート</span>'],
-      ['受付時間','<span class="cs-led"></span>24時間 年中無休 (たぶん)'],
+      ['受付時間','<span class="cs-led"></span>24시간 연중무휴 (아마도)'],
       ['担当','야옹이 🐱 (견습 상담원)']
     ],
     faq:[
