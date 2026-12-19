@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 · 발췌 말풍선 메모 (줄 사이에 띄우기)</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#fff}
+h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:center}
+.lead{margin:0 0 18px;text-align:center;color:#444}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 10px;max-width:760px}
+.sw b{font-weight:normal;color:#555;margin-right:4px;min-width:62px;text-align:right}
+.sw button{font:12px Mona12;padding:5px 12px;background:#fff;border:1px solid #e3a9c3;cursor:pointer;color:#000}
+.sw button.on{background:#fbe3ee;border-color:#000}
+.mb-out{display:flex;justify-content:center;margin-top:22px}
+.mb-out canvas{width:min(480px,100%);height:auto;border:1px solid #ddd}
+.mb-note{max-width:480px;margin:14px auto 0;color:#666;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>💬 발췌 말풍선 메모 · 시안</h1>
+<p class="lead">말풍선이 들어갈 자리만큼 줄 사이를 벌려서 → 글을 하나도 가리지 않아요 · 꼬리는 칠한 부분 가운데를 가리켜요</p>
+
+<div class="sw" data-sw="col"><b>말풍선 색</b><button data-v="white" class="on">흰색</button><button data-v="pink">핑크</button><button data-v="sky">하늘</button><button data-v="milk">밀크티</button></div>
+<div class="sw" data-sw="shape"><b>모양</b><button data-v="round" class="on">둥글게</button><button data-v="square">네모</button></div>
+<div class="sw" data-sw="hl"><b>칠한 곳</b><button data-v="on" class="on">연하게 칠하기</button><button data-v="off">안 칠하기</button></div>
+<div class="sw" data-sw="n"><b>말풍선</b><button data-v="1" class="on">1개</button><button data-v="2">2개 (줄이 다를 때)</button></div>
+
+<div class="mb-out"><canvas id="cv"></canvas></div>
+<p class="mb-note">· 실제 발췌 그림과 같은 1080px 크기로 그렸어요 (화면에선 줄여서 보여요)<br>· 칠한 부분이 두 줄에 걸치면 꼬리는 첫 줄 쪽을 가리켜요 · 말풍선은 칠한 곳 위로 오되 그림 밖으로는 안 나가요</p>
+
+<script>
+(async () => {
+  const W = 1080, PAD = 92, FS = 36, LH = Math.round(FS * 1.75);
+  const COL = {   // 말풍선 바탕 · 테두리 (아주 연하게)
+    white: { bg: '#ffffff', bd: '#c9c9c9', hl: '#f3f3f3' },
+    pink:  { bg: '#fef6f9', bd: '#e8c3d3', hl: '#fdeef4' },
+    sky:   { bg: '#f5f9fe', bd: '#bfd5ea', hl: '#eaf3fb' },
+    milk:  { bg: '#faf6f0', bd: '#d9c9b3', hl: '#f4ede3' }
+  };
+  const st = { col: 'white', shape: 'round', hl: 'on', n: '1' };
+
+  // 예시 글 · [[칠한 글|말풍선 메모]]
+  const SAMPLE = () => [
+    { k: 'narr', t: '쿄헤이는 휴대폰 화면을 한참 내려다보다가, 혼잣말처럼 중얼거렸다.' },
+    { k: 'talk', t: '「그러니까 지금 이걸 감상하는 거야? [[아, 잠깐. 그건 그것대로, 날 봐 준다는 거네.|긍정회로가 어디까지 굴러가는 거지]] ……아니, 안 속아. 지옥은 지옥이에요」' },
+    { k: 'narr', t: st.n === '2' ? '그는 결국 [[휴대폰을 엎어 두고|3초 만에 다시 뒤집음]] 천장을 올려다보았다.' : '그는 결국 휴대폰을 엎어 두고 천장을 올려다보았다.' }
+  ];
+  const KC = { talk: '#222', narr: '#8c8c8c' };
+
+  await document.fonts.load(FS + 'px Mona12').catch(() => {});
+  const cv = document.getElementById('cv'), g = cv.getContext('2d');
+  const font = s => `${s}px Mona12, sans-serif`;
+
+  function draw() {
+    const maxW = W - PAD * 2;
+    // 1) 줄 나누기 (글자 단위) · 글자마다 「몇 번째 말풍선」 표시
+    const lines = [], notes = [];
+    SAMPLE().forEach((p, pi) => {
+      const chars = []; let ni = -1;
+      p.t.replace(/\[\[([^|]+)\|([^\]]+)\]\]|([^\[]+|\[)/g, (m, a, b, c) => {
+        if (a) { notes.push(b); ni = notes.length - 1; [...a].forEach(ch => chars.push({ ch, n: ni })); }
+        else [...c].forEach(ch => chars.push({ ch, n: -1 }));
+      });
+      g.font = font(FS);
+      let line = { k: p.k, cs: [], w: 0, gap: pi ? Math.round(FS * .8) : 0 };
+      chars.forEach(c => {
+        const w = g.measureText(c.ch).width;
+        if (line.w + w > maxW && line.cs.length) {
+          // 단어 중간에서 안 끊기게: 마지막 띄어쓰기까지 되돌리기
+          let cut = line.cs.map(x => x.ch).lastIndexOf(' ');
+          const carry = cut > 0 ? line.cs.splice(cut + 1) : [];
+          line.w = line.cs.reduce((s, x) => s + x.w, 0);
+          lines.push(line);
+          line = { k: p.k, cs: carry, w: carry.reduce((s, x) => s + x.w, 0), gap: 0 };
+        }
+        if (!(c.ch === ' ' && !line.cs.length)) { line.cs.push({ ...c, w }); line.w += w; }
+      });
+      lines.push(line);
+    });
+
+    // 2) 말풍선 자리: 메모가 처음 나오는 줄 위에 공간 벌리기
+    const BF = Math.round(FS * .78), BPX = Math.round(FS * .7), BPY = Math.round(FS * .45), TAIL = Math.round(FS * .45);
+    const bubH = BF * 1.5 + BPY * 2, room = Math.round(bubH + TAIL + FS * .35);
+    const seen = new Set();
+    lines.forEach(l => {
+      l.bub = [];
+      let x = 0;
+      l.cs.forEach(c => { c.x = x; x += c.w; });
+      [...new Set(l.cs.filter(c => c.n >= 0).map(c => c.n))].forEach(n => {
+        if (seen.has(n)) return; seen.add(n);
+        const cs = l.cs.filter(c => c.n === n);
+        l.bub.push({ n, x1: cs[0].x, x2: cs[cs.length - 1].x + cs[cs.length - 1].w });
+      });
+      l.room = l.bub.length ? room : 0;
+    });
+
+    // 3) 높이 계산 → 캔버스 (세로 3:4, 넘치면 늘리기)
+    const body = lines.reduce((s, l) => s + l.gap + l.room + LH, 0);
+    const H = Math.max(Math.round(W * 4 / 3), body + PAD * 2);
+    cv.width = W; cv.height = H;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    let y = Math.round((H - body) / 2);
+    const C = COL[st.col];
+
+    lines.forEach(l => {
+      y += l.gap;
+      // 말풍선
+      l.bub.forEach(b => {
+        g.font = font(BF);
+        const tw = g.measureText(notes[b.n]).width, bw = tw + BPX * 2;
+        const cx = PAD + (b.x1 + b.x2) / 2;
+        const bx = Math.min(Math.max(cx - bw / 2, PAD - FS * .3), W - PAD + FS * .3 - bw);
+        const by = y + Math.round(FS * .1);
+        bubble(bx, by, bw, bubH, cx, C);
+        g.fillStyle = '#666'; g.textBaseline = 'middle'; g.textAlign = 'left';
+        g.fillText(notes[b.n], bx + BPX, by + bubH / 2 + 1);
+      });
+      y += l.room;
+      // 칠한 곳 (연하게)
+      if (st.hl === 'on') {
+        l.cs.forEach(c => { if (c.n < 0) return; g.fillStyle = C.hl === '#f3f3f3' ? '#eef4fb' : C.hl; g.fillRect(PAD + c.x - 1, y + LH / 2 - FS * .66, c.w + 2, FS * 1.32); });
+      }
+      g.font = font(FS); g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = KC[l.k];
+      l.cs.forEach(c => g.fillText(c.ch, PAD + c.x, y + LH / 2));
+      y += LH;
+    });
+  }
+
+  // 둥근(또는 네모) 상자 + 아래 꼬리 (테두리 한 붓으로)
+  function bubble(x, y, w, h, tx, C) {
+    const r = st.shape === 'round' ? Math.round(h * .3) : 0, t = Math.round(FS * .45), tw = Math.round(FS * .38), lw = 3;
+    tx = Math.min(Math.max(tx, x + r + tw + 4), x + w - r - tw - 4);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); if (r) g.arcTo(x + w, y, x + w, y + r, r); else g.lineTo(x + w, y);
+    g.lineTo(x + w, y + h - r); if (r) g.arcTo(x + w, y + h, x + w - r, y + h, r); else g.lineTo(x + w, y + h);
+    g.lineTo(tx + tw, y + h); g.lineTo(tx, y + h + t); g.lineTo(tx - tw, y + h);
+    g.lineTo(x + r, y + h); if (r) g.arcTo(x, y + h, x, y + h - r, r); else g.lineTo(x, y + h);
+    g.lineTo(x, y + r); if (r) g.arcTo(x, y, x + r, y, r); else g.lineTo(x, y);
+    g.closePath();
+    g.fillStyle = 'rgba(0,0,0,.06)'; g.save(); g.translate(4, 4); g.fill(); g.restore();   // 아주 옅은 그림자
+    g.fillStyle = C.bg; g.fill();
+    g.lineWidth = lw; g.strokeStyle = C.bd; g.lineJoin = 'round'; g.stroke();
+  }
+
+  document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    st[sw.dataset.sw] = b.dataset.v; draw();
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>
