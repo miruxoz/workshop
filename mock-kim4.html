@@ -10,7 +10,7 @@
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 *{box-sizing:border-box}
-body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#eef0f4 radial-gradient(#d3d8e2 2px,transparent 2.4px) 0 0/18px 18px}
+body{margin:0;padding:30px 12px 80px;font:12px/1.7 Mona12,sans-serif;color:#000;background:#fff}
 h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:center}
 .lead{margin:0 0 18px;text-align:center;color:#444}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 auto 10px;max-width:760px}
@@ -24,8 +24,8 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 /* =========================================================
    📁 기밀문서 보관함 (전용 페이지) — 접두어 kd-
    ========================================================= */
-.kd{--ln:#000;--sky:#d6e8fb;--sky2:#9cc3e6;--mute:#8a8a8a;--sheetH:620px;
-  display:grid;grid-template-columns:190px 1fr;gap:26px;font:12px/1.7 Mona12,monospace;color:#111}
+.kd{--ln:#000;--sky:#d6e8fb;--sky2:#9cc3e6;--mute:#8a8a8a;--sheetH:520px;
+  display:grid;grid-template-columns:170px 1fr;gap:22px;max-width:800px;margin:0 auto;font:12px/1.7 Mona12,monospace;color:#111}
 .kd-ttl{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--ln)}
 .kd-ttl b{font:16px ThinMulmaru,Mona12;font-weight:normal;letter-spacing:2px}
 .kd-ttl small{color:var(--mute);font-size:10px}
@@ -89,8 +89,8 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
   .kd-no{padding:4px 12px}
   .kd-cv .kvb-side{grid-template-columns:96px 1fr;gap:14px}
 }
-.stage[data-h="s"] .kd{--sheetH:520px}
-.stage[data-h="l"] .kd{--sheetH:720px}
+.stage[data-h="s"] .kd{--sheetH:440px}
+.stage[data-h="l"] .kd{--sheetH:600px}
 </style>
 </head>
 <body>
