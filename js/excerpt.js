@@ -219,6 +219,14 @@ const Excerpt = (() => {
     return { k, runs: [{ t: s, hl: '' }] };
   }
 
+  /* 📋 붙여 넣은 글 → 문단 · 지문만 붙여 넣었으면 (*지문* 이든 크랙 화면에서 복사한 기울임 글이든) → 대사 서식으로 진하게
+       (지문만 발췌하고 싶을 때 · 대사나 속마음이 섞여 있으면 그대로) */
+  function pasteParas(text) {
+    const ps = rawToParas(text);
+    if (!ps.length || /class\s*=\s*["']cl-/.test(text) || !ps.every(p => p.k === 'narr')) return ps;
+    return ps.map(p => ({ ...p, k: 'talk' }));
+  }
+
   /* 📋 생 로그 → 문단  (HTML 로그든 그냥 글자든)
      · 빈 줄은 무시 · 「」 / ｜ 가 있으면 대사, 아니면 지문 · (번역) 줄은 위 대사에 붙여요 */
   function rawToParas(text) {
@@ -747,18 +755,16 @@ const Excerpt = (() => {
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text/plain');
       const lines = t.replace(/\r\n?/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);
-      // *지문* 만 붙여 넣었을 때 → 지문 서식 말고 대사처럼 진하게 (지문만 발췌하고 싶을 때)
-      const STAR = /^\*+\s*([^*]+?)\s*\*+$/;
-      const onlyStar = lines.length && !/class\s*=\s*["']cl-/.test(t) && lines.every(s => STAR.test(s));
+      // 지문만 붙여 넣었을 때 → 지문 서식 말고 대사처럼 진하게 (pasteParas)
       if (lines.length <= 1 && !/class\s*=\s*["']cl-/.test(t)) {   // 한 줄 → 지금 줄에 글자만 넣어요
         const p0 = curPara(), wasEmpty = !p0 || !p0.textContent.trim();
         const s1 = (lines[0] || '').replace(/\*([^*]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/^[*`]+|[*`]+$/g, '').trim();
         document.execCommand('insertText', false, s1);
         tidy();
         const p1 = curPara();
-        if (p1 && wasEmpty && p1.dataset.k !== 'sep') p1.dataset.k = onlyStar ? 'talk' : lineToPara(lines[0] || '').k;
+        if (p1 && wasEmpty && p1.dataset.k !== 'sep') { const k = lineToPara(lines[0] || '').k; p1.dataset.k = k === 'narr' ? 'talk' : k; }
       } else {
-        const paras = onlyStar ? lines.map(s => ({ k: 'talk', runs: [{ t: s.match(STAR)[1], hl: '' }] })) : rawToParas(t);
+        const paras = pasteParas(t);
         // 여러 줄 → 지금 줄 다음에 새 줄들로 (지금 줄과 섞이지 않게 · 빈 줄이면 그 자리에)
         tidy();
         const box = document.createElement('div'); box.innerHTML = toHtml(paras);
@@ -872,7 +878,7 @@ const Excerpt = (() => {
     });
     // 📋 붙여넣기 · 🧹 전체 비우기
     const addRaw = t => {
-      const add = toHtml(rawToParas(t));
+      const add = toHtml(pasteParas(t));
       if (!ed.textContent.trim()) ed.innerHTML = add; else ed.insertAdjacentHTML('beforeend', add);
       keepDraft(); redraw(); ed.scrollTop = ed.scrollHeight;
     };
@@ -973,7 +979,7 @@ const Excerpt = (() => {
     if (document.querySelector('.xs-ov')) return;                 // 이미 열려 있으면 그대로
     if (text == null) text = '';
     const saved = store.get('qx.html', ''), old = store.get('qx.text', '');
-    const body = text ? toHtml(rawToParas(text)) : saved || (old ? toHtml(rawToParas(old)) : '');
+    const body = text ? toHtml(pasteParas(text)) : saved || (old ? toHtml(rawToParas(old)) : '');
     const it = { id: 'quick', base: '발췌', no: 1, text: '', edited: '', quickSrc: text || '', xpDraft: { body, status: '' } };
     return open(it, { mode: 'body' });
   }
