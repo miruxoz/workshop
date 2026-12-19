@@ -696,7 +696,7 @@ const Excerpt = (() => {
       ed.innerHTML = html[m] || '';
       showRows();
       $('#xsHelp').innerHTML = m === 'body'
-        ? (groups.length || draft.body || it.id === 'quick' ? '글을 바로 고칠 수 있어요 · <b>Enter</b> = 새 문단, <b>Shift+Enter</b> = 줄바꿈 · 드래그 후 형광펜 색을 누르면 칠해져요'
+        ? (groups.length || draft.body || it.id === 'quick' ? '글을 바로 고칠 수 있어요 · <b>Enter</b> = 새 문단, <b>Shift+Enter</b> = 줄바꿈 (📝 메모 안에선 Enter = 줄바꿈 · 빈 줄에서 한 번 더 = 메모 밖으로) · 드래그 후 형광펜 색을 누르면 칠해져요'
           : '📸 발췌 표시한 문장이 없어요. ② 편집에서 📸 발췌 펜으로 드래그하거나, 여기에 바로 써도 돼요')
         : (stList.length ? '📝 글자만: 보여줄 칸을 고르면 아래 글이 새로 채워져요 (고친 내용은 사라져요) · 글은 바로 고칠 수 있어요'
           : '이 글에는 상태창이 없어요 (｡•́︿•̀｡)');
@@ -775,6 +775,33 @@ const Excerpt = (() => {
     ed.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); }
     });
+    /* 📝 메모 쪽지 안에서 Enter = 줄바꿈 (새 쪽지 안 생김)
+         · 맨 끝에서 Enter 를 한 번 더 (빈 줄에서) 누르면 쪽지 밖으로 나가서 새 문단
+         · 폰 키보드도 되게 keydown 대신 beforeinput 으로 */
+    let memoBr = null;   // 방금 맨 끝에 줄바꿈을 넣은 쪽지
+    const caretMemo = () => {
+      const s = window.getSelection(); if (!s.rangeCount || !s.isCollapsed) return null;
+      const n = s.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentNode);
+      const m = el && el.closest && el.closest('p[data-k="memo"]');
+      return m && ed.contains(m) ? { m, r: s.getRangeAt(0) } : null;
+    };
+    const atEnd = (m, r) => { const t = document.createRange(); t.setStart(r.endContainer, r.endOffset); t.setEnd(m, m.childNodes.length); return !t.toString().trim(); };
+    ed.addEventListener('beforeinput', e => {
+      if (e.inputType !== 'insertParagraph') return;
+      const c = caretMemo(); if (!c) return;
+      e.preventDefault();
+      if (memoBr === c.m && atEnd(c.m, c.r)) {           // 빈 줄에서 한 번 더 → 쪽지 밖으로
+        while (c.m.lastChild && (c.m.lastChild.nodeName === 'BR' || (c.m.lastChild.nodeType === 3 && !c.m.lastChild.nodeValue.trim()))) c.m.lastChild.remove();
+        const np = document.createElement('p'); np.dataset.k = 'talk'; np.appendChild(document.createElement('br'));
+        c.m.after(np); memoBr = null;
+        const r = document.createRange(); r.setStart(np, 0); r.collapse(true); const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+      } else {
+        document.execCommand('insertLineBreak');
+        memoBr = atEnd(c.m, window.getSelection().getRangeAt(0)) ? c.m : null;
+      }
+      ed.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    ed.addEventListener('input', e => { if (e.inputType && e.inputType !== 'insertLineBreak') memoBr = null; });   // 글자를 치면 「한 번 더」 초기화
 
     const selIn = () => {
       const s = window.getSelection();
