@@ -1,5 +1,5 @@
 /* =========================================================
-   🎀 크랙 로그 백업 v5
+   🎀 크랙 로그 백업 v6
    ---------------------------------------------------------
    크랙 채팅방에서 F12 → 콘솔에 붙여넣고 Enter!
    지난 백업 이후의 AI 답변만 시간 순서대로 복사돼요.
@@ -15,6 +15,9 @@
      · 📋 로그 복사 (자동 복사가 안 됐을 때)
      · 📌 다음 STOP 문장 복사
 
+   ✨ v6 (빨라졌어요)
+     · 이미 모은 메시지는 다시 안 바꿔요 · 화면 배치를 다시 계산하지 않아요
+     · 올라갈 땐 한 화면씩 빠르게, 맨 위에서만 천천히 기다려요
    ✨ v5
      · 올라가면서 메시지를 하나씩 모아 둬요 → 크랙이 아래쪽 옛 메시지를 지워도 안 빠져요
      · 메시지 수 말고 「화면 길이·맨 위 메시지」가 바뀌는지도 보고 기다려요 → 중간에 덜 멈춰요
@@ -260,34 +263,48 @@
     const store = new Map();   // id → { me, plain, md }
     let order = [];            // 위 → 아래 순서의 id
 
+    // 마크다운 기호를 뺀 글자 (STOP 문장 찾기·만들기용) — 화면 배치를 다시 계산하지 않아서 빨라요
+    const unmd = md => md
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/```/g, '')
+      .replace(/[*`~]/g, '')
+      .replace(/^[ \t]*(#{1,6}[ \t]+|>[ \t]?|-[ \t]+|\d+\.[ \t]+|---$)/gm, '')
+      .replace(/\n{3,}/g, '\n\n').trim();
+
+    let rev = null;            // 화면 순서가 DOM 순서와 반대인지 (처음 한 번만 확인)
+    let pos = new Map();       // id → order 안의 자리 (빨리 찾으려고)
+    let hitStop = false;
+    const reindex = () => { pos = new Map(); order.forEach((id, i) => pos.set(id, i)); };
+
     const grab = () => {
-      const groups = [...document.querySelectorAll('[data-message-group-id]')]
-        .map(g => ({ g, top: g.getBoundingClientRect().top }))
-        .sort((a, b) => a.top - b.top).map(x => x.g);
-      const ids = [];
+      let groups = [...document.querySelectorAll('[data-message-group-id]')];
+      if (rev === null && groups.length > 1)
+        rev = groups[0].getBoundingClientRect().top > groups[groups.length - 1].getBoundingClientRect().top;
+      if (rev) groups.reverse();
+      const ids = [], fresh = [];
       groups.forEach((g, k) => {
         const id = g.getAttribute('data-message-group-id') || ('#' + k + ':' + (g.textContent || '').slice(0, 40));
         ids.push(id);
+        if (store.has(id)) return;                      // 이미 모은 메시지는 다시 안 바꿔요
         const body = g.querySelector('.wrtn-markdown') || g;
-        const hid = [...body.querySelectorAll('[data-search-ignore]')];
-        hid.forEach(e => e.style.display = 'none');
-        const plain = body.innerText.replace(/\n{3,}/g, '\n\n').trim();
-        hid.forEach(e => e.style.display = '');
         const sk0 = skippedImg; const md = tidy(conv(body)); const skip = skippedImg - sk0;
-        const old = store.get(id);
-        if (!old || plain.length >= old.plain.length) store.set(id, { me: !!g.querySelector('.border-y'), plain, md, skip });
+        const plain = unmd(md);
+        store.set(id, { me: !!g.querySelector('.border-y'), plain, md, skip });
+        fresh.push(id);
+        if (NSTOP && norm(plain).includes(NSTOP)) hitStop = true;
       });
+      if (!fresh.length) return;
       // 새로 본 id 를 순서에 끼워 넣기 (이미 아는 것 바로 앞에)
-      const known = new Set(order);
-      let firstKnown = ids.findIndex(id => known.has(id));
-      if (firstKnown < 0) { order = ids.filter(id => !known.has(id)).concat(order); return; }
-      const before = ids.slice(0, firstKnown).filter(id => !known.has(id));
-      const at = order.indexOf(ids[firstKnown]);
-      order.splice(at, 0, ...before);
-      // 아래쪽에 새로 생긴 것(드물게)도 끝에 붙이기
-      ids.slice(firstKnown).forEach(id => { if (!known.has(id) && !order.includes(id)) order.push(id); });
+      const firstKnown = ids.findIndex(id => pos.has(id));
+      if (firstKnown < 0) { order = ids.filter(id => fresh.includes(id)).concat(order); reindex(); return; }
+      const freshSet = new Set(fresh);
+      const before = ids.slice(0, firstKnown).filter(id => freshSet.has(id));
+      const after = ids.slice(firstKnown).filter(id => freshSet.has(id));   // 아래쪽에 새로 생긴 것(드물게)
+      order.splice(pos.get(ids[firstKnown]), 0, ...before);
+      order.push(...after);
+      reindex();
     };
-    const found = () => NSTOP && order.some(id => norm(store.get(id).plain).includes(NSTOP));
+    const found = () => hitStop;
 
     grab();
     let lastN = order.length, lastH = box.scrollHeight, lastFirst = order[0], idleSince = Date.now();
@@ -314,10 +331,14 @@
         box.scrollTop = 0;       // 다시 올려서 '이전 대화 불러오기' 깨우기
         box.dispatchEvent(new WheelEvent('wheel', { deltaY: -600, bubbles: true }));
       } else {
-        box.scrollBy(0, -2000);
+        // 메시지가 화면에 다 남아 있으면 → 맨 위로 바로 점프
+        // 빈 공간으로 자리만 잡아 두는 화면이면(안 보이는 메시지를 지움) → 건너뛰지 않게 한 화면씩
+        let sum = 0; document.querySelectorAll('[data-message-group-id]').forEach(g => sum += g.offsetHeight);
+        if (sum > box.scrollHeight * 0.6) box.scrollTop = 0;
+        else box.scrollBy(0, -Math.max(600, box.clientHeight * 0.9));
       }
       window.scrollBy(0, -3000);
-      await sleep(700);
+      await sleep(atTop ? 600 : 120);
       grab();
 
       const n = order.length, h = box.scrollHeight, first = order[0];
@@ -346,7 +367,7 @@
        ========================================================= */
     ui.status('정리하는 중…');
     await sleep(50);
-    grab();   // 마지막으로 한 번 더 (지금 화면에 있는 건 최신 내용으로)
+    grab();   // 마지막으로 한 번 더
     const msgs = order.map(id => store.get(id)).filter(m => m && (m.plain || m.md));
     ui.count(msgs.length);
 
