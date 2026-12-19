@@ -386,6 +386,10 @@ select.tx.sel { width: auto; flex: 1; min-width: 120px; padding: 4px 6px; font-f
 .xs-ed p[data-k="kv"] { color: #333; border-left-color: #b7d3e6; }
 .xs-ed p[data-k="memo"] { color: #222; font-size: 12px; line-height: 26px; padding: 2px 12px 8px; margin-right: 4px; border: 1px solid #bbb; box-shadow: 3px 3px 0 #e6e6e6;
   background: repeating-linear-gradient(transparent 0 25px, var(--xm-ln, #ebe9db) 25px 26px) content-box, var(--xm-bg, #fefef4); }   /* 📝 메모 = 블로그 기밀문서 Memo 쪽지 */
+.xs-ed .xs-bub { border-bottom: 2px dotted #bbb; }   /* 💬 말풍선 단 글 */
+.xs-ed .xs-bub:hover { background: #f6f6f6; }
+.xs-bubc { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.xs-bubc i, .xs-mc i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; border: 1px solid #bbb; }
 .xs-mc i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; border: 1px solid #bbb; }
 .xs-ed p[data-k="sep"] { color: #999; text-align: center; font-size: 11px; }
 .xs-help { font-size: 11px; color: #666; line-height: 1.5; }

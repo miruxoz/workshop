@@ -65,6 +65,14 @@ const Excerpt = (() => {
     milk:   { bg: '#faf6f0', line: '#ebe2d5', label: '밀크티' }
   };
   const MEMO_BD = '#bbb', MEMO_SH = '#e6e6e6';
+  // 💬 말풍선 색 (말풍선마다 따로) — 테두리·그림자는 메모지와 같아요
+  const BUB_COL = {
+    white:  { bg: '#ffffff', label: '흰색' },
+    yellow: { bg: '#fefef4', label: '노랑' },
+    pink:   { bg: '#fef6f9', label: '핑크' },
+    sky:    { bg: '#f5f9fe', label: '하늘' },
+    milk:   { bg: '#faf6f0', label: '밀크티' }
+  };
   let MEMO = MEMO_COL.yellow;
   const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', h: '🏷 소제목', kv: '📋 라벨:값', memo: '📝 메모' };
 
@@ -159,7 +167,12 @@ const Excerpt = (() => {
      3. 문단 ↔ 편집기 HTML
      ========================================================= */
   const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const runsHtml = runs => runs.map(r => r.br ? '<br>' : r.hl ? `<span data-hl="${r.hl}" style="background:${r.hl}">${escT(r.t)}</span>` : escT(r.t)).join('');
+  const escA = s => escT(s).replace(/"/g, '&quot;');
+  const runsHtml = runs => runs.map(r => {
+    if (r.br) return '<br>';
+    const t = r.hl ? `<span data-hl="${r.hl}" style="background:${r.hl}">${escT(r.t)}</span>` : escT(r.t);
+    return r.bub ? `<span class="xs-bub" data-bid="${escA(r.bub.id)}" data-note="${escA(r.bub.note)}" data-bc="${escA(r.bub.c)}" title="💬 ${escA(r.bub.note)}">${t}</span>` : t;
+  }).join('');
   const toHtml = paras => paras.map(p => p.k === 'sep' ? '<p data-k="sep">♡</p>' : `<p data-k="${p.k}">${runsHtml(p.runs) || '<br>'}</p>`).join('');
   const groupsHtml = groups => groups.map(toHtml).join('<p data-k="sep">♡</p>');
 
@@ -169,7 +182,11 @@ const Excerpt = (() => {
     const flush = () => { if (cur) { paras.push(cur); cur = null; } };
     const walkInline = (node, p) => {
       node.childNodes.forEach(c => {
-        if (c.nodeType === 3) { if (c.nodeValue) p.runs.push({ t: c.nodeValue.replace(/[\r\n]+/g, ' '), hl: (c.parentElement.closest('[data-hl]') || {}).dataset?.hl || '' }); }
+        if (c.nodeType === 3) { if (c.nodeValue) {
+          const b = c.parentElement.closest('.xs-bub');
+          p.runs.push({ t: c.nodeValue.replace(/[\r\n]+/g, ' '), hl: (c.parentElement.closest('[data-hl]') || {}).dataset?.hl || '',
+            bub: b && b.dataset.note ? { id: b.dataset.bid, note: b.dataset.note, c: b.dataset.bc } : null });
+        } }
         else if (c.tagName === 'BR') p.runs.push({ br: 1 });
         else if (/^(P|DIV)$/.test(c.tagName)) { if (p.runs.length) p.runs.push({ br: 1 }); walkInline(c, p); }
         else walkInline(c, p);
@@ -290,7 +307,7 @@ const Excerpt = (() => {
       runs.forEach(r => {
         if (r.br) { line.last = true; push(); return; }
         (r.t.match(ATOM) || []).flatMap(a => align === 'justify' && /[\uac00-\ud7a3]/.test(a) ? [...a] : [a]).forEach(a => {   // 양쪽 맞춤 = 한글도 글자 단위 줄바꿈
-          const style = { color: r.lab ? '#9a9a9a' : st.color, hl: r.hl, font };
+          const style = { color: r.lab ? '#9a9a9a' : st.color, hl: r.hl, font, bub: r.bub || null };
           const aw = ctx.measureText(a).width;
           if (/^\s+$/.test(a)) { if (line.segs.length) { line.segs.push({ t: ' ', w: ctx.measureText(' ').width, ...style }); line.w += line.segs[line.segs.length - 1].w; } return; }
           if (line.w + aw > mw && line.segs.length) {
@@ -328,6 +345,29 @@ const Excerpt = (() => {
         ls[ls.length - 1].pb = pB; ls[ls.length - 1].h += pB; ls[ls.length - 1].mBot = true;
       }
     });
+    // 💬 말풍선: 처음 나오는 줄 위에 자리를 벌려요 (글을 안 가리게) · 한 줄에 여러 개면 위아래로 쌓아요
+    const seen = new Set(), BF = Math.round(fs * .78), bfont = `${BF}px ${EMOJI}, ${fam}, sans-serif`;
+    const BPX = Math.round(fs * .7), BPY = Math.round(fs * .42), TAIL = Math.round(fs * .45), GAP = Math.round(fs * .3);
+    ctx.font = bfont;
+    out.forEach(l => {
+      if (!l.segs) return;
+      const bs = [];
+      l.segs.forEach(s => { if (s.bub && !seen.has(s.bub.id)) { seen.add(s.bub.id); bs.push(s.bub); } });
+      if (!bs.length) return;
+      l.bubs = bs.map(b => {   // 메모가 길면 말풍선 안에서 줄바꿈
+        const lim = maxW * .82 - BPX * 2, ls = [];
+        String(b.note).split('\n').forEach(par => {
+          let cur = '';
+          [...par].forEach(ch => { if (ctx.measureText(cur + ch).width > lim && cur) { ls.push(cur); cur = ''; } cur += ch; });
+          ls.push(cur);
+        });
+        const w = Math.max(...ls.map(t => ctx.measureText(t).width)) + BPX * 2, h = Math.round(ls.length * BF * 1.45 + BPY * 2);
+        return { ...b, ls, w, h };
+      });
+      l.room = l.bubs.reduce((a, b) => a + b.h + TAIL + GAP, 0) + Math.round(fs * .1);
+      l.h += l.room;
+      l.bf = { font: bfont, BF, BPX, BPY, TAIL, GAP };
+    });
     const height = out.reduce((s, l) => s + l.gapBefore + l.h, 0);
     return { lines: out, height };
   }
@@ -335,10 +375,29 @@ const Excerpt = (() => {
   const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('ko', { granularity: 'grapheme' }) : null;
   const graphemes = t => segmenter ? [...segmenter.segment(t)].map(x => x.segment) : Array.from(t);
 
+  // 💬 둥근 말풍선 + 아래 꼬리 · 메모지처럼 회색 테두리 + 오른쪽 아래 그림자
+  function bubble(g, x, y, w, h, tx, fs, bg, t) {
+    const r = Math.round(Math.min(h * .3, fs * .55)), tw = Math.round(fs * .36), bw = Math.max(2, Math.round(fs / 18)), sh = Math.max(4, Math.round(fs * .2));
+    tx = Math.min(Math.max(tx, x + r + tw + 4), x + w - r - tw - 4);
+    const path = () => {
+      g.beginPath(); g.moveTo(x + r, y);
+      g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+      g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+      g.lineTo(tx + tw, y + h); g.lineTo(tx, y + h + t); g.lineTo(tx - tw, y + h);
+      g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+      g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
+    };
+    g.save(); g.translate(sh, sh); path(); g.fillStyle = MEMO_SH; g.fill(); g.restore();   // 그림자
+    path(); g.fillStyle = bg; g.fill();
+    g.lineWidth = bw; g.strokeStyle = MEMO_BD; g.lineJoin = 'round'; g.stroke();
+  }
+
   function drawLines(g, lines, x0, y0, maxW, fs, align) {
     let y = y0;
-    lines.forEach(l => {
-      y += l.gapBefore;
+    lines.forEach(l0 => {
+      y += l0.gapBefore;
+      const yb = y, l = l0.room ? { ...l0, h: l0.h - l0.room } : l0;   // 💬 말풍선 자리만큼 아래로
+      y += l0.room || 0;
       const mid = l.memo ? y + l.pt + l.th / 2 : y + l.h / 2;
       if (l.memo) {   // 📝 쪽지 (줄마다 이어 그리기) = 연한 바탕 · 회색 테두리 · 오른쪽 아래 그림자 · 글줄마다 밑줄
         const sh = l.sh || 0, bw = Math.max(2, Math.round(fs / 18)), w = maxW - sh, h = l.h + (l.mBot ? 0 : 1);
@@ -373,6 +432,18 @@ const Excerpt = (() => {
       const segX = pos.map((ps, i) => ps.length ? ps[0] : (i ? pos[i - 1][pos[i - 1].length - 1] : x0 + ind));
       const segEnd = i => { const ps = pos[i], cs = chars[i]; return ps.length ? ps[ps.length - 1] + cs[cs.length - 1].w : segX[i]; };
       g.textAlign = 'left'; g.textBaseline = 'middle';
+      if (l0.bubs) {   // 💬 말풍선 (꼬리는 이 줄에서 그 부분 가운데를 가리켜요)
+        let by = yb + Math.round(fs * .1);
+        l0.bubs.forEach(b => {
+          const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
+          const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
+          const bx = Math.round(Math.min(Math.max(cx - b.w / 2, x0 - fs * .3), x0 + maxW + fs * .3 - b.w));
+          bubble(g, bx, by, b.w, b.h, cx, fs, (BUB_COL[b.c] || BUB_COL.white).bg, l0.bf.TAIL);
+          g.font = l0.bf.font; g.fillStyle = '#555'; g.textAlign = 'left'; g.textBaseline = 'middle';
+          b.ls.forEach((t, i) => g.fillText(t, bx + l0.bf.BPX, by + l0.bf.BPY + l0.bf.BF * 1.45 * (i + .5)));
+          by += b.h + l0.bf.TAIL + l0.bf.GAP;
+        });
+      }
       // 형광펜 먼저 (옆 글자와 이어지게)
       l.segs.forEach((s, i) => {
         if (!s.hl) return;
@@ -629,6 +700,10 @@ const Excerpt = (() => {
               ${['talk', 'narr', 'thought', 'memo', 'h', 'kv'].map(k => `<button class="ed-mode xs-k" data-k="${k}">${K_LABEL[k]}</button>`).join('')}
               <button class="ed-mode" data-sep="1">♡ 구분선</button>
             </div>
+            <div class="xs-row xs-txt"><span class="xs-lb">말풍선</span>
+              <button class="ed-mode" id="xsBub">💬 말풍선 달기 · 고치기</button>
+              <small class="xs-tip">글을 드래그하고 누르면 새 말풍선 · 말풍선 단 글(점선 밑줄)에 커서를 두고 누르면 고치기/지우기</small>
+            </div>
  <div class="xs-ed xs-txt" id="xsEd" contenteditable="true" spellcheck="false"></div>
             <div class="xs-help" id="xsHelp"></div>
           </div>
@@ -850,6 +925,50 @@ const Excerpt = (() => {
       window.getSelection().removeAllRanges();
       keepDraft(); redraw();
     };
+    // 💬 말풍선 달기 · 고치기
+    const bubAsk = (cur = {}) => Modal.open({
+      title: '💬 말풍선 메모',
+      html: `<label class="md-field"><span>메모</span><textarea class="tx" name="note" rows="2" placeholder="말풍선에 쓸 메모">${escT(cur.note || '')}</textarea></label>
+        <div class="xs-bubc">${Object.entries(BUB_COL).map(([k, v]) => `<label class="xs-chip"><input type="radio" name="bc" value="${k}" ${k === (cur.c || store.get('xp.bubC', 'white')) ? 'checked' : ''}><span><i style="background:${v.bg}"></i>${v.label}</span></label>`).join('')}</div>`,
+      buttons: [...(cur.note ? [{ label: '🗑 말풍선 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
+      focus: 'textarea'
+    });
+    $('#xsBub').addEventListener('mousedown', e => e.preventDefault());
+    $('#xsBub').onclick = async () => {
+      const r = selIn();
+      if (!r) return toast('말풍선 달 글을 먼저 드래그해 주세요');
+      const host = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.xs-bub');
+      if (r.collapsed) {   // 커서만 → 이미 단 말풍선 고치기
+        if (!host) return toast('말풍선 달 글을 먼저 드래그해 주세요');
+        const all = [...ed.querySelectorAll(`.xs-bub[data-bid="${host.dataset.bid}"]`)];
+        const v = await bubAsk({ note: host.dataset.note, c: host.dataset.bc });
+        if (v === 'del') all.forEach(sp => sp.replaceWith(...sp.childNodes));
+        else if (v && v.note.trim()) all.forEach(sp => { sp.dataset.note = v.note.trim(); sp.dataset.bc = v.bc; sp.title = '💬 ' + v.note.trim(); store.set('xp.bubC', v.bc); });
+        else return;
+        ed.normalize(); keepDraft(); redraw(); return;
+      }
+      const keep = r.cloneRange(), nodes = textNodesIn(keep);
+      const v = await bubAsk();
+      if (!v || v === 'del' || !v.note.trim()) return;
+      store.set('xp.bubC', v.bc);
+      const bid = 'b' + Date.now().toString(36);
+      nodes.forEach(n => {
+        let s0 = 0, e0 = n.nodeValue.length;
+        if (n === keep.startContainer) s0 = keep.startOffset;
+        if (n === keep.endContainer) e0 = keep.endOffset;
+        if (s0 >= e0) return;
+        let t = n;
+        if (e0 < t.nodeValue.length) t.splitText(e0);
+        if (s0 > 0) t = t.splitText(s0);
+        const old = t.parentElement.closest('.xs-bub'); if (old) return;   // 이미 다른 말풍선이 있는 글자는 건너뛰기
+        const sp = document.createElement('span'); sp.className = 'xs-bub';
+        Object.assign(sp.dataset, { bid, note: v.note.trim(), bc: v.bc }); sp.title = '💬 ' + v.note.trim();
+        t.before(sp); sp.appendChild(t);
+      });
+      window.getSelection().removeAllRanges();
+      keepDraft(); redraw();
+    };
+
     ov.querySelectorAll('[data-hl]').forEach(b => {
       if (!b.closest('.xs-row')) return;
       b.addEventListener('mousedown', e => e.preventDefault());       // 선택이 안 풀리게
