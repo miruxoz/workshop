@@ -97,7 +97,7 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
   // 보고서 예시(mock-kim.html) 뒤에 무의식 열람을 이어 붙여서 = 실제 글과 같은 모양
   const mk = await (await fetch('mock-kim.html')).text();
   const sample = new DOMParser().parseFromString(mk, 'text/html').getElementById('sample').textContent
-    .replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '').replace('[변곡점]', '[터닝포인트]')
+    .replace(/불안: 70\/100 \| \(시안 확인용 임시 줄\)[^\n]*\n/, '').replace('[변곡점]', '[터닝포인트]').replace(/\[하지 않은 것\][\s\S]*?(?=\[무의식 신호\])/, '[분기점]\n새벽에 열이 내려 퇴원이 가능해진 상황 | 세이를 깨워 퇴원시킨다 | 깨우지 않고 다시 재운다 | 자신의 피로 해소보다 세이의 온전한 휴식과 정서적 안정을 우선시함을 보여줌.\n세이의 손목을 잡아 내린 직후 | 손을 계속 잡고 있는다 | 시트 모서리에만 손을 얹는다 | 세이가 강압이나 구속을 느끼지 않도록 배려하면서도 연결감을 놓지 않으려는 절제된 애정을 드러냄.\n\n')
     + '\n' + document.getElementById('unc').textContent;
   const src = await (await fetch('kyonya/kyonya-lab.js?v=' + Date.now())).text();
   const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
