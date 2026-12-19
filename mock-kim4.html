@@ -98,7 +98,7 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 <p class="lead">기밀문서(機密文書) 카테고리를 누르면 이 화면이 떠요 · 서류를 ◀ ▶ 로 넘기거나 폰에선 옆으로 밀기 · 오른쪽 꼬리표 = 책갈피</p>
 
 <div class="sw" data-sw="w"><b>화면</b><button data-v="pc" class="on">PC</button><button data-v="mob">📱 폰</button></div>
-<div class="sw" data-sw="per"><b>한 장에</b><button data-v="1" class="on">칸 1개</button><button data-v="2">칸 2개</button></div>
+<div class="sw" data-sw="per"><b>한 장에</b><button data-v="g" class="on">📎 묶음</button><button data-v="1">칸 1개</button><button data-v="2">칸 2개</button></div>
 <div class="sw" data-sw="h"><b>서류 높이</b><button data-v="s">낮게</button><button data-v="m" class="on">보통</button><button data-v="l">높게</button></div>
 
 <div class="stage" id="stage" data-w="pc" data-h="m"><p style="text-align:center;color:#888">불러오는 중…</p></div>
@@ -118,7 +118,27 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
     { no: '02', d: '2014.04.15', t: '(예시) 비 오는 날 우산을 나눠 쓴 하교길' },
     { no: '01', d: '2014.04.02', t: '(예시) 첫 만남 직후의 경계와 호기심' }
   ];
-  let per = 1, cur = 0, pages = [];
+  /* 📎 묶음 = 한 장에 같이 넣을 칸들 (여기만 고치면 돼요 · 목록에 없는 칸은 혼자 한 장) */
+  const GROUPS = {
+    r: [ ['Notes', 'Emotion'],            // 한 줄 총평 + 감정 지표
+         ['Turning'],                     // 터닝포인트
+         ['Core', 'Want_Fear'],           // 핵심 심리 + 핵심 욕구와 두려움
+         ['Conflict', 'Defense'],         // 내면의 충돌 + 방어기제
+         ['Attach', 'Signal'],            // 애착 유형 + 무의식 신호
+         ['Branch'],                      // 분기점
+         ['Lies', 'IF'],                  // 스스로에게 하는 거짓말 + 만약
+         ['Affection', 'Analyst'],        // 호감도 + 분석관 소견
+         ['Rx'] ],                        // 처방
+    u: [ ['Notes', 'Keyword'],            // 한 줄 총평 + 무의식 관계 키워드
+         ['Brain'],                       // 머릿속 점유율
+         ['Body'],                        // 몸이 기억하는 것
+         ['Manual'],                      // 세이 사용설명서
+         ['Memo', 'Plan'],                // 메모 + 계획
+         ['Search', 'Unsent'],            // 검색 기록 + 미발송 메시지
+         ['Wish'],                        // 위시리스트
+         ['Sleep', 'Dream'] ]             // 수면 기록 + 꿈 기록
+  };
+  let per = 'g', cur = 0, pages = [];
 
   function build() {
     const tmp = document.createElement('div');
@@ -132,10 +152,17 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
       const rl = pane.querySelector('.kvb-rl'), side = pane.querySelector('.kvb-side');
       pages.push({ part, name: pi ? '표지 · 무의식 열람' : '표지 · 감정선 분석', html: '<div class="kd-cv">' + (rl ? rl.outerHTML : '') + '<div class="kvb-body" style="grid-template-columns:1fr">' + side.outerHTML + '</div></div>' });
       const ps = [...pane.querySelectorAll('.kvb-grid > .kvb-p')];
-      for (let i = 0; i < ps.length; i += per) {
-        const g = ps.slice(i, i + per);
+      const key = p => p.id.replace(/^kvb-(u-)?/, '');
+      let chunks = [];
+      if (per === 'g') {   // 📎 묶음대로 (내용에 없는 칸은 빼고 · 묶음에 없는 칸은 혼자 한 장 · 원래 순서 유지)
+        const used = new Set();
+        ps.forEach(p => { if (used.has(p)) return;
+          const grp = GROUPS[part].find(g => g.includes(key(p))) || [key(p)];
+          const c = ps.filter(q => grp.includes(key(q)) && !used.has(q)); c.forEach(q => used.add(q)); chunks.push(c); });
+      } else for (let i = 0; i < ps.length; i += per) chunks.push(ps.slice(i, i + per));
+      chunks.forEach(g => {
         pages.push({ part, name: g.map(p => p.querySelector('.kvb-h span').textContent).join(' · '), html: '<div class="kd-in">' + g.map(p => p.outerHTML).join('') + '</div>' });
-      }
+      });
     });
     const tot = pages.length, rN = pages.filter(p => p.part === 'r').length;
     stage.innerHTML = `
@@ -202,7 +229,7 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
   document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (sw.dataset.sw === 'per') { per = +b.dataset.v; cur = 0; build(); }
+    if (sw.dataset.sw === 'per') { per = b.dataset.v === 'g' ? 'g' : +b.dataset.v; cur = 0; build(); }
     else { stage.dataset[sw.dataset.sw] = b.dataset.v; if (sw.dataset.sw === 'w') stage.querySelector('.kd-list').open = b.dataset.v === 'pc'; }
   }));
   build();
