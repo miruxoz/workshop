@@ -55,9 +55,17 @@ const Excerpt = (() => {
     thought: { color: '#a3a3a3', scale: .9 },
     h:       { color: '#b0b0b0', scale: .72, center: true },   // 상태창 소제목
     kv:      { color: '#333' },                                 // 라벨 : 값
-    memo:    { color: '#6b5d3a', scale: .9 }                    // 📝 메모 (아주 연한 노란 쪽지)
+    memo:    { color: '#222', scale: .9 }                       // 📝 메모 (줄 쳐진 연한 쪽지 · 블로그 기밀문서 Memo 와 같은 모양)
   };
-  const MEMO = { bg: '#fffdf2', line: '#f2e6b8' };              // 메모 쪽지 색 (배경 · 테두리)
+  // 📝 메모 쪽지 색 (배경 · 줄) — 테두리 #bbb · 그림자 #e6e6e6 는 공통 · 아주 연하게
+  const MEMO_COL = {
+    yellow: { bg: '#fefef4', line: '#ebe9db', label: '노랑' },
+    pink:   { bg: '#fef6f9', line: '#f1e1e8', label: '핑크' },
+    sky:    { bg: '#f5f9fe', line: '#dfe8f2', label: '하늘' },
+    milk:   { bg: '#faf6f0', line: '#ebe2d5', label: '밀크티' }
+  };
+  const MEMO_BD = '#bbb', MEMO_SH = '#e6e6e6';
+  let MEMO = MEMO_COL.yellow;
   const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', h: '🏷 소제목', kv: '📋 라벨:값', memo: '📝 메모' };
 
   /* =========================================================
@@ -253,7 +261,9 @@ const Excerpt = (() => {
       if (p.k === 'sep') { out.push({ sep: true, h: Math.round(fs * 1.2), gapBefore }); return; }
       const st = KIND[p.k] || KIND.narr;
       const size = Math.round(fs * (st.scale || 1));
-      const ind = p.k === 'memo' ? Math.round(fs * .75) : 0, mw = maxW - ind * 2, from = out.length;   // 메모는 안쪽 여백만큼 좁게
+      const isM = p.k === 'memo', msh = isM ? Math.max(4, Math.round(fs * .2)) : 0;   // 메모 그림자 자리
+      const ind = isM ? Math.round(fs * .75) : 0, mw = maxW - ind * 2 - msh, from = out.length;   // 메모는 안쪽 여백만큼 좁게
+      const lhK = isM ? 2.15 / 1.75 : 1;   // 메모 = 공책 줄 간격 (블로그 쪽지처럼 넉넉하게)
       const font = `${size}px ${EMOJI}, ${fam}, sans-serif`;
       ctx.font = font;
       // 라벨:값 줄 → 라벨 부분을 흐리게
@@ -266,9 +276,9 @@ const Excerpt = (() => {
           runs.push({ ...r, t: r.t.slice(0, i + 1), lab: true }, { ...r, t: r.t.slice(i + 1) }); done = true;
         });
       }
-      let line = { segs: [], w: 0, ind, gapBefore, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) };
+      let line = { segs: [], w: 0, ind, sh: msh, gapBefore, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1) * lhK) };
       const trim = () => { while (line.segs.length && line.segs[line.segs.length - 1].t === ' ') line.w -= line.segs.pop().w; };
-      const push = () => { trim(); out.push(line); line = { segs: [], w: 0, ind, gapBefore: 0, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1)) }; };
+      const push = () => { trim(); out.push(line); line = { segs: [], w: 0, ind, sh: msh, gapBefore: 0, center: !!st.center, head: p.k === 'h', h: Math.round(lh * (st.scale || 1) * lhK) }; };
       runs.forEach(r => {
         if (r.br) { line.last = true; push(); return; }
         (r.t.match(ATOM) || []).flatMap(a => align === 'justify' && /[\uac00-\ud7a3]/.test(a) ? [...a] : [a]).forEach(a => {   // 양쪽 맞춤 = 한글도 글자 단위 줄바꿈
@@ -305,8 +315,9 @@ const Excerpt = (() => {
       if (line.segs.length) out.push(line);
       if (p.k === 'memo' && out.length > from) {   // 📝 쪽지: 위아래 안쪽 여백
         const ls = out.slice(from); ls.forEach(l => { l.memo = true; l.th = l.h; l.pt = 0; l.pb = 0; });
-        ls[0].pt = ind; ls[0].h += ind; ls[0].mTop = true;
-        ls[ls.length - 1].pb = ind; ls[ls.length - 1].h += ind; ls[ls.length - 1].mBot = true;
+        const pT = Math.round(ind * .35), pB = Math.round(ind * .8);
+        ls[0].pt = pT; ls[0].h += pT; ls[0].mTop = true;
+        ls[ls.length - 1].pb = pB; ls[ls.length - 1].h += pB; ls[ls.length - 1].mBot = true;
       }
     });
     const height = out.reduce((s, l) => s + l.gapBefore + l.h, 0);
@@ -321,12 +332,18 @@ const Excerpt = (() => {
     lines.forEach(l => {
       y += l.gapBefore;
       const mid = l.memo ? y + l.pt + l.th / 2 : y + l.h / 2;
-      if (l.memo) {   // 📝 쪽지 바탕 (줄마다 이어 그리기)
-        g.fillStyle = MEMO.bg; g.fillRect(x0, y, maxW, l.h + (l.mBot ? 0 : 1));
-        g.fillStyle = MEMO.line;
-        g.fillRect(x0, y, 2, l.h + (l.mBot ? 0 : 1)); g.fillRect(x0 + maxW - 2, y, 2, l.h + (l.mBot ? 0 : 1));
-        if (l.mTop) g.fillRect(x0, y, maxW, 2);
-        if (l.mBot) g.fillRect(x0, y + l.h - 2, maxW, 2);
+      if (l.memo) {   // 📝 쪽지 (줄마다 이어 그리기) = 연한 바탕 · 회색 테두리 · 오른쪽 아래 그림자 · 글줄마다 밑줄
+        const sh = l.sh || 0, bw = Math.max(2, Math.round(fs / 18)), w = maxW - sh, h = l.h + (l.mBot ? 0 : 1);
+        g.fillStyle = MEMO_SH;                                             // 그림자
+        g.fillRect(x0 + w, y + (l.mTop ? sh : 0), sh, h - (l.mTop ? sh : 0) + (l.mBot ? sh : 0));
+        if (l.mBot) g.fillRect(x0 + sh, y + l.h, w, sh);
+        g.fillStyle = MEMO.bg; g.fillRect(x0, y, w, h);                   // 바탕
+        const lx = x0 + Math.round(l.ind * .9), ly = Math.round(y + l.pt + l.th) - bw;   // 공책 줄 (글줄 밑)
+        g.fillStyle = MEMO.line; g.fillRect(lx, ly, w - (lx - x0) * 2, bw);
+        g.fillStyle = MEMO_BD;                                             // 테두리
+        g.fillRect(x0, y, bw, h); g.fillRect(x0 + w - bw, y, bw, h);
+        if (l.mTop) g.fillRect(x0, y, w, bw);
+        if (l.mBot) g.fillRect(x0, y + l.h - bw, w, bw);
       }
       if (l.sep) {
         g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게) g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -336,7 +353,7 @@ const Excerpt = (() => {
         y += l.h; return;
       }
       // 양쪽 맞춤 = 남는 공간을 글자 사이마다 조금씩 (한·일 조판 방식, 띄어쓰기에 몰지 않음)
-      const ind = l.ind || 0, extra = Math.max(0, maxW - ind * 2 - l.w);
+      const ind = l.ind || 0, extra = Math.max(0, maxW - ind * 2 - (l.sh || 0) - l.w);
       const chars = l.segs.map(s => { g.font = s.font; return graphemes(s.t).map(c => ({ c, w: g.measureText(c).width })); });
       const n = chars.reduce((a, cs) => a + cs.length, 0);
       let per = 0;
@@ -372,6 +389,7 @@ const Excerpt = (() => {
   }
 
   async function render(paras, opt) {
+    MEMO = MEMO_COL[opt.memo] || MEMO_COL.yellow;
     const fam = fontCss(opt.font);
     await fontsReady(fam);
     const sz = SIZES[opt.size];
@@ -531,6 +549,7 @@ const Excerpt = (() => {
       size: store.get('xp.size', 'tall'), font: store.get('xp.font', 'mona'),
       fs: +store.get('xp.fs', 36), fit: store.get('xp.fit', '1') === '1',
       align: store.get('xp.align', 'left'),
+      memo: store.get('xp.memo', 'yellow'),                          // 📝 메모 쪽지 색
       stStyle: store.get('xp.stStyle', 'tpl'),                       // 상태창: tpl = 틀 디자인 그대로 / text = 글자만
       cssW: +store.get('xp.cssW', 420),
       scale: +store.get('xp.scale', 3),
@@ -585,6 +604,9 @@ const Excerpt = (() => {
             <div class="xs-row xs-txt"><span class="xs-lb">정렬</span>
               <label class="xs-chip"><input type="radio" name="xsAlign" value="left" ${opt.align !== 'justify' ? 'checked' : ''}><span>⫷ 왼쪽 정렬</span></label>
               <label class="xs-chip"><input type="radio" name="xsAlign" value="justify" ${opt.align === 'justify' ? 'checked' : ''}><span>☰ 양쪽 맞춤</span></label>
+            </div>
+            <div class="xs-row xs-txt"><span class="xs-lb">메모지</span>
+              ${Object.entries(MEMO_COL).map(([k, v]) => `<label class="xs-chip xs-mc"><input type="radio" name="xsMemo" value="${k}" ${k === (MEMO_COL[opt.memo] ? opt.memo : 'yellow') ? 'checked' : ''}><span><i style="background:${v.bg};border-color:${v.line}"></i>${v.label}</span></label>`).join('')}
             </div>
             <div class="xs-row xs-txt"><span class="xs-lb">글</span>
               <button class="ed-mode" id="xsPaste">📋 붙여넣기</button>
@@ -851,6 +873,9 @@ const Excerpt = (() => {
       redraw();
     });
     ov.querySelectorAll('input[name=xsAlign]').forEach(r => r.onchange = () => { opt.align = r.value; store.set('xp.align', opt.align); ed.dataset.align = opt.align; redraw(); });
+    const memoCss = () => { const c = MEMO_COL[opt.memo] || MEMO_COL.yellow; ed.style.setProperty('--xm-bg', c.bg); ed.style.setProperty('--xm-ln', c.line); };
+    memoCss();
+    ov.querySelectorAll('input[name=xsMemo]').forEach(r => r.onchange = () => { opt.memo = r.value; store.set('xp.memo', opt.memo); memoCss(); redraw(); });
     ed.dataset.align = opt.align;
     ov.querySelectorAll('input[name=xsStStyle]').forEach(r => r.onchange = () => {
       opt.stStyle = r.value; store.set('xp.stStyle', opt.stStyle);

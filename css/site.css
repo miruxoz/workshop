@@ -384,7 +384,9 @@ select.tx.sel { width: auto; flex: 1; min-width: 120px; padding: 4px 6px; font-f
 .xs-ed p[data-k="thought"] { color: #a3a3a3; font-size: 12px; border-left-color: #e6e6e6; }
 .xs-ed p[data-k="h"] { color: #aaa; font-size: 11px; text-align: center; letter-spacing: .1em; margin-top: 10px; }
 .xs-ed p[data-k="kv"] { color: #333; border-left-color: #b7d3e6; }
-.xs-ed p[data-k="memo"] { color: #6b5d3a; font-size: 12px; background: #fffdf2; border: 1px solid #f2e6b8; border-radius: 3px; padding: 6px 10px; }
+.xs-ed p[data-k="memo"] { color: #222; font-size: 12px; line-height: 26px; padding: 2px 12px 8px; margin-right: 4px; border: 1px solid #bbb; box-shadow: 3px 3px 0 #e6e6e6;
+  background: repeating-linear-gradient(transparent 0 25px, var(--xm-ln, #ebe9db) 25px 26px) content-box, var(--xm-bg, #fefef4); }   /* 📝 메모 = 블로그 기밀문서 Memo 쪽지 */
+.xs-mc i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; border: 1px solid #bbb; }
 .xs-ed p[data-k="sep"] { color: #999; text-align: center; font-size: 11px; }
 .xs-help { font-size: 11px; color: #666; line-height: 1.5; }
 .xs-help b { font-family: var(--title-font); font-weight: 400; color: var(--pink); }
