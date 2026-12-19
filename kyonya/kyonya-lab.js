@@ -387,9 +387,11 @@ function kimitsuNewHTML(o){
   const OCC=['kvb-c0','kvb-c1','kvb-c2','kvb-c3','kvb-c3'];
   const U={
     '한줄총평':R['한줄총평'],
-    // 「무의식이 세이에게 하고 싶은 말」 줄은 블로그에선 안 보여요 (OOC 에는 그대로)
-    '무의식관계키워드':L=>{ const kw=L.filter(l=>!/하고\s*싶은\s*말/.test(l)).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
-      return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'); },
+    // 「무의식이 세이에게 하고 싶은 말:」 머리말만 블로그에서 숨기고 내용은 따옴표 상자로 (OOC 양식은 그대로)
+    '무의식관계키워드':L=>{ const q=L.find(l=>/하고\s*싶은\s*말/.test(l))||'', kw=L.filter(l=>l!==q).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
+      const say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^\s*「|」\s*$/g,'').trim();
+      return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'+
+        (say?'<div class="kvb-it kvb-wsp"><p>「'+I(say)+'」</p></div>':'')); },
     // 머릿속 점유율 = 옆얼굴 그림(img/kvb-head.png) 속 생각 칸 · 많은 항목일수록 큰 칸 · 누르면 아래에 코멘트
     '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean).map(m=>({n:m[1],v:+m[2],c:m[3]||''})).sort((a,b)=>b.v-a.v);
       const RG=[[[122,122],[248,118],[262,165],[248,212],[132,216],[110,170]],[[112,48],[200,30],[272,52],[258,106],[124,108],[96,80]],[[42,112],[98,96],[106,158],[100,212],[50,208],[30,160]],
