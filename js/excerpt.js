@@ -413,9 +413,10 @@ const Excerpt = (() => {
         if (l.mBot) g.fillRect(x0, y + l.h - bw, w, bw);
       }
       if (l.sep) {
-        g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게) g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#a6a6a6';   // 구분선 색 (조금 진하게)
+        g.font = `${Math.round(fs * .7)}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
         // 글자 하나씩 따로 가운데 맞춰 찍기 (폰에서 ♡ 폭을 잘못 재서 한쪽으로 쏠리는 것 방지)
-        const cx = x0 + maxW / 2, gap = Math.round(fs * .62);
+        const cx = x0 + maxW / 2, gap = Math.round(fs * 1.05);   // 점 간격 넉넉하게
         ['·', '·', '♡', '·', '·'].forEach((c, i) => g.fillText(c, cx + (i - 2) * gap, mid));
         y += l.h; return;
       }
