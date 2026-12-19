@@ -1,5 +1,5 @@
 /* =========================================================
-   🎀 크랙 로그 백업 v4
+   🎀 크랙 로그 백업 v5
    ---------------------------------------------------------
    크랙 채팅방에서 F12 → 콘솔에 붙여넣고 Enter!
    지난 백업 이후의 AI 답변만 시간 순서대로 복사돼요.
@@ -15,6 +15,11 @@
      · 📋 로그 복사 (자동 복사가 안 됐을 때)
      · 📌 다음 STOP 문장 복사
 
+   ✨ v5
+     · 올라가면서 메시지를 하나씩 모아 둬요 → 크랙이 아래쪽 옛 메시지를 지워도 안 빠져요
+     · 메시지 수 말고 「화면 길이·맨 위 메시지」가 바뀌는지도 보고 기다려요 → 중간에 덜 멈춰요
+     · 멈출 문장은 띄어쓰기·줄바꿈을 무시하고 찾아요
+     · 맨 위인 것 같은데 멈출 문장을 아직 못 찾았으면 바로 끝내지 않고 물어봐요 (🔄 더 찾기 / ✋ 여기까지)
    ✨ v4
      · 메시지마다 경계 표시 줄(♡━━━━ AI ━━━━♡ / ♡━━━━ ME ━━━━♡)이 붙어요
        → 사이트가 이걸 보고 본편·관찰일지·OOC·요약본을 자동으로 나눠요 (표시 줄은 사이트에서 지워져요)
@@ -25,7 +30,7 @@
   // ▼ 지난 백업 때 받은 '다음 STOP 문장'. 처음부터 전부 백업하려면 "" 로 비워두기
   const STOP = "";
   // ▼ 맨 위에서 이 시간(초) 동안 새 메시지가 안 뜨면 '맨 처음'으로 판단. 중간에 멈추면 늘려 주세요
-  const MAX_WAIT = 20;
+  const MAX_WAIT = 30;
   // ▼ 사진 이름(캐릭터::감정)에 이 단어가 들어가면 그 사진은 빼고 복사해요. 본문 글자는 안 건드려요
   const NSFW_WORDS = ['성기 삽입 정상위', '성기 삽입 후배위', '유혹'];
 
@@ -106,6 +111,14 @@
         <button class="btn pink" id="stop">✋ 여기까지</button>
       </div>
 
+      <div id="ask" hidden>
+        <div class="res">맨 위인 것 같은데 멈출 문장을 아직 못 찾았어요 (｡•́︿•̀｡)<br><small>크랙이 느리게 불러오는 중일 수도 있어요</small></div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn pink" id="more">🔄 더 찾기</button>
+          <button class="btn" id="enough">✋ 여기까지</button>
+        </div>
+      </div>
+
       <div id="done" hidden>
         <div class="bd" style="padding:0">
           <div class="res" id="res"></div>
@@ -153,56 +166,7 @@
 
   try {
     /* =========================================================
-       1. 채팅 스크롤 박스 찾기
-       ========================================================= */
-    const box = [...document.querySelectorAll('*')]
-      .filter(el => el.scrollHeight > el.clientHeight + 50 && /(auto|scroll)/.test(getComputedStyle(el).overflowY))
-      .sort((a, b) => b.scrollHeight - a.scrollHeight)[0] || document.scrollingElement;
-
-    /* =========================================================
-       2. 위로 자동 스크롤
-       크랙은 맨 위에 닿으면 이전 대화를 조금씩 늦게 불러와요.
-       맨 위에서 살짝 내렸다 올리기를 반복하며 기다리고,
-       MAX_WAIT초 동안 새 메시지가 안 뜨면 '맨 처음'으로 판단해요.
-       ========================================================= */
-    const count = () => document.querySelectorAll('[data-message-group-id]').length;
-    let lastCount = count(), idleSince = Date.now();
-    ui.count(lastCount);
-
-    while (true) {
-      if (STOP && box.innerText.includes(STOP)) { ui.status('멈출 문장 발견!'); break; }
-      if (ctl.stop || window.__stop) { ui.status('여기까지 복사할게요'); break; }
-
-      // 일시정지 중엔 가만히 기다리기 (기다린 시간은 안 셈)
-      if (ctl.pause) { await sleep(200); idleSince = Date.now(); continue; }
-
-      const atTop = box.scrollTop <= 5;
-      if (atTop) {
-        box.scrollTop = 300;     // 맨 위: 살짝 내렸다가
-        await sleep(150);
-        box.scrollTop = 0;       // 다시 올려서 '이전 대화 불러오기' 깨우기
-      } else {
-        box.scrollBy(0, -3000);
-      }
-      window.scrollBy(0, -3000);
-      await sleep(700);
-
-      const c = count();
-      if (c > lastCount) {
-        lastCount = c; idleSince = Date.now(); ui.count(c);
-        ui.status('위로 불러오는 중…');
-      } else if (!atTop) {
-        idleSince = Date.now();
-      } else {
-        const left = MAX_WAIT - Math.floor((Date.now() - idleSince) / 1000);
-        if (left <= 0) { ui.status('맨 처음까지 불러왔어요'); break; }
-        if (left <= MAX_WAIT - 3) ui.status(`더 불러올 게 있나 확인 중… ${left}`);
-      }
-    }
-    $('run').hidden = true;
-
-    /* =========================================================
-       3. 화면(HTML) → '답변 수정' 형식 글자로 바꾸는 도구들
+       0. 화면(HTML) → '답변 수정' 형식 글자로 바꾸는 도구들
        ========================================================= */
     const SKIP = 'svg, button, style, script, noscript, [data-search-ignore]';   // 통째로 건너뛸 것
     const BLOCK = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'FIGURE', 'UL', 'OL', 'TABLE', 'TR']);   // 한 덩어리로 볼 것
@@ -279,26 +243,112 @@
       .trim();
 
     /* =========================================================
-       4. 메시지 모으기 (화면 위→아래 순서)
+       1. 채팅 스크롤 박스 찾기
+       ========================================================= */
+    const box = [...document.querySelectorAll('*')]
+      .filter(el => el.scrollHeight > el.clientHeight + 50 && /(auto|scroll)/.test(getComputedStyle(el).overflowY))
+      .sort((a, b) => b.scrollHeight - a.scrollHeight)[0] || document.scrollingElement;
+
+    /* =========================================================
+       2. 위로 자동 스크롤 + 메시지 모으기
+       크랙은 맨 위에 닿으면 이전 대화를 조금씩 늦게 불러오고,
+       아래쪽 옛 메시지는 화면에서 지우기도 해요.
+       그래서 올라가면서 보이는 메시지를 그때그때 글자로 바꿔 모아 둬요.
+       ========================================================= */
+    const norm = t => (t || '').replace(/\s+/g, '');
+    const NSTOP = norm(STOP);
+    const store = new Map();   // id → { me, plain, md }
+    let order = [];            // 위 → 아래 순서의 id
+
+    const grab = () => {
+      const groups = [...document.querySelectorAll('[data-message-group-id]')]
+        .map(g => ({ g, top: g.getBoundingClientRect().top }))
+        .sort((a, b) => a.top - b.top).map(x => x.g);
+      const ids = [];
+      groups.forEach((g, k) => {
+        const id = g.getAttribute('data-message-group-id') || ('#' + k + ':' + (g.textContent || '').slice(0, 40));
+        ids.push(id);
+        const body = g.querySelector('.wrtn-markdown') || g;
+        const hid = [...body.querySelectorAll('[data-search-ignore]')];
+        hid.forEach(e => e.style.display = 'none');
+        const plain = body.innerText.replace(/\n{3,}/g, '\n\n').trim();
+        hid.forEach(e => e.style.display = '');
+        const sk0 = skippedImg; const md = tidy(conv(body)); const skip = skippedImg - sk0;
+        const old = store.get(id);
+        if (!old || plain.length >= old.plain.length) store.set(id, { me: !!g.querySelector('.border-y'), plain, md, skip });
+      });
+      // 새로 본 id 를 순서에 끼워 넣기 (이미 아는 것 바로 앞에)
+      const known = new Set(order);
+      let firstKnown = ids.findIndex(id => known.has(id));
+      if (firstKnown < 0) { order = ids.filter(id => !known.has(id)).concat(order); return; }
+      const before = ids.slice(0, firstKnown).filter(id => !known.has(id));
+      const at = order.indexOf(ids[firstKnown]);
+      order.splice(at, 0, ...before);
+      // 아래쪽에 새로 생긴 것(드물게)도 끝에 붙이기
+      ids.slice(firstKnown).forEach(id => { if (!known.has(id) && !order.includes(id)) order.push(id); });
+    };
+    const found = () => NSTOP && order.some(id => norm(store.get(id).plain).includes(NSTOP));
+
+    grab();
+    let lastN = order.length, lastH = box.scrollHeight, lastFirst = order[0], idleSince = Date.now();
+    ui.count(lastN);
+
+    const waitAsk = () => new Promise(res => {
+      $('run').hidden = true; $('ask').hidden = false;
+      ui.status('멈출 문장을 아직 못 찾았어요', 'paused');
+      $('more').onclick = () => { $('ask').hidden = true; $('run').hidden = false; ui.status('위로 불러오는 중…'); res(true); };
+      $('enough').onclick = () => { $('ask').hidden = true; res(false); };
+    });
+
+    while (true) {
+      if (found()) { ui.status('멈출 문장 발견!'); break; }
+      if (ctl.stop || window.__stop) { ui.status('여기까지 복사할게요'); break; }
+
+      // 일시정지 중엔 가만히 기다리기 (기다린 시간은 안 셈)
+      if (ctl.pause) { await sleep(200); idleSince = Date.now(); continue; }
+
+      const atTop = box.scrollTop <= 5;
+      if (atTop) {
+        box.scrollTop = 300;     // 맨 위: 살짝 내렸다가
+        await sleep(150);
+        box.scrollTop = 0;       // 다시 올려서 '이전 대화 불러오기' 깨우기
+        box.dispatchEvent(new WheelEvent('wheel', { deltaY: -600, bubbles: true }));
+      } else {
+        box.scrollBy(0, -2000);
+      }
+      window.scrollBy(0, -3000);
+      await sleep(700);
+      grab();
+
+      const n = order.length, h = box.scrollHeight, first = order[0];
+      if (n > lastN || h !== lastH || first !== lastFirst) {
+        lastN = n; lastH = h; lastFirst = first; idleSince = Date.now(); ui.count(n);
+        ui.status('위로 불러오는 중…');
+      } else if (!atTop) {
+        idleSince = Date.now();
+      } else {
+        const left = MAX_WAIT - Math.floor((Date.now() - idleSince) / 1000);
+        if (left <= 0) {
+          if (NSTOP && !found()) {             // 멈출 문장이 있는데 못 찾았으면 물어보기
+            if (await waitAsk()) { idleSince = Date.now(); continue; }
+            ui.status('여기까지 복사할게요'); break;
+          }
+          ui.status('맨 처음까지 불러왔어요'); break;
+        }
+        if (left <= MAX_WAIT - 3) ui.status(`더 불러올 게 있나 확인 중… ${left}`);
+      }
+    }
+    $('run').hidden = true;
+
+    /* =========================================================
+       4. 모아 둔 메시지 (위→아래 순서)
        plain: STOP 문장 찾기용 / md: 실제로 복사할 내용
        ========================================================= */
     ui.status('정리하는 중…');
     await sleep(50);
-    const hidden = [...document.querySelectorAll('[data-search-ignore]')];
-    hidden.forEach(e => e.style.display = 'none');
-    let msgs = [...document.querySelectorAll('[data-message-group-id]')]
-      .map(g => {
-        const body = g.querySelector('.wrtn-markdown') || g;
-        return {
-          top: g.getBoundingClientRect().top,
-          me: !!g.querySelector('.border-y'),
-          plain: body.innerText.replace(/\n{3,}/g, '\n\n').trim(),
-          md: tidy(conv(body))
-        };
-      })
-      .filter(m => m.plain || m.md)
-      .sort((a, b) => a.top - b.top);
-    hidden.forEach(e => e.style.display = '');
+    grab();   // 마지막으로 한 번 더 (지금 화면에 있는 건 최신 내용으로)
+    const msgs = order.map(id => store.get(id)).filter(m => m && (m.plain || m.md));
+    ui.count(msgs.length);
 
     if (!msgs.length) throw new Error('메시지를 못 찾았어요. 채팅방 화면이 맞나요?');
 
@@ -307,11 +357,12 @@
        ========================================================= */
     let rest = msgs, warn = '';
     if (STOP) {
-      const i = msgs.findLastIndex(m => m.plain.includes(STOP));
+      const i = msgs.findLastIndex(m => norm(m.plain).includes(NSTOP));
       if (i >= 0) rest = msgs.slice(i + 1);
       else warn = '⚠️ 멈출 문장을 못 찾아서 불러온 전체를 담았어요<br>';
     }
     const out = rest.filter(m => m.md);
+    skippedImg = out.reduce((a, m) => a + (m.skip || 0), 0);
     const aiCount = out.filter(m => !m.me).length;
 
     /* =========================================================
