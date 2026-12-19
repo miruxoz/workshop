@@ -434,7 +434,7 @@ const Excerpt = (() => {
       g.textAlign = 'left'; g.textBaseline = 'middle';
       if (l0.bubs) {   // 💬 말풍선 (꼬리는 이 줄에서 그 부분 가운데를 가리켜요)
         const S = l0.bubs.reduce((a, b) => a + b.h + l0.bf.TAIL + l0.bf.GAP, 0) - l0.bf.GAP;
-        let by = Math.max(yb - Math.round(fs * .35), Math.round(mid - fs * .74 - S));   // 꼬리 끝이 글자 바로 위에 오게 (줄 위 여백까지 써요)
+        let by = Math.max(yb - Math.round(fs * .35), Math.round(mid - fs * .9 - S));   // 꼬리 끝이 글자 바로 위에 오게 (줄 위 여백까지 써요)
         l0.bubs.forEach(b => {
           const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
           const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
