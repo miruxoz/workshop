@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 기밀문서 틀</title>
+  <link rel="stylesheet" href="css/site.css?v=1208a">
+  <style>
+    @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+    @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+    @font-face{font-family:DenkiChip;src:url(https://cdn.jsdelivr.net/gh/hicchicc/x8y12pxDenkiChip@main/fonts/woff2/x8y12pxDenkiChip.woff2) format("woff2")}
+    .text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+    .kt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .kt-state { font-size: 11px; color: var(--ink-soft); }
+    .kt-state.err { color: #c0395f; }
+    .kt-use { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .kt-use input { accent-color: #e0437f; }
+    .kt-chips { display: inline-flex; gap: 4px; }
+    .kt-chips button { padding: 3px 10px; font-size: 11px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; font-family: inherit; color: #000; }
+    .kt-chips button.on { background: var(--pink-bg); border-color: var(--pink); color: #b4436f; }
+    .kt-help { font-size: 11.5px; line-height: 1.8; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+    .kt-help code { font-size: 11px; background: #fdf2f5; padding: 0 3px; }
+    /* 고치기 · 미리보기 (넓으면 나란히 · 좁으면 하나씩) */
+    .kt-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 1100px) { .kt-work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .kt-only { display: none; } .kt-pane { display: block !important; } }
+    .kt-pane[hidden] { display: none; }
+    .kt-ed { width: 100%; min-height: 70vh; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; padding: 10px; border: 1px solid var(--line); background: #fffefb; resize: vertical; tab-size: 2; white-space: pre; }
+    .kt-view { background: #eef0f4 radial-gradient(#d3d8e2 2px, transparent 2.4px) 0 0/18px 18px; border: 1px solid var(--line); padding: 14px 8px; min-height: 70vh; overflow: auto; }
+    .kt-host { margin: 0 auto; background: #fff; }
+    .kt-host[data-w="mob"] { max-width: 390px; }
+    .kt-host[data-w="pc"] { max-width: 820px; }
+    .kt-sample { width: 100%; min-height: 220px; font: 11px/1.6 Mona12, monospace; }
+    details.win-b > summary { cursor: pointer; font-size: 12px; }
+    .kt-blanks { font-size: 11px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; background: #fffef3; border: 1px dashed #e6d49c; padding: 10px; max-height: 60vh; overflow: auto; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
+    <p>🎀 기밀문서 틀 ♪ 블로그 연구실 機密文書를 마음대로 꾸며요</p>
+  </header>
+
+  <nav class="menu"></nav>
+
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>🎀 기밀문서 틀</span><span class="kt-state" id="ktState">불러오는 중…</span></div>
+      <div class="win-b" style="display:flex;flex-direction:column;gap:12px">
+        <p class="kt-help">관찰일지 틀처럼, 아래 <b>틀</b>(HTML + <code>&lt;style&gt;</code>)을 고치면 오른쪽(폰에선 「👀 미리보기」)에 예시 보고서로 바로 그려져요.
+          <code>{{빈칸}}</code> 자리에 AI 답변 내용이 들어가요. 다 꾸미면 <b>「블로그에 쓰기」를 켜고 💾 저장</b> → 1~2분 뒤 블로그 기밀문서가 이 틀로 바뀌어요. (끄고 저장하면 다시 기본 디자인)</p>
+        <div class="kt-row">
+          <label class="kt-use"><input type="checkbox" id="ktUse"> 🌸 블로그에 쓰기</label>
+          <button class="btn pink" id="ktSave">💾 깃허브에 저장</button>
+          <button class="btn white mini" id="ktLoad">📥 깃허브에서 다시 불러오기</button>
+          <span style="flex:1"></span>
+          <span class="kt-chips" id="ktW"><button data-w="mob" class="on">📱 폰</button><button data-w="pc">🖥 PC</button></span>
+        </div>
+        <div class="kt-row kt-only">
+          <span class="kt-chips" id="ktTab"><button data-t="ed" class="on">✏ 고치기</button><button data-t="view">👀 미리보기</button></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="kt-work">
+      <div class="kt-pane" id="paneEd"><textarea class="kt-ed" id="ktEd" spellcheck="false"></textarea></div>
+      <div class="kt-pane" id="paneView" hidden><div class="kt-view"><div class="kt-host" id="ktHost" data-w="mob"></div></div></div>
+    </div>
+
+    <section class="win">
+      <details class="win-b"><summary>📖 빈칸 목록 (kimitsu/README.md)</summary><div class="kt-blanks" id="ktBlanks">불러오는 중…</div></details>
+    </section>
+    <section class="win">
+      <details class="win-b"><summary>📝 미리보기에 쓸 예시 글 바꾸기 (블로그에 붙이는 AI 답변 그대로)</summary>
+        <p class="kt-help" style="margin:8px 0">비우고 🔄 누르면 기본 예시(kimitsu/sample.txt)로 돌아가요.</p>
+        <textarea class="kt-sample" id="ktSample" spellcheck="false"></textarea>
+        <div class="kt-row" style="margin-top:6px"><button class="btn white mini" id="ktSampleGo">🔄 예시로 다시 그리기</button></div>
+      </details>
+    </section>
+  </main>
+  <footer class="foot">틀 원본은 작업대 저장소의 kimitsu/main.html ♡ 저장은 🗂 보관함 토큰으로 깃허브에 · 고치는 중인 틀은 이 브라우저에도 저절로 보관돼요</footer>
+</div>
+
+<script src="js/common.js?v=1219a"></script>
+<script src="js/repo.js"></script>
+<script>
+(async () => {
+  const FILE = 'kimitsu/main.html', DK = 'kimtpl.draft', SK = 'kimtpl.sample';
+  const $ = id => document.getElementById(id);
+  const ed = $('ktEd'), host = $('ktHost'), state = $('ktState');
+  const say = (t, err) => { state.textContent = t; state.classList.toggle('err', !!err); };
+  window.KVB_IMG = 'kyonya/img/';   // 뇌·몸 그림
+
+  /* ---------- 연구실 코드(kyonya-lab.js)에서 기밀문서 부분만 꺼내 써요 = 블로그와 똑같이 그려져요 ---------- */
+  const src = await (await fetch('kyonya/kyonya-lab.js?t=' + Date.now(), { cache: 'no-store' })).text();
+  const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimTplParse,kimTplDraw};')();
+
+  /* ---------- 깃허브 ---------- */
+  const tgt = () => { const cfg = store.json('vault.cfg', null) || {}; const r = (typeof Repo !== 'undefined' && Repo.info()) || (cfg.owner ? { owner: cfg.owner, repo: 'workshop' } : null); return { r, tok: cfg.token || '' }; };
+  const enc = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  async function api(opts = {}) {
+    const { r, tok } = tgt(); if (!r) throw new Error('저장소를 못 찾았어요');
+    const h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }; if (tok) h.Authorization = `Bearer ${tok}`;
+    return fetch(`https://api.github.com/repos/${r.owner}/${r.repo}/contents/${FILE}` + (opts.method ? '' : `?t=${Date.now()}`), { ...opts, headers: h, cache: 'no-store' });
+  }
+  let sha = '', saved = '';
+  async function pull() {
+    try { const res = await api(); if (res.ok) { const j = await res.json(); sha = j.sha; return dec(j.content); } } catch (e) {}
+    const r2 = await fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' }); if (!r2.ok) throw new Error('틀 파일을 못 읽었어요'); return r2.text();
+  }
+
+  /* ---------- 미리보기 ---------- */
+  let sample = '';
+  async function loadSample() { const mine = store.get(SK, ''); sample = mine || await (await fetch('kimitsu/sample.txt?t=' + Date.now())).text(); $('ktSample').value = sample; }
+  const useOf = t => { const m = t.match(/<script[^>]*class="tpl-data"[^>]*>([\s\S]*?)<\/script>/i); try { return !!(m && JSON.parse(m[1]).use); } catch (e) { return null; } };
+  function draw() {
+    try {
+      const t = K.kimTplParse(ed.value);
+      if (t.data.bad) say('⚠️ tpl-data 표가 망가졌어요 (쉼표·따옴표 확인)', true);
+      K.kimTplDraw(host, t, K.parseKimitsu(sample));
+      const u = useOf(ed.value); $('ktUse').checked = !!u;
+      if (!t.data.bad) say(ed.value === saved ? '✅ 깃허브와 같아요' + (u ? ' · 블로그에 쓰는 중' : ' · 블로그엔 아직 기본 디자인') : '✏ 고치는 중 (아직 저장 안 함)');
+    } catch (e) { say('⚠️ 그리다가 멈췄어요: ' + e.message, true); }
+  }
+  let tm = 0;
+  ed.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { store.set(DK, ed.value); draw(); }, 350); });
+  ed.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = ed.selectionStart; ed.setRangeText('  ', a, ed.selectionEnd, 'end'); ed.dispatchEvent(new Event('input')); } });
+
+  /* ---------- 버튼 ---------- */
+  $('ktUse').onchange = e => {
+    const on = e.target.checked;
+    if (/<script[^>]*class="tpl-data"[^>]*>[\s\S]*?"use"\s*:\s*(true|false)/.test(ed.value)) ed.value = ed.value.replace(/("use"\s*:\s*)(true|false)/, '$1' + on);
+    else ed.value = ed.value.replace(/(<script[^>]*class="tpl-data"[^>]*>\s*\{)/, '$1"use": ' + on + ', ');
+    store.set(DK, ed.value); draw();
+  };
+  $('ktSave').onclick = async () => {
+    const { tok } = tgt(); if (!tok) { toast('🗂 보관함에 깃허브 토큰을 먼저 넣어 주세요'); return; }
+    say('☁ 저장하는 중…');
+    try {
+      if (!sha) { const r0 = await api(); if (r0.ok) sha = (await r0.json()).sha; }
+      const res = await api({ method: 'PUT', body: JSON.stringify({ message: '🎀 기밀문서 틀 고침 (작업대)', content: enc(ed.value), sha: sha || undefined }) });
+      if (!res.ok) { if (res.status === 409) { say('⚠️ 다른 곳에서 먼저 고쳤어요 · 📥 다시 불러온 뒤 저장해 주세요', true); return; } throw new Error(res.status); }
+      sha = (await res.json()).content.sha; saved = ed.value; store.set(DK, ''); draw(); toast('💾 저장했어요 · 블로그엔 1~2분 뒤');
+    } catch (e) { say('⚠️ 저장 못 했어요 (' + e.message + ')', true); }
+  };
+  $('ktLoad').onclick = async () => {
+    if (ed.value !== saved && !confirm('고치던 것을 버리고 깃허브 것으로 다시 불러올까요?')) return;
+    try { saved = ed.value = await pull(); store.set(DK, ''); draw(); toast('📥 불러왔어요'); } catch (e) { say('⚠️ ' + e.message, true); }
+  };
+  $('ktW').onclick = e => { const b = e.target.closest('button'); if (!b) return; [...$('ktW').children].forEach(x => x.classList.toggle('on', x === b)); host.dataset.w = b.dataset.w; };
+  $('ktTab').onclick = e => { const b = e.target.closest('button'); if (!b) return; [...$('ktTab').children].forEach(x => x.classList.toggle('on', x === b)); $('paneEd').hidden = b.dataset.t !== 'ed'; $('paneView').hidden = b.dataset.t !== 'view'; };
+  $('ktSampleGo').onclick = async () => { const v = $('ktSample').value.trim(); store.set(SK, v); await loadSample(); draw(); };
+  window.addEventListener('beforeunload', e => { if (ed.value !== saved) { store.set(DK, ed.value); } });
+
+  /* ---------- 시작 ---------- */
+  try {
+    await loadSample();
+    saved = await pull();
+    const draft = store.get(DK, '');
+    ed.value = draft && draft !== saved ? draft : saved;
+    if (draft && draft !== saved) toast('✏ 저장 안 한 고치던 틀을 이어서 보여 줘요');
+    draw();
+  } catch (e) { say('⚠️ ' + e.message, true); }
+  fetch('kimitsu/README.md?t=' + Date.now()).then(r => r.text()).then(t => { $('ktBlanks').textContent = t; }).catch(() => {});
+})();
+</script>
+</body>
+</html>

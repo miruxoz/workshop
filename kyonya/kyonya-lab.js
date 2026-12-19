@@ -334,6 +334,33 @@ var KVB_KEYS={'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와�
 // 🧠 무의식 열람 (12/18~) — 기밀 문서 글 안에 「■ 사쿠라바 쿄헤이 무의식 열람」 으로 이어 붙이면 옆 탭으로
 var KIMG=window.KVB_IMG||'https://miruxoz.github.io/workshop/kyonya/img/';   // 뇌·몸 그림 있는 곳
 var UNC_KEYS={'무의식관계키워드':1,'머릿속점유율':1,'몸이기억하는것':1,'세이사용설명서':1,'메모':1,'계획':1,'검색기록':1,'미발송메시지':1,'위시리스트':1,'수면기록':1,'꿈기록':1};
+/* 🧠 뇌 그림 · 🧍 몸 그림 (기본 디자인 · 직접 꾸미는 틀 둘 다 써요)
+   돌려주는 것: { items:[…], svg:'<svg>…' } · svg 안의 칸·점은 class="rg b0 on" / "dt on" · data-bi(기본 디자인) · data-pick·data-key(틀) */
+var KRG=[[[122,122],[248,118],[262,165],[248,212],[132,216],[110,170]],[[112,48],[200,30],[272,52],[258,106],[124,108],[96,80]],[[42,112],[98,96],[106,158],[100,212],[50,208],[30,160]],
+         [[286,78],[328,112],[336,170],[318,204],[276,198],[270,130]],[[132,228],[240,224],[250,260],[204,286],[142,280],[120,254]],[[264,216],[302,214],[310,252],[278,272],[256,248]]];   // 큰 칸부터
+function kBlob(P){ var n=P.length, g=function(i){return P[(i+n)%n];}, d='M'+P[0].join(' ');   // 꼭짓점을 부드럽게 이어서 말랑한 칸으로
+  for(var i=0;i<n;i++){ var p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2); d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(function(v){return v.toFixed(1);}).join(' '); } return d+'Z'; }
+function kBrain(L){
+  var r=L.map(function(l){return l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/);}).filter(Boolean).map(function(m){return {n:m[1],v:+m[2],c:m[3]||''};}).sort(function(a,b){return b.v-a.v;});
+  var items=r.map(function(m,k){ return {i:k,no:k+1,name:kInl(m.n),val:m.v,cmt:kInl(m.c),lv:'b'+Math.min(k,3),on:k?'':'on',first:!k}; });
+  var svg='<svg viewBox="0 0 400 493" aria-hidden="true"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+
+    KRG.map(function(g,k){ var m=r[k], cx=g.reduce(function(a,p){return a+p[0];},0)/g.length, cy=g.reduce(function(a,p){return a+p[1];},0)/g.length;
+      return '<g class="rg'+(m?' b'+Math.min(k,3)+(k?'':' on'):' empty')+'"'+(m?' data-bi="'+k+'" data-pick="brain" data-key="'+k+'"':'')+'><path d="'+kBlob(g)+'"/>'+(m?'<text x="'+cx.toFixed(0)+'" y="'+(cy+6).toFixed(0)+'">'+m.v+'%</text>':'')+'</g>'; }).join('')+'</svg>';
+  return {items:items,svg:svg};
+}
+var KSP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
+function kBody(L){   // 오른쪽 = 쿄헤이 기준 (그림에선 왼쪽) · 양팔·양손 = 양쪽
+  var dots=[];
+  L.forEach(function(l,j){ var part=kSplit(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
+    part.split(/과|와|,|·|및|\s+/).forEach(function(w){ var hit=KSP.filter(function(x){return x[0].test(w);})[0]; if(!hit) return; var x=hit[1][0], y=hit[1][1];
+      (x===120?[x]:side===2?[x,240-x]:side===1?[240-x]:[x]).forEach(function(X){ if(dots.some(function(d){return d.j===j&&d.x0===X&&d.y0===y;})) return;
+        var k=dots.filter(function(d){return d.x0===X&&d.y0===y;}).length;   // 같은 곳에 또 있으면 조금 위로 비켜서
+        dots.push({j:j,x0:X,y0:y,x:X,y:y-k*26}); }); }); });
+  var items=L.map(function(l,j){ var c=kSplit(l); return {i:j,no:j+1,part:kInl(c[0]),feel:kInl(c.slice(1).join(' ')),on:j?'':'on',first:!j}; });
+  var svg='<svg viewBox="0 0 240 764" aria-hidden="true"><image href="'+KIMG+'kvb-body.png" width="240" height="764"/>'+
+    dots.map(function(d){ return '<g class="dt'+(d.j?'':' on')+'" data-bi="'+d.j+'" data-pick="body" data-key="'+d.j+'"><circle class="hit" cx="'+d.x+'" cy="'+d.y+'" r="24"/><circle cx="'+d.x+'" cy="'+d.y+'" r="11"/><text x="'+d.x+'" y="'+(d.y+5)+'">'+(d.j+1)+'</text></g>'; }).join('')+'</svg>';
+  return {items:items,svg:svg};
+}
 function isUnc(d){ return /무의식/.test(d.name)||d.secs.some(function(s){ return UNC_KEYS[s.key]; }); }
 function isKimNew(o){ return o.docs.some(function(d){ return isUnc(d)||d.secs.some(function(s){ return KVB_KEYS[s.key]; }); }); }
 function kimitsuNewHTML(o){
@@ -392,29 +419,15 @@ function kimitsuNewHTML(o){
       const say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^\s*「|」\s*$/g,'').trim();
       return P('Keyword','tag','<div class="kvb-it"><div class="kvb-kw">'+kw.map(k=>'<span>'+I(k)+'</span>').join('')+'</div></div>'+
         (say?'<div class="kvb-it kvb-wsp"><p>「'+I(say)+'」</p></div>':'')); },
-    // 머릿속 점유율 = 옆얼굴 그림(img/kvb-head.png) 속 생각 칸 · 많은 항목일수록 큰 칸 · 누르면 아래에 코멘트
-    '머릿속점유율':L=>{ const r=L.map(l=>l.match(/^(.+?)\s*(\d+)\s*%\s*(?:\|\s*(.*))?$/)).filter(Boolean).map(m=>({n:m[1],v:+m[2],c:m[3]||''})).sort((a,b)=>b.v-a.v);
-      const RG=[[[122,122],[248,118],[262,165],[248,212],[132,216],[110,170]],[[112,48],[200,30],[272,52],[258,106],[124,108],[96,80]],[[42,112],[98,96],[106,158],[100,212],[50,208],[30,160]],
-                [[286,78],[328,112],[336,170],[318,204],[276,198],[270,130]],[[132,228],[240,224],[250,260],[204,286],[142,280],[120,254]],[[264,216],[302,214],[310,252],[278,272],[256,248]]];   // 큰 칸부터
-      const blob=P=>{ const n=P.length, g=i=>P[(i+n)%n]; let d='M'+P[0].join(' ');   // 꼭짓점을 부드럽게 이어서 말랑한 칸으로
-        for(let i=0;i<n;i++){ const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2); d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(v=>v.toFixed(1)).join(' '); } return d+'Z'; };
-      const mid=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
-      const svg='<svg viewBox="0 0 400 493" aria-hidden="true"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+
-        RG.map((g,k)=>{ const m=r[k], c=mid(g); return '<g class="rg'+(m?' b'+Math.min(k,3)+(k?'':' on'):'')+'"'+(m?' data-bi="'+k+'"':'')+'><path d="'+blob(g)+'"/>'+(m?'<text x="'+c[0].toFixed(0)+'" y="'+(c[1]+6).toFixed(0)+'">'+m.v+'%</text>':'')+'</g>'; }).join('')+'</svg>';
-      return P('Brain','dat','<div class="kvb-it kvb-brn">'+svg+
-        '<div class="kvb-bl">'+r.map((m,k)=>'<span data-bi="'+k+'" class="b'+Math.min(k,3)+(k?'':' on')+'"><i></i>'+I(m.n)+' <em>'+m.v+'%</em></span>').join('')+'</div>'+
-        r.map((m,k)=>'<div class="kvb-bc'+(k?'':' on')+'" data-bi="'+k+'"><b>'+I(m.n)+'</b><p>'+I(m.c)+'</p></div>').join('')+'<div class="kvb-hint">▸ 칸을 누르면 코멘트</div></div>'); },
-    // 몸이 기억하는 것 = 사람 그림(img/kvb-body.png)만 · 해당 부위 점을 누르면 아래에 코멘트 (오른쪽 = 쿄헤이 기준 · 그림에선 왼쪽)
-    '몸이기억하는것':L=>{ const SP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
-      const dots=[];
-      L.forEach((l,j)=>{ const part=pipe(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
-        part.split(/과|와|,|·|및|\s+/).forEach(w=>{ const hit=SP.find(x=>x[0].test(w)); if(!hit) return; const [x,y]=hit[1];
-          (x===120?[x]:side===2?[x,240-x]:side===1?[240-x]:[x]).forEach(X=>{ if(dots.some(d=>d.j===j&&d.x0===X&&d.y0===y)) return; const k=dots.filter(d=>d.x0===X&&d.y0===y).length;   // 같은 곳에 또 있으면 조금 위로 비켜서
-            dots.push({j,x0:X,y0:y,x:X,y:y-k*26}); }); }); });
-      const svg='<svg viewBox="0 0 240 764" aria-hidden="true"><image href="'+KIMG+'kvb-body.png" width="240" height="764"/>'+
-        dots.map(d=>'<g class="dt'+(d.j?'':' on')+'" data-bi="'+d.j+'"><circle class="hit" cx="'+d.x+'" cy="'+d.y+'" r="24"/><circle cx="'+d.x+'" cy="'+d.y+'" r="11"/><text x="'+d.x+'" y="'+(d.y+5)+'">'+(d.j+1)+'</text></g>').join('')+'</svg>';
-      return P('Body','log','<div class="kvb-it kvb-brn kvb-bdy">'+svg+
-        L.map((l,j)=>{const c=pipe(l);return '<div class="kvb-bc'+(j?'':' on')+'" data-bi="'+j+'"><b>'+(j+1)+'. '+I(c[0])+'</b><p>'+I(c.slice(1).join(' '))+'</p></div>';}).join('')+'<div class="kvb-hint">▸ 점을 누르면 코멘트</div></div>'); },
+    // 머릿속 점유율 = 옆얼굴 그림 속 생각 칸 (kBrain) · 누르면 아래에 코멘트
+    '머릿속점유율':L=>{ const B=kBrain(L);
+      return P('Brain','dat','<div class="kvb-it kvb-brn">'+B.svg+
+        '<div class="kvb-bl">'+B.items.map(m=>'<span data-bi="'+m.i+'" class="'+m.lv+(m.on?' on':'')+'"><i></i>'+m.name+' <em>'+m.val+'%</em></span>').join('')+'</div>'+
+        B.items.map(m=>'<div class="kvb-bc'+(m.on?' on':'')+'" data-bi="'+m.i+'"><b>'+m.name+'</b><p>'+m.cmt+'</p></div>').join('')+'<div class="kvb-hint">▸ 칸을 누르면 코멘트</div></div>'); },
+    // 몸이 기억하는 것 = 사람 그림 + 번호 점 (kBody) · 점을 누르면 아래에 코멘트
+    '몸이기억하는것':L=>{ const B=kBody(L);
+      return P('Body','log','<div class="kvb-it kvb-brn kvb-bdy">'+B.svg+
+        B.items.map(m=>'<div class="kvb-bc'+(m.on?' on':'')+'" data-bi="'+m.i+'"><b>'+m.no+'. '+m.part+'</b><p>'+m.feel+'</p></div>').join('')+'<div class="kvb-hint">▸ 점을 누르면 코멘트</div></div>'); },
     // 세이 사용설명서 = 문제 해결표 (이럴 땐 / 이렇게)
     '세이사용설명서':L=>P('Manual','txt',L.map((l,j)=>{const c=arrow(l);return '<div class="kvb-it kvb-man"><div class="kvb-mq"><span>CASE '+no(j)+'</span>'+I(c[0])+'</div><div class="kvb-ma"><span>이렇게</span><p>'+I(c.slice(1).join(' → '))+'</p></div></div>';}).join('')),
     '메모':L=>P('Memo','txt',L.map(l=>{const c=pipe(l);return '<div class="kvb-memo"><div class="kvb-mh"><span>'+I(c[0])+'</span><em>'+I(c[1]||'')+'</em></div><p>'+I(c.slice(2).join(' '))+'</p></div>';}).join('')),
@@ -448,6 +461,107 @@ function kimitsuNewHTML(o){
     panes.map((d,i)=>'<div class="kvb-pane'+(i?'':' kvb-show')+'" data-kt="'+i+'">'+d.html+'</div>').join('')+
     '<div class="kvb-st"><span>KYONYA LAB · 無断閲覧禁止</span><span class="kvb-fn">'+panes.map((d,i)=>'<span data-kt="'+i+'" class="'+(i?'':'on')+'">'+d.n+' files</span>').join('')+'</span></div></div>';
 }
+/* =========================================================
+   🎀 직접 꾸미는 틀 (kimitsu/main.html) — 관찰일지 틀과 같은 방식
+   · 틀 = <!-- name --> + <script class="tpl-data">{"use":true}</script> + 꾸민 HTML({{빈칸}}) + <style>
+   · "use": true 일 때만 블로그에서 이 틀로 그려요 (false 면 기본 디자인)
+   · 빈칸 목록: kimitsu/README.md · 틀 편집기: 작업대 kim-tpl.html
+   ========================================================= */
+function kimitsuCtx(o){
+  var I=kInl, H=o.head, udoc=o.docs.filter(isUnc)[0], doc=o.docs.filter(function(d){return !isUnc(d);})[0]||{name:'',secs:[]};
+  var S=function(d,k){ var f=d&&d.secs.filter(function(s){return s.key===k;})[0]; return f?f.lines:[]; };
+  var R=function(k){ return S(doc,k); }, U=function(k){ return S(udoc,k); };
+  var pipe=kSplit, arrow=function(l){return l.split(/\s*(?:→|->)\s*/);}, n2=function(j){return ('0'+(j+1)).slice(-2);};
+  var kv=function(L,k){ return (L.filter(function(l){return l.replace(/\s/g,'').indexOf(k)===0;})[0]||'').replace(/^[^:：]*[:：]\s*/,''); };
+  var lab=function(l){ return (l||'').replace(/^[^:：|]{1,12}[:：]\s*/,''); };
+  var rows=function(L){ return L.filter(function(l){return l.indexOf('|')>-1;}).map(function(l,j){ var c=pipe(l); return {n:n2(j),no:j+1,b:I(c[0]),p:I(c.slice(1).join(' '))}; }); };
+  var lvS=(H['위험등급']||'').trim(), lvJ=/위험/.test(lvS)?'危険':/경계/.test(lvS)?'警戒':lvS?'要注意':'';
+  var rg=(H['분석범위']||'').match(/T(\d+)\s*[~〜-]\s*T?(\d+)/), turn=R('터닝포인트').concat(R('변곡점'));
+  var marks=rg?turn.map(function(l){ var t=+((l.match(/T(\d+)/)||[])[1]); return t?{t:'T'+t,pos:((t-rg[1])/Math.max(1,rg[2]-rg[1])*100).toFixed(1)+'%'}:null; }).filter(Boolean):[];
+  var meters=R('감정지표').map(function(l){return l.match(/^(.+?)\s*[:：]\s*(\d+)\s*\/\s*100\s*(?:\|\s*(.*))?$/);}).filter(Boolean), mx=Math.max.apply(null,meters.map(function(m){return +m[2];}).concat([0]));
+  var winner=function(ab,tx){ var pre=tx.split(/승리|이겼|이김|우세/)[0], last=function(s){return (s||'').trim().split(/\s+/).pop();}; return ab.map(function(s){return !!last(s)&&pre.indexOf(last(s))>-1;}); };
+  var att=pipe(R('애착유형')[0]||''), ATT=['안정형','불안형','회피형','혼란형'];
+  var rxD=(H['제목']||'').match(/(\d+)月\s*(\d+)日/);
+  var rep={
+    name:kEsc(doc.name||'감정선 분석 보고서'),
+    summary:R('한줄총평').map(I).join(' '),
+    turning:turn.map(function(l){ var c=pipe(l); return {t:I(c[0]),b:I(c[1]||''),p:I(c.slice(2).join(' '))}; }),
+    emotion:meters.map(function(m){ return {name:kEsc(m[1]),val:+m[2],cmt:I(m[3]||''),top:+m[2]===mx?'top':''}; }),
+    want:I(kv(R('핵심욕구와두려움'),'욕구')), fear:I(kv(R('핵심욕구와두려움'),'두려움')),
+    core:rows(R('핵심심리')),
+    conflict:R('내면의충돌').map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx); return {a:I(ab[0]||''),b:I(ab[1]||''),aWin:w[0]?'win':'',bWin:w[1]?'win':'',text:I(tx)}; }),
+    defense:R('방어기제').map(function(l){ var c=pipe(l); return {name:I(c[0]),text:I(c.slice(1).join(' '))}; }),
+    attach:{type:I(att[0]||''),text:I(att.slice(1).join(' ')+(R('애착유형').length>1?' '+R('애착유형').slice(1).join(' '):'')),opts:ATT.map(function(t){return {name:t,on:(att[0]||'').indexOf(t)>-1?'on':''};})},
+    branch:R('분기점').map(function(l,j){ var c=pipe(l); return {n:n2(j),no:j+1,sit:I(c[0]),skip:I(c[1]||''),pick:I(c[2]||''),mean:I(c.slice(3).join(' '))}; }),
+    undone:rows(R('하지않은것')),
+    signal:rows(R('무의식신호')),
+    lies:R('스스로에게하는거짓말').map(function(l,j){ var c=arrow(l); return {n:n2(j),no:j+1,lie:I(c[0]),truth:I(c.slice(1).join(' → '))}; }),
+    ifs:R('만약').map(function(l){ var c=arrow(l); return {q:I(c[0]),a:I(c.slice(1).join(' → '))}; }),
+    affection:R('호감도').map(function(l){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m?{k:kEsc(m[1]),v:I(m[2])}:{k:'',v:I(l)}; }),
+    analyst:R('분석관소견').map(function(l){return {text:I(l)};}),
+    rx:R('처방').map(I).join(' '), rxNo:rxD?('0'+rxD[1]).slice(-2)+('0'+rxD[2]).slice(-2):'----',
+    timeline:rg?{start:'T'+rg[1],end:'T'+rg[2],marks:marks}:null
+  };
+  var q=U('무의식관계키워드').filter(function(l){return /하고\s*싶은\s*말/.test(l);})[0]||'';
+  var sl=pipe(U('수면기록').join(' | ')), sq=lab(sl[3]);
+  var dream=U('꿈기록').join(' ').trim();
+  var unc=udoc?{
+    name:'무의식 열람',
+    summary:U('한줄총평').map(I).join(' '),
+    keywords:U('무의식관계키워드').filter(function(l){return l!==q;}).join(' / ').split(/\s*\/\s*/).filter(function(x){return x.trim();}).map(function(k){return {text:I(k)};}),
+    whisper:I(q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^\s*「|」\s*$/g,'').trim()),
+    brain:kBrain(U('머릿속점유율')), body:kBody(U('몸이기억하는것')),
+    manual:U('세이사용설명서').map(function(l,j){ var c=arrow(l); return {n:n2(j),no:j+1,sig:I(c[0]),mean:I(c.slice(1).join(' → '))}; }),
+    memo:U('메모').map(function(l){ var c=pipe(l); return {title:I(c[0]),time:I(c[1]||''),text:I(c.slice(2).join(' '))}; }),
+    plan:U('계획').map(function(l){ var c=pipe(l); return {when:I(c[0]),what:I(c.slice(1).join(' '))}; }),
+    search:U('검색기록').map(function(l){ var c=pipe(l); return {time:I(c[0]),q:I(c.slice(1).join(' '))}; }),
+    msg:U('미발송메시지').map(function(l){ var c=pipe(l), st=(c[3]||'').trim(); return {to:I(c[0]),time:I(c[1]||''),text:I(c[2]||''),status:kEsc(st),cls:/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'can'}; }),
+    wish:U('위시리스트').map(function(l){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); return m?{label:kEsc(m[1]),items:m[2].split(/\s*,\s*/).filter(function(x){return x.trim();}).map(function(x){return {text:I(x)};})}:{label:'',items:[{text:I(l)}]}; }),
+    sleep:{at:I(lab(sl[0]||'-')),toss:I(lab(sl[1]||'-')),wake:I(lab(sl[2]||'-')),q:I(sq),opts:['푹 잠','얕은 잠','거의 못 잠','안 잠'].map(function(t){return {name:t,on:sq.indexOf(t)>-1?'on':''};})},
+    dream:/^해당\s*없음/.test(dream)?'':I(dream)
+  }:null;
+  var has={report:!!doc.secs.length,unc:!!udoc,both:!!(doc.secs.length&&udoc),level:!!lvJ,stage:!!kv(R('호감도'),'현재단계')};
+  ['summary','turning','emotion','core','conflict','defense','branch','undone','signal','lies','ifs','affection','analyst','rx','timeline'].forEach(function(k){ var v=rep[k]; has[k]=!!(v&&(v.length===undefined||v.length)); });
+  has.wantfear=!!(rep.want||rep.fear); has.attach=!!rep.attach.type;
+  if(unc){ ['keywords','whisper','manual','memo','plan','search','msg','wish','dream'].forEach(function(k){ var v=unc[k]; has[k]=!!(v&&v.length); });
+    has.uSummary=!!unc.summary; has.brain=!!unc.brain.items.length; has.body=!!unc.body.items.length; has.sleep=!!U('수면기록').length; has.dreamNone=!!U('꿈기록').length&&!unc.dream; }
+  return {uid:'k'+Math.random().toString(36).slice(2,8),
+    head:{title:I(H['제목']||''),range:I(H['분석범위']||''),level:kEsc(lvS),levelJa:lvJ,stage:I(kv(R('호감도'),'현재단계')),no:rep.rxNo},
+    has:has,report:rep,unc:unc||{}};
+}
+// {{칸}} · {{#목록}}…{{/목록}} · {{^없을때}}…{{/없을때}} (관찰일지 틀과 같은 규칙)
+function kimRender(tpl,ctx){
+  var look=function(st,key){ if(key==='.') return st[st.length-1];
+    for(var i=st.length-1;i>=0;i--){ var v=st[i], ok=key.split('.').every(function(k){ if(v!=null&&typeof v==='object'&&k in v){ v=v[k]; return true; } return false; }); if(ok) return v; } return ''; };
+  var run=function(str,st){ return str.replace(/{{([#^])\s*([^}\s]+)\s*}}([\s\S]*?){{\/\s*\2\s*}}/g,function(_,kind,key,inner){ var v=look(st,key), empty=!v||(Array.isArray(v)&&!v.length);
+      if(kind==='^') return empty?run(inner,st):''; if(empty) return '';
+      if(Array.isArray(v)) return v.map(function(x){return run(inner,st.concat([x]));}).join('');
+      return run(inner,typeof v==='object'?st.concat([v]):st); })
+    .replace(/{{\s*([^#^\/}][^}]*?)\s*}}/g,function(_,key){ var v=look(st,key); return v==null||typeof v==='object'?'':String(v); }); };
+  return run(tpl,[ctx]);
+}
+function kimTplParse(html){
+  var dm=html.match(/<script[^>]*class="tpl-data"[^>]*>([\s\S]*?)<\/script>/i), data={};
+  if(dm){ try{ data=JSON.parse(dm[1]); }catch(e){ data={bad:1}; } }
+  var css=(html.match(/<style[^>]*>[\s\S]*?<\/style>/gi)||[]).map(function(m){return m.replace(/<\/?style[^>]*>/gi,'');}).join('\n');
+  var markup=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<!--[\s\S]*?-->/g,'').trim();
+  return {data:data,css:css,markup:markup};
+}
+// 그림자 상자(Shadow DOM) 안에 그려요 → 블로그 CSS와 안 섞여요 · 글꼴 등록(@font-face · @import)만 바깥으로
+var KFONTS={};
+function kimTplDraw(host,tpl,o){
+  var css=tpl.css.replace(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)\s*;?/g,function(_,u){ if(!KFONTS[u]){ KFONTS[u]=1; var l=document.createElement('link'); l.rel='stylesheet'; l.href=u; document.head.appendChild(l); } return ''; })
+    .replace(/@font-face\s*\{[^}]*\}/g,function(r){ if(!KFONTS[r]){ KFONTS[r]=1; var st=document.createElement('style'); st.textContent=r; document.head.appendChild(st); } return ''; });
+  var root=host.shadowRoot||(host.attachShadow?host.attachShadow({mode:'open'}):host);
+  root.innerHTML='<style>:host{display:block}'+css+'</style>'+kimRender(tpl.markup,kimitsuCtx(o));
+  if(!host._kimOn){ host._kimOn=1; root.addEventListener('click',function(e){
+    // 누르는 것 data-pick="무리" data-key="값" · 바뀌는 것 data-for="무리" data-key="값"
+    // → 같은 무리 안에서 같은 값인 것만 class="on" (탭 · 뇌 칸 · 몸 점 · 그 밖에 아무거나)
+    var p=e.target.closest('[data-pick]'); if(p){ var g=p.getAttribute('data-pick'), k=p.getAttribute('data-key');
+      root.querySelectorAll('[data-pick="'+g+'"],[data-for="'+g+'"]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-key')===k); }); }
+    var go=e.target.closest('[data-go]'); if(go){ var t=root.querySelector('#'+go.getAttribute('data-go')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }); }
+}
 function mountKimitsu(box){ box.addEventListener('click',function(e){
   var bi=e.target.closest('.kvb-brn [data-bi]'); if(bi){ bi.closest('.kvb-brn').querySelectorAll('[data-bi]').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-bi')===bi.getAttribute('data-bi')); }); return; }   // 뇌 칸 누르면 코멘트
   var t=e.target.closest('.kvb-tabs [data-kt]'); if(t){ box.querySelectorAll('.kvb [data-kt]').forEach(function(x){ var on=x.dataset.kt===t.dataset.kt; x.classList.toggle(x.classList.contains('kvb-pane')?'kvb-show':'on',on); }); return; }   // 보고서 ↔ 무의식 열람 탭
@@ -455,14 +569,26 @@ function mountKimitsu(box){ box.addEventListener('click',function(e){
   var b=e.target.closest('.ktabs button'); if(!b) return;
   box.querySelectorAll('.ktabs button,.kpane').forEach(function(x){ x.classList.toggle('on',x.dataset.k===b.dataset.k); }); }); }
 
+  // 🔒 기밀 문서: 새 양식이면 ① 직접 꾸민 틀(kimitsu/main.html, "use": true 일 때) ② 아니면 기본 디자인 · 옛 양식은 옛 모양
+  //   틀은 이 브라우저에 저장해 두고 바로 그린 다음, 새로 받아 와서 바뀌었으면 다시 그려요
+  var KTK = 'lab.ktpl';
   function drawKim(pre) {
-    var box = document.createElement('div'); box.className = 'lb-kim';
-    try {
-      var o = parseKimitsu(pre.textContent), nw = isKimNew(o);      // 새 양식(12/18~)이면 새 디자인 · 옛 글은 원래 모양 그대로
-      box.innerHTML = nw ? kimitsuNewHTML(o) : kimitsuHTML(o); pre.parentNode.insertBefore(box, pre); pre.remove(); mountKimitsu(box);
-      var post = box.closest('.lb-post'); if (nw && post) post.classList.add('lb-wide');   // PC 에선 글 폭 넓게
-    } catch (e) {}
+    var box = document.createElement('div'), o, nw; box.className = 'lb-kim';
+    try { o = parseKimitsu(pre.textContent); nw = isKimNew(o); } catch (e) { return; }
+    pre.parentNode.insertBefore(box, pre); pre.remove();
+    var post = box.closest('.lb-post');
+    function builtin() { box.innerHTML = nw ? kimitsuNewHTML(o) : kimitsuHTML(o); if (!box._m) { box._m = 1; mountKimitsu(box); } if (nw && post) post.classList.add('lb-wide'); }
+    function paint(html) { var t = html && kimTplParse(html); if (!nw || !t || !t.data.use) return false;
+      var h = document.createElement('div'); h.className = 'lb-kimt'; box.innerHTML = ''; box.appendChild(h); kimTplDraw(h, t, o); if (post) post.classList.add('lb-wide'); return true; }
+    var cached = null; try { cached = localStorage.getItem(KTK); } catch (e) {}
+    try { if (!paint(cached)) builtin(); } catch (e) { try { builtin(); } catch (e2) {} }
+    if (!nw) return;
+    getText(ROOT + 'kimitsu/main.html?t=' + Date.now()).then(function (html) {
+      if (html === cached) return; try { localStorage.setItem(KTK, html); } catch (e) {}
+      try { if (!paint(html)) builtin(); } catch (e) { try { builtin(); } catch (e2) {} }
+    }).catch(function () {});
   }
+
 
   /* ---------- 화면 ---------- */
   var tl = document.createElement('link'); tl.rel = 'stylesheet'; tl.href = 'https://cdn.jsdelivr.net/gh/MonadABXY/tangba-font@main/tangba.css'; document.head.appendChild(tl);

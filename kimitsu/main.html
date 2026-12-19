@@ -1,0 +1,456 @@
+<!-- name: 🔒 기밀문서 틀 -->
+<!--
+  🎀 기밀문서 틀 — 작업대 「🎀 기밀문서 틀」(kim-tpl.html)에서 고치고 미리 볼 수 있어요
+  · {{빈칸}} 자리에 AI가 쓴 내용이 들어가요 (빈칸 목록: kimitsu/README.md)
+  · {{#목록}} … {{/목록}} = 항목 수만큼 되풀이 · {{#has.칸}} … {{/has.칸}} = 그 칸이 있을 때만
+  · 아래 tpl-data 의 "use" 를 true 로 바꿔야 블로그에 이 틀이 나와요 (false 면 지금 기본 디자인)
+  · 누르면 바뀌는 것: 누르는 쪽 data-pick="무리" data-key="값" · 바뀌는 쪽 data-for="무리" data-key="값" → 고른 것만 class="on"
+  · 이 틀은 블로그와 따로 떨어진 「그림자 상자」 안에 그려져서, 클래스 이름이 블로그랑 겹쳐도 괜찮아요
+-->
+<script type="application/json" class="tpl-data">
+{"use": false}
+</script>
+
+<div class="kim">
+
+  <!-- ===== 맨 위: 제목 ===== -->
+  <div class="top">
+    <p class="top-s">CONFIDENTIAL ♡ KYONYA LAB</p>
+    <h1>機密文書</h1>
+  </div>
+
+  <!-- ===== 탭: 보고서 ↔ 무의식 열람 (둘 다 있을 때만) ===== -->
+  {{#has.both}}
+  <div class="tabs">
+    <span class="tab on" data-pick="tab" data-key="rep">{{report.name}}</span>
+    <span class="tab" data-pick="tab" data-key="unc">{{unc.name}}</span>
+  </div>
+  {{/has.both}}
+
+  <!-- ===== 대상 카드 ===== -->
+  <div class="card">
+    <p class="card-h">ID CARD ♡ SUBJECT</p>
+    <table>
+      <tr><th>name</th><td>사쿠라바 쿄헤이</td></tr>
+      <tr><th>case</th><td>{{head.title}}</td></tr>
+      <tr><th>range</th><td>{{head.range}}</td></tr>
+      {{#has.level}}<tr><th>level</th><td><span class="lv">{{head.levelJa}} {{head.level}}</span></td></tr>{{/has.level}}
+      {{#has.stage}}<tr><th>stage</th><td>{{head.stage}}</td></tr>{{/has.stage}}
+    </table>
+  </div>
+
+  <!-- ==========================================================
+       📄 감정선 분석 보고서
+       ========================================================== -->
+  {{#has.report}}
+  <div class="pane on" data-for="tab" data-key="rep">
+
+    <!-- 타임라인 자 (분석 범위 T번호 처음~끝 · 터닝포인트 턴에 표시) -->
+    {{#report.timeline}}
+    <div class="ruler"><span class="s">{{start}}</span><span class="e">{{end}}</span>{{#marks}}<i style="left:{{pos}}" title="{{t}}"></i>{{/marks}}</div>
+    {{/report.timeline}}
+
+    <!-- 한 줄 총평 -->
+    {{#has.summary}}
+    <section class="box"><h3><span>Notes.txt</span><small>한 줄 총평</small></h3>
+      <p class="sum">{{report.summary}}</p>
+    </section>
+    {{/has.summary}}
+
+    <!-- 터닝포인트: {{t}}=T번호 {{b}}=순간 {{p}}=의미 -->
+    {{#has.turning}}
+    <section class="box"><h3><span>Turning.log</span><small>터닝포인트</small></h3>
+      {{#report.turning}}<div class="row"><span class="tag">{{t}}</span><div><b>{{b}}</b><p class="desc">{{p}}</p></div></div>{{/report.turning}}
+    </section>
+    {{/has.turning}}
+
+    <!-- 감정 지표: {{name}} {{val}}(숫자) {{cmt}} {{top}}(제일 높은 것만 top) · 누르면 코멘트 -->
+    {{#has.emotion}}
+    <section class="box"><h3><span>Emotion.dat</span><small>감정 지표</small></h3>
+      {{#report.emotion}}<details class="meter {{top}}"><summary><span class="nm">{{name}}</span><span class="bar"><i style="width:{{val}}%"></i></span><em>{{val}}%</em></summary><p class="cmt">{{cmt}}</p></details>{{/report.emotion}}
+      <p class="hint">▸ 누르면 코멘트</p>
+    </section>
+    {{/has.emotion}}
+
+    <!-- 핵심 욕구와 두려움 -->
+    {{#has.wantfear}}
+    <section class="box"><h3><span>Want_Fear.ini</span><small>핵심 욕구와 두려움</small></h3>
+      <div class="kv"><span class="k want">want</span><p>{{report.want}}</p></div>
+      <div class="kv"><span class="k">fear</span><p>{{report.fear}}</p></div>
+    </section>
+    {{/has.wantfear}}
+
+    <!-- 핵심 심리: {{n}}=01 {{b}}=명제 {{p}}=해석 -->
+    {{#has.core}}
+    <section class="box"><h3><span>Core.txt</span><small>핵심 심리</small></h3>
+      {{#report.core}}<div class="row"><span class="tag">{{n}}</span><div><b>{{b}}</b><p class="desc">{{p}}</p></div></div>{{/report.core}}
+    </section>
+    {{/has.core}}
+
+    <!-- 내면의 충돌: {{a}} vs {{b}} · 이긴 쪽에 {{aWin}}/{{bWin}} = win · {{text}} -->
+    {{#has.conflict}}
+    <section class="box"><h3><span>Conflict.cmp</span><small>내면의 충돌</small></h3>
+      {{#report.conflict}}<div class="item"><div class="vs"><span class="{{aWin}}">{{a}}</span><i>vs</i><span class="{{bWin}}">{{b}}</span></div><p>{{text}}</p></div>{{/report.conflict}}
+    </section>
+    {{/has.conflict}}
+
+    <!-- 방어기제: {{name}} {{text}} -->
+    {{#has.defense}}
+    <section class="box"><h3><span>Defense.sys</span><small>방어기제</small></h3>
+      {{#report.defense}}<div class="row"><span class="tag">{{name}}</span><div><p>{{text}}</p></div></div>{{/report.defense}}
+    </section>
+    {{/has.defense}}
+
+    <!-- 애착 유형: 네 칸 중 고른 것에 {{on}} = on -->
+    {{#has.attach}}
+    <section class="box"><h3><span>Attach.cfg</span><small>애착 유형</small></h3>
+      <div class="scale">{{#report.attach.opts}}<span class="{{on}}">{{name}}</span>{{/report.attach.opts}}</div>
+      <p>{{report.attach.text}}</p>
+    </section>
+    {{/has.attach}}
+
+    <!-- 분기점: {{sit}}=상황 {{skip}}=하지 않은 선택 {{pick}}=실제로 한 선택 {{mean}}=의미 -->
+    {{#has.branch}}
+    <section class="box"><h3><span>Branch.sav</span><small>분기점</small></h3>
+      {{#report.branch}}<div class="row"><span class="tag">{{n}}</span><div><b>{{sit}}</b>
+        <ul class="choice"><li>{{skip}}</li><li class="pick">{{pick}}</li></ul>
+        <p class="desc">{{mean}}</p></div></div>{{/report.branch}}
+    </section>
+    {{/has.branch}}
+
+    <!-- (옛 양식) 하지 않은 것 -->
+    {{#has.undone}}
+    <section class="box"><h3><span>Undone.tmp</span><small>하지 않은 것</small></h3>
+      {{#report.undone}}<div class="row"><span class="tag">{{n}}</span><div><b>{{b}}</b><p class="desc">{{p}}</p></div></div>{{/report.undone}}
+    </section>
+    {{/has.undone}}
+
+    <!-- 무의식 신호 -->
+    {{#has.signal}}
+    <section class="box"><h3><span>Signal.bmp</span><small>무의식 신호</small></h3>
+      {{#report.signal}}<div class="row"><span class="tag">{{n}}</span><div><b>{{b}}</b><p class="desc">{{p}}</p></div></div>{{/report.signal}}
+    </section>
+    {{/has.signal}}
+
+    <!-- 스스로에게 하는 거짓말: {{lie}} → {{truth}} -->
+    {{#has.lies}}
+    <section class="box"><h3><span>Lies.bak</span><small>스스로에게 하는 거짓말</small></h3>
+      {{#report.lies}}<div class="row"><span class="tag">{{n}}</span><div><b>{{lie}}</b><p class="desc"><span class="arr">→ 진실</span> {{truth}}</p></div></div>{{/report.lies}}
+    </section>
+    {{/has.lies}}
+
+    <!-- 만약: {{q}} → {{a}} -->
+    {{#has.ifs}}
+    <section class="box"><h3><span>IF.sim</span><small>만약</small></h3>
+      {{#report.ifs}}<div class="item"><b><span class="arr">IF.</span> {{q}}</b><p class="desc">{{a}}</p></div>{{/report.ifs}}
+    </section>
+    {{/has.ifs}}
+
+    <!-- 호감도: {{k}}: {{v}} -->
+    {{#has.affection}}
+    <section class="box"><h3><span>Affection.ini</span><small>호감도</small></h3>
+      {{#report.affection}}<div class="kv"><span class="k">{{k}}</span><p>{{v}}</p></div>{{/report.affection}}
+    </section>
+    {{/has.affection}}
+
+    <!-- 분석관 소견 -->
+    {{#has.analyst}}
+    <section class="box"><h3><span>Analyst.memo</span><small>분석관 소견</small></h3>
+      {{#report.analyst}}<p class="item">{{text}}</p>{{/report.analyst}}
+    </section>
+    {{/has.analyst}}
+
+    <!-- 처방: {{report.rx}} · 번호 {{report.rxNo}} -->
+    {{#has.rx}}
+    <section class="box"><h3><span>Prescription</span><small>처방</small></h3>
+      <div class="rx"><p class="rx-h"><b>Rx.</b> 処方箋 · 처방전 <em>No.{{report.rxNo}}</em></p><p>{{report.rx}}</p><p class="rx-f">쿄냐연구소 심리분석실 <span class="seal">分析<br>済</span></p></div>
+    </section>
+    {{/has.rx}}
+
+  </div>
+  {{/has.report}}
+
+  <!-- ==========================================================
+       🧠 무의식 열람
+       ========================================================== -->
+  {{#has.unc}}
+  <div class="pane {{^has.report}}on{{/has.report}}" data-for="tab" data-key="unc">
+
+    {{#has.uSummary}}
+    <section class="box"><h3><span>Notes.txt</span><small>한 줄 총평</small></h3>
+      <p class="sum">{{unc.summary}}</p>
+    </section>
+    {{/has.uSummary}}
+
+    <!-- 무의식 관계 키워드: {{text}} · 무의식이 하고 싶은 말: {{unc.whisper}} -->
+    {{#has.keywords}}
+    <section class="box"><h3><span>Keyword.tag</span><small>무의식 관계 키워드</small></h3>
+      <div class="chips">{{#unc.keywords}}<span class="chip">#{{text}}</span>{{/unc.keywords}}</div>
+      {{#has.whisper}}<p class="whisper">「{{unc.whisper}}」</p>{{/has.whisper}}
+    </section>
+    {{/has.keywords}}
+
+    <!-- 머릿속 점유율: {{unc.brain.svg}} = 옆얼굴 그림 (칸을 누르면 data-pick="brain")
+         {{#unc.brain.items}} {{i}}=번호(0부터) {{no}}=1부터 {{name}} {{val}} {{cmt}} {{lv}}=b0~b3(큰 순서) {{on}}=처음 것만 on -->
+    {{#has.brain}}
+    <section class="box"><h3><span>Brain.dat</span><small>머릿속 점유율</small></h3>
+      <div class="brain">{{unc.brain.svg}}</div>
+      <div class="chips">{{#unc.brain.items}}<span class="chip pick {{lv}} {{on}}" data-pick="brain" data-key="{{i}}">{{name}} <em>{{val}}%</em></span>{{/unc.brain.items}}</div>
+      {{#unc.brain.items}}<div class="cmt-box {{on}}" data-for="brain" data-key="{{i}}"><b>{{name}}</b><p>{{cmt}}</p></div>{{/unc.brain.items}}
+      <p class="hint">▸ 칸을 누르면 코멘트</p>
+    </section>
+    {{/has.brain}}
+
+    <!-- 몸이 기억하는 것: {{unc.body.svg}} = 사람 그림 (점을 누르면 data-pick="body")
+         {{#unc.body.items}} {{i}} {{no}} {{part}}=부위 {{feel}}=감각 {{on}} -->
+    {{#has.body}}
+    <section class="box"><h3><span>Body.log</span><small>몸이 기억하는 것</small></h3>
+      <div class="body">{{unc.body.svg}}</div>
+      {{#unc.body.items}}<div class="cmt-box {{on}}" data-for="body" data-key="{{i}}"><b>{{no}}. {{part}}</b><p>{{feel}}</p></div>{{/unc.body.items}}
+      <p class="hint">▸ 점을 누르면 코멘트</p>
+    </section>
+    {{/has.body}}
+
+    <!-- 세이 사용설명서: {{sig}}=신호 {{mean}}=의미 -->
+    {{#has.manual}}
+    <section class="box"><h3><span>Manual.txt</span><small>세이 사용설명서</small></h3>
+      {{#unc.manual}}<div class="item"><b><span class="case">CASE {{n}}</span> {{sig}}</b><p class="desc"><span class="arr">이렇게</span> {{mean}}</p></div>{{/unc.manual}}
+    </section>
+    {{/has.manual}}
+
+    <!-- 메모: {{title}} {{time}} {{text}} -->
+    {{#has.memo}}
+    <section class="box"><h3><span>Memo.txt</span><small>메모</small></h3>
+      {{#unc.memo}}<div class="memo"><p class="memo-h">{{title}}<em>{{time}}</em></p><p class="memo-b">{{text}}</p></div>{{/unc.memo}}
+    </section>
+    {{/has.memo}}
+
+    <!-- 계획: {{when}} {{what}} -->
+    {{#has.plan}}
+    <section class="box"><h3><span>Plan.cal</span><small>계획</small></h3>
+      {{#unc.plan}}<div class="plan"><i></i><div><em>{{when}}</em><p>{{what}}</p></div></div>{{/unc.plan}}
+    </section>
+    {{/has.plan}}
+
+    <!-- 검색 기록: {{time}} {{q}} -->
+    {{#has.search}}
+    <section class="box"><h3><span>Search.his</span><small>검색 기록</small></h3>
+      <div class="search"><p class="search-in">🔍<span class="cur"></span></p>{{#unc.search}}<p class="search-q"><span>{{q}}</span><em>{{time}}</em></p>{{/unc.search}}</div>
+    </section>
+    {{/has.search}}
+
+    <!-- 미발송 메시지: {{to}} {{time}} {{text}} {{status}}(삭제·임시저장·전송 취소) {{cls}}(del·tmp·can) -->
+    {{#has.msg}}
+    <section class="box"><h3><span>Unsent.msg</span><small>미발송 메시지</small></h3>
+      {{#unc.msg}}<div class="msg {{cls}}"><p class="msg-to">To. {{to}}<em>{{time}}</em></p><p class="bubble">{{text}}</p><p class="msg-st"><span>{{status}}</span></p></div>{{/unc.msg}}
+    </section>
+    {{/has.msg}}
+
+    <!-- 위시리스트: {{label}} + {{#items}}{{text}}{{/items}} -->
+    {{#has.wish}}
+    <section class="box"><h3><span>Wish.lst</span><small>위시리스트</small></h3>
+      {{#unc.wish}}<div class="item"><b class="wish-h">{{label}}</b><ul class="wish">{{#items}}<li>{{text}}</li>{{/items}}</ul></div>{{/unc.wish}}
+    </section>
+    {{/has.wish}}
+
+    <!-- 수면 기록: {{unc.sleep.at}} {{unc.sleep.toss}} {{unc.sleep.wake}} · 수면 질 네 칸 중 고른 것에 {{on}} -->
+    {{#has.sleep}}
+    <section class="box"><h3><span>Sleep.log</span><small>수면 기록</small></h3>
+      <div class="kv"><span class="k">잠든 시각</span><p>{{unc.sleep.at}}</p></div>
+      <div class="kv"><span class="k">뒤척임</span><p>{{unc.sleep.toss}}</p></div>
+      <div class="kv"><span class="k">깬 횟수 · 이유</span><p>{{unc.sleep.wake}}</p></div>
+      <div class="scale">{{#unc.sleep.opts}}<span class="{{on}}">{{name}}</span>{{/unc.sleep.opts}}</div>
+    </section>
+    {{/has.sleep}}
+
+    <!-- 꿈 기록: {{unc.dream}} · 해당 없음이면 has.dreamNone -->
+    {{#has.dream}}
+    <section class="box"><h3><span>Dream.bmp</span><small>꿈 기록</small></h3><p class="desc">{{unc.dream}}</p></section>
+    {{/has.dream}}
+    {{#has.dreamNone}}
+    <section class="box"><h3><span>Dream.bmp</span><small>꿈 기록</small></h3><p class="none">— 해당 없음 —</p></section>
+    {{/has.dreamNone}}
+
+  </div>
+  {{/has.unc}}
+
+  <p class="foot">♡ KYONYA LAB · 無断閲覧禁止</p>
+</div>
+
+<style>
+/* ===== 색 (여기만 바꿔도 전체 색이 바뀌어요) ===== */
+.kim{--line:#f4a0c0;--accent:#e5679b;--pale:#fdf2f5;--mid:#f6c3d4;--light:#fbdfee;--sep:#f6dbe5;--mute:#b48a9a}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+
+/* ===== 전체 ===== */
+.kim{font:12px/1.85 Mona12,sans-serif;color:#000;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px}
+.kim *{box-sizing:border-box}
+.kim p{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.kim mark{background:var(--light);color:#000;padding:0 2px}
+.kim .kg{font-style:normal;color:var(--mute);font-size:.9em}
+
+/* 맨 위 제목 */
+.top{text-align:center;margin-bottom:14px}
+.top-s{font-size:10px;color:var(--accent);text-align:center!important;letter-spacing:2px}
+.top h1{margin:2px 0 0;font:22px ThinMulmaru,Mona12,sans-serif;font-weight:normal;letter-spacing:4px}
+
+/* 탭 */
+.tabs{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.tab{padding:3px 16px;border:1px dashed var(--line);border-radius:20px;color:#888;cursor:pointer;background:#fff}
+.tab.on{border-style:solid;background:var(--mid);color:#000}
+.pane{display:none}
+.pane.on{display:block}
+
+/* 대상 카드 */
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.card-h{padding:3px 12px;background:var(--mid);font-size:10px;letter-spacing:1px}
+.card table{width:100%;border-collapse:collapse;font-size:11px;margin:4px 0}
+.card th,.card td{padding:5px 10px;text-align:left;font-weight:normal;vertical-align:baseline;border-bottom:1px dotted var(--sep)}
+.card tr:last-child th,.card tr:last-child td{border-bottom:0}
+.card th{width:1%;white-space:nowrap;color:var(--accent)}
+.lv{padding:0 8px;border:1px solid var(--line);border-radius:20px;background:var(--light)}
+
+/* 타임라인 자 */
+.ruler{position:relative;height:22px;margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ruler span{position:absolute;top:2px;font-size:9px;color:#999}
+.ruler .s{left:8px}.ruler .e{right:8px}
+.ruler i{position:absolute;top:0;bottom:0;width:2px;background:var(--accent)}
+
+/* 칸 (상자) = 알약 이름표 + 둥근 카드 · 카드 안 내용은 칸마다 양옆 14px 띄워요 */
+.box{margin-bottom:22px}
+.box h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:0 2px;font-size:12px;font-weight:normal}
+.box h3 span{padding:0 12px;border-radius:20px;background:var(--mid)}
+.box h3 small{font-size:11px;color:var(--accent)}
+.box>*:not(h3){padding-left:14px;padding-right:14px;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.box>h3+*{border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding-top:12px}
+.box>*:last-child{border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;padding-bottom:12px}
+.box>h3+*:last-child{border-radius:14px}
+
+/* 줄 (번호표 + 진한 첫 줄 + 설명 상자) */
+.row{display:grid;grid-template-columns:44px 1fr;gap:0 10px;align-items:baseline;padding-top:10px;padding-bottom:10px}
+.row+.row,.item+.item,.kv+.kv{border-top:1px dashed var(--sep)}
+.tag{justify-self:start;padding:0 7px;border-radius:20px;background:var(--pale);color:var(--accent);font-size:11px;white-space:nowrap}
+.row b,.item b{display:block;font-weight:normal}
+.desc{margin-top:8px!important;padding:8px 10px;border-radius:10px;background:var(--pale);color:#444}
+.desc mark{background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.item{padding-top:10px;padding-bottom:10px}
+.arr{color:var(--accent);font-size:11px}
+.sum{padding-top:14px!important;padding-bottom:14px!important;text-align:center!important}
+.hint{font-size:10px;color:#aaa;text-align:right!important}
+
+/* 감정 지표 */
+.meter summary{display:grid;grid-template-columns:48px 1fr 34px;gap:8px;align-items:center;padding:8px 0;list-style:none;cursor:pointer;font-size:11px}
+.meter summary::-webkit-details-marker{display:none}
+.meter .bar{height:10px;border:1px solid var(--line);border-radius:10px;padding:1px}
+.meter .bar i{display:block;height:100%;border-radius:8px;background:var(--mid)}
+.meter.top .bar i{background:var(--accent)}
+.meter em{font-style:normal;text-align:right;font-size:10px}
+.meter .cmt{padding:0 0 10px 56px;font-size:11px;color:#666}
+
+/* 욕구·두려움 · 호감도 · 수면 */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:12px;padding-top:10px;padding-bottom:10px}
+.k{color:var(--mute);font-size:11px;white-space:nowrap}
+.k.want{color:var(--accent)}
+
+/* 충돌 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:11px;margin-bottom:8px}
+.vs span{padding:5px 8px;border:1px solid #ddd;border-radius:10px;color:#999}
+.vs span.win{border-color:var(--line);background:var(--pale);color:#000}
+.vs span.win:before{content:"[WIN] ";color:var(--accent)}
+.vs i{align-self:center;font-style:normal;font-size:10px;color:#999}
+
+/* 눈금 (애착 유형 · 수면 질) */
+.scale{display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding-top:12px;padding-bottom:10px}
+.scale span{position:relative;text-align:center!important;font-size:11px;color:#aaa;padding-top:18px}
+.scale span:before{content:"";position:absolute;left:50%;top:1px;width:9px;height:9px;translate:-50% 0;border:1px solid var(--line);border-radius:50%;background:#fff}
+.scale span.on{color:#000}
+.scale span.on:before{width:13px;height:13px;top:-1px;background:var(--mid)}
+
+/* 분기점 선택지 */
+.choice{list-style:none;margin:12px 0 0;padding:10px 10px 6px;border:3px double var(--line);border-radius:12px;position:relative}
+.choice:before{content:"어떻게 할까?";position:absolute;left:10px;top:-9px;padding:0 6px;background:#fff;font-size:11px;line-height:1.5;color:var(--accent)}
+.choice li{padding:2px 0 2px 18px;color:#aaa;position:relative}
+.choice li.pick{color:#000}
+.choice li.pick:before{content:"";position:absolute;left:4px;top:50%;margin-top:-5px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--accent)}
+
+/* 처방 */
+.rx{padding-top:12px;padding-bottom:12px}
+.rx-h{margin-bottom:8px!important;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rx-h b{font:italic 18px serif;color:var(--accent)}
+.rx-h em{float:right;font-style:normal;font-size:10px;color:#999}
+.rx-f{margin-top:10px!important;text-align:right!important;color:var(--mute)}
+.seal{display:inline-block;margin-left:8px;width:34px;height:34px;padding-top:4px;border:1px solid var(--accent);border-radius:50%;font-size:9px;line-height:1.2;text-align:center;color:var(--accent);vertical-align:middle}
+
+/* 키워드 · 한마디 */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:10px}
+.chip{padding:1px 10px;border:1px solid var(--line);border-radius:20px;background:var(--pale);font-size:11px}
+.chip.pick{cursor:pointer;background:#fff}
+.chip.pick.on{background:var(--mid)}
+.chip em{font-style:normal;color:var(--accent)}
+.whisper{margin-top:4px;padding:10px 12px!important;border:1px dashed var(--line);border-radius:14px;text-align:center!important}
+
+/* 뇌 · 몸 그림 */
+.brain svg{display:block;width:100%;max-width:250px;margin:6px auto}
+.rg path{fill:#fff;stroke:#000;stroke-width:1.6}
+.rg[data-pick]{cursor:pointer}
+.rg text{font:15px Mona12,sans-serif;text-anchor:middle}
+.rg.b0 path{fill:var(--mid)}.rg.b1 path{fill:var(--light)}.rg.b2 path,.rg.b3 path{fill:var(--pale)}
+.rg.on path{fill:var(--accent);stroke-width:2.6}
+.rg.on text{fill:#fff}
+.body svg{display:block;height:380px;margin:6px auto}
+.dt{cursor:pointer}
+.dt circle{fill:var(--mid);stroke:#000;stroke-width:1.6}
+.dt circle.hit{fill:transparent;stroke:none}
+.dt text{font:14px Mona12,sans-serif;text-anchor:middle;pointer-events:none}
+.dt.on circle:not(.hit){fill:var(--accent)}
+.dt.on text{fill:#fff}
+.cmt-box{display:none}
+.cmt-box.on{display:block}
+.cmt-box b{display:block;font-weight:normal;color:var(--accent);font-size:11px}
+.cmt-box p{padding:8px 10px;border-radius:10px;background:var(--pale);color:#444;margin-top:4px}
+
+/* 사용설명서 */
+.case{padding:0 6px;border-radius:20px;background:var(--accent);color:#fff;font-size:10px}
+
+/* 메모 (크림색 메모지) */
+.box .memo{margin-bottom:14px;padding:4px 12px 10px;background:#fefef4;border:1px solid #bbb;border-radius:0;box-shadow:3px 3px 0 #e6e6e6}
+.memo-h{display:flex;justify-content:space-between;padding:6px 0 4px;border-bottom:1px solid #ebe9db;font-size:11px}
+.memo-h em{font-style:normal;color:#888}
+.memo-b{line-height:26px;background:repeating-linear-gradient(transparent 0 25px,#ebe9db 25px 26px)}
+
+/* 계획 */
+.plan{display:grid;grid-template-columns:12px 1fr;gap:10px;padding-top:10px;padding-bottom:10px}
+.plan+.plan{border-top:1px dashed var(--sep)}
+.plan i{width:12px;height:12px;margin-top:5px;border:1px solid var(--line);border-radius:4px}
+.plan em{display:block;font-style:normal;font-size:11px;color:var(--accent)}
+
+/* 검색 기록 */
+.search{padding-top:12px;padding-bottom:12px}
+.search-in{padding:4px 10px;border:1px solid var(--line);border-radius:20px;margin-bottom:6px!important;font-size:11px}
+.cur{display:inline-block;width:1px;height:12px;background:#000;margin-left:4px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.search-q{display:flex;justify-content:space-between;gap:8px;padding:4px 10px}
+.search-q span{color:#1a0dab;text-decoration:underline;text-underline-offset:2px}
+.search-q em{font-style:normal;font-size:10px;color:#999}
+
+/* 미발송 메시지 */
+.msg{padding-top:10px;padding-bottom:10px}
+.msg+.msg{border-top:1px dashed var(--sep)}
+.msg-to{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px!important}
+.msg-to em{font-style:normal;font-size:10px;color:#999}
+.bubble{margin-left:auto;max-width:88%;padding:8px 12px;border:1px solid var(--line);border-radius:12px 12px 2px 12px;background:var(--pale)}
+.msg.del .bubble{background:#f4f4f4;border-color:#ccc;color:#888}
+.msg-st{text-align:right!important;margin-top:6px!important}
+.msg-st span{padding:0 8px;border:1px solid #bbb;border-radius:20px;font-size:10px;color:#777}
+.msg.tmp .msg-st span{border-color:var(--accent);color:var(--accent)}
+
+/* 위시리스트 */
+.wish-h{color:var(--accent);font-size:11px}
+.wish{list-style:none;margin:4px 0 0;padding:0}
+.wish li{position:relative;padding:2px 0 2px 16px}
+.wish li:before{content:"♡";position:absolute;left:0;color:var(--accent)}
+
+/* 꿈 · 맨 아래 */
+.none{text-align:center!important;color:#aaa;padding-top:12px!important;padding-bottom:12px!important}
+.foot{margin-top:6px!important;text-align:center!important;font-size:10px;color:var(--mute)}
+</style>
