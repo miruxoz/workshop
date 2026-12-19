@@ -293,7 +293,7 @@
         var rs = scr.querySelectorAll('.c2-r'), n = rs.length;
         rs.forEach(function (r, i) { r.style.display = b.dataset.r === 'all' || (b.dataset.r === '100' && i < 100) || (b.dataset.r === '50' && i >= n - 50) ? '' : 'none'; });
       });
-      document.title = document.title.replace(/^\s*[【{｛]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}\s*[】}｝]\s*/, '').replace(/\s*[（(]\s*\d+\s*[)）](?=\s*(?:::|$))/, '');
+      document.title = document.title.replace(/^\s*[【{｛]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2})?\s*[】}｝]\s*/, '').replace(/\s*[（(]\s*\d+\s*[)）](?=\s*(?:::|$))/, '');
     }
     document.addEventListener('click', function (e) {
       if (e.target.closest('.ch-lr-open')) { e.preventDefault(); lrPop(C); return; }

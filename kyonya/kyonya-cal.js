@@ -32,7 +32,8 @@
   var F = KY.CAL_FROM || [2014, 2], T = KY.CAL_TO || [2014, 12];
   var YB = '日月火水木金土'.split('');
   var EN = ['', 'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
-  var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[】}｝]\s*/;
+  var DAYS_OF = function(mm,y0){ var y=+(mm[1]||y0), a=new Date(y,+mm[2]-1,+mm[3]), b=a; if(mm[6]){ b=new Date(+(mm[4]||y),+mm[5]-1,+mm[6]); if(!mm[4] && b<a) b.setFullYear(y+1); } var o=[]; for(var x=new Date(a); x<=b && o.length<400; x.setDate(x.getDate()+1)) o.push([x.getFullYear(),x.getMonth()+1,x.getDate()]); return o; };   // 제목 날짜 → 그 기간의 [년,월,일] 목록
+  var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
   var EPC = KY.CAL_EP_COLORS || ['#fdeef4', '#edf7e8', '#eaf3fb', '#f3eefa', '#fff8dc', '#fff0e6'];   // 🎞 에피소드 띠 색 (차례대로 돌아가며)
   /* 🎨 기본 테마 — 달마다 바꾸려면 kyonya-data.js 에 CAL_THEME:{'2014-3':{on:'#dff1d8', …}} (안 적은 칸은 기본 그대로) */
   var THEME0 = { bg: 'https://i.postimg.cc/L8D7TG8s/bglovecats.gif', bgc: '#f6f6f6', on: '#fce6f2', onb: '#fcd4ea', hov: '#fef4f9', wd: '#ededed', tx: '#444444', su: '#e0566f', tm: '#222222' };   // tx 날짜·글씨 · su 일요일 · tm 제목의 「2月」
@@ -261,11 +262,12 @@
     POSTS = {}; CH = {}; var chap = {};
     list.forEach(function (p) {
       var m = p.t.match(RE); if (!m || /주간\s*일정/.test(p.t)) return;
-      var y = +(m[1] || F[0]), k = K(y, +m[2], +m[3]), title = p.t.replace(RE, '');
-      (POSTS[k] = POSTS[k] || []).push({ href: p.href, t: title });
-      var c = title.match(/^\s*(.+?)\s+0*(\d{1,3})\s*[:：]/);   // 「챕터명 07 : 소제목」
-      if (c) { var x = chap[c[1]] = chap[c[1]] || { t: c[1], from: k, to: k, one: null };
-        if (k < x.from) x.from = k; if (k > x.to) x.to = k; if (+c[2] === 1) x.one = k; }
+      // {01/01-01/05} 처럼 기간이면 그 사이 모든 날에 로그가 들어가요
+      var ds = DAYS_OF(m, F[0]).map(function (q) { return K(q[0], q[1], q[2]); }), k = ds[0], k2 = ds[ds.length - 1], title = p.t.replace(RE, '');
+      ds.forEach(function (kk) { (POSTS[kk] = POSTS[kk] || []).push({ href: p.href, t: title }); });
+      var c = title.match(/^\s*(.+?)\s+0*(\d{1,3})\s*[:：]/);   // 「챕터명 07 : 소제목」 → 같은 챕터명끼리 처음~끝 날까지 띠
+      if (c) { var x = chap[c[1]] = chap[c[1]] || { t: c[1], from: k, to: k2, one: null };
+        if (k < x.from) x.from = k; if (k2 > x.to) x.to = k2; if (+c[2] === 1) x.one = k; }
     });
     for (var k in POSTS) POSTS[k].reverse();   // 같은 날은 먼저 올린 글이 위로
     EPS = Object.keys(chap).map(function (n) { var x = chap[n]; if (x.one && x.one < x.from) x.from = x.one; return x; })
