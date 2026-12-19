@@ -541,3 +541,78 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-qh{font:10px DenkiChip,Mona12;color:var(--mute);margin-bottom:6px}
 .kvb-none{text-align:center!important;color:#aaa}
 .kvb-drm p{padding:10px 12px;background:var(--soft);color:#444}
+
+/* =========================================================
+   🎀 기밀문서 귀여운 테마 (.kvb.kvb-cute) — 관찰일지 색·글꼴·꾸밈을 빌려 와요 (시안: mock-kim3.html)
+   · 칸마다 분홍 → 노랑 → 하늘 → 연두 → 보라 순서로 색이 돌아가요 (관찰일지 구역 색 그대로)
+   ========================================================= */
+@font-face{font-family:DonguriDuel;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/x10y12pxDonguriDuel.woff) format("woff");font-display:swap}
+@font-face{font-family:MaruminyaHangeul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2604-1@1.1/x12y12pxMaruMinyaHangul.woff2) format("woff2");font-display:swap}
+.kvb.kvb-cute{--ln:#f4a0c0;--ac:#e5679b;--hl:#fbdfee;--soft:#fdf2f5;--bar:#f6c3d4;--bartop:#e5679b;--chip:#fde8f0;--sep:#f6dbe5;--mute:#b48a9a;
+  border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:#fff url(../pattern/pinkcheck.png) 0 0/24px 24px}
+/* 칸마다 색 돌리기 */
+.kvb-cute .kvb-grid>.kvb-p:nth-child(5n+1){--ac:#e5679b;--soft:#fdf2f5;--hl:#fbdfee;--bar:#f6c3d4;--pl:#f4a0c0;--st:url(../stickers/핑크별.png)}
+.kvb-cute .kvb-grid>.kvb-p:nth-child(5n+2){--ac:#c39a1f;--soft:#fffae5;--hl:#fbefc0;--bar:#f6df8e;--pl:#f2cf5c;--st:url(../stickers/노란별.png)}
+.kvb-cute .kvb-grid>.kvb-p:nth-child(5n+3){--ac:#4f8fcf;--soft:#e9f3fb;--hl:#d6e8fb;--bar:#bcd9f2;--pl:#8fbfe8;--st:url(../stickers/파란별.png)}
+.kvb-cute .kvb-grid>.kvb-p:nth-child(5n+4){--ac:#5f9e45;--soft:#f0f8ea;--hl:#dcefcd;--bar:#c6e3b2;--pl:#9fcf84;--st:url(../stickers/초록별.png)}
+.kvb-cute .kvb-grid>.kvb-p:nth-child(5n+5){--ac:#8a6cc9;--soft:#f3ecfc;--hl:#e4d8f8;--bar:#cdb8ef;--pl:#b49be6;--st:url(../stickers/핑크별.png)}
+/* 탭 = 하늘 줄무늬 위 알약 · 아래에 동물 구분선 */
+.kvb-cute .kvb-tabs{gap:6px;padding:14px 14px 34px;border:0;background:url(../stickers/구분선.png) center bottom 6px/200px auto no-repeat,repeating-linear-gradient(90deg,#d8ebf9 0 14px,#fff 14px 28px)}
+.kvb-cute .kvb-tabs span{padding:3px 16px;border:1px dashed var(--ln);border-radius:20px;background:#fff;font:12px MaruminyaHangeul,Mona12;color:#888;margin:0}
+.kvb-cute .kvb-tabs span.on{border-style:solid;background:var(--bar);color:#000;box-shadow:2px 2px 0 var(--ln)}
+.kvb-cute .kvb-rl{border:0;background:none;padding:8px 18px 0}
+.kvb-cute .kvb-rl b{border-color:var(--ln);border-radius:20px;background:#fff;padding:0 8px}
+.kvb-cute .kvb-rul{border-color:var(--ln);border-radius:10px;background:#fff repeating-linear-gradient(90deg,#f6c3d4 0 1px,transparent 1px 10px) 0 100%/100% 5px no-repeat}
+/* 왼쪽 = ID 카드 */
+.kvb-cute .kvb-side{background:#fff;border:1px solid #bcd9f2;border-radius:12px;padding:30px 12px 12px;position:relative;box-shadow:3px 3px 0 #e9f3fb}
+.kvb-cute .kvb-side:before{content:"ID CARD ♡ SUBJECT";position:absolute;left:0;right:0;top:0;padding:3px 12px;background:#bcd9f2;border-radius:11px 11px 0 0;font:10px DonguriDuel,Mona12;color:#fff;letter-spacing:1px}
+.kvb-cute .kvb-pic{border:1px dashed var(--ln);border-radius:8px;background:#fdf2f5 radial-gradient(#f6c3d4 1.5px,transparent 2px) 0 0/10px 10px;color:var(--ac)}
+.kvb-cute .kvb-pic b{color:var(--bar)}
+.kvb-cute .kvb-info th,.kvb-cute .kvb-info td{border-bottom:1px dotted var(--ln)}
+.kvb-cute .kvb-info th{color:var(--ac);font-family:DonguriDuel,Mona12}
+.kvb-cute .kvb-lv{border-color:var(--ln);border-radius:20px;background:var(--hl)}
+.kvb-cute .kvb-toc{border:1px dashed var(--ln);border-radius:10px;background:#fff}
+.kvb-cute .kvb-toc a{color:#000;text-decoration-color:var(--ln)}
+.kvb-cute .kvb-toc li:before{color:var(--ac)}
+/* 칸 = 둥근 카드 + 별 스티커 이름표 */
+.kvb-cute .kvb-h{justify-content:flex-start;gap:8px;align-items:center;padding:0 0 6px 4px}
+.kvb-cute .kvb-h span{display:inline-flex;align-items:center;gap:5px;padding:1px 12px 1px 6px;border-radius:20px;background:var(--bar);font:12px DonguriDuel,Mona12;color:#000}
+.kvb-cute .kvb-h span:before{content:"";width:15px;height:15px;background:var(--st) center/contain no-repeat}
+.kvb-cute .kvb-h small{color:var(--ac);font:11px MaruminyaHangeul,Mona12}
+.kvb-cute .kvb-c{border:1px solid var(--pl);border-radius:14px;box-shadow:3px 3px 0 var(--soft)}
+.kvb-cute .kvb-it{border-bottom:1px dashed var(--bar)}
+.kvb-cute .kvb-it:last-child{border-bottom:0}
+.kvb-cute .kvb-row>span{display:inline-block;justify-self:start;padding:0 7px;border-radius:20px;background:var(--soft);color:var(--ac)}
+.kvb-cute .kvb-row b+p,.kvb-cute .kvb-if p,.kvb-cute .kvb-br p,.kvb-cute .kvb-ma,.kvb-cute .kvb-bc,.kvb-cute .kvb-drm p{border-radius:10px}
+.kvb-cute mark{border-radius:3px}
+.kvb-cute .kvb-note{color:var(--ac);font-family:DonguriDuel,Mona12}
+/* 한 줄 총평 = 몽글몽글 구름 테두리 */
+.kvb-cute .kvb-sum{margin:6px 0 4px;padding:16px 18px!important;border:14px solid transparent;border-image:url(../border/whitepinkpluffyS.png) 40 round}
+/* 감정 지표 · 애착 · 충돌 · 분기점 · 처방 */
+.kvb-cute .kvb-sk .g{border-color:var(--pl);border-radius:10px}
+.kvb-cute .kvb-sk .g i{border-radius:8px;background:repeating-linear-gradient(90deg,var(--bar) 0 4px,transparent 4px 5px)}
+.kvb-cute .kvb-sk.kvb-top .g i{background:repeating-linear-gradient(90deg,var(--ac) 0 4px,transparent 4px 5px)}
+.kvb-cute .kvb-att:before{border-top-color:var(--pl)}
+.kvb-cute .kvb-att span:before{border-color:var(--pl)}
+.kvb-cute .kvb-vs .ab span{border-radius:10px}
+.kvb-cute .kvb-vs .ab span.kvb-win{border-color:var(--pl)}
+.kvb-cute .kvb-ch{border-color:var(--pl);border-radius:12px;border-style:double}
+.kvb-cute .kvb-ch li.kvb-pick:after{border-left-color:var(--ac)}
+.kvb-cute .kvb-rx>div{border-radius:12px}
+/* 무의식 열람 */
+.kvb-cute .kvb-kw span{border-color:var(--pl);border-radius:20px;background:var(--soft)}
+.kvb-cute .kvb-wsp p{border-color:var(--pl);border-radius:14px;background:#fff}
+.kvb-cute .kvb-brn .b0 path{fill:var(--bar)}.kvb-cute .kvb-brn .b1 path{fill:var(--hl)}.kvb-cute .kvb-brn .b2 path,.kvb-cute .kvb-brn .b3 path{fill:var(--soft)}
+.kvb-cute .kvb-bl span{border-radius:20px;border-color:var(--bar)}
+.kvb-cute .kvb-bl span.on{border-color:var(--pl)}
+.kvb-cute .kvb-man .kvb-mq span{background:var(--ac);border-color:var(--ac);border-radius:20px}
+.kvb-cute .kvb-ma span{border-radius:20px}
+.kvb-cute .kvb-plan>i{border-color:var(--pl);border-radius:4px}
+.kvb-cute .kvb-sbx{border-color:var(--pl);border-radius:12px;overflow:hidden}
+.kvb-cute .kvb-sin{border-color:var(--pl)}
+.kvb-cute .kvb-bub p{border-color:var(--pl);background:var(--soft)}
+.kvb-cute .kvb-mst span{border-radius:20px}
+.kvb-cute .kvb-wish li:before{border-color:var(--pl);background:var(--hl)}
+/* 맨 아래 */
+.kvb-cute .kvb-st{border-top:1px dashed var(--ln);background:#fde8f0;color:#b06a88}
+.kvb-cute .kvb-st>span:first-child:before{content:"♡ "}

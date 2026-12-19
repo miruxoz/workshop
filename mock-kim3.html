@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿄냐통신 시안 · 기밀문서 무의식 열람</title>
-<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1219a">
+<link rel="stylesheet" href="kyonya/kyonya-lab.css?v=1219b">
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
@@ -36,9 +36,10 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
 </style>
 </head>
 <body>
-<h1>🧠 機密文書 · 무의식 열람 탭</h1>
-<p class="lead">감정선 분석 보고서 옆에 생기는 새 탭이에요 · 바꿔 볼 곳만 스위치로 ♡</p>
+<h1>🎀 機密文書 · 귀여운 테마</h1>
+<p class="lead">관찰일지 색·글꼴을 빌려 온 기밀문서예요 · 위의 탭으로 보고서 ↔ 무의식 열람 · 바꿔 볼 곳만 스위치로 ♡</p>
 
+<div class="sw" data-sw="th"><b>테마</b><button data-v="now">지금</button><button data-v="cute" class="on">🎀 귀엽게</button></div>
 <div class="sw" data-sw="w"><b>화면</b><button data-v="mob" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
 <div class="sw" data-sw="srch"><b>검색 기록</b><button data-v="box" class="on">A 검색창</button><button data-v="list">B 목록만</button></div>
 <div class="sw" data-sw="msg"><b>미발송 메시지</b><button data-v="bub" class="on">A 말풍선</button><button data-v="note">B 쪽지</button></div>
@@ -102,11 +103,13 @@ h1{margin:0 0 4px;font:20px ThinMulmaru,Mona12;letter-spacing:2px;text-align:cen
   const K = new Function(src.slice(src.indexOf('function kEsc'), src.indexOf('  function drawKim')) + ';return {parseKimitsu,kimitsuNewHTML,mountKimitsu};')();
   stage.innerHTML = '<div class="lb-kim">' + K.kimitsuNewHTML(K.parseKimitsu(sample)) + '</div>';
   K.mountKimitsu(stage.firstChild);
-  const t = stage.querySelector('.kvb-tabs [data-kt="1"]'); if (t) t.click();   // 처음엔 무의식 열람 탭으로
+  stage.querySelector('.kvb').classList.add('kvb-cute');   // 처음엔 귀여운 테마로
+  
   document.querySelectorAll('.sw').forEach(sw => sw.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     sw.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     stage.dataset[sw.dataset.sw] = b.dataset.v;
+    if (sw.dataset.sw === 'th') stage.querySelector('.kvb').classList.toggle('kvb-cute', b.dataset.v === 'cute');
   }));
 })();
 </script>
