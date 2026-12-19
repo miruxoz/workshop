@@ -782,7 +782,7 @@ input.f:focus{border-color:var(--hot)}
 .kcm small{font-size:9px;color:#aaa}
 .ktyping{height:16px;font-size:10px;color:#999;padding:3px 2px 0}
 .kin{display:flex;gap:4px;margin-top:2px}
-.kin input{flex:1;min-width:0;font:12px ThinMulmaru,sans-serif;padding:3px 6px;outline:0}
+.kin input{flex:1;min-width:0;font:12px entergal,Mona12,sans-serif;padding:3px 6px;outline:0}
 /* 박수 창 */
 .kw.clap{width:300px}
 .clap .bd{padding:12px 10px}
@@ -1390,3 +1390,8 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body,html.mob-wait body{visibi
 .kyd li em{font:10px Mona12;font-style:normal;color:#c4577a;flex:none}
 .kyd-none{color:#aaa;font:11px Mona12;padding-top:4px}
 .kyd-more{display:block;text-align:right;font:10px Mona12;color:#555;text-decoration:underline;margin-top:6px}
+
+/* 🔔 팝업: 아이콘이 비면 자리 없애기 */
+#popI:empty{display:none}
+/* ☎ 고객센터: 안내 표를 문의 양식과 한 박스로 */
+body:not(.in-frame) .gb-page .tt-area-write .la-tw.cs-in{margin:0 0 -2px;padding:0;background:none;border:0;outline:0}

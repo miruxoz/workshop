@@ -67,14 +67,17 @@ var KY = {
 
   /* ---------- 가짜 로그인 ---------- */
   SEI_PW: 'nyanya',   /* 세이 로그인 비밀번호 — 다른 데서 쓰는 진짜 비번 절대 금지! */
+  /* 🔑 로그인 실패 · 로그아웃 팝업 문구 */
+  LOGIN_FAIL:"<img class='text-emoji' src='https://static.tumblr.com/rltvkjt/Kldlnxii1/marcadores19.gif' /> 로그인 실패!<br>쿄헤이가 수상한 눈빛으로<br>바라보고 있습니다...",
+  LOGOUT_MSG:'또 놀러 와!',
   USERS: {
     kyohei: { name:'쿄헤이', av:'<img class="text-emoji" src="https://i.imgur.com/Sp6HITL.gif" />', grade:'👑 관리자', pt:9999, hint:'사쿠라바 쿄헤이 (관리자)',
-      welcome:'관리자님 어서오세요 💕<br>오늘의 세이 자랑 글쓰기 할당량: 0/30',
+      welcome:"<img class='text-emoji' src='http://i12.photobucket.com/albums/a213/superkate_2468/favicon-2ico-1.gif' /> 쿄헤이 님 어서오세요!<br>∧＿∧<br>( ¬᎑¬ )つﾞ☆<br>と_,、⌒) )<br>⠀⠀（_ ﾉﾉ`)", icon:'',
       blog:'#soon', chatWith:'sei',
       mails:[ {from:'세이',sub:'ㅇ',date:'11/21',body:'ㅇ'},
               {from:'운영팀',sub:'[경고] 관찰일지 업로드 빈도가 너무 높습니다',date:'11/20',body:'관리자님, 하루 12회 업로드는 서버에 무리가 갑니다.<br>세이 사진 용량도 줄여 주세요.<br>그리고 공지사항에 세이 자랑 쓰지 마세요. 이번이 7번째 경고입니다.'} ] },
     sei: { name:'세이', av:'<img class="text-emoji" src="https://i.imgur.com/qyDkStE.gif" />', grade:'⭐ VIP 회원', pt:520, hint:'히비 세이 (VIP)',
-      welcome:'세이님 접속을 확인했습니다.<br><small>(쿄헤이님에게 알림이 전송되었습니다)</small>',
+      welcome:"세이 계정으로 로그인 완료!<br>∧,,,∧<br>(&nbsp;&nbsp;̳• · • ̳)<br>/&nbsp;&nbsp;&nbsp;&nbsp;づ♡", icon:'',
       blog:'#soon', chatWith:'kyohei',
       mails:[ {from:'쿄헤이',sub:'세이야아아아 💕💕💕 연습 끝났어!!!!',date:'11/21',body:'세이야 🥺💕 나 방금 연습 끝났는데 오늘 블로킹 진짜 잘 됐거든?? 🏐✨ 근데 그거보다 중요한 거 있잖아… 오늘 아침에 세이가 내 후드티 입고 나간 거 🫠🫠🫠 나 그거 보고 하루 종일 집중 못 했어 진짜로 😭😭 감독님이 왜 웃냐고 했는데 세이 생각나서라고 할 수가 없었어 ㅠㅠㅠ 아무튼 편의점 들를 건데 뭐 먹고 싶어?? 푸딩? 푸딩이지?? 🍮🍮 두 개 살게!! 아니 세 개!!! 💕💕💕'},
               {from:'쿄헤이',sub:'ㅇ 이 무슨 뜻인지 3시간 고민함 🤔💭',date:'11/20',body:'세이야… ㅇ 은 좋다는 뜻이지?? 🥹 응의 줄임말이니까 YES 맞지?? 💕 나 팀원들한테 다 물어봤는데 다들 모른다고 해서 그냥 좋다는 뜻으로 해석하기로 했어!!! 🎉🎉 고마워 세이야 나도 좋아 💕💕💕💕💕'},

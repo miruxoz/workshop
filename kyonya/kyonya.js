@@ -276,17 +276,17 @@
     var id=$('lgId').value.trim(), pw=$('lgPw').value;
     if(!id){ pop('로그인','🙀','아이디를 입력해 주세요!'); return; }
     if(!pw){ pop('로그인','🙀','비밀번호를 입력해 주세요!'); return; }
-    if(id.toLowerCase()==='sei' && pw!==KY.SEI_PW){ $('lgPw').value=''; pop('로그인','🙀','비밀번호가 틀렸어요!'); return; }
+    if(id.toLowerCase()==='sei' && pw!==KY.SEI_PW){ $('lgPw').value=''; pop('로그인','',KY.LOGIN_FAIL||'로그인 실패!'); return; }
     $('lgPw').value='';   // 비번은 바로 지움 — 어디에도 저장·전송 안 함
     pop('로그인','⏳','<span class="dots">로그인 중</span>',false);
-    setTimeout(function(){ var msg=setUser(id); store.set('ky_login',id); if(KY.MAIL_POP) KY.MAIL_POP(); else if(KY.MAIL_LOAD) KY.MAIL_LOAD(); if(typeof drawOnline==='function') drawOnline(); pop('로그인 성공','🎉',msg); },1200);
+    setTimeout(function(){ var msg=setUser(id); store.set('ky_login',id); if(KY.MAIL_POP) KY.MAIL_POP(); else if(KY.MAIL_LOAD) KY.MAIL_LOAD(); if(typeof drawOnline==='function') drawOnline(); var u2=USERS[id.toLowerCase()]||{}; pop('로그인 성공',u2.icon!=null?u2.icon:'🎉',msg); },1200);
   });
   on('lgPw','keydown',function(e){ if(e.key==='Enter') $('lgBtn').click(); });
   on('lgOut','click',function(e){ e.preventDefault(); me=null; store.set('ky_login','');
     $('lgForm').hidden=false; $('lgCard').hidden=true; $('loginBox').classList.remove('on');
     var sm=$('secretMenu'); if(sm){ sm.classList.remove('open'); sm.querySelector('.t').innerHTML='회원전용게시판'; var sa=sm.querySelector('a'); if(sa && sa.dataset.u) sa.href=sa.dataset.u; }    document.querySelectorAll('#wMail,#wChat').forEach(function(w){w.classList.remove('show')});
     var gn=$('gbName'); if(gn) gn.value=''; if(KY.MICRO_SET) KY.MICRO_SET('all'); resetOmk();
-    if(typeof drawOnline==='function') drawOnline(); pop('로그아웃','👋','또 놀러 오세요!'); });
+    if(typeof drawOnline==='function') drawOnline(); pop('로그아웃','',KY.LOGOUT_MSG||'또 놀러 와!'); });
   on('secretMenu','click',function(e){ if(!this.classList.contains('open')){ e.preventDefault(); pop('회원 전용','🔒','로그인한 회원만 볼 수 있어요!'); } });
   // 다른 페이지로 가도 로그인 유지
   var saved=store.get('ky_login'); if(saved && $('lgCard')) setUser(saved);
@@ -1141,6 +1141,8 @@
           if(/신고|링크복사/.test(li.textContent)) li.classList.add('cs-hide');
         });
       }
+      var wr=!FRAME && box.querySelector('.tt-area-write'), tw=document.querySelector('#csTop .la-tw, .cs-top .la-tw');
+      if(wr && tw && tw.parentNode!==wr){ tw.classList.add('cs-in'); wr.insertBefore(tw,wr.firstChild); }   // 窓口·受付時間·担当 표를 문의 양식 박스 안으로
       if(CS.opFrom) box.querySelectorAll('.tt-link-user').forEach(function(u){   // 블로그 주인 이름 → 상담원 이름
         if(u.textContent.trim()===CS.opFrom) u.textContent=CS.op;
       });
