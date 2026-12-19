@@ -233,7 +233,22 @@
   document.querySelectorAll('.win .x').forEach(function(x){ x.onclick=function(){ x.closest('.win').classList.remove('show'); }; });
 
   /* =========================== 로그인 =========================== */
-  var USERS=KY.USERS||{}, CHAT=KY.CHAT||{}, me=null, mails=[], chatOpened=false;
+  /* 💬 채팅 상대 기본값 — kyonya-data.js 에 CHAT 이 없어도 채팅창이 열리게 (있으면 그쪽이 먼저) */
+  var CHAT_DEF={
+    kyohei: { name:'쿄헤이', av:'<img class="text-emoji" src="https://i.imgur.com/Sp6HITL.gif" />', hello:'세이!!!!! 💕💕 왔어?? 나 계속 기다리고 있었어 🥺✨',
+      re:[ [/안녕|하이|ㅎㅇ/,'세이 안녕안녕 🥰💕 오늘도 귀여워 💕💕'],
+           [/보고\s*싶/,'🥹🥹🥹 나도나도 진짜 너무 보고 싶어!!! 지금 갈게 기다려 🏃‍♂️💨💨 5분… 아니 3분!!!'],
+           [/좋아|사랑/,'ㅠㅠㅠㅠㅠ 세이가 먼저 말해 줬어 😭💕 캡처했어 평생 간직할게 📸✨ 나도 사랑해 우주만큼 💕💕💕💕'],
+           [/배고|밥|먹/,'배고파?? 🍚 뭐 먹고 싶어!! 다 사 갈게 🛒💕 푸딩도 사 갈게 당연히 🍮✨'],
+           [/ㅋㅋ|ㅎㅎ/,'세이 웃었다… 🥹 오늘 하루 성공이다 진짜 🎉💕'],
+           [/^ㅇ+$/,'ㅇ 받았다!!! 💕 이건 좋다는 뜻이지?? 그렇게 알게 🥰🥰'] ],
+      def:['응응 💕 세이가 하는 말은 다 좋아 🥰','헉 그렇구나!! 🥺 더 얘기해 줘 세이야 💕💕','잠깐만 나 지금 세이 문자 보고 웃다가 감독님한테 혼남 ㅋㅋㅋ 😂💕','세이야 근데 오늘도 귀여운 거 알지?? 💕✨','알겠어!!! 🫡💕 세이 말이라면 뭐든지!!'] },
+    sei: { name:'세이', av:'<img class="text-emoji" src="https://i.imgur.com/qyDkStE.gif" />', hello:'ㅇ',
+      re:[ [/보고\s*싶/,'…딱히 나는 안 보고 싶은데. 오고 싶으면 오던가.'], [/좋아|사랑/,'알아. 그만 말해. (읽씹 안 함)'],
+           [/배고|밥|먹/,'푸딩. 두 개.'], [/뭐\s*해/,'누워 있음'], [/귀여/,'시끄러.'] ],
+      def:['ㅇ','ㅇㅇ','…바보.','알았으니까 연습이나 해.','ㅋ'] }
+  };
+  var USERS=KY.USERS||{}, CHAT=Object.assign({},CHAT_DEF,KY.CHAT||{}), me=null, mails=[], chatOpened=false;
   on('findId','click',function(){
     pop('아이디/PW 찾기','🔍','<div style="text-align:left">쿄냐통신 회원 목록입니다.<ul class="ids">'+
       Object.keys(USERS).map(function(k){return '<li data-id="'+k+'"><b>'+k+'</b><span>'+USERS[k].hint+'</span></li>'}).join('')+
@@ -295,7 +310,7 @@
     if(KY.MAIL_POP) KY.MAIL_POP(); openWin($('wMail')); });
 
   /* 채팅 */
-  function who(){ return CHAT[me.chatWith]||CHAT.kyohei; }
+  function who(){ return CHAT[(me||{}).chatWith]||CHAT.kyohei; }
   function say(mine,t){ var d=document.createElement('div'); d.className='kcm'+(mine?' me':'');
     var n=new Date(), tm=n.getHours()+':'+('0'+n.getMinutes()).slice(-2);
     d.innerHTML=(mine?'':'<div class="ca">'+who().av+'</div>')+'<p>'+t+'</p><small>'+tm+'</small>';
