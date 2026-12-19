@@ -55,14 +55,14 @@
     function lab(){ var n=(KY.LAB&&KY.LAB.cat)||'研究室', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
       if(!base || window.KyLab || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       document.documentElement.classList.add('lab-wait'); setTimeout(function(){ document.documentElement.classList.remove('lab-wait'); },3000);
-      var v='?v=1219c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
+      var v='?v=1219d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lab); else lab();
     /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
     function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
-      var v='?v=1207a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
+      var v='?v=1219a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
       // 🎀 작업대에서 저장한 다꾸(kyonya-deco.js)를 먼저 — 깃허브 페이지 주소라 저장하고 1~2분 뒤면 반영돼요
       var go=function(){ var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); };
       var dk=document.createElement('script'); dk.src=(KY.DECO_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-deco.js')+'?t='+Math.floor(Date.now()/60000);
@@ -80,7 +80,7 @@
       try{ li=!!localStorage.getItem('ky_login'); }catch(e){}
       if(!base || window.KyMail || !(pg || (li && document.getElementById('mList')))) return;
       if(pg){ document.documentElement.classList.add('mail-wait'); setTimeout(function(){ document.documentElement.classList.remove('mail-wait'); },3000); }
-      var v='?v=1208e', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
+      var v='?v=1219a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
     KY.MAIL_LOAD=mail;
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
