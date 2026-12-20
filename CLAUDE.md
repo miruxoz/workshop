@@ -4,7 +4,7 @@
 
 ## 이 저장소는 뭐예요?
 - **쿄냐통신**: 티스토리 블로그 anonekyohei.tistory.com 을 「2014년 일본 가짜 포털」처럼 꾸민 롤플 로그 사이트. 스킨이 쓰는 파일은 전부 `kyonya/` 폴더에 있고, GitHub Pages(`https://miruxoz.github.io/workshop/kyonya/…`)에서 불러가요.
-- **작업대(작업실)**: 저장소 맨 위(`index.html`, `fav.html`, `mail-desk.html`, `chat-seal.html`, `lab.html` …). 로그 정리·발췌·메일 만들기 같은 도구 페이지. `miruxoz.github.io/workshop/` 에서 열려요.
+- **작업대(작업실)**: 저장소 맨 위. `index.html` = 홈(이어하기·즐겨찾기·빠른 메뉴, `js/desk-home.js`), `workbench.html` = 옛 작업대(붙여넣기·정리·발췌). 모든 페이지 공용 틀 = `css/desk.css` + `js/desk.js`(위 제목줄·탭·🧩 위젯·누를 때 하트) + `js/desk-icons.js`(아이콘). 그 밖에 (`fav.html`, `mail-desk.html`, `chat-seal.html`, `lab.html` …). 로그 정리·발췌·메일 만들기 같은 도구 페이지. `miruxoz.github.io/workshop/` 에서 열려요.
 - 사용자는 세이(드림주)를 연기해요. 쿄헤이(사쿠라바 쿄헤이, 블루윙스 야구선수)가 상대 캐릭터.
 
 ## 일하는 방식

@@ -1,0 +1,220 @@
+/* =========================================================
+   🫧 야옹이의 작업실 — 새 디자인 (모든 페이지 공용)
+   · site.css 다음에 불러와요 → 예전 모양(겹테두리·줄무늬)을 하늘색 마시멜로 카드로 덮어써요
+   · 틀(위 제목줄 · 왼쪽 메뉴 · 오른쪽 위젯 · 아래 탭)은 js/desk.js 가 그려요
+   · 색은 :root 안의 값만 고치면 돼요
+   ========================================================= */
+@font-face { font-family: MonaEmo; src: url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");
+  unicode-range: U+1F000-1FAFF, U+2300-23FF, U+2600-2660, U+2662-2664, U+2666-26FF, U+2702-2725, U+2727-27BF, U+2B50-2B55, U+FE0F, U+200D, U+20E3; }
+
+:root {
+  --sky: #8fbbe0; --sky-d: #6f9fc9; --sky-bg: #e7f1fa; --sky-pale: #f4f9fd; --sky-line: #d3e4f3; --mute: #8a96a3;
+  --ink: #222; --ink-soft: #8a96a3; --line: #d3e4f3;
+  --pink: #d987a8; --pink-bg: #fbe9f1; --pink-pale: #fff6fa;
+  --blue: #6f9fc9; --blue-bg: #e7f1fa; --blue-pale: #f4f9fd;
+  --dk-font: MonaEmo, MongCherryMarmalade, MikiyuKanji, Mona12, sans-serif;
+  --title-font: var(--dk-font); --body-font: var(--dk-font);
+  --outline: none;
+  --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dk-shadow: 0 1px 0 #fff inset, 0 3px 5px rgba(111, 159, 201, .16), 0 1px 1px rgba(111, 159, 201, .12);
+  --dk-shadow-up: 0 1px 0 #fff inset, 0 6px 6px rgba(111, 159, 201, .2);
+}
+.text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- 바탕 (낮 = 별 4 · 밤(다크 모드) = 별 3) ---------- */
+body.dk { background: url(../pattern/4.jpg) 0 0 / 360px auto #fff; font-family: var(--dk-font); font-size: 13px; color: var(--ink);
+  padding: 66px 10px 40px; min-height: 100vh; }
+@media (prefers-color-scheme: dark) { body.dk { background: url(../pattern/3.jpg) 0 0 / 360px auto #eaf3fb; } }
+
+/* 🖱 유령 커서 (PC · 글 칸은 원래 커서) */
+@media (hover: hover) and (pointer: fine) {
+  body.dk, body.dk *:not(input):not(textarea):not(select):not([contenteditable="true"]):not([contenteditable="true"] *) { cursor: url(../cursor/ghost.png) 1 1, auto !important; }
+}
+
+/* ---------- 🧭 틀: 위 제목줄 ---------- */
+.dk-top { position: fixed; z-index: 1000; left: 0; right: 0; top: 0; height: 58px; padding: 10px 16px 0; display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(rgba(255,255,255,.96), rgba(255,255,255,.85) 70%, rgba(255,255,255,0)); view-transition-name: dk-top; }
+.dk-top h1 { margin: 0; flex: 1; min-width: 0; font: 16px var(--dk-font); letter-spacing: 1px; display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: hidden; }
+.dk-top h1 a { color: inherit; text-decoration: none; }
+.dk-top h1 small { font: 9px var(--dk-font); color: var(--mute); letter-spacing: 2px; margin-left: 6px; text-transform: uppercase; }
+.dk-wing { animation: dkYura 2.6s ease-in-out infinite; transform-origin: 50% 80%; }
+.dk-back { border: 0; background: none; padding: 0 4px 0 0; cursor: pointer; color: var(--ink); display: grid; place-items: center; }
+.dk-back .lc { width: 22px; height: 22px; stroke: var(--ink); }
+.dk-ic { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--sky-line); background: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; color: var(--sky-d); }
+.dk-ic .lc { width: 16px; height: 16px; }
+
+/* 선 아이콘 */
+.lc { width: 1em; height: 1em; stroke: var(--sky-d); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.12em; flex: none; }
+
+/* ---------- 🧭 틀: 메뉴 (폰 = 아래 탭 · PC = 왼쪽 세로) ---------- */
+.dk-nav { position: fixed; z-index: 1000; left: 12px; right: 12px; bottom: 14px; height: 62px; display: flex; padding: 0 6px; border-radius: 22px;
+  background: rgba(255,255,255,.97); box-shadow: 0 4px 14px rgba(111,159,201,.2); view-transition-name: dk-nav; transition: transform .4s var(--ease); }
+body.dk-sub .dk-nav { transform: translateY(110px); }     /* 폰: 안쪽 페이지에선 아래 탭 숨기기 (‹ 로 돌아가요) */
+.dk-tb { position: relative; flex: 1; border: 0; background: none; cursor: pointer; font: 9.5px var(--dk-font); color: var(--mute); text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; margin: 7px 0; border-radius: 16px; transition: background .25s; }
+.dk-tb i { font-style: normal; font-size: 19px; display: grid; }
+.dk-tb .lc { width: 20px; height: 20px; stroke: currentColor; }
+.dk-tb.on { color: var(--ink); background: var(--sky-bg); }
+.dk-tb.on .lc { stroke: var(--sky-d); }
+.dk-tb.on i { animation: dkPop .35s var(--spring); }
+
+/* ---------- 🧩 위젯 (PC = 오른쪽 칸 · 폰 = 🧩 버튼으로 옆에서) ---------- */
+.dk-wg { position: fixed; z-index: 1200; top: 0; right: 0; bottom: 0; width: 300px; max-width: 88vw; padding: 66px 14px 20px; overflow-y: auto; scrollbar-width: none;
+  background: rgba(255,255,255,.95); border-left: 1px solid var(--sky-line); transform: translateX(105%); transition: transform .4s var(--ease); font-size: 12px; }
+.dk-wg::-webkit-scrollbar { display: none; }
+body.dk-wgo .dk-wg { transform: none; }
+.dk-wg-dim { position: fixed; inset: 0; z-index: 1100; background: rgba(80,110,140,.15); opacity: 0; pointer-events: none; transition: opacity .3s; }
+body.dk-wgo .dk-wg-dim { opacity: 1; pointer-events: auto; }
+.dk-wg-x { position: absolute; top: 22px; left: 14px; right: 14px; display: flex; justify-content: space-between; border: 0; background: none; font: 14px var(--dk-font); color: var(--ink); cursor: pointer; padding: 0; }
+.dk-wg-x span { font-size: 11px; color: var(--mute); }
+.dk-wgc { background: #fff; border-radius: 22px; box-shadow: var(--dk-shadow); padding: 12px 14px; margin-bottom: 12px; }
+.dk-wgc h4 { margin: 0 0 10px; font: 13px var(--dk-font); font-weight: normal; display: flex; justify-content: space-between; align-items: baseline; }
+.dk-wgc h4 i { font-style: normal; }
+.dk-wgc h4 .lc { width: 14px; height: 14px; margin-right: 3px; }
+.dk-wgc h4 em { font: 8.5px var(--dk-font); font-style: normal; letter-spacing: 2px; color: var(--sky-d); }
+.dk-wgc h4 a { color: inherit; text-decoration: none; }
+/* TO DO */
+.dk-td-top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.dk-ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: radial-gradient(#fff 58%, transparent 59%), conic-gradient(var(--sky) calc(var(--p) * 1%), var(--sky-bg) 0); }
+.dk-ring b { font: 12px var(--dk-font); font-weight: normal; }
+.dk-td-sum { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: var(--mute); }
+.dk-td-sum b { color: var(--ink); font-weight: normal; }
+.dk-td-sum i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.dk-td-it { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-top: 1px dashed #e3edf6; cursor: pointer; font-size: 12px; color: var(--ink); text-decoration: none; border-radius: 8px; }
+.dk-td-it span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-td-it em, .dk-td-sum i.p1, .dk-td-sum i.p2, .dk-td-sum i.p3 { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.p1 { background: #f2a9c6; } .p2 { background: var(--sky); } .p3 { background: #d8dee5; }
+/* 로그 현황 */
+.dk-st-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; padding: 3px 0; color: var(--mute); }
+.dk-st-row b { font-weight: normal; color: var(--ink); text-align: right; }
+.dk-st-row b small { color: var(--mute); }
+.dk-stop { position: relative; margin: 6px 0 8px; padding: 8px 10px 34px; border-radius: 12px; background: var(--sky-pale); border: 1px dashed #c6dbee; font-size: 11.5px; word-break: break-all; }
+.dk-stop small { display: block; font: 9px var(--dk-font); color: var(--sky-d); letter-spacing: 1px; }
+.dk-stop .none { color: var(--mute); }
+.dk-stop-b { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 4px; }
+.dk-mini { font: 10px var(--dk-font); padding: 3px 10px; border-radius: 99px; border: 1px solid var(--sky); background: #fff; color: var(--ink); cursor: pointer; }
+.dk-mini.pri { background: var(--sky); color: #fff; }
+.dk-num { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dk-num button { text-align: center; padding: 6px; border-radius: 12px; background: var(--pink-pale); border: 1px solid #f0dbe5; font: 10.5px var(--dk-font); color: var(--mute); cursor: pointer; }
+.dk-num button:first-child { background: var(--sky-pale); border-color: var(--sky-line); }
+.dk-num b { display: block; font: 17px var(--dk-font); font-weight: normal; color: var(--ink); }
+/* 메모 */
+.dk-memo { width: 100%; min-height: 96px; resize: vertical; border: 0; outline: 0; padding: 4px 2px; font: 12px/24px var(--dk-font); color: var(--ink);
+  background: repeating-linear-gradient(transparent 0 23px, #e3edf6 23px 24px); }
+/* 저장 공간 */
+.dk-sg-bar { height: 10px; border-radius: 99px; background: var(--sky-bg); overflow: hidden; margin-bottom: 6px; }
+.dk-sg-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--sky), #b9d6ee); }
+.dk-sg-bar.warn i { background: linear-gradient(90deg, #f2a9c6, #f7cadc); }
+
+/* ⬆ TOP */
+.dk-topbtn { position: fixed; z-index: 1000; right: 16px; bottom: 90px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--sky-line); background: #fff;
+  box-shadow: var(--dk-shadow); display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .25s, transform .25s var(--spring); padding: 0; }
+.dk-topbtn.on { opacity: 1; pointer-events: auto; transform: none; }
+.dk-topbtn .lc { width: 18px; height: 18px; }
+body.dk-sub .dk-topbtn { bottom: 20px; }
+
+/* 하트 (누를 때마다) */
+.dk-heart { position: fixed; z-index: 5000; pointer-events: none; height: 16px; width: auto; animation: dkHeart 1s ease-out forwards; }
+
+/* ---------- 💻 PC: 왼쪽 메뉴 · 가운데 · 오른쪽 위젯 ---------- */
+@media (min-width: 1100px) {
+  body.dk { padding: 66px 330px 30px 184px; }
+  .dk-top { padding: 6px 22px 0; }
+  .dk-nav { left: 14px; top: 70px; bottom: 14px; right: auto; width: 150px; height: auto; flex-direction: column; padding: 8px 6px; gap: 2px; border-radius: 22px; }
+  body.dk-sub .dk-nav { transform: none; }
+  .dk-tb { flex: none; height: 46px; margin: 0; flex-direction: row; justify-content: flex-start; gap: 10px; padding-left: 14px; font-size: 12px; }
+  .dk-wg { transform: none; top: 58px; background: transparent; border-left: 0; padding: 12px 18px 20px 6px; box-shadow: none; }
+  .dk-wg-x, .dk-wg-btn, .dk-wg-dim { display: none !important; }
+  .dk-topbtn, body.dk-sub .dk-topbtn { right: 340px; bottom: 24px; }
+}
+
+/* =========================================================
+   🎀 예전 모양 덮어쓰기 (site.css → 마시멜로)
+   ========================================================= */
+body.dk .page { max-width: 880px; margin: 0 auto; background: none; border: 0; box-shadow: none; }
+body.dk .top, body.dk nav.menu, body.dk .wg, body.dk .wg-icon, body.dk .wbf-btns { display: none !important; }
+body.dk .main { padding: 4px 0 10px; gap: 16px; }
+body.dk .foot { border: 0; background: none; color: var(--mute); font-size: 10.5px; padding: 6px 10px 10px; }
+
+/* 창 → 카드 */
+body.dk .win { border: 0; border-radius: 22px; background: #fff; box-shadow: var(--dk-shadow); overflow: hidden; }
+body.dk .win-t { background: none; border: 0; border-bottom: 1px dashed #e3edf6; padding: 11px 16px 9px; font: 13px var(--dk-font); letter-spacing: .5px; text-shadow: none; }
+body.dk .win-t.pink { background: none; }
+body.dk .win-t > span:first-child::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); margin-right: 7px; vertical-align: 2px; }
+body.dk .win-t.pink > span:first-child::before { background: #f2a9c6; }
+body.dk .win-t small { color: var(--mute); }
+body.dk .win-b { padding: 14px 16px 16px; }
+body.dk label.lb { font: 12px var(--dk-font); }
+body.dk label.lb small { font-family: var(--dk-font); color: var(--mute); }
+
+/* 글 칸 */
+body.dk input.tx, body.dk textarea.tx, body.dk select.tx { border: 1px solid var(--sky-line); border-radius: 12px; background: #fff; box-shadow: none; font-family: var(--dk-font); color: var(--ink); }
+body.dk input.tx:focus, body.dk textarea.tx:focus, body.dk select.tx:focus { border-color: var(--sky); box-shadow: 0 0 0 3px var(--sky-bg); }
+body.dk textarea.code { background: var(--sky-pale); font-family: ui-monospace, monospace; }
+body.dk select.tx.sel { font-family: var(--dk-font); border-radius: 99px; padding: 5px 12px; }
+
+/* 버튼 → 동글 */
+body.dk .btn { font-family: var(--dk-font); border: 1px solid var(--sky); border-radius: 99px; background: #fff; color: var(--ink); box-shadow: none; padding: 7px 14px;
+  transition: background .2s, border-color .2s; }
+body.dk .btn:active { box-shadow: none; transform: none; background: var(--sky-bg); }
+body.dk .btn.pink { background: var(--sky); border-color: var(--sky); color: #fff; }
+body.dk .btn.pink small { color: rgba(255,255,255,.85); }
+body.dk .btn.white { background: #fff; border-color: var(--sky-line); }
+body.dk .btn.big { border-radius: 16px; padding: 11px 14px; font-size: 14px; }
+body.dk .btn.mini { padding: 2px 10px; font-size: 11px; }
+body.dk .btn small { color: var(--mute); }
+@media (hover: hover) and (pointer: fine) {
+  body.dk .btn:hover { background: var(--sky-bg); }
+  body.dk .btn.pink:hover { background: var(--sky-d); border-color: var(--sky-d); }
+}
+
+/* 단계 탭 · 작은 탭 → 알약 */
+body.dk .steps { gap: 6px; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.9); box-shadow: var(--dk-shadow); }
+body.dk .step { border: 0; border-radius: 99px; background: none; box-shadow: none; font: 12px var(--dk-font); color: var(--mute); padding: 8px 4px; min-width: 0; flex: 1; white-space: nowrap; transition: background .25s, color .25s; }
+body.dk .step.on { background: var(--sky-bg); color: var(--ink); transform: none; box-shadow: none; }
+body.dk .subtab, body.dk .dtab, body.dk .seg button, body.dk .ed-mode { font-family: var(--dk-font); border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; box-shadow: none; }
+body.dk .subtab.on, body.dk .dtab.on, body.dk .seg button.on, body.dk .ed-mode.on { background: var(--sky-bg); border-color: var(--sky); }
+body.dk .seg { border: 0; background: none; gap: 4px; }
+
+/* 상자류 (서랍 · 바 · 빈칸) */
+body.dk .cat-bar, body.dk .cut-bar, body.dk .pick-bar, body.dk .classify-bar { border-radius: 14px; border-color: var(--sky-line); background: var(--sky-pale); }
+body.dk .pick-bar { background: #fff; box-shadow: var(--dk-shadow); border: 0; border-radius: 99px; }
+body.dk .empty { color: var(--mute); }
+
+/* 💌 팝업 (Modal) */
+body.dk .md-overlay { background: rgba(80,110,140,.22); }
+body.dk .md-box { border: 0; border-radius: 22px; box-shadow: var(--dk-shadow), 0 10px 30px rgba(111,159,201,.25); overflow: visible; animation: dkModal .45s var(--spring) both; position: relative; }
+body.dk .md-box::before { content: "🎀"; position: absolute; left: 50%; top: -17px; transform: translateX(-50%); font: 26px MonaEmo, sans-serif; filter: drop-shadow(0 1px 0 #fff); }
+body.dk .md-t { background: none; border: 0; justify-content: center; padding: 22px 40px 4px; font: 15px var(--dk-font); text-shadow: none; position: relative; }
+body.dk .md-x { position: absolute; right: 12px; top: 12px; border-radius: 50%; width: 24px; height: 24px; border: 1px solid var(--sky-line); box-shadow: none; background: #fff; }
+body.dk .md-b { padding: 10px 16px 10px; }
+body.dk .md-f { padding: 4px 16px 16px; justify-content: center; }
+body.dk .md-choice { border-radius: 12px; border-color: var(--sky-line); background: var(--sky-pale); }
+body.dk .md-choice:has(input:checked) { border-color: var(--sky); background: var(--sky-bg); }
+body.dk .sg-all, body.dk .sg-bar { border: 0; border-radius: 99px; background: var(--sky-bg); overflow: hidden; }
+body.dk .sg-all i, body.dk .sg-bar i { background: var(--sky); border-radius: 99px; }
+
+/* 알림 */
+body.dk #toast { border: 0; border-radius: 99px; background: #fff; box-shadow: 0 4px 12px rgba(111,159,201,.25); font-family: var(--dk-font); color: var(--ink); padding: 8px 18px; }
+
+/* ---------- 움직임 ---------- */
+@keyframes dkYura { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-2px); } }
+@keyframes dkPop { 50% { transform: scale(1.22); } }
+@keyframes dkModal { 0% { opacity: 0; transform: scale(.8) translateY(16px); } 100% { opacity: 1; transform: none; } }
+@keyframes dkHeart { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50px) translateX(var(--dx, 0)) scale(1.1); } }
+@keyframes dkDown { from { opacity: 0; transform: translate3d(0, -30px, 0); } to { opacity: 1; transform: none; } }
+@keyframes dkFadeO { to { opacity: 0; } }
+
+/* 페이지 넘어갈 때: 가운데만 위에서 스르륵 (틀은 그대로) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: dkFadeO .16s ease-in both; }
+::view-transition-new(root) { animation: dkDown .4s var(--ease) both; }
+.dk-wg { view-transition-name: dk-wg; }
+@media (prefers-reduced-motion: reduce) { *, ::view-transition-new(root), ::view-transition-old(root) { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+/* 버튼 줄이 좁을 때 글자 안 꺾이게 */
+body.dk .md-f .btn { white-space: nowrap; }
+@media (max-width: 480px) { body.dk .md-f { gap: 5px; } body.dk .md-f .btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 11.5px; letter-spacing: -.3px; } }
