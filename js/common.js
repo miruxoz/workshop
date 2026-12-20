@@ -87,8 +87,8 @@ const Modal = (() => {
 
   return {
     open,
-    alert: (msg, title) => open({ title, html: `<p class="md-msg">${msg}</p>`, buttons: [{ label: 'OK ♡', value: true, cls: 'pink', primary: true }] }),
-    confirm: (msg, { ok = '네 ♡', cancel = '아니요', title } = {}) => open({
+    alert: (msg, title = '알림') => open({ title, html: `<p class="md-msg">${msg}</p>`, buttons: [{ label: 'OK ♡', value: true, cls: 'pink', primary: true }] }),
+    confirm: (msg, { ok = '네 ♡', cancel = '아니요', title = '확인' } = {}) => open({
       title, html: `<p class="md-msg">${msg}</p>`,
       buttons: [{ label: cancel, value: false, cls: 'white' }, { label: ok, value: true, cls: 'pink', primary: true }]
     }).then(v => v === true),

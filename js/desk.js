@@ -42,7 +42,7 @@ const Desk = (() => {
     berry: 'https://64.media.tumblr.com/6bf6f2397ccdc6f4bac7b26311a68fad/adbb505bb12fd051-ad/s250x400/930efbb9b6916a82cabd6b7ca1f42e8db4445003.gifv',
     cream: 'https://64.media.tumblr.com/dabb628bbc0ab825d79391ba8b2fa45f/7c7c65348bf23477-55/s400x600/46750e267dbb5dd3c2fcd2c9620f9cbe119dcc23.gifv'
   };
-  window.MD_DECO = `<div class="mc-deco" aria-hidden="true"><img class="mc-lace mc-lt" src="${CAKE.lace}" alt=""><div class="mc-top">${['0', '33.42%', '66.08%'].map(l => `<img class="mc-st" src="${CAKE.berry}" alt="" style="left:${l}">`).join('')}<img class="mc-wh" src="${CAKE.cream}" alt=""></div><img class="mc-lace mc-lb" src="${CAKE.lace}" alt=""></div>`;
+  window.MD_DECO = '';   // 12/21: 딸기 케이크 장식 빼고 카드 팝업으로
   body.classList.add('dk');
   // 📱 아이폰: 글 칸을 누를 때 저절로 확대되는 것 막기 (손가락으로 벌려 확대하는 건 그대로 돼요)
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
