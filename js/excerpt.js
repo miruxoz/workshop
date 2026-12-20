@@ -527,7 +527,14 @@ const Excerpt = (() => {
   function mount() {
     const $ = id => document.getElementById(id);
     const ed = $('xeEd'), pagesEl = $('xePages'), info = $('xeInfo'), tb = $('xeTb'), body = document.body;
-    let opt = loadStyle(), canvases = [], lastFs = opt.fs;
+    let opt = loadStyle(), canvases = [], lastFs = opt.fs, files = null;
+    const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`; };
+    // 💾 PNG 파일을 미리 만들어 둬요 (아이폰은 버튼을 누른 그 순간에 바로 공유 시트를 열어야 해서)
+    const makeFiles = async cvs => {
+      const s = stamp();
+      const fs = await Promise.all(cvs.map((cv, n) => new Promise(res => cv.toBlob(b => res(new File([b], `excerpt_${s}${cvs.length > 1 ? '_' + (n + 1) : ''}.png`, { type: 'image/png' })), 'image/png'))));
+      if (cvs === canvases) files = fs;
+    };
     const saveStyle = () => store.setJson(STYLE_KEY, opt);
     const useFont = () => fontOk(opt.font) ? opt.font : 'lib:Mona12';
     const keep = () => store.set(DRAFT_KEY, ed.innerHTML);
@@ -574,6 +581,7 @@ const Excerpt = (() => {
         } else {
           const r = await render(paras, { ...opt, font: useFont() });
           canvases = r.canvases;
+          files = null; makeFiles(canvases);
           if (r.fs !== lastFs) { lastFs = r.fs; paperCss(); }
           showPages(r);
         }
@@ -764,6 +772,15 @@ const Excerpt = (() => {
       ps.forEach(p => { if (p.dataset.k !== 'sep') p.dataset.k = k; });
       changed();
     };
+    // 📝 새 메모지 (커서 있는 줄 다음 · 없으면 맨 끝) → 「메모」 글자가 골라진 채로
+    const addMemo = () => {
+      if (selIn()) tidy();
+      const p0 = selIn() ? curPara() : null;
+      const m = document.createElement('p'); m.dataset.k = 'memo'; m.textContent = '메모';
+      if (p0) p0.after(m); else ed.appendChild(m);
+      const r = document.createRange(); r.selectNodeContents(m); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      changed(); toast('📝 메모지를 만들었어요 · 바로 써요');
+    };
     const addSep = () => {
       const ps = parasInSel();
       const sep = document.createElement('p'); sep.dataset.k = 'sep'; sep.textContent = '♡';
@@ -819,7 +836,7 @@ const Excerpt = (() => {
         return;
       }
       if (b.dataset.k) return setKind(b.dataset.k);
-      if (b.dataset.memo) { opt.memo = b.dataset.memo; saveStyle(); applyUI(); paperCss(); return redraw(); }
+      if (b.dataset.memo) { opt.memo = b.dataset.memo; saveStyle(); applyUI(); return addMemo(); }   // 색을 누르면 그 색 메모지가 바로 생겨요
       if (b.dataset.hl != null) return paint(b.dataset.hl);
       ({ sep: addSep, cut: addCut, bub: bubble, done: () => ed.blur() })[b.dataset.act]?.();
     });
@@ -902,15 +919,21 @@ const Excerpt = (() => {
         buttons: canvases.map((c, i) => ({ label: `${i + 1}장`, value: 'p' + i, cls: i ? 'white' : 'pink' })) });
       if (v && /^p\d+$/.test(v)) copyPage(+v.slice(1));
     };
-    const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`; };
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const download = fl => fl.forEach(f => {
+      const a = document.createElement('a'), u = URL.createObjectURL(f);
+      a.download = f.name; a.href = u; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+    });
     const savePng = () => {
       if (!canvases.length) return toast('그릴 글이 없어요');
-      const s = stamp();
-      canvases.forEach((cv, n) => {
-        const a = document.createElement('a');
-        a.download = `발췌_${s}${canvases.length > 1 ? '_' + (n + 1) : ''}.png`;
-        a.href = cv.toDataURL('image/png'); a.click();
-      });
+      if (!files) return toast('그림 준비 중이에요 · 한 번만 다시 눌러 주세요');
+      // 📱 폰: 공유 시트 → 「이미지 저장」을 누르면 사진 앱(갤러리)에 들어가요
+      if (touch && navigator.canShare && navigator.canShare({ files })) {
+        navigator.share({ files }).then(() => toast('💾 저장했어요!'), e => { if (e.name !== 'AbortError') { download(files); toast('💾 PNG를 내려받았어요'); } });
+        return;
+      }
+      download(files);
       toast('💾 PNG를 저장했어요!');
     };
     document.querySelectorAll('[data-xe="copy"]').forEach(b => b.onclick = copyAsk);
