@@ -74,5 +74,5 @@
     if (!res.ok) console.info('🔤 내 폰트:', res.why);
     return res;
   });
-  window.MyFonts = { ready, list: () => loaded.slice(), variant, made: n => made[n] };
+  window.MyFonts = { ready, list: () => loaded.slice(), variant, made: n => made[n], spec: n => specs[n] || null };
 })();

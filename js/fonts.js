@@ -57,10 +57,21 @@ const FontLib = (() => {
     return [...out.values()];
   }
 
+  /* 🔒 내 폰트 (비공개 저장소 workshop-fonts · js/myfonts.js 가 토큰으로 불러와요)
+     · 주소가 없어서 @font-face 복사는 안 돼요 (라이선스 때문에 작업실 안에서만)
+     · 이름 목록은 기억해 둬서, 불러오기 전에도 발췌 글꼴 고르기에 남아 있어요 */
+  const PRIV_KEY = 'fontlib.priv', PRIV_GROUP = '🔒 내 폰트';
+  const privList = () => (store.json(PRIV_KEY, []) || []).map(family => ({ family, group: PRIV_GROUP, kind: '손글씨', langs: '', memo: '비공개 저장소 · 작업실 안에서만 보여요', css: '', priv: true }));
+  function setPriv(names) {
+    // 글자 범위만 맡는 보조 글꼴(예: MikiyuKanji = 한자만)은 목록에서 빼요
+    const keep = names.filter(n => !(window.MyFonts && MyFonts.spec(n) && MyFonts.spec(n).unicodeRange));
+    if (JSON.stringify(keep) === JSON.stringify(store.json(PRIV_KEY, []) || [])) return false;
+    store.setJson(PRIV_KEY, keep); return true;
+  }
   function cached() {
     const mine = store.json(KEY, []) || [];
     const names = new Set(mine.map(f => f.family));
-    return BUILTIN.filter(f => !names.has(f.family)).concat(mine);
+    return BUILTIN.filter(f => !names.has(f.family)).concat(mine, privList().filter(f => !names.has(f.family)));
   }
   const get = family => cached().find(f => f.family === family) || null;
 
@@ -70,7 +81,7 @@ const FontLib = (() => {
     if (!st) { st = document.createElement('style'); st.id = 'fontlibFaces'; document.head.appendChild(st); }
     // @import 는 맨 앞에 있어야 먹어요
     const all = cached();
-    st.textContent = all.filter(f => f.imp).map(f => f.css).concat(all.filter(f => !f.imp).map(f => f.css)).join('\n');
+    st.textContent = all.filter(f => f.imp).map(f => f.css).concat(all.filter(f => !f.imp && f.css).map(f => f.css)).join('\n');
   }
 
   async function refresh() {
@@ -123,9 +134,12 @@ const FontLib = (() => {
       });
     })();
     langCache.set(family, p);
+    p.then(r => { if (!r.some(x => x[1])) langCache.delete(family); });   // 아직 못 받은 폰트는 다음에 다시 검사
     return p;
   }
 
   inject();
+  // 🔒 내 폰트를 다 불러오면 목록에 넣고 'fontlib-priv' 이벤트
+  addEventListener('myfonts', e => { if (setPriv(e.detail || [])) dispatchEvent(new Event('fontlib-priv')); else dispatchEvent(new Event('fontlib-priv-ready')); });
   return { detect, BUILTIN, parse, cached, get, inject, refresh, favs, toggleFav, optionsHtml };
 })();

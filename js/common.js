@@ -52,13 +52,13 @@ const fmt = {
    Modal.choose('제목', [{ value, label }], 현재값) → 고른 value 또는 null
    ========================================================= */
 const Modal = (() => {
-  function open({ title = '♡ SYSTEM MESSAGE ♡', html = '', buttons = [{ label: 'OK', value: true }], focus }) {
+  function open({ title = '', html = '', buttons = [{ label: 'OK', value: true }], focus }) {
     return new Promise(resolve => {
       const ov = document.createElement('div');
       ov.className = 'md-overlay';
       ov.innerHTML = `
         <div class="md-box" role="dialog" aria-modal="true">
-          <div class="md-t"><span>${esc(title)}</span><button class="md-x" aria-label="닫기">✕</button></div>
+          <div class="md-t${title ? '' : ' md-t0'}"><span>${esc(title)}</span><button class="md-x" aria-label="닫기">✕</button></div>
           <div class="md-b">${html}</div>
           <div class="md-f">${buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div>
         </div>`;

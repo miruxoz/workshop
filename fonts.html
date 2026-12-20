@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 폰트 모음</title>
   <link rel="stylesheet" href="css/site.css?v=1220b">
-<link rel="stylesheet" href="css/desk.css?v=1220b">
+<link rel="stylesheet" href="css/desk.css?v=1220c">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -79,13 +79,13 @@
   <footer class="foot">폰트는 저장소의 fonts/ 폴더에서 읽어와요 ♡ 여기 있는 폰트는 📸 발췌 스튜디오 글꼴 목록에도 떠요</footer>
 </div>
 
-<script src="js/common.js?v=1219a"></script>
+<script src="js/common.js?v=1220c"></script>
 <script src="js/desk-icons.js?v=1220a"></script>
-<script src="js/desk.js?v=1220b"></script>
+<script src="js/desk.js?v=1220c"></script>
 <script src="js/repo.js"></script>
 <script src="js/vault.js"></script>
 <script src="js/meta.js"></script>
-<script src="js/fonts.js"></script>
+<script src="js/fonts.js?v=1220c"></script>
 <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -131,11 +131,12 @@
       const cur = store.get('xp.font', '');
       $('list').innerHTML = list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(f => {
         const on = fav.includes(f.family);
+        const big = f.priv ? 1.25 : 1;   // 🔒 내 폰트(손글씨)는 작아 보여서 조금 크게
         return `
-        <div class="fl-card ${on ? 'fav' : ''}" data-f="${esc(f.family)}">
+        <div class="fl-card ${on ? 'fav' : ''} ${f.priv ? 'fl-priv' : ''}" data-f="${esc(f.family)}">
           <div class="fl-head">
             <button class="cmd-fav ${on ? 'on' : ''}" data-act="fav" title="즐겨찾기">${on ? '★' : '☆'}</button>
-            <b class="fl-name" style="font-family:'${esc(f.family)}', sans-serif">${esc(f.family)}</b>
+            <b class="fl-name" style="font-family:'${esc(f.family)}', sans-serif; font-size:${Math.round(16 * big)}px">${esc(f.family)}</b>
             <span class="fl-langs" title="지원 글자 (자동 검사)"></span>
             <span class="fl-tags">
               <span class="cmd-badge">📁 ${esc(f.group)}</span>
@@ -143,10 +144,10 @@
               ${f.langs ? `<span class="cmd-badge">${esc(f.langs)}</span>` : ''}
             </span>
           </div>
-          <div class="fl-pv" style="font-family:'${esc(f.family)}', sans-serif; font-size:${pv.size}px; line-height:${pv.lh};">${body}</div>
+          <div class="fl-pv" style="font-family:'${esc(f.family)}', sans-serif; font-size:${Math.round(pv.size * big * 10) / 10}px; line-height:${pv.lh};">${body}</div>
           ${f.memo ? `<div class="fl-memo">📝 ${esc(f.memo)}</div>` : ''}
           <div class="fl-btns">
-            <button class="btn mini" data-act="face">📋 @font-face</button>
+            ${f.priv ? '<span class="cmd-badge" title="라이선스 때문에 블로그에는 못 써요">🔒 작업실 전용</span>' : '<button class="btn mini" data-act="face">📋 @font-face</button>'}
             <button class="btn mini white" data-act="fam">📋 font-family</button>
             <button class="btn mini ${cur === 'lib:' + f.family ? 'pink' : 'white'}" data-act="xp">📸 발췌 글꼴로${cur === 'lib:' + f.family ? ' ✓' : ''}</button>
           </div>
@@ -170,7 +171,7 @@
       $('msg').innerHTML = `📁 <b>${esc(r.owner)}/${esc(r.repo)}</b> 의 fonts 폴더를 읽는 중… ☕`;
       try {
         const list = await FontLib.refresh();
-        $('msg').innerHTML = `📁 <b>${esc(r.owner)}/${esc(r.repo)}</b> / fonts 폴더 + 기본 폰트 = ${list.length}개`;
+        $('msg').innerHTML = `📁 <b>${esc(r.owner)}/${esc(r.repo)}</b> / fonts 폴더 + 기본 폰트 + 🔒 내 폰트 = ${list.length}개`;
         if (show) toast('🔄 다시 읽었어요');
       } catch (e) { $('msg').innerHTML = '⚠️ ' + esc(e.message); }
       render();
@@ -218,6 +219,9 @@
     $('reload').onclick = () => reload(true);
     $('setToggle').onclick = () => { $('setBody').hidden = !$('setBody').hidden; $('setToggle').textContent = $('setBody').hidden ? '펼치기' : '접기'; };
     window.addEventListener('meta-changed', render);
+    // 🔒 비공개 저장소 폰트를 다 불러오면 다시 그리기
+    window.addEventListener('fontlib-priv', render);
+    window.addEventListener('fontlib-priv-ready', render);
     render(); reload(false);
   })();
 </script>

@@ -131,7 +131,7 @@ const Desk = (() => {
   const has = n => { try { return typeof window.eval(n) !== 'undefined'; } catch (e) { return false; } };
   addEventListener('load', async () => {
     drawSg(); drawTodo();
-    if (!window.MyFonts) load('js/myfonts.js');
+    if (!window.MyFonts) load('js/myfonts.js?v=1220c');
     if (!window.__dkWidget) {   // widget.js 가 없는 페이지 → 로그 현황·메모를 위해 불러오기
       for (const [n, src] of [['Repo', 'js/repo.js'], ['Vault', 'js/vault.js'], ['Meta', 'js/meta.js']]) if (!has(n)) await load(src);
       if (!window.__dkWidget) await load('js/widget.js?v=1220b');
