@@ -19,7 +19,7 @@
       <span class="dk-stop-b"><button class="dk-mini" id="wgStopEdit">✎ 새로</button><button class="dk-mini pri" id="wgStopCopy">복사</button></span></div>
     <div class="dk-num"><button id="wgVault" title="보관함 열기"><b>-</b>보관함</button><button id="wgMarks" title="책갈피 꽂힌 글 보기"><b>0</b>미완료 🔖</button></div>`;
   const $ = id => document.getElementById(id);
-  const drawerItems = () => (window.Drawer ? Drawer.all() : store.json('wb.drawer', []) || []);
+  const drawerItems = () => (typeof Drawer !== 'undefined' ? Drawer.all() : store.json('wb.drawer', []) || []);
 
   function render() {
     const cat = Meta.defaultCat(), stop = Meta.stop(cat);

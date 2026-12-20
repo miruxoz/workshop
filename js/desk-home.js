@@ -100,11 +100,17 @@
 
   /* ---------- 팝업 ---------- */
   const wide = () => setTimeout(() => { const b = $$('.md-box').pop(); if (b) b.classList.add('hm-mdw'); }, 0);
-  const cmds = () => [...(window.DEFAULT_COMMANDS || []), ...(window.Meta ? Meta.commands() : [])];
+  const cmds = () => [...(window.DEFAULT_COMMANDS || []), ...(typeof Meta !== 'undefined' ? Meta.commands() : [])];
   const fill = code => { const s = Meta.stop(Meta.defaultCat()); return code.replace(/{{STOP}}/g, s && s.text ? JSON.stringify(s.text).slice(1, -1) : ''); };
   const POP = {
-    async sum() {   // 📋 요약·압축 = 명령어 모음에서 이름에 「요약」이나 「압축」이 들어간 것
-      const c = cmds().find(x => /요약|압축/.test(x.title || ''));
+    async sum() {   // 📋 요약·압축 = 명령어 모음에서 「요약」·「압축」이 들어간 것
+      // 이름 → 태그·설명 → 명령어 본문 순서로 찾아요 (여러 개면 골라요)
+      const RX = /요약|압축/, all = cmds();
+      let hits = all.filter(x => RX.test(x.title || ''));
+      if (!hits.length) hits = all.filter(x => RX.test([...(x.tags || []), x.desc || ''].join(' ')));
+      if (!hits.length) hits = all.filter(x => !(window.DEFAULT_COMMANDS || []).includes(x) && RX.test(x.code || ''));
+      let c = hits[0];
+      if (hits.length > 1) { const id = await Modal.choose('📋 어떤 명령어를 복사할까요?', hits.map(x => ({ value: x.id, label: x.title || '이름 없음' }))); if (!id) return; c = hits.find(x => x.id === id); }
       if (!c) { if (await Modal.confirm('명령어 모음에 「요약」·「압축」이 들어간 명령어가 없어요<br><small>⌨ 명령어에서 ＋ 내 명령어로 넣어 두면 여기서 바로 복사돼요</small>', { ok: '명령어로 갈래요' })) location.href = 'commands.html'; return; }
       toast(await copyText(fill(c.code || '')) ? `📋 「${c.title}」 복사 완료!` : '⚠️ 복사 실패');
     },
@@ -128,7 +134,7 @@
       wide();
     },
     lk() {
-      const mine = window.Meta ? Meta.get().links : [];
+      const mine = typeof Meta !== 'undefined' ? (Meta.get().links || []) : [];
       Modal.open({ title: '🔗 바로가기', html: '<p class="md-msg"><small>자주 가는 곳</small></p><div class="hm-lk">' +
         LINKS.map(l => `<a class="hm-lk-a" href="${l[1]}" target="_blank" rel="noopener"><i style="background:${l[2]}">${l[0][0]}</i>${l[0]}</a>`).join('') +
         mine.map(l => `<a class="hm-lk-a" href="${esc(l.url)}" target="_blank" rel="noopener"><i>${esc(l.name[0] || '♡')}</i>${esc(l.name)}<button data-ldel="${l.id}" title="지우기">✕</button></a>`).join('') +

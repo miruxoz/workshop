@@ -36,6 +36,11 @@ const Desk = (() => {
   const I = e => window.DeskIcons ? DeskIcons.of(e) : e;
   const body = document.body;
   body.classList.add('dk');
+  // 📱 아이폰: 글 칸을 누를 때 저절로 확대되는 것 막기 (손가락으로 벌려 확대하는 건 그대로 돼요)
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    const vp = document.querySelector('meta[name=viewport]');
+    if (vp && !/maximum-scale/.test(vp.content)) vp.content += ', maximum-scale=1';
+  }
   if (!home) body.classList.add('dk-sub');
 
   /* ---------- 위 제목줄 ---------- */
@@ -129,7 +134,7 @@ const Desk = (() => {
     if (!window.MyFonts) load('js/myfonts.js');
     if (!window.__dkWidget) {   // widget.js 가 없는 페이지 → 로그 현황·메모를 위해 불러오기
       for (const [n, src] of [['Repo', 'js/repo.js'], ['Vault', 'js/vault.js'], ['Meta', 'js/meta.js']]) if (!has(n)) await load(src);
-      if (!window.__dkWidget) await load('js/widget.js?v=1220a');
+      if (!window.__dkWidget) await load('js/widget.js?v=1220b');
     }
   });
   addEventListener('storage', drawSg);
