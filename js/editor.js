@@ -419,3 +419,30 @@ const EmojiPicker = {
     });
   }
 };
+
+/* 📱 ② 편집 도구: 폰에서 키보드가 뜨면 키보드 바로 위에 붙어 있게 (iOS 는 sticky 가 키보드 뒤로 숨어서 매 프레임 따라가요) */
+(() => {
+  const tb = document.getElementById('edTools'), ed = document.getElementById('edBody');
+  if (!tb || !ed || !window.visualViewport) return;
+  const vv = window.visualViewport, wb = tb.parentElement;
+  let on = false, raf = 0;
+  const typing = () => { const a = document.activeElement; return !!a && ed.contains(a) && a.isContentEditable; };
+  const tick = () => {
+    raf = 0;
+    const kb = innerHeight - vv.height > 120;                 // 키보드가 떠 있어요
+    const want = kb && typing() && !tb.hidden && innerWidth < 1100;
+    if (want) {
+      if (!on) { on = true; tb.classList.add('ed-float'); }
+      const h = tb.offsetHeight;
+      tb.style.top = Math.round(vv.offsetTop + vv.height - h - 6) + 'px';
+      wb.style.paddingBottom = (h + 30) + 'px';
+      raf = requestAnimationFrame(tick);
+    } else if (on) {
+      on = false; tb.classList.remove('ed-float'); tb.style.top = ''; wb.style.paddingBottom = '';
+    }
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  vv.addEventListener('resize', go); vv.addEventListener('scroll', go);
+  document.addEventListener('focusin', go); document.addEventListener('focusout', () => setTimeout(go, 50));
+  tb.addEventListener('mousedown', e => { if (on && !e.target.closest('input,select,textarea')) e.preventDefault(); });   // 도구 눌러도 키보드 안 내려가게
+})();
