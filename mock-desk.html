@@ -63,18 +63,31 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .cd{ background:#fff; border:1px solid #d3e4f3; border-radius:16px; box-shadow:0 3px 0 #e1edf8 }
 /* 마시멜로: 테두리 없이 말랑한 그림자 */
 .app[data-card="mallow"] .cd{ border:0; border-radius:22px; box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(111,159,201,.16),0 1px 3px rgba(111,159,201,.12) }
-/* 바느질: 안쪽에 점선 스티치 */
-.app[data-card="stitch"] .cd{ border-radius:18px; outline:1.5px dashed #bcd6ec; outline-offset:-6px; box-shadow:0 3px 0 #e1edf8 }
 /* 젤리: 위쪽에 반짝 광택 */
 .app[data-card="jelly"] .cd{ border:1px solid #cfe2f3; border-radius:20px; background:linear-gradient(#fff 55%,#f1f7fd);
   box-shadow:0 4px 0 #dcebf8,inset 0 2px 0 #fff,inset 0 -2px 0 rgba(143,187,224,.12) }
-/* 손수건: 보내 주신 테두리 이미지 + 그림자 */
-.app[data-card="hanky"] .cd{ border-radius:0; box-shadow:none; border:9px solid transparent;
-  border-image:url(https://i.postimg.cc/jdM6yh46/qoxgh5.png) 8 round; background-clip:padding-box;
-  filter:drop-shadow(0 1px 1.5px rgba(111,159,201,.5)) }
-/* 섞기: 기본은 폭신 · 팝업·인사 카드만 손수건 */
+/* 테이프: 폭신 카드 위에 쿨핑크 마스킹테이프 */
+.app[data-card="tape"] .cd:not(.sheet):not(.md){position:relative}
+.app[data-card="tape"] .hi:before,.app[data-card="tape"] .fv:before,.app[data-card="tape"] .lst:before,.app[data-card="tape"] .row:first-of-type:before{content:"";position:absolute;z-index:1;left:50%;top:-8px;width:58px;height:16px;
+  translate:-50% 0;rotate:-4deg;background:rgba(243,205,222,.7);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+.app[data-card="tape"] .fv:nth-child(2):before{background:rgba(185,214,238,.75);rotate:3deg}
+/* 프릴: 폭신 카드 아래에 동글동글 레이스 끝단 */
+.app[data-card="frill"] .cd:not(.sheet){position:relative;margin-bottom:6px}
+.app[data-card="frill"] .md{position:relative}
+.app[data-card="frill"] .cd:not(.sheet):after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:7px;
+  background:radial-gradient(circle at 6px 0,#fff 4.6px,#d3e4f3 5px,#d3e4f3 5.6px,transparent 6px) 0 0/12px 7px repeat-x}
+.app[data-card="frill"] .lst{overflow:visible}
+
+/* 섞기: 기본은 폭신 · 팝업·인사 카드만 손수건 (그림자는 흐림 없이 또렷하게) */
 .app[data-card="mix"] .md,.app[data-card="mix"] .hi{ border-radius:0; box-shadow:none; border:9px solid transparent;
-  border-image:url(https://i.postimg.cc/jdM6yh46/qoxgh5.png) 8 round; background-clip:padding-box; filter:drop-shadow(0 1px 1.5px rgba(111,159,201,.5)) }
+  border-image:url(https://i.postimg.cc/jdM6yh46/qoxgh5.png) 8 round; background-clip:padding-box; filter:drop-shadow(2px 2px 0 rgba(143,187,224,.45)) }
+
+/* 🖱 커서 (PC) — 숫자 = 콕 찍히는 점 위치 */
+.app[data-cur="star"],.app[data-cur="star"] *{cursor:url(cursor/star.png) 1 1,auto!important}
+.app[data-cur="ghost"],.app[data-cur="ghost"] *{cursor:url(cursor/ghost.png) 1 1,auto!important}
+.app[data-cur="wings"],.app[data-cur="wings"] *{cursor:url(cursor/wings.png) 18 13,auto!important}
+.app[data-cur="bottle"],.app[data-cur="bottle"] *{cursor:url(cursor/bottle.png) 11 2,auto!important}
+.app[data-cur="parfait"],.app[data-cur="parfait"] *{cursor:url(cursor/parfait-32.png) 10 2,auto!important}
 
 /* 위 · 제목 */
 .ap-top{position:absolute;z-index:5;left:0;right:0;top:0;height:64px;padding:22px 18px 0;display:flex;align-items:center;gap:8px;
@@ -332,6 +345,8 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 @keyframes a-hinge{0%{transform:none;transform-origin:0 0}30%{transform:rotate(70deg);transform-origin:0 0}50%{transform:rotate(55deg);transform-origin:0 0}100%{transform:none;transform-origin:0 0}}
 .pg .sh.shine{background:linear-gradient(110deg,#8fbbe0 40%,#e4f0fa 50%,#8fbbe0 60%) 0 0/60px 30px}
 </style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -345,13 +360,14 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 <div class="mk-sw" data-sw="slow"><b>속도</b><button data-v="0" class="on">보통</button><button data-v="1">🐢 느리게 보기</button></div>
 <div class="mk-sw" data-sw="bg"><b>배경</b><button data-v="auto" class="on">자동 (낮 별4 · 밤 별3)</button><button data-v="star4">별 4</button><button data-v="star3">별 3</button><button data-v="ging">깅엄</button><button data-v="dot">땡땡이</button></div>
 <div class="mk-sw" data-sw="tod"><b>시간</b><button data-v="auto" class="on">폰 설정 따라</button><button data-v="day">☀ 낮 미리보기</button><button data-v="night">🌙 밤 미리보기</button></div>
-<div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="mallow">마시멜로</button><button data-v="stitch">바느질</button><button data-v="jelly">젤리</button><button data-v="hanky">손수건</button><button data-v="mix">폭신+손수건 팝업</button></div>
+<div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="mallow">마시멜로</button><button data-v="jelly">젤리</button><button data-v="tape">테이프</button><button data-v="frill">프릴</button><button data-v="mix">폭신+손수건 팝업</button></div>
+<div class="mk-sw" data-sw="cur"><b>커서 (PC)</b><button data-v="none" class="on">기본</button><button data-v="star"><img src="cursor/star.png" alt="" style="height:16px;vertical-align:middle"></button><button data-v="ghost"><img src="cursor/ghost.gif" alt="" style="height:16px;vertical-align:middle"></button><button data-v="wings"><img src="cursor/wings.png" alt="" style="height:14px;vertical-align:middle"></button><button data-v="bottle"><img src="cursor/bottle.png" alt="" style="height:16px;vertical-align:middle"></button><button data-v="parfait"><img src="cursor/parfait.png" alt="" style="height:18px;vertical-align:middle"></button></div>
 <div class="mk-sw" data-sw="ic"><b>아이콘</b><button data-v="lucide" class="on">Lucide 선 아이콘</button><button data-v="emoji">이모지 (Mona12)</button><button data-v="mix">섞기 (메뉴=이모지 · 탭·버튼=선)</button></div>
 <div class="mk-sw" data-sw="font"><b>글꼴</b><button data-v="cherry" class="on">체리마멀레이드</button><button data-v="icecream">아이스크림</button><button data-v="pixel">모나+entergal</button><button data-v="umdot">움돋</button><button data-v="suit">SUIT</button></div>
 <div class="mk-sw" data-sw="sz"><b>몽 크기</b><button data-v="0.92">작게</button><button data-v="1" class="on">기본</button><button data-v="1.08">크게</button><button data-v="1.16">더 크게</button></div>
 
 <div class="mk-stage" id="stage"><div class="mk-scale" id="scale">
-<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="soft" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
+<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="soft" data-cur="none" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
 
   <header class="ap-top">
     <button class="ap-back" id="back"><i>◀</i></button>
@@ -437,7 +453,8 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
   <li><b>🔤 내 폰트</b>: 기본 = 체리마멀레이드 · 한자만 미키유 펜지 · 몽 폰트는 작아 보여서 미리 키워 뒀어요 (체리 125% · 아이스크림 112%) · 「몽 크기」로 더 맞춰 보세요 · 토큰 있는 브라우저에서만 보여요</li>
   <li><b>배경</b>: 자동이면 폰이 라이트 모드일 땐 별 4, 다크 모드일 땐 별 3 · 「시간」 스위치로 미리 보기</li>
   <li><b>PC</b>: 화면 폭에 꽉 차게 · 왼쪽 메뉴 + 인사·자주 쓰는 것(왼쪽 고정) + 메뉴 목록(오른쪽 2줄)</li>
-  <li><b>손수건 테두리</b>는 지금 postimg 주소를 그대로 써요 · 저장소 border/ 폴더에 올려 주시면 그걸로 바꿀게요</li>
+  <li><b>손수건 테두리</b>는 팝업·인사 카드에만 (「폭신+손수건 팝업」) · 그림자는 흐림 없이 · 지금 postimg 주소를 그대로 써요</li>
+  <li><b>커서</b>: 커서는 움직이는 gif가 안 돼서 유령은 첫 장면으로 멈춰 있어요 · 파르페는 커서 최대 크기(32px)에 맞춰 줄였어요</li>
   <li>모양만 보는 시안이라 실제 복사·저장은 안 돼요 (˶ᵔ ᵕ ᵔ˶)</li>
 </ul>
 
