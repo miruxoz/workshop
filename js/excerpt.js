@@ -844,14 +844,18 @@ const Excerpt = (() => {
       ({ sep: addSep, cut: addCut, bub: bubble, done: () => ed.blur() })[b.dataset.act]?.();
     });
 
-    /* --- 📱 폰: 도구는 키보드 바로 위 --- */
-    const placeTb = () => {
-      const vv = window.visualViewport;
-      tb.style.setProperty('--kb', (vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0) + 'px');
+    /* --- 📱 폰: 글 칸 안에서만 스크롤 → 도구는 글 칸 바로 위에 그대로 (보이는 화면 높이에 맞춰요) --- */
+    const phone = matchMedia('(max-width: 1099px)');
+    const fitEd = () => {
+      const vv = window.visualViewport, h = vv ? vv.height : innerHeight;
+      body.style.setProperty('--edh', Math.max(160, Math.round(h - tb.offsetHeight - (body.classList.contains('xe-typing') ? 84 : 150))) + 'px');
     };
-    if (window.visualViewport) ['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, placeTb));
-    ed.addEventListener('focus', () => { body.classList.add('xe-typing'); placeTb(); });
-    ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) body.classList.remove('xe-typing'); }, 120));
+    // 글 쓰기 시작하면 도구가 화면 맨 위에 오게 (키보드가 올라온 뒤)
+    const toTop = () => { if (!phone.matches) return; const vv = window.visualViewport; window.scrollBy(0, tb.getBoundingClientRect().top - (vv ? vv.offsetTop : 0) - 64); };   // 위 제목줄(58px) 바로 밑
+    if (window.visualViewport) visualViewport.addEventListener('resize', fitEd);
+    ed.addEventListener('focus', () => { body.classList.add('xe-typing'); fitEd(); setTimeout(() => { fitEd(); toTop(); }, 350); });
+    ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) { body.classList.remove('xe-typing'); fitEd(); } }, 120));
+    fitEd();
 
     /* --- 📋 붙여넣기 · 🧹 비우기 --- */
     $('xePaste').onclick = async () => {
