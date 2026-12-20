@@ -554,6 +554,9 @@ const Excerpt = (() => {
       const m = MEMO_COL[opt.memo]; ed.style.setProperty('--xm-bg', m.bg); ed.style.setProperty('--xm-ln', m.line);
       ed.dataset.align = opt.align;
       ed.querySelectorAll('p[data-k="cut"]').forEach((c, i) => { c.dataset.n = i + 2; c.contentEditable = 'false'; c.textContent = ''; });
+      // 💬 말풍선 이름표는 그 말풍선의 마지막 조각 뒤에만
+      const lastOf = {}; ed.querySelectorAll('.xs-bub').forEach(b => { b.removeAttribute('data-last'); lastOf[b.dataset.bid] = b; });
+      Object.values(lastOf).forEach(b => b.setAttribute('data-last', ''));
     };
 
     /* --- 그리기 --- */

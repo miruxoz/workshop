@@ -80,6 +80,8 @@ body.xe .main{display:block;padding:0}
 .xe-paper p[data-k="sep"]{text-align:center;color:#a6a6a6;font-size:calc(var(--e) * .7);line-height:calc(var(--e) * 1.2);display:flex;align-items:center;justify-content:center;gap:calc(var(--e) * .55)}
 .xe-paper p[data-k="sep"]::before,.xe-paper p[data-k="sep"]::after{content:"";width:min(20%,calc(var(--e) * 5));height:max(1px,calc(var(--e) / 22));background:#a6a6a6}
 .xe-paper .xs-bub{border-bottom:2px dotted #bbb}
+/* 💬 말풍선 = 글 옆에 이름표 (그림에선 진짜 말풍선) */
+.xe-paper .xs-bub[data-last]::after{content:"💬 " attr(data-note);display:inline-block;font:10.5px/1.5 var(--dk-font);color:#555;padding:0 7px;margin:0 3px;border:1px solid #bbb;border-radius:99px;background:#fff;box-shadow:1px 1px 0 #e6e6e6;vertical-align:2px;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}
 /* ✂ 나누는 자리 */
 .xe-paper p[data-k="cut"]{position:relative;height:0;margin:calc(var(--e) * 1.6) -100vw;border-top:2px dashed #b9d6ef;cursor:pointer;user-select:none;-webkit-user-select:none}
 .xe-paper p[data-k="cut"] + p{margin-top:calc(var(--e) * 1.6)}
@@ -121,16 +123,11 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
   body.xe{padding-bottom:96px}
   .xe-deco{order:3}
   .xe-side{order:2}
-  .xe-side h3,.xe-side .xe-btns{display:none}
-  .xe-side{padding:10px 14px}
-  .xe-pages{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
-  body:not(.xe-multi) .xe-pages{grid-template-columns:minmax(0,120px);justify-content:center}
-  /* 도구 = 키보드 바로 위 (글 쓸 때만) */
-  .xe-tb{display:none;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:1200;margin:0;border-radius:0;border-width:1px 0 0;box-shadow:0 -4px 12px rgba(111,159,201,.12)}
-  body.xe-typing .xe-tb{display:block}
-  .xe-done{display:block}
-  body.xe-typing{padding-bottom:110px}
-  body.xe-typing .xe-bottom{display:none}
+  .xe-side .xe-btns{display:none}
+  .xe-pages{grid-template-columns:1fr 1fr}
+  body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
+  /* 도구 = 위에 붙어서 따라와요 (아이폰 ⌃⌄✓ 줄과 안 겹치게) */
+  .xe-tb{position:sticky;top:62px;z-index:900;box-shadow:0 3px 10px rgba(111,159,201,.14)}
   /* 아래 버튼 */
   .xe-bottom{display:flex;position:fixed;left:10px;right:10px;bottom:12px;z-index:1100;gap:6px;padding:8px;background:#fff;border:1px solid #e3edf6;border-radius:20px;box-shadow:0 4px 16px rgba(111,159,201,.2)}
   .xe-bottom button{flex:1;font:12px var(--dk-font);color:var(--ink);padding:10px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer;white-space:nowrap}
@@ -147,7 +144,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
   body.xe{padding-right:18px}
   body.xe .dk-wg{display:none}
   body.xe .dk-topbtn{right:28px}
-  .xe-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;align-items:start}
+  .xe-grid{display:grid;grid-template-columns:240px minmax(0,1fr) 340px;align-items:start}
   .xe-deco,.xe-side{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto}
   .xe-tb{position:sticky;top:62px;z-index:5}
   .xe-mid .xe-pwrap{max-width:620px;margin:0 auto}
@@ -194,15 +191,14 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
             <button class="xe-chip" data-hl="">🧽 지우기</button>
             <span class="xe-sepv"></span>
             <button class="xe-chip" data-act="bub">💬 말풍선</button>
-            <button class="xe-done" data-act="done">완료 ⌄</button>
           </div>
         </div>
         <div class="xe-pwrap"><div class="xe-paper" id="xeEd" contenteditable="true" spellcheck="false"></div></div>
-        <div class="xe-cap">이 종이 그대로 그림이 돼요 · *지문* · `속마음` 은 붙여 넣으면 알아서 바뀌어요</div>
+        <div class="xe-cap">*지문* · `속마음` 은 붙여 넣으면 알아서 바뀌어요 · 💬 말풍선은 그림에서 진짜 모양으로 나와요</div>
       </section>
 
       <section class="xe-card xe-side">
-        <h3>이렇게 나와요</h3>
+        <h3>🖼 이렇게 나와요</h3>
         <div class="xe-info" id="xeInfo">그리는 중… ✏</div>
         <div class="xe-pages" id="xePages"></div>
         <div class="xe-btns"><button class="xe-pri" data-xe="save">💾 PNG 저장</button><button data-xe="copy">📋 이미지 복사</button></div>
@@ -224,7 +220,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
 <script src="js/log-style.js?v=1207a"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js"></script>
-<script src="js/excerpt.js?v=1220y"></script>
+<script src="js/excerpt.js?v=1220z"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>
