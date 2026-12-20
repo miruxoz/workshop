@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 · 발췌 페이지</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:MonaEmo;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");
+  unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-21AA,U+231A-23FF,U+24C2,U+25AA-27BF,U+2934-2935,U+2B05-2B55,U+3030,U+303D,U+3297,U+3299,U+1F000-1FAFF}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+:root{--f:MonaEmo,MongCherryMarmalade,MikiyuKanji,Mona12,sans-serif;--sky:#8fbbe0;--sky-d:#6f9fc9;--sky-bg:#e7f1fa;--sky-pale:#f4f9fd;--line:#d3e4f3;--mute:#8a96a3}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:13px var(--f)}
+button{font:inherit;color:inherit}
+
+/* 스위치 */
+.mx-sw{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #e6eef6;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mx-sw h1{font:15px var(--f);margin:0 8px 0 0}
+.mx-g{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.mx-g > b{font-weight:normal;color:var(--mute);font-size:11px;margin-right:2px}
+.mx-g button{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.mx-g button.on{background:#ddecf8;border-color:#b9d6ef}
+body[data-dev="pc"] .mx-phonly{opacity:.35;pointer-events:none}
+.mx-note{padding:10px 16px;font-size:11.5px;color:#555;line-height:1.7;border-bottom:1px dashed #e6eef6}
+.mx-note b{font-weight:normal;color:var(--sky-d)}
+.mx-stage{padding:28px 16px 60px;display:flex;justify-content:center}
+
+/* 공용 조각 */
+.xp-chip{flex:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12px;white-space:nowrap;cursor:pointer}
+.xp-chip.on{background:#ddecf8;border-color:#b9d6ef}
+.xp-hl{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #d6dde4;cursor:pointer}
+.xp-lb{font-size:11px;color:var(--mute);width:44px;flex:none}
+.xp-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed #eef3f8}
+.xp-sel{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px}
+.xp-btn{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap}
+.xp-btn.main{background:#ddecf8;border-color:#ddecf8;color:#444}
+.xp-ed{line-height:1.9;font-size:13px}
+.xp-ed p{margin:0 0 10px}
+.xp-ed .t{font-weight:bold}
+.xp-ed .n{color:#666}
+.xp-ed .m{display:inline-block;background:#fff8d8;padding:2px 8px;border-radius:4px}
+.xp-ed mark{background:#ffebf6}
+.xp-ed .cur{border-right:2px solid var(--sky);animation:mxBl 1s steps(1) infinite}
+@keyframes mxBl{50%{border-color:transparent}}
+.xp-card{background:#fff;border:1px solid #e3edf6;border-radius:18px}
+.xp-pic{aspect-ratio:3/4;background:#fff8d8;border-radius:6px;padding:16% 12%;font-size:11px;line-height:1.9;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.xp-pic p{margin:0 0 8px}
+
+/* ================= 💻 PC ================= */
+.pc{display:none;width:100%;max-width:1300px;border:1px solid #e6eef6;border-radius:18px;overflow:hidden;background:url(pattern/3.jpg) 0 0/360px auto #eaf3fb}
+body[data-dev="pc"] .pc{display:block}
+.pc-top{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;font-size:16px;background:linear-gradient(#fff,rgba(255,255,255,.7))}
+.pc-top small{font-size:9px;color:var(--mute);letter-spacing:2px}
+.pc-body{display:grid;grid-template-columns:130px 270px 1fr 330px;gap:14px;padding:6px 16px 18px;height:640px}
+.pc-nav{background:#fff;border-radius:18px;padding:10px 8px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.pc-nav span{padding:10px 12px;border-radius:12px}
+.pc-nav span.on{background:var(--sky-bg)}
+.pc-tools{padding:12px 14px;overflow:auto}
+.pc-tools h3,.pc-ed h3,.pc-pv h3{font:12.5px var(--f);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.pc-tools h3::before,.pc-ed h3::before,.pc-pv h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.pc-tools .xp-row{flex-wrap:wrap}
+.pc-ed{padding:14px 18px;display:flex;flex-direction:column;min-height:0}
+.pc-ed .xp-modes{display:flex;gap:6px;margin-bottom:10px}
+.pc-ed .bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 10px;border-bottom:1px dashed #e3edf6;margin-bottom:12px}
+.pc-ed .xp-ed{flex:1;overflow:auto}
+.pc-pv{padding:14px;display:flex;flex-direction:column;gap:10px}
+.pc-pv .xp-pic{flex:1;aspect-ratio:auto}
+.pc-pv .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pc-pv .acts .xp-btn:first-child{grid-column:1/-1}
+
+/* ================= 📱 폰 ================= */
+.ph{display:none;width:390px;height:844px;border:1px solid #e6eef6;border-radius:38px;overflow:hidden;position:relative;background:#fff}
+body[data-dev="ph"] .ph{display:block}
+.ph-top{height:54px;display:flex;align-items:center;gap:8px;padding:8px 16px 0;font-size:16px}
+.ph-top small{font-size:9px;color:var(--mute);letter-spacing:2px}
+.ph-top .ic{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.ph-seg{display:flex;gap:4px;margin:4px 14px 10px;padding:4px;border-radius:99px;background:var(--sky-pale);border:1px solid #e3edf6}
+.ph-seg button{flex:1;border:0;background:none;padding:7px 0;border-radius:99px;font-size:12px;color:var(--mute);cursor:pointer}
+.ph-seg button.on{background:#fff;color:#222;box-shadow:0 1px 3px rgba(111,159,201,.25)}
+.ph-main{position:absolute;left:0;right:0;top:108px;bottom:0;overflow:auto;padding:0 18px 120px}
+.ph-main .xp-pic{max-width:270px;margin:6px auto 0}
+.ph-bottom{position:absolute;left:12px;right:12px;bottom:16px;display:flex;gap:6px;padding:8px;background:#fff;border:1px solid #e3edf6;border-radius:20px;box-shadow:0 4px 16px rgba(111,159,201,.2)}
+.ph-bottom .xp-btn{flex:1;padding:10px 0;font-size:12px}
+/* 키보드 + 바로 위 도구 */
+.ph-kb{position:absolute;left:0;right:0;bottom:0;height:290px;background:#d1d5db;display:none;padding:8px 4px;gap:6px;flex-direction:column}
+.ph-kb i{display:flex;gap:5px;justify-content:center}
+.ph-kb i span{width:31px;height:40px;background:#fff;border-radius:6px;box-shadow:0 1px 0 #999}
+.ph-kb em{font-style:normal;text-align:center;font-size:11px;color:#666;margin-top:6px}
+.ph-tb{position:absolute;left:0;right:0;bottom:290px;display:none;background:rgba(250,252,254,.98);border-top:1px solid #e3edf6;box-shadow:0 -4px 12px rgba(111,159,201,.12)}
+.ph-tb .r{display:flex;gap:6px;align-items:center;padding:7px 10px;overflow-x:auto;scrollbar-width:none}
+.ph-tb .r::-webkit-scrollbar{display:none}
+.ph-tb .sep{flex:none;width:1px;height:22px;background:#dfe7ef}
+.ph-tb .done{flex:none;margin-left:auto;border:0;background:none;font-size:12px;color:var(--sky-d);padding:6px 4px}
+.ph-tb .r + .r{border-top:1px dashed #e3edf6}
+body[data-kb="1"] .ph-kb{display:flex}
+body[data-kb="1"] .ph-tb{display:block}
+body[data-kb="1"] .ph-bottom{display:none}
+body[data-kb="1"] .ph-main{bottom:290px;padding-bottom:70px}
+body[data-tb="A"] .ph-tb .tbB{display:none}
+body[data-tb="B"] .ph-tb .tbA{display:none}
+/* 🎨 꾸미기 시트 */
+.ph-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(111,159,201,.25);padding:10px 18px 24px;display:none}
+.ph-sheet::before{content:"";display:block;width:40px;height:4px;border-radius:99px;background:#dfe7ef;margin:0 auto 10px}
+body[data-sheet="1"] .ph-sheet{display:block}
+body[data-sheet="1"] .ph-bottom{display:none}
+</style>
+</head>
+<body data-dev="ph" data-kb="0" data-tb="A" data-sheet="0" data-view="ed">
+
+<div class="mx-sw">
+  <h1>📸 발췌 페이지 시안</h1>
+  <div class="mx-g" data-k="dev"><b>기기</b><button data-v="ph" class="on">📱 폰</button><button data-v="pc">💻 PC</button></div>
+  <div class="mx-g mx-phonly" data-k="kb"><b>폰 키보드</b><button data-v="0" class="on">닫힘</button><button data-v="1">열림 (글 쓰는 중)</button></div>
+  <div class="mx-g mx-phonly" data-k="tb"><b>키보드 위 도구</b><button data-v="A" class="on">A 한 줄 (밀어서)</button><button data-v="B">B 두 줄</button></div>
+  <div class="mx-g mx-phonly" data-k="sheet"><b>🎨 꾸미기</b><button data-v="0" class="on">닫힘</button><button data-v="1">열림</button></div>
+</div>
+<div class="mx-note">
+  · <b>📱 폰</b>: 위에서 [✏ 글 | 🖼 미리보기] 를 바꿔 봐요. 글 칸을 누르면 키보드가 올라오고, <b>키보드 바로 위에 줄 종류·형광펜·말풍선</b>이 붙어요 (스위치 「열림」).<br>
+  · 키보드가 닫혀 있을 땐 아래에 <b>🎨 꾸미기 · 📋 이미지 복사 · 💾 PNG 저장</b>. 비율·글꼴·정렬·메모지는 🎨 꾸미기 안에 있어요.<br>
+  · <b>💻 PC</b>: 도구 | 글 | 미리보기 세 칸 · 오른쪽 위젯 자리에 미리보기 그림이 와요.
+</div>
+
+<div class="mx-stage">
+  <!-- 💻 PC -->
+  <div class="pc">
+    <div class="pc-top">‹ &nbsp;발췌 <small>EXCERPT</small></div>
+    <div class="pc-body">
+      <div class="pc-nav"><span>🏠 홈</span><span class="on">📚 책장</span><span>💌 OOC</span><span>🎨 꾸미기</span><span>✨ ETC</span></div>
+      <div class="xp-card pc-tools">
+        <h3>꾸미기</h3>
+        <div class="xp-row"><span class="xp-lb">비율</span><span class="xp-chip on">세로 3:4</span><span class="xp-chip">1:1</span><span class="xp-chip">16:9</span><span class="xp-chip">자동</span></div>
+        <div class="xp-row"><span class="xp-lb">글꼴</span><select class="xp-sel"><option>MongCherryMarmalade</option></select><select class="xp-sel"><option>36px</option></select></div>
+        <div class="xp-row"><span class="xp-lb"></span><label style="font-size:12px"><input type="checkbox" checked> 한 장에 맞추기</label></div>
+        <div class="xp-row"><span class="xp-lb">정렬</span><span class="xp-chip on">⫷ 왼쪽</span><span class="xp-chip">☰ 양쪽</span></div>
+        <div class="xp-row" style="border:0"><span class="xp-lb">메모지</span><span class="xp-chip on">노랑</span><span class="xp-chip">핑크</span><span class="xp-chip">하늘</span><span class="xp-chip">밀크티</span></div>
+      </div>
+      <div class="xp-card pc-ed">
+        <div class="xp-modes"><span class="xp-chip on">📝 본문 발췌</span><span class="xp-chip">🎀 상태창 발췌</span><span style="margin-left:auto;display:flex;gap:6px"><span class="xp-chip">📋 붙여넣기</span><span class="xp-chip">🧹 비우기</span></span></div>
+        <div class="bar">
+          <span class="xp-chip">💬 대사</span><span class="xp-chip">🍃 지문</span><span class="xp-chip">💭 속마음</span><span class="xp-chip">📝 메모</span><span class="xp-chip">🏷 소제목</span><span class="xp-chip">♡ 구분선</span>
+          <span class="sep" style="width:1px;background:#dfe7ef;margin:0 2px"></span>
+          <span class="xp-hl" style="background:#ffebf6"></span><span class="xp-hl" style="background:#fcfade"></span><span class="xp-hl" style="background:#eaf3fb"></span>
+          <span class="xp-chip">💬 말풍선</span>
+        </div>
+        <div class="xp-ed">
+          <p class="t">쿄헤이｜「ずるいよね、セイって。」</p>
+          <p class="n">(세이는 진짜 치사해.)</p>
+          <p>숨에 섞어 내뱉은 말이었다. <mark>알기 쉬운 얼굴</mark>이라는 건, 그냥 편해 보인다는 뜻이었다.</p>
+          <p><span class="m">📝 이 집에서, 자기 옆에서.</span></p>
+          <p>쿄헤이는 그 사실 하나로 가슴 안쪽이 묵직하게 차오르는 걸 느꼈다.<span class="cur"></span></p>
+        </div>
+      </div>
+      <div class="xp-card pc-pv">
+        <h3>미리보기 <small style="color:var(--mute);margin-left:auto">1080 × 1440</small></h3>
+        <div class="xp-pic"><p><b>쿄헤이｜「ずるいよね、セイって。」</b></p><p>(세이는 진짜 치사해.)</p><p>숨에 섞어 내뱉은 말이었다. 알기 쉬운 얼굴이라는 건…</p></div>
+        <div class="acts"><button class="xp-btn main">💾 PNG 저장</button><button class="xp-btn">📋 이미지 복사</button><button class="xp-btn">↺ 처음부터</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📱 폰 -->
+  <div class="ph">
+    <div class="ph-top">‹ &nbsp;발췌 <small>EXCERPT</small><span class="ic">🧩</span></div>
+    <div class="ph-seg" id="seg"><button data-v="ed" class="on">✏ 글</button><button data-v="pv">🖼 미리보기</button><button data-v="st">🎀 상태창</button></div>
+    <div class="ph-main" id="phMain"></div>
+    <div class="ph-bottom"><button class="xp-btn" id="openSheet">🎨 꾸미기</button><button class="xp-btn">📋 이미지 복사</button><button class="xp-btn main">💾 PNG 저장</button></div>
+    <div class="ph-tb">
+      <div class="r tbA">
+        <span class="xp-chip">💬 대사</span><span class="xp-chip">🍃 지문</span><span class="xp-chip">💭 속마음</span><span class="xp-chip">📝 메모</span><span class="xp-chip">🏷 소제목</span><span class="xp-chip">♡ 구분선</span>
+        <span class="sep"></span><span class="xp-hl" style="background:#ffebf6"></span><span class="xp-hl" style="background:#fcfade"></span><span class="xp-hl" style="background:#eaf3fb"></span><span class="xp-chip">🧽</span>
+        <span class="sep"></span><span class="xp-chip">💬 말풍선</span><button class="done">완료 ⌄</button>
+      </div>
+      <div class="r tbB"><span class="xp-chip">💬 대사</span><span class="xp-chip">🍃 지문</span><span class="xp-chip">💭 속마음</span><span class="xp-chip">📝 메모</span><span class="xp-chip">🏷 소제목</span><span class="xp-chip">♡</span></div>
+      <div class="r tbB"><span class="xp-hl" style="background:#ffebf6"></span><span class="xp-hl" style="background:#fcfade"></span><span class="xp-hl" style="background:#eaf3fb"></span><span class="xp-chip">🧽 지우기</span><span class="sep"></span><span class="xp-chip">💬 말풍선</span><button class="done">완료 ⌄</button></div>
+    </div>
+    <div class="ph-kb"><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><em>(아이폰 키보드 자리)</em></div>
+    <div class="ph-sheet">
+      <div class="xp-row"><span class="xp-lb">비율</span><span class="xp-chip on">세로 3:4</span><span class="xp-chip">1:1</span><span class="xp-chip">16:9</span><span class="xp-chip">자동</span></div>
+      <div class="xp-row"><span class="xp-lb">글꼴</span><select class="xp-sel"><option>MongCherryMarmalade</option></select><select class="xp-sel"><option>36px</option></select></div>
+      <div class="xp-row"><span class="xp-lb"></span><label style="font-size:12px"><input type="checkbox" checked> 한 장에 맞추기</label></div>
+      <div class="xp-row"><span class="xp-lb">정렬</span><span class="xp-chip on">⫷ 왼쪽</span><span class="xp-chip">☰ 양쪽</span></div>
+      <div class="xp-row"><span class="xp-lb">메모지</span><span class="xp-chip on">노랑</span><span class="xp-chip">핑크</span><span class="xp-chip">하늘</span><span class="xp-chip">밀크티</span></div>
+      <div class="xp-row" style="border:0"><span class="xp-lb">글</span><span class="xp-chip">📋 붙여넣기</span><span class="xp-chip">🧹 전체 비우기</span><button class="xp-btn main" id="closeSheet" style="margin-left:auto">닫기</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ED = `<div class="xp-ed"><p class="t">쿄헤이｜「ずるいよね、セイって。」</p><p class="n">(세이는 진짜 치사해.)</p><p>숨에 섞어 내뱉은 말이었다. <mark>알기 쉬운 얼굴</mark>이라는 건, 그냥 편해 보인다는 뜻이었다.</p><p><span class="m">📝 이 집에서, 자기 옆에서.</span></p><p>쿄헤이는 그 사실 하나로 가슴 안쪽이 묵직하게 차오르는 걸 느꼈다.<span class="cur"></span></p></div>`;
+const PV = `<div class="xp-pic"><p><b>쿄헤이｜「ずるいよね、セイって。」</b></p><p>(세이는 진짜 치사해.)</p><p>숨에 섞어 내뱉은 말이었다. 알기 쉬운 얼굴이라는 건, 그냥 편해 보인다는 뜻이었다.</p><p>쿄헤이는 그 사실 하나로…</p></div>`;
+const ST = `<div style="font-size:12px;color:#555;line-height:2"><div class="xp-row"><span class="xp-lb">상태창</span><select class="xp-sel"><option>#1 T463 2014.02.17</option></select></div><div class="xp-row"><span class="xp-lb">모양</span><span class="xp-chip on">🎨 틀 디자인</span><span class="xp-chip">📝 글자만</span></div><div class="xp-row"><span class="xp-lb">넣을 칸</span><span class="xp-chip on">기본 정보</span><span class="xp-chip on">미션</span><span class="xp-chip">비밀</span></div></div>` + PV;
+const main = document.getElementById('phMain');
+const view = v => { document.body.dataset.view = v; main.innerHTML = v === 'pv' ? PV : v === 'st' ? ST : ED;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
+document.getElementById('seg').onclick = e => { const b = e.target.closest('button'); if (b) view(b.dataset.v); };
+main.onclick = e => { if (document.body.dataset.view === 'ed') set('kb', '1'); };
+const set = (k, v) => { document.body.dataset[k] = v; document.querySelectorAll(`.mx-g[data-k="${k}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
+document.querySelectorAll('.mx-g').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (b) set(g.dataset.k, b.dataset.v); });
+document.querySelectorAll('.done').forEach(b => b.onclick = () => set('kb', '0'));
+document.getElementById('openSheet').onclick = () => set('sheet', '1');
+document.getElementById('closeSheet').onclick = () => set('sheet', '0');
+view('ed');
+</script>
+<script src="js/myfonts.js?v=1220c"></script>
+</body>
+</html>
