@@ -410,3 +410,9 @@ body.dk .wb-acts button.wb-del { color: #c05a7d; background: #fff; }
   body.wb .ed-tools .ed-modes::-webkit-scrollbar { display: none; }
 }
 body.wb.wb-s2 .dk-topbtn { display: none; }   /* ↑ 버튼이 도구 상자를 가려서 */
+/* 📥 작업대: 새로 온 로그 알림 */
+body.wb .wb-inbox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 9px 14px; border-radius: 14px; border: 1px solid #f3c6d8; background: #fdf3f7; font-size: 12.5px; }
+body.wb .wb-inbox[hidden] { display: none; }
+body.wb .wb-inbox span { flex: 1; }
+body.wb .wb-inbox b { color: var(--pink); font-weight: normal; }
+body.wb .wb-inbox a.btn { text-decoration: none; color: inherit; }

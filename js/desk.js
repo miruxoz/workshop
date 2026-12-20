@@ -10,6 +10,7 @@ const Desk = (() => {
   const PAGES = {
     'workbench.html': ['🛠', '작업대', 'workbench', 'book'],
     'excerpt.html': ['✂️', '발췌', 'excerpt', 'book'],
+    'inbox.html': ['📥', '우편함', 'inbox', 'book'],
     'vault.html': ['🗂', '보관함', 'archive', 'book'],
     'view.html': ['🗂', '글 보기', 'view', 'book'],
     'fav.html': ['🔖', '북마크', 'bookmark', 'book'],

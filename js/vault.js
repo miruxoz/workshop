@@ -143,7 +143,7 @@ const Vault = (() => {
 
   return {
     toDrawer,
-    cfg, configured, test, getJson, putJson, update,
+    cfg, configured, test, getJson, putJson, update, del,
     setCfg(c) { store.setJson(CFG_KEY, c); },
     clearCfg() { store.remove(CFG_KEY); store.remove('vault.index'); },
     loadIndex, cachedIndex, savePost, getPost, deletePost

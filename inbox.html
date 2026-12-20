@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 우편함</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1221e">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.ib-recv[hidden], .ib-warn[hidden], .ib-top[hidden], .ib-old[hidden] { display: none; }
+.ib-recv { margin: 0 0 14px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--sky-line); background: var(--sky-pale); text-align: center; line-height: 1.8; font-size: 13px; }
+.ib-recv b { color: var(--sky-d); font-weight: normal; }
+.ib-warn { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid #f3c6d8; background: #fdf3f7; font-size: 12px; line-height: 1.7; }
+.ib-warn a { color: var(--sky-d); }
+.ib-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; color: var(--mute); }
+.ib-top .btn { margin-left: auto; }
+.ib-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ib-it { border: 1px solid var(--sky-line); border-radius: 16px; background: #fff; padding: 11px 14px; display: flex; align-items: center; gap: 10px; }
+.ib-it.took { opacity: .6; }
+.ib-main { flex: 1; min-width: 0; }
+.ib-meta { font-size: 11px; color: var(--mute); }
+.ib-meta b { color: var(--sky-d); font-weight: normal; }
+.ib-first { font-size: 12.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ib-btns { display: flex; gap: 5px; flex: none; }
+.ib-old { margin-top: 16px; }
+.ib-old > summary { cursor: pointer; font-size: 12px; color: var(--mute); padding: 4px 2px; }
+.ib-old .ib-list { margin-top: 8px; }
+.ib-set ol { margin: 8px 0 0; padding-left: 20px; font-size: 12px; line-height: 1.9; }
+.ib-code { width: 100%; height: 70px; font: 11px/1.4 monospace; border-radius: 12px; border: 1px solid var(--sky-line); background: var(--sky-pale); padding: 8px 10px; resize: none; word-break: break-all; }
+.ib-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+.ib-paste textarea { width: 100%; }
+.ib-sub { font-size: 12px; margin: 14px 0 4px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <main class="main">
+
+    <div class="ib-recv" id="ibRecv" hidden></div>
+    <div class="ib-warn" id="ibWarn" hidden></div>
+
+    <!-- ===== 📥 새로 온 로그 ===== -->
+    <section class="win">
+      <div class="win-t pink"><span>📥 새로 온 로그 <small id="ibCount"></small></span><button class="btn mini white" id="ibReload">🔄</button></div>
+      <div class="win-b">
+        <div class="ib-top" id="ibTop" hidden><span>오래된 것부터 이어 붙여서 작업대 붙여넣기 칸에 넣어요</span><button class="btn pink" id="ibTakeAll">🛠 전부 작업대로</button></div>
+        <div class="empty" id="ibEmpty">불러오는 중… ☕</div>
+        <ul class="ib-list" id="ibList"></ul>
+        <details class="ib-old" id="ibOld" hidden><summary>📦 가져간 우편 <span id="ibOldN"></span></summary><ul class="ib-list" id="ibOldList"></ul></details>
+      </div>
+    </section>
+
+    <!-- ===== ✎ 직접 넣기 ===== -->
+    <section class="win ib-paste">
+      <div class="win-t"><span>✎ 직접 붙여넣어 우편함에 넣기</span><span></span></div>
+      <div class="win-b">
+        <textarea class="tx" id="ibPaste" rows="5" placeholder="크랙 패널에서 📋 로그 복사 한 걸 여기에 붙여넣어도 돼요"></textarea>
+        <div class="ib-row"><button class="btn" id="ibPasteGo">📥 우편함에 넣기</button></div>
+      </div>
+    </section>
+
+    <!-- ===== 📱 북마크 만들기 ===== -->
+    <section class="win ib-set">
+      <div class="win-t"><span>📱 아이폰 크랙 로그 수집기 (북마크)</span><span></span></div>
+      <div class="win-b">
+        <div class="ib-sub">① 이 코드를 복사해요</div>
+        <textarea class="ib-code" id="ibBm" readonly></textarea>
+        <div class="ib-row"><button class="btn pink" id="ibBmCopy">📋 북마크 코드 복사</button><button class="btn white" id="ibBmLong">긴 버전 (짧은 게 안 될 때)</button></div>
+        <ol>
+          <li>사파리에서 아무 페이지나 열고 <b>공유(□↑) → 북마크 추가</b> → 이름을 「📮 로그 우편」으로 저장</li>
+          <li>북마크 목록 → <b>편집</b> → 방금 만든 북마크를 눌러서 <b>주소 칸을 지우고</b> 복사한 코드를 붙여넣기</li>
+          <li>크랙 채팅방을 열고 주소창을 눌러 「로그 우편」을 치면 나오는 북마크를 눌러요 (또는 북마크 목록에서)</li>
+          <li>오른쪽 아래 패널에서 <b>▶ 시작</b> → 다 모으면 <b>📮 우편함으로 보내기</b></li>
+          <li>이 우편함 탭이 열리면서 깃허브 보관함에 저장돼요. PC 작업대에도 「📥 새로 온 로그」로 떠요 ♡</li>
+        </ol>
+        <div class="ib-sub">⚠️ 처음 한 번은 <b>사파리에서</b> <a href="vault.html">🗂 보관함</a> 연결(토큰)을 해 주세요. 홈 화면 웹앱과 사파리는 저장 공간이 따로예요.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/common.js?v=1221a"></script>
+<script src="js/desk-icons.js?v=1221a"></script>
+<script src="js/desk.js?v=1221b"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/inbox.js?v=1221a"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const BASE = 'https://miruxoz.github.io/workshop/';
+  const when = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+  /* ---------- 경고 (보관함 연결 · 임시 보관) ---------- */
+  function warn() {
+    const q = Inbox.queue().length, ok = Vault.configured();
+    const parts = [];
+    if (!ok) parts.push('🔒 이 브라우저는 아직 깃허브 보관함에 연결 안 됐어요 → <a href="vault.html">🗂 보관함에서 연결하기</a> (토큰은 이 브라우저에만 저장돼요)');
+    if (q) parts.push(`📦 이 브라우저에 잠깐 보관 중인 로그 <b>${q}</b>통 ${ok ? '<button class="btn mini" id="ibFlush">📤 보관함에 올리기</button>' : '(연결하면 올릴 수 있어요)'}`);
+    $('ibWarn').innerHTML = parts.join('<br>'); $('ibWarn').hidden = !parts.length;
+    const f = $('ibFlush');
+    if (f) f.onclick = async () => { f.disabled = true; try { const n = await Inbox.flush(); toast(`📤 ${n}통 올렸어요`); } catch (e) { Modal.alert('⚠️ ' + esc(e.message)); } warn(); load(); };
+  }
+
+  /* ---------- 목록 ---------- */
+  const card = (x, old) => `<li class="ib-it${old ? ' took' : ''}" data-id="${x.id}">
+    <div class="ib-main"><div class="ib-meta">📮 ${when(x.at)} · AI <b>${x.ai}</b>개 · 사진 <b>${x.img}</b>장 · <b>${(x.chars || 0).toLocaleString()}</b>자${old ? ` · 가져감 ${when(x.took)}` : ''}</div>
+    <div class="ib-first">${esc(x.first || '')}</div></div>
+    <div class="ib-btns"><button class="btn mini ${old ? 'white' : 'pink'}" data-take="${x.id}">🛠 ${old ? '다시' : '작업대로'}</button><button class="btn mini white" data-del="${x.id}" title="지우기">🗑</button></div></li>`;
+
+  let items = [];
+  async function load() {
+    if (!Vault.configured()) { $('ibEmpty').textContent = '보관함을 연결하면 우편이 보여요 ♪'; $('ibEmpty').hidden = false; return; }
+    $('ibEmpty').textContent = '불러오는 중… ☕'; $('ibEmpty').hidden = false;
+    try { items = (await Inbox.list()).sort((a, b) => a.at - b.at); }
+    catch (e) { $('ibEmpty').textContent = '⚠️ ' + e.message; return; }
+    const nw = items.filter(x => !x.took), old = items.filter(x => x.took).reverse();
+    $('ibCount').textContent = nw.length ? `${nw.length}통` : '';
+    $('ibList').innerHTML = nw.map(x => card(x)).join('');
+    $('ibEmpty').textContent = '새로 온 로그가 없어요 ♪'; $('ibEmpty').hidden = nw.length > 0;
+    $('ibTop').hidden = nw.length < 2;
+    $('ibOld').hidden = !old.length; $('ibOldN').textContent = old.length;
+    $('ibOldList').innerHTML = old.slice(0, 30).map(x => card(x, true)).join('');
+  }
+
+  async function takeTo(ids) {
+    try {
+      toast('📥 가져오는 중…');
+      const text = await Inbox.take(ids);
+      if (!text) return toast('⚠️ 로그를 못 찾았어요');
+      store.set('wb.inboxTake', (store.get('wb.inboxTake') ? store.get('wb.inboxTake') + '\n\n' : '') + text);
+      location.href = 'workbench.html';
+    } catch (e) { Modal.alert('⚠️ ' + esc(e.message)); }
+  }
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-take]'), d = e.target.closest('[data-del]');
+    if (t) takeTo([t.dataset.take]);
+    if (d) {
+      if (!await Modal.confirm('이 우편을 보관함에서 지울까요?<br><small>작업대 서랍에 넣은 글은 그대로예요</small>', { ok: '지울래요' })) return;
+      try { await Inbox.remove(d.dataset.del); toast('🗑 지웠어요'); load(); } catch (er) { Modal.alert('⚠️ ' + esc(er.message)); }
+    }
+  });
+  $('ibTakeAll').onclick = () => takeTo(items.filter(x => !x.took).map(x => x.id));
+  $('ibReload').onclick = load;
+
+  const ready = (typeof Meta !== 'undefined' ? Meta.sync() : Promise.resolve()).catch(() => {});
+  /* ---------- 받아서 넣기 (크랙에서 온 것 · 직접 붙여넣은 것 같이 씀) ---------- */
+  async function put(m) {
+    const count = s => (s.match(/♡━━━━ AI ━━━━♡/g) || []).length;
+    m.ai = m.ai || count(m.text); m.img = m.img ?? (m.text.match(/!\[[^\]]*\]\(/g) || []).length;
+    await ready;
+    if (m.next && typeof Meta !== 'undefined') Meta.setStop(Meta.defaultCat(), m.next);   // PC 콘솔 백업도 같은 STOP 을 쓰게
+    if (!Vault.configured()) { Inbox.enqueue(m); warn(); return { ok: true, msg: '사파리에 잠깐 보관했어요 · 보관함을 연결하면 올려져요' }; }
+    try { await Inbox.add(m); load(); return { ok: true, msg: '깃허브 우편함에 저장했어요 ♡' }; }
+    catch (e) { Inbox.enqueue(m); warn(); return { ok: true, msg: '깃허브 저장은 실패해서 사파리에 잠깐 보관했어요 (' + e.message + ')' }; }
+  }
+
+  $('ibPasteGo').onclick = async () => {
+    const text = $('ibPaste').value.trim();
+    if (!text) return toast('붙여넣은 로그가 없어요');
+    const r = await put({ text });
+    $('ibPaste').value = '';
+    toast(r.msg);
+  };
+
+  /* ---------- 📮 크랙 탭에서 열렸을 때: 준비됐다고 알리고 → 로그 받기 ---------- */
+  const recv = (location.hash.match(/recv=([^&]+)/) || [])[1];
+  if (recv) {
+    const from = decodeURIComponent(recv);
+    const box = $('ibRecv'); box.hidden = false;
+    const opener = window.opener;
+    if (!opener || !/^https:\/\//.test(from)) {
+      box.innerHTML = '📮 크랙 탭이랑 연결이 안 됐어요 (｡•́︿•̀｡)<br><small>크랙 패널의 📋 로그 복사 → 아래 「✎ 직접 붙여넣기」에 넣어 주세요</small>';
+    } else {
+      box.innerHTML = '📮 크랙에서 로그를 받는 중… ☕';
+      let got = false;
+      const ping = setInterval(() => { if (got) return clearInterval(ping); try { opener.postMessage({ type: 'ky-ready' }, from); } catch (e) {} }, 400);
+      setTimeout(() => { if (!got) { clearInterval(ping); box.innerHTML = '📮 로그가 안 왔어요 (｡•́︿•̀｡)<br><small>크랙 패널의 📋 로그 복사 → 아래 「✎ 직접 붙여넣기」에 넣어 주세요</small>'; } }, 30000);
+      window.addEventListener('message', async e => {
+        if (e.origin !== from || !e.data || e.data.type !== 'ky-log' || got) return;
+        got = true; clearInterval(ping);
+        const m = e.data;
+        box.innerHTML = `📮 받았어요! AI <b>${m.ai}</b>개 · 사진 <b>${m.img}</b>장 · 저장하는 중…`;
+        const r = await put({ text: String(m.text || ''), next: String(m.next || ''), ai: m.ai, img: m.img, room: m.room, at: m.at });
+        try { e.source.postMessage({ type: 'ky-got', ok: r.ok, msg: r.msg }, from); } catch (er) {}
+        box.innerHTML = `✨ 우편 도착! AI <b>${m.ai}</b>개 · 사진 <b>${m.img}</b>장<br><small>${esc(r.msg)} · 크랙 탭으로 돌아가도 돼요</small>`;
+        history.replaceState(null, '', location.pathname);
+      });
+    }
+  }
+
+  /* ---------- 📱 북마크 코드 ---------- */
+  const SHORT = `javascript:(function(){var s=document.createElement('script');s.charset='utf-8';s.src='${BASE}data/crack-mail.js?t='+Date.now();s.onerror=function(){alert('📮 우편 스크립트를 못 불러왔어요. 우편함 페이지의 「긴 버전」을 써 주세요')};document.body.appendChild(s)})();`;
+  $('ibBm').value = SHORT;
+  $('ibBmCopy').onclick = async () => toast(await copyText($('ibBm').value) ? '📋 북마크 코드 복사 완료!' : '⚠️ 복사 실패 · 칸을 길게 눌러 복사해 주세요');
+  $('ibBmLong').onclick = async () => {
+    try {
+      const code = await (await fetch('data/crack-mail.js?t=' + Date.now())).text();
+      const slim = code.replace(/^\/\*[\s\S]*?\*\/\s*/, '').split('\n').filter(l => !/^\s*\/\/[^\n]*$/.test(l)).join('\n');
+      $('ibBm').value = 'javascript:' + encodeURIComponent(slim);
+      $('ibBmLong').hidden = true;
+      toast('긴 버전으로 바꿨어요 · 📋 복사해 주세요');
+    } catch (e) { toast('⚠️ 못 불러왔어요'); }
+  };
+
+  warn();
+  ready.then(load);
+})();
+</script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>

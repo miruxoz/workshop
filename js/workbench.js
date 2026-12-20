@@ -177,6 +177,31 @@ const Workbench = (() => {
   title.addEventListener('input', save);
   input.addEventListener('wb-changed', () => store.set('wb.input', input.value));
 
+  /* ---------- 📥 우편함 (크랙에서 북마크로 보낸 로그) ---------- */
+  function takeText(text) {
+    if (!text) return;
+    input.value = (input.value.trim() ? input.value.replace(/\s+$/, '') + '\n\n' : '') + text;
+    store.set('wb.input', input.value);
+    if (!autoClassify()) toast('📥 우편을 붙여넣기 칸에 넣었어요');
+    else toast('📥 우편을 넣고 자동 분류했어요');
+  }
+  { const t = store.get('wb.inboxTake'); if (t) { store.remove('wb.inboxTake'); setTimeout(() => takeText(t), 300); } }
+  async function inboxBanner() {
+    const box = $('wbInbox');
+    if (!box || typeof Inbox === 'undefined' || !Vault.configured()) return;
+    let nw = [];
+    try { nw = Inbox.fresh(await Inbox.list()); } catch (e) { return; }
+    box.hidden = !nw.length;
+    if (!nw.length) return;
+    box.innerHTML = `<span>📥 새로 온 로그 <b>${nw.length}</b>통</span><button class="btn mini pink" id="wbInboxTake">가져오기</button><a class="btn mini white" href="inbox.html">우편함 ›</a>`;
+    $('wbInboxTake').onclick = async e => {
+      e.currentTarget.disabled = true;
+      try { takeText(await Inbox.take(nw.map(x => x.id))); box.hidden = true; }
+      catch (er) { e.currentTarget.disabled = false; Modal.alert('⚠️ ' + esc(er.message)); }
+    };
+  }
+  inboxBanner();
+
 
   return {
     show(text, ttl, label) { show(text, ttl, label); },
