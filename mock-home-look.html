@@ -91,7 +91,7 @@ const CSS = `
 .mk-ct2 .mk-pf { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--sky-line); object-fit: cover; flex: none; cursor: pointer; background: var(--sky-pale); filter: drop-shadow(2px 2px 0 #d4d4d4); }
 .mk-ct2 .mk-dd { flex: 1; min-width: 0; }
 .mk-ct2 .mk-nm { font: 13px var(--dk-font); line-height: 1.5; }
-.mk-ct2 .mk-dn { font: 20px var(--dk-font); letter-spacing: 4px; color: var(--sky-d); margin-top: 2px; cursor: pointer; }
+.mk-ct2 .mk-dn { font: 15px var(--dk-font); color: var(--sky-d); margin-top: 3px; cursor: pointer; }
 .mk-ct2 .mk-dn span { font-family: 'EmojiFont'; letter-spacing: 0; margin-right: 4px; }
 .mk-ct2 .mk-ds { font-size: 10px; color: var(--mute); letter-spacing: 1px; }
 .mk-ct2 .mk-go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 10px; }
@@ -125,7 +125,7 @@ function newCont(d) {
     const top = d.createElement('div'); top.className = 'hm-ct-top';
     top.innerHTML = `<img class="mk-pf" src="${pf}" alt="" title="눌러서 사진 바꾸기"><div class="mk-dd">
       <div class="mk-nm">一生分の好きを全部あげるよ <img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe" alt=""></div>
-      <div class="mk-dn" title="눌러서 시작한 날 바꾸기"><span>i</span>+${days}日</div>
+      <div class="mk-dn" title="눌러서 시작한 날 바꾸기">D+${days}日</div>
       <div class="mk-ds">${start.slice(2).replace(/-/g, '.')}~</div></div>`;
     ct.prepend(top);
     const go = d.createElement('div'); go.className = 'mk-go';
