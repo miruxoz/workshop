@@ -8,6 +8,9 @@
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:entergal;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype")}
+/* 이모지는 어떤 글꼴이든 Mona12 이모지로 — ♡ ✦ 같은 글자 기호는 빼고 이모지 칸만 */
+@font-face{font-family:MonaEmo;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");
+  unicode-range:U+1F000-1FAFF,U+2300-23FF,U+2600-2660,U+2662-2664,U+2666-26FF,U+2702-2725,U+2727-27BF,U+2B50-2B55,U+FE0F,U+200D,U+20E3}
 @font-face{font-family:Umdot12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2) format("woff2")}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,7 +32,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 /* ===== 앱 ===== */
 .app{
   --sky:#8fbbe0; --sky-d:#6f9fc9; --sky-bg:#e7f1fa; --sky-pale:#f4f9fd; --ink:#222; --mute:#8a96a3;
-  --t-font:Mona12,sans-serif; --b-font:entergal,Mona12,sans-serif;
+  --t-font:MonaEmo,Mona12,sans-serif; --b-font:MonaEmo,entergal,Mona12,sans-serif;
   --k:1;                                   /* 느리게 보기 배율 */
   --ease:cubic-bezier(.22,1,.36,1);        /* 부드럽게 멈추는 곡선 */
   --spring:cubic-bezier(.34,1.56,.64,1);   /* 살짝 튕기는 곡선 */
@@ -39,8 +42,9 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 }
 .app[data-slow="1"]{--k:4}
 @media (max-width:520px){ body{padding:14px 0 40px} .app[data-dev="phone"]{width:100vw;height:calc(100dvh - 20px);min-height:640px;border-radius:0;border-left:0;border-right:0} }
-.app[data-font="suit"]{ --t-font:SUIT,sans-serif; --b-font:SUIT,sans-serif; font-size:13.5px }
-.app[data-font="umdot"]{ --t-font:Umdot12,Mona12,sans-serif; --b-font:Umdot12,Mona12,sans-serif }
+.app[data-font="suit"]{ --t-font:MonaEmo,SUIT,sans-serif; --b-font:MonaEmo,SUIT,sans-serif; font-size:13.5px }
+.app[data-font="umdot"]{ --t-font:MonaEmo,Umdot12,Mona12,sans-serif; --b-font:MonaEmo,Umdot12,Mona12,sans-serif }
+.app i,.app .rb,.app .ap-ic{font-family:MonaEmo,Mona12,sans-serif}
 
 /* 배경 */
 .app{ background:url(pattern/3.jpg) 0 0/360px auto #eaf3fb }
@@ -91,7 +95,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 
 /* 홈: 자주 쓰는 것 (큰 버튼 3개) */
 .fav3{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
-.fv{position:relative;padding:14px 14px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .2s var(--spring)}
+.fv{position:relative;padding:14px 14px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .fv:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#fff 40%,var(--sky-bg))}
 .app[data-card="lace"] .fv:first-child{background:transparent}
 .fv i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
@@ -139,9 +143,20 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .sc .ico4{grid-template-columns:1fr 1fr;gap:6px}
 .sc .ib i{width:40px;height:40px;font-size:18px}
 
+/* Lucide 아이콘 (선 아이콘) */
+.lc{width:1em;height:1em;stroke:var(--sky-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em}
+.ib:nth-child(4n+2) .lc,.sc:nth-child(even) .ib:nth-child(4n+2) .lc{stroke:#d987a8}
+.tb .lc{stroke:currentColor;width:20px;height:20px}
+.tb.on .lc{stroke:var(--sky-d)}
+.xs-bar .lc{stroke:currentColor;width:16px;height:16px}
+.ap-ic .lc{width:16px;height:16px}
+.ap-back .lc{width:22px;height:22px;stroke:var(--ink);vertical-align:middle}
+
 /* 누를 때 꾹 (スカッシュ) */
-.fv:active,.ib:active i,.btn:active,.tb:active i,.sc:active{transform:scale(.94,.9)}
-.sc:active{transform:rotate(var(--r)) scale(.97)}
+.sq{animation:sq calc(.45s*var(--k)) ease both!important}
+@keyframes sq{0%,100%{transform:none}35%{transform:scale(1.12,.82)}70%{transform:scale(.95,1.06)}}
+.sc.sq{animation-name:sqR!important}
+@keyframes sqR{0%,100%{transform:rotate(var(--r))}35%{transform:rotate(var(--r)) scale(1.06,.9)}70%{transform:rotate(var(--r)) scale(.97,1.04)}}
 
 /* 줄 카드 (만들기·복사·보관) */
 .row{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
@@ -183,7 +198,6 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
   border:1px solid #d3e4f3;box-shadow:0 4px 14px rgba(111,159,201,.18);transform:translateY(110px);transition:transform calc(.4s*var(--k)) var(--ease)}
 .app.xs .xs-bar{transform:none}
 .xs-bar button{flex:1;border:0;border-radius:15px;background:var(--sky-pale);font:11px var(--t-font);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;transition:background .2s,color .2s,transform .2s var(--spring)}
-.xs-bar button:active{transform:scale(.94)}
 .xs-bar button i{font-style:normal;font-size:15px}
 .xs-bar button.on{background:var(--sky);color:#fff}
 .xs-bar button.save{background:#fff6fa;border:1px solid #f0dbe5}
@@ -198,7 +212,6 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .sheet h3 small{color:var(--mute);font-size:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .chip{font:11px var(--b-font);padding:5px 11px;border-radius:999px;border:1px solid #d3e4f3;background:#fff;cursor:pointer;color:var(--ink);transition:background .2s,transform .2s var(--spring)}
-.chip:active{transform:scale(.92)}
 .chip.on{background:var(--sky-bg);border-color:var(--sky)}
 .chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #ccc}
 
@@ -248,6 +261,8 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes fadeO{to{opacity:0}}
 @keyframes slideIn{from{opacity:0;transform:translate3d(48px,0,0)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translate3d(-48px,0,0)}to{opacity:1;transform:none}}
+@keyframes slideOR{to{opacity:0;transform:translate3d(24px,0,0)}}
 @keyframes slideO{to{opacity:0;transform:translate3d(-24px,0,0)}}
 @keyframes upIn{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
 @keyframes downIn{from{opacity:0;transform:translate3d(0,-40px,0)}to{opacity:1;transform:none}}
@@ -264,6 +279,8 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 @keyframes kira{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes heartUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) translateX(var(--dx,0)) scale(1.1)}}
+.app[data-now="tabR"]{--fx:slideIn!important;--fxo:slideO!important;--dur:.42s!important}
+.app[data-now="tabL"]{--fx:slideL!important;--fxo:slideOR!important;--dur:.42s!important}
 .app[data-fx="fade"]{--fx:fade;--fxo:fadeO;--dur:.32s}
 .app[data-fx="up"]{--fx:upIn;--fxo:fadeO}
 .app[data-fx="slide"]{--fx:slideIn;--fxo:slideO}
@@ -303,21 +320,23 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 <body>
 
 <h1 class="mk-h">🫧 새 작업대 · 시안 2</h1>
-<p class="mk-lead">버튼과 아래 탭을 직접 눌러 보세요 · 「느리게 보기」를 켜면 4배 느려져서 전환이 어떻게 다른지 잘 보여요</p>
+<p class="mk-lead">기본 전환 = 위에서 · 아래 탭으로 옮길 땐 옆에서 (오른쪽 탭이면 오른쪽에서) · 버튼은 누르면 꾹 · 버튼과 아래 탭을 직접 눌러 보세요 · 「느리게 보기」를 켜면 4배 느려져서 전환이 어떻게 다른지 잘 보여요</p>
 
 <div class="mk-sw" data-sw="dev"><b>화면</b><button data-v="phone" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
-<div class="mk-sw" data-sw="lay"><b>레이아웃</b><button data-v="card" class="on">A 카드 묶음</button><button data-v="list">B 리스트</button><button data-v="apps">C 아이콘판</button><button data-v="scrap">D 스크랩북</button></div>
-<div class="mk-sw" data-sw="fx"><b>화면 전환</b><button data-v="fade">페이드</button><button data-v="up" class="on">아래에서</button><button data-v="slide">옆으로</button><button data-v="down">위에서</button><button data-v="zoom">줌</button><button data-v="blur">블러</button><button data-v="bounce">통통</button><button data-v="flip">카드 넘기기</button><button data-v="circle">동그랗게</button></div>
+<div class="mk-sw" data-sw="lay"><b>레이아웃</b><button data-v="card">A 카드 묶음</button><button data-v="list" class="on">B 리스트</button><button data-v="apps">C 아이콘판</button><button data-v="scrap">D 스크랩북</button></div>
+<div class="mk-sw" data-sw="fx"><b>기본 전환</b><button data-v="fade">페이드</button><button data-v="up">아래에서</button><button data-v="slide">옆으로</button><button data-v="down" class="on">위에서</button><button data-v="zoom">줌</button><button data-v="blur">블러</button><button data-v="bounce">통통</button><button data-v="flip">카드 넘기기</button><button data-v="circle">동그랗게</button></div>
+<div class="mk-sw" data-sw="tabfx"><b>탭 전환</b><button data-v="side" class="on">옆에서 (탭 방향 따라)</button><button data-v="same">기본과 같게</button></div>
 <div class="mk-sw" data-sw="slow"><b>속도</b><button data-v="0" class="on">보통</button><button data-v="1">🐢 느리게 보기</button></div>
 <div class="mk-sw" data-sw="bg"><b>배경</b><button data-v="star3" class="on">별 3</button><button data-v="star4">별 4</button><button data-v="ging">깅엄</button><button data-v="dot">땡땡이</button></div>
 <div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="cloud">구름 테두리</button><button data-v="lace">하늘 레이스</button></div>
+<div class="mk-sw" data-sw="ic"><b>아이콘</b><button data-v="lucide" class="on">Lucide 선 아이콘</button><button data-v="emoji">이모지 (Mona12)</button></div>
 <div class="mk-sw" data-sw="font"><b>글꼴</b><button data-v="pixel" class="on">모나+entergal</button><button data-v="umdot">움돋</button><button data-v="suit">SUIT</button></div>
 
 <div class="mk-stage" id="stage"><div class="mk-scale" id="scale">
-<div class="app" id="app" data-dev="phone" data-lay="card" data-bg="star3" data-card="soft" data-font="pixel" data-fx="up" data-slow="0">
+<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="star3" data-card="soft" data-font="pixel" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side">
 
   <header class="ap-top">
-    <button class="ap-back" id="back">‹</button>
+    <button class="ap-back" id="back"><i>◀</i></button>
     <h1><img class="text-emoji ap-wing" src="https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c" alt=""><span id="ttlT">workbench</span><small id="ttlS">KYONYA</small></h1>
     <span class="ap-ic" id="todoBtn">📝</span>
   </header>
@@ -403,6 +422,28 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 <script>
 const app = document.getElementById('app'), $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
 
+/* ---------- 아이콘: Lucide 선 아이콘 ↔ 이모지 ---------- */
+const LC = {"house": "<svg class=\"lucide lucide-house\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "scissors": "<svg class=\"lucide lucide-scissors\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"6\" cy=\"6\" r=\"3\"/> <path d=\"M8.12 8.12 12 12\"/> <path d=\"M20 4 8.12 15.88\"/> <circle cx=\"6\" cy=\"18\" r=\"3\"/> <path d=\"M14.8 14.8 20 20\"/>", "clipboard-copy": "<svg class=\"lucide lucide-clipboard-copy\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 11-3 3 3 3\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v4\"/> <path d=\"M20 14h-8\"/> <path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2\"/> <rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>", "archive": "<svg class=\"lucide lucide-archive\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/> <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/> <path d=\"M10 12h4\"/>", "palette": "<svg class=\"lucide lucide-palette\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "mail": "<svg class=\"lucide lucide-mail\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>", "lock": "<svg class=\"lucide lucide-lock\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "star": "<svg class=\"lucide lucide-star\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>", "clipboard-list": "<svg class=\"lucide lucide-clipboard-list\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"M12 11h4\"/> <path d=\"M12 16h4\"/> <path d=\"M8 11h.01\"/> <path d=\"M8 16h.01\"/>", "hard-drive-download": "<svg class=\"lucide lucide-hard-drive-download\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 18h.01\"/> <path d=\"M12 2v8\"/> <path d=\"m15 7-3 3-3-3\"/> <path d=\"M6 18h.01\"/> <rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\"/>", "notebook-pen": "<svg class=\"lucide lucide-notebook-pen\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/> <path d=\"M2 6h4\"/> <path d=\"M2 10h4\"/> <path d=\"M2 14h4\"/> <path d=\"M2 18h4\"/> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "file-text": "<svg class=\"lucide lucide-file-text\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "book-open": "<svg class=\"lucide lucide-book-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\"/> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "list-todo": "<svg class=\"lucide lucide-list-todo\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <rect x=\"3\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/>", "eye": "<svg class=\"lucide lucide-eye\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "flask-conical": "<svg class=\"lucide lucide-flask-conical\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/> <path d=\"M6.453 15h11.094\"/> <path d=\"M8.5 2h7\"/>", "file-lock": "<svg class=\"lucide lucide-file-lock\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3\"/> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/> <path d=\"M9 17v-2a2 2 0 0 0-4 0v2\"/> <rect width=\"8\" height=\"5\" x=\"3\" y=\"17\" rx=\"1\"/>", "calendar-heart": "<svg class=\"lucide lucide-calendar-heart\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125\"/> <path d=\"M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\"/> <path d=\"M16 2v3\"/> <path d=\"M3 9h18\"/> <path d=\"M8 2v3\"/>", "newspaper": "<svg class=\"lucide lucide-newspaper\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 18h-5\"/> <path d=\"M18 14h-8\"/> <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\"/> <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\"/>", "messages-square": "<svg class=\"lucide lucide-messages-square\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/> <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>", "smile-plus": "<svg class=\"lucide lucide-smile-plus\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.267 2.08a10 10 0 1 0 8.653 8.653\"/> <path d=\"M15 10V9\"/> <path d=\"M16 5h6\"/> <path d=\"M16.472 15a6 6 0 0 1-8.943 0\"/> <path d=\"M19 2v6\"/> <path d=\"M9 10V9\"/>", "type": "<svg class=\"lucide lucide-type\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 4v16\"/> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/> <path d=\"M9 20h6\"/>", "pencil": "<svg class=\"lucide lucide-pencil\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>", "chevron-left": "<svg class=\"lucide lucide-chevron-left\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 18-6-6 6-6\"/>", "notebook-tabs": "<svg class=\"lucide lucide-notebook-tabs\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2 6h4\"/> <path d=\"M2 10h4\"/> <path d=\"M2 14h4\"/> <path d=\"M2 18h4\"/> <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/> <path d=\"M15 2v20\"/> <path d=\"M15 7h5\"/> <path d=\"M15 12h5\"/> <path d=\"M15 17h5\"/>", "text-cursor-input": "<svg class=\"lucide lucide-text-cursor-input\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6\"/> <path d=\"M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7\"/> <path d=\"M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1\"/> <path d=\"M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1\"/> <path d=\"M9 6v12\"/>", "highlighter": "<svg class=\"lucide lucide-highlighter\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m9 11-6 6v3h9l3-3\"/> <path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"/>", "ribbon": "<svg class=\"lucide lucide-ribbon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22\"/> <path d=\"m12 18 2.57-3.5\"/> <path d=\"M6.243 9.016a7 7 0 0 1 11.507-.009\"/> <path d=\"M9.35 14.53 12 11.22\"/> <path d=\"M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z\"/>", "download": "<svg class=\"lucide lucide-download\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 15V3\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <path d=\"m7 10 5 5 5-5\"/>", "heart": "<svg class=\"lucide lucide-heart\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>", "sparkles": "<svg class=\"lucide lucide-sparkles\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/> <path d=\"M20 2v4\"/> <path d=\"M22 4h-4\"/> <circle cx=\"4\" cy=\"20\" r=\"2\"/>"};
+const E2L = {"🏠": "house", "✂️": "scissors", "📋": "clipboard-list", "🗂": "archive", "🎨": "palette", "✉️": "mail", "🔒": "lock", "⭐": "star", "💾": "hard-drive-download", "📔": "notebook-pen", "🗒": "file-text", "📝": "list-todo", "👀": "eye", "🔐": "file-lock", "📅": "calendar-heart", "📰": "newspaper", "💬": "messages-square", "🖼": "smile-plus", "🔤": "type", "✏️": "pencil", "◀": "chevron-left", "🖍": "highlighter", "🎀": "ribbon", "🐰": "heart"};
+const svg = n => `<svg class="lc" viewBox="0 0 24 24">${LC[n]}</svg>`;
+function paint(root = app) {
+  root.querySelectorAll('i, .ap-ic').forEach(el => {
+    if (!el.dataset.e) { const t = el.textContent.trim(); if (!t || !(t in E2L)) return; el.dataset.e = t; }
+    const n = E2L[el.dataset.e];
+    el.innerHTML = app.dataset.ic === 'lucide' && n && el.dataset.e !== '🐰' ? svg(n) : el.dataset.e === '◀' ? '‹' : el.dataset.e;
+  });
+}
+
+/* ---------- 누르면 꾹 (スカッシュ) ---------- */
+app.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.fv,.ib,.btn,.tb,.li,.row,.chip,.xs-bar button,.sc,.seg button,.ap-ic,.hi');
+  if (!b) return;
+  const t = b.matches('.ib,.tb') ? b.querySelector('i') : b;
+  t.classList.remove('sq'); void t.offsetWidth; t.classList.add('sq');
+  t.addEventListener('animationend', () => t.classList.remove('sq'), { once: true });
+});
+
+
 /* ---------- 메뉴 데이터 (한 곳에서 관리) ---------- */
 const GROUPS = [
   { k: 'make', name: '만들기', en: 'make', items: [['✂️', '발췌', '로그 → 예쁜 그림', 'xs'], ['✉️', '메일', '블로그 메일함에 넣을 메일'], ['🔒', '대사 봉인', 'CHAT 대사 봉인'], ['⭐', 'これ好き', '(이거 좋아) 좋아하는 문장']] },
@@ -425,7 +466,7 @@ const LAY = {
     <div class="apps pp" id="apps">${GROUPS.map(g => g.items.map(it => `<button class="ib" data-g="${g.k}" ${act(it)}><i>${it[0]}</i>${it[1]}<em>${g.en}</em></button>`).join('')).join('')}</div>`,
   scrap: () => hello + fav + `<div class="scrap">${GROUPS.map(g => `<div class="cd sc pp"><span class="tape">${g.name}</span><div class="ico4">${g.items.slice(0, 4).map(ib).join('')}</div></div>`).join('')}</div>`
 };
-function drawHome() { document.getElementById('home').innerHTML = LAY[app.dataset.lay](); num($('.scr[data-s="home"]')); }
+function drawHome() { document.getElementById('home').innerHTML = LAY[app.dataset.lay](); num($('.scr[data-s="home"]')); paint(document.getElementById('home')); }
 function drawSubs() {
   GROUPS.forEach(g => {
     const s = $(`.scr[data-s="${g.k}"]`);
@@ -443,8 +484,9 @@ document.querySelectorAll('.mk-sw').forEach(g => g.addEventListener('click', e =
   app.dataset[g.dataset.sw] = b.dataset.v;
   const k = g.dataset.sw;
   if (k === 'lay') { if (cur !== 'home') go('home'); else { drawHome(); replay($('.scr[data-s="home"]')); } }
-  if (k === 'fx') go(cur === 'home' ? 'make' : 'home');
+  if (k === 'fx') { delete app.dataset.now; go(cur === 'home' ? 'make' : 'home'); }
   if (k === 'dev') fit();
+  if (k === 'ic') { paint(); }
 }));
 function replay(el) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 
@@ -474,7 +516,7 @@ function go(s) {
   const t = $(`.tb[data-go="${s}"]`);
   if (t) { $$('.tb').forEach(x => x.classList.toggle('on', x === t)); $('#tab').style.setProperty('--t', t.dataset.t); }
 }
-$('#back').onclick = () => go(last);
+$('#back').onclick = () => { delete app.dataset.now; go(last); };
 
 /* ---------- 복사 → 체크 + 알림 + 하트 ---------- */
 let tt;
@@ -511,7 +553,11 @@ $('#shDim').onclick = closeSheet;
 
 app.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { e.stopPropagation(); return copied(c, c.dataset.copy); }
-  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  const g = e.target.closest('[data-go]'); if (g) {
+    const tb = g.closest('.tb'), now = $('.tb.on');
+    if (tb && app.dataset.tabfx !== 'same' && now) app.dataset.now = +tb.dataset.t > +now.dataset.t ? 'tabR' : 'tabL'; else delete app.dataset.now;
+    return go(g.dataset.go);
+  }
   const m = e.target.closest('[data-md]'); if (m) return $('#md').classList.add('on');
   if (e.target.closest('[data-close]') || e.target.id === 'md') return $('#md').classList.remove('on');
   const sh = e.target.closest('[data-sh]'); if (sh) return app.classList.contains('sh') && sh.classList.contains('on') ? closeSheet() : openSheet(sh.dataset.sh);
@@ -525,7 +571,8 @@ app.addEventListener('click', e => {
   if (e.target.closest('#todoBtn')) copied(e.target, '할일노트는 나중에 연결돼요 ·');
 });
 
-drawHome(); drawSubs(); fit();
+drawHome(); drawSubs(); paint(); fit();
+
 
 /* ---------- 움직임 체험판 ---------- */
 const PG = [
