@@ -58,10 +58,10 @@ const Steps = (() => {
     .ed-body .hl-comment { padding: 1px 3px; border-radius: 2px; cursor: pointer; position: relative; }
     .ed-body .hl-popup { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--c--palepink); border: 1px solid #cdcdcd; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: var(--c-gray); box-shadow: 2px 2px 0 rgba(0,0,0,.1); display: none; z-index: 100; font-weight: normal; white-space: pre-wrap; word-break: keep-all; width: max-content; min-width: 120px; max-width: 300px; line-height: 1.5; }
     .ed-body .hl-comment:hover .hl-popup { display: block; }
-    .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px dashed #f2c94c; outline-offset: 4px; }
+    .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px solid #f2c94c; outline-offset: 4px; }
     .ed-body .fav::before { content: '⭐'; position: absolute; left: -22px; top: 0; font-size: 12px; }
     .ed-body[data-mode="fav"] .cl-log > * { cursor: pointer; }
-    .ed-body[data-mode="fav"] .cl-log > *:hover { outline: 1px dashed #f2c94c; outline-offset: 3px; }`;
+    .ed-body[data-mode="fav"] .cl-log > *:hover { outline: 1px solid #f2c94c; outline-offset: 3px; }`;
 
   function loadEditor() {
     const it = cur();
@@ -319,7 +319,7 @@ const Steps = (() => {
     f.style.maxWidth = pvW + 'px';
     f.onload = () => { const fit = () => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} }; fit(); f.contentDocument.querySelectorAll('img').forEach(i => i.addEventListener('load', fit)); setTimeout(fit, 600); };
     const picsOff = document.body.classList.contains('pics-off')
-      ? '<style>img:not(.text-emoji){object-position:-99999px 0;background:repeating-linear-gradient(45deg,#f3e3ea 0 6px,#fbf1f5 6px 12px);outline:1px dashed #e5b3c8;outline-offset:-1px;min-width:40px;min-height:40px}[style*="background-image"]{background-image:none!important}</style>' : '';
+      ? '<style>img:not(.text-emoji){object-position:-99999px 0;background:repeating-linear-gradient(45deg,#f3e3ea 0 6px,#fbf1f5 6px 12px);outline:1px solid #e5b3c8;outline-offset:-1px;min-width:40px;min-height:40px}[style*="background-image"]{background-image:none!important}</style>' : '';
     f.srcdoc = `<!DOCTYPE html><html><head>${PV_HEAD}${picsOff}</head><body>${html}</body></html>`;
     document.querySelectorAll('#step3 [data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === pvW));
   }

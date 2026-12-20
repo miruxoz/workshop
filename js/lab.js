@@ -37,9 +37,9 @@
   const doc = () => frame.contentDocument;
 
   /* ---------------- 그리기 · 읽기 ---------------- */
-  const LAB_CSS = `[data-lab-hov]{outline:1px dashed #5b9bd0 !important;outline-offset:2px !important}
+  const LAB_CSS = `[data-lab-hov]{outline:1px solid #5b9bd0 !important;outline-offset:2px !important}
 [data-lab-sel]{outline:2px solid #f689b6 !important;outline-offset:4px !important}
-[data-lab-multi]{outline:2px dashed #f689b6 !important;outline-offset:4px !important}
+[data-lab-multi]{outline:2px solid #f689b6 !important;outline-offset:4px !important}
 body[contenteditable]{outline:none}`;
 
   function render(html) {
