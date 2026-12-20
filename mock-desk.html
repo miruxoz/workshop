@@ -124,7 +124,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .fav3{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
 .fv{position:relative;padding:14px 14px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .fv:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#fff 40%,var(--sky-bg))}
-.fv i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
+.fv i{font-style:normal;font-size:22px;display:block;width:max-content;margin-bottom:6px}
 .fv b{display:block;font:14px var(--t-font);font-weight:normal}
 .fv>span{font-size:10.5px;color:var(--mute);line-height:1.45;display:block}
 .fv em{position:absolute;right:10px;top:9px;font:8.5px var(--t-font);font-style:normal;color:var(--sky-d);letter-spacing:1.5px}
@@ -253,8 +253,34 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .md-btns{display:flex;gap:8px;justify-content:center}
 .md p small{color:var(--mute);font-size:10.5px}
 /* 인덱스 탭 (팝업 위에 꽂힌 색인 탭) */
-.md[data-k="ooc"]{margin-top:30px}
-.ix{position:absolute;left:14px;right:14px;top:1px;display:flex;gap:4px;transform:translateY(-100%)}
+.md .lk{justify-content:center;margin:4px 0 14px}
+.md .ooc{margin-bottom:0}
+/* OOC 팝업 ① 알약 칩 */
+.oc-seg{display:flex;gap:4px;padding:3px;margin:0 auto 10px;width:max-content;border-radius:99px;background:var(--sky-pale);border:1px solid #d3e4f3}
+.oc-seg button{font:11.5px var(--t-font);padding:5px 14px;border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.oc-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(143,187,224,.35)}
+/* OOC 팝업 ② 한 장에 다 */
+.oc-h{display:flex;align-items:center;gap:6px;margin:10px 2px 6px;font:11px var(--t-font);color:var(--sky-d);text-align:left}
+.oc-h:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.oc-h:after{content:"";flex:1;border-bottom:1px dashed #d3e4f3}
+.oc-h.g1{color:#c77fa3} .oc-h.g2{color:#7fa08a}
+.oc-gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.oc-b{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:12px;border:1px solid #d3e4f3;background:#fff;font:12px var(--t-font);color:var(--ink);cursor:pointer;text-align:left;transition:background .2s}
+.oc-b i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:var(--sky-pale);flex:none}
+.oc-b span{flex:1;min-width:0;line-height:1.25} .oc-b small{display:block;font-size:9px;color:var(--mute)}
+.oc-b em{font-style:normal;font-size:9px;color:var(--sky-d);opacity:0;transition:opacity .2s}
+.oc-b.g1 i{background:#fff6fa} .oc-b.g2 i{background:#f4f8ee}
+/* OOC 팝업 ③ 우표 */
+.oc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}
+.oc-sp{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border:1px solid #d3e4f3;border-radius:6px;background:var(--sky-pale);
+  box-shadow:inset 0 0 0 3px #fff;font:11.5px var(--t-font);color:var(--ink);cursor:pointer}
+.oc-sp i{font-style:normal;font-size:18px;margin-bottom:2px} .oc-sp small{font-size:8.5px;color:var(--mute)}
+.oc-sp.g1{background:#fff6fa;border-color:#f0dbe5} .oc-sp.g2{background:#f4f8ee;border-color:#dde6cf}
+@media (hover:hover) and (pointer:fine){
+  .oc-b:hover{background:var(--sky-pale)} .oc-b:hover em{opacity:1}
+  .oc-sp{transition:translate .25s var(--spring)} .oc-sp:hover{translate:0 -2px}
+}
+.ix-old{position:absolute;left:14px;right:14px;top:1px;display:flex;gap:4px;transform:translateY(-100%)}
 .ix button{flex:1;font:11.5px var(--t-font);padding:7px 0 6px;border:1px solid #d3e4f3;border-bottom:0;border-radius:12px 12px 0 0;background:var(--sky-pale);color:var(--mute);cursor:pointer;translate:0 3px;transition:translate .2s var(--spring),background .2s}
 .ix button:nth-child(2){background:#fff6fa;border-color:#f0dbe5}
 .ix button:nth-child(3){background:#f6f8e9;border-color:#e2e8c6}
@@ -381,7 +407,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .app[data-dev="pc"] .home-in{max-width:980px;margin:0 auto}
 .pc-only{display:none}
 .app[data-dev="pc"] .pc-only{display:block} .app[data-dev="pc"] .ph-only{display:none}
-.app[data-dev="pc"] .pc-top{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:4px}
+.app[data-dev="pc"] .pc-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .app[data-dev="pc"] .pc-top .ct{margin:0}
 .pc-fv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pc-fv .wide{grid-column:span 2;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;min-height:86px;padding-left:20px}
@@ -389,7 +415,11 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .pc-fv .wide div>span{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
 .pc-fv .wide i{font-size:30px;margin:0}
 .pc-fv .fv:not(.wide){min-height:96px}
-.app[data-dev="pc"] .pc-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+.app[data-dev="pc"] .pc-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:stretch}
+.app[data-dev="pc"] .pc-2.eq>div{display:flex;flex-direction:column}
+.app[data-dev="pc"] .pc-2.eq .lst,.app[data-dev="pc"] .pc-2.eq .cp4{flex:1}
+.app[data-dev="pc"] .pc-2.eq .lst{display:flex;flex-direction:column} .app[data-dev="pc"] .pc-2.eq .li{flex:1}
+.app[data-dev="pc"] .pc-2.eq .cp4{grid-auto-rows:1fr}
 .app[data-dev="pc"] .pc-2 .cp4{grid-template-columns:1fr 1fr}
 .app[data-dev="pc"] .pc-2 .cp{min-height:82px}
 /* 이어하기 카드 */
@@ -492,10 +522,11 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 <div class="mk-sw" data-sw="dev"><b>화면</b><button data-v="phone" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
 <div class="mk-sw" data-sw="tod"><b>낮·밤 미리보기</b><button data-v="auto" class="on">폰 설정 따라</button><button data-v="day">☀ 낮 미리보기</button><button data-v="night">🌙 밤 미리보기</button></div>
 <div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="mallow">마시멜로</button><button data-v="jelly">젤리</button><button data-v="tape">테이프</button><button data-v="frill">프릴</button><button data-v="mix">폭신+손수건 팝업</button></div>
+<div class="mk-sw" data-sw="oocs"><b>OOC 팝업</b><button data-v="all" class="on">한 장에 다</button><button data-v="seg">알약 칩</button><button data-v="stamp">우표</button></div>
 <div class="mk-sw" data-sw="font"><b>글꼴</b><button data-v="cherry" class="on">체리마멀레이드</button><button data-v="icecream">아이스크림</button><button data-v="pixel">모나+entergal</button><button data-v="umdot">움돋</button><button data-v="suit">SUIT</button></div>
 
 <div class="mk-stage" id="stage"><div class="mk-scale" id="scale">
-<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="soft" data-cur="ghost" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
+<div class="app" id="app" data-oocs="all" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="soft" data-cur="ghost" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
 
   <header class="ap-top">
     <button class="ap-back" id="back"><i>◀</i></button>
@@ -651,7 +682,7 @@ const LINKS = [['GitHub', '#24292f'], ['Gmail', '#d9534f'], ['티스토리', '#f
 const hop = t => [...t].map((c, i) => `<span style="--c:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
 const copyGrid = () => `<div class="lb pp">빠른 메뉴 <em>quick</em></div><div class="cp4 pp">${COPY.map(c => `<button class="cd cp" ${c[3]}><i>${c[0]}</i><b>${hop(c[1])}</b><small>${c[2]}</small><span>${c[4]}</span></button>`).join('')}</div>`;
 const linkChips = () => `<div class="lk">${LINKS.map(l => `<a class="lk-a" href="#" onclick="return false"><i style="background:${l[1]}">${l[0][0]}</i>${l[0]}<em>↗</em></a>`).join('')}<a class="lk-a add" href="#" onclick="return false">＋ 링크 추가</a></div>`;
-const act = it => it[1] === '바로가기' ? 'data-go="etc"' : it[3] === 'xs' ? 'data-go="xs"' : it[3] === 'md' ? 'data-md="ooc"' : it[3] === 'copy' ? 'data-go="copy"' : it[4] ? `data-copy="${it[1]}"` : '';
+const act = it => it[1] === '바로가기' ? 'data-md="lk"' : it[3] === 'xs' ? 'data-go="xs"' : it[3] === 'md' ? 'data-md="ooc"' : it[3] === 'copy' ? 'data-go="copy"' : it[4] ? `data-copy="${it[1]}"` : '';
 const ib = it => `<button class="ib" ${act(it)}><i>${it[0]}</i>${it[1]}</button>`;
 const cont = `<div class="cd ct pp"><span class="spark">✦</span><span class="spark">✦</span>
   <div class="ct-hd"><b>이어하기</b><em>continue</em><small>🕐 마지막 · 12/19 (어제) 23:41</small></div>
@@ -668,9 +699,9 @@ const lstH = g => `<div><div class="lb pp">${g.name} <em>${g.en}</em></div><div 
 const pcHome = () => { const G = k => GROUPS.find(g => g.k === k); return `<div class="pc-only">
   <div class="pc-top">${cont}<div class="pc-fv">
     <button class="cd fv wide pp" data-md="bk"><em>BACKUP</em><i>💾</i><div><b>${hop('로그 백업')}</b><span>STOP 문장 확인하고 크랙 콘솔 명령어 복사</span></div></button>
-    <button class="cd fv pp" data-go="book"><em>WORKBENCH</em><i>🛠</i><b>${hop('작업대')}</b><span>붙여넣기 · 정리 · 변환</span></button>
+    <button class="cd fv pp" data-soon="🛠 진짜 작업대로 바로 연결될 자리예요"><em>WORKBENCH</em><i>🛠</i><b>${hop('작업대')}</b><span>붙여넣기 · 정리 · 변환</span></button>
     <button class="cd fv pp" data-md="ooc"><em>OOC</em><i>📔</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div></div>
-  <div class="pc-2">${lstH(G('book'))}<div>${copyGrid()}</div></div>
+  <div class="pc-2 eq">${lstH(G('book'))}<div>${copyGrid()}</div></div>
   <div class="pc-2">${lstH(G('deco'))}${lstH(G('etc'))}</div></div>`; };
 const LAY = {
   card: () => hello + fav + GROUPS.map(g => `<div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd grp pp"><div class="ico4">${g.items.map(ib).join('')}</div></div>`).join(''),
@@ -685,8 +716,7 @@ const OOC_SEC = [['즐겨찾기', 'favorite', ['관찰일지', '기밀문서', '
 function drawSubs() {
   GROUPS.forEach(g => {
     const s = $(`.scr[data-s="${g.k}"]`);
-    const row = it => `<div class="cd row pp" ${it[1] === '바로가기' ? '' : act(it)}><i>${it[0]}</i><div><b>${hop(it[1])}</b><span>${it[2] || (g.k === 'ooc' ? 'OOC 복사 · 결과 정리' : '꾸미기 도구')}</span></div><span class="btn">열기</span></div>` +
-      (it[1] === '바로가기' ? linkChips() : '');
+    const row = it => `<div class="cd row pp" ${act(it)}><i>${it[0]}</i><div><b>${hop(it[1])}</b><span>${it[2] || (g.k === 'ooc' ? 'OOC 복사 · 결과 정리' : '꾸미기 도구')}</span></div><span class="btn">열기</span></div>`;
     s.innerHTML = g.k === 'ooc'
       ? '<p class="sub-note pp">블로그에 올릴 글 만들기 · OOC 복사 + 결과 정리가 한 서랍에</p>' + OOC_SEC.map(([n, en, ks]) =>
         `<div class="lb pp">${n} <em>${en}</em></div><div class="rows">` + ks.map(k => row(g.items.find(it => it[1] === k))).join('') + '</div>').join('')
@@ -708,6 +738,7 @@ document.querySelectorAll('.mk-sw').forEach(g => g.addEventListener('click', e =
   if (k === 'dev') fit();
   if (k === 'ic') { paint(); }
   if (k === 'font' || k === 'sz') applyFont();
+  if (k === 'oocs') openMd('ooc');
 }));
 function replay(el) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 
@@ -765,16 +796,22 @@ function copied(btn, what) {
 /* ---------- 발췌 시트 ---------- */
 /* ---------- 팝업: OOC 고르기(인덱스 탭) · 로그 백업 ---------- */
 const OOC_TABS = [
-  ['즐겨찾기', ['관찰일지', '기밀문서 · 감정선', '기밀문서 · 무의식', '캘린더']],
-  ['연구실', ['실험 · 시작', '실험 · 보고서', '논문']],
-  ['커뮤니티', ['뉴스', '401ch', '메일', '동호회', '대사 봉인함']]
+  ['즐겨찾기', [['📔', '관찰일지'], ['🔐', '감정선', '기밀문서'], ['🔐', '무의식', '기밀문서'], ['🗓', '캘린더']]],
+  ['연구실', [['🧪', '실험 시작'], ['🧪', '실험 보고서'], ['📄', '논문']]],
+  ['커뮤니티', [['📰', '뉴스'], ['💬', '401ch'], ['✉️', '메일'], ['🏫', '동호회'], ['🔒', '대사 봉인함']]]
 ];
 let stop = '"같이 가도 돼?" 쿄헤이는 …';
-const oocList = n => OOC_TABS[n][1].map(t => `<label>${t} <button class="btn" data-copy="${t} OOC">복사</button></label>`).join('');
+const oocList = n => OOC_TABS[n][1].map(t => `<label>${t[2] ? t[2] + ' · ' : ''}${t[1]} <button class="btn" data-copy="${t[1]} OOC">복사</button></label>`).join('');
+const oocBody = () => {
+  const v = app.dataset.oocs;
+  if (v === 'seg') return `<div class="oc-seg">${OOC_TABS.map((t, i) => `<button class="${i ? '' : 'on'}" data-ix="${i}">${t[0]}</button>`).join('')}</div><div class="ooc" id="ixL">${oocList(0)}</div>`;
+  if (v === 'stamp') return `<div class="oc-st">${OOC_TABS.map((g, gi) => g[1].map(t => `<button class="oc-sp g${gi}" data-copy="${t[1]} OOC"><i>${t[0]}</i><b>${t[1]}</b><small>${t[2] || g[0]}</small></button>`).join('')).join('')}</div>`;
+  return OOC_TABS.map((g, gi) => `<div class="oc-h g${gi}">${g[0]}</div><div class="oc-gr">${g[1].map(t => `<button class="oc-b g${gi}" data-copy="${t[1]} OOC"><i>${t[0]}</i><span>${t[2] ? `<small>${t[2]}</small>` : ''}${t[1]}</span><em>복사</em></button>`).join('')}</div>`).join('');
+};
 const MD = {
-  ooc: () => `<div class="ix">${OOC_TABS.map((t, i) => `<button class="${i ? '' : 'on'}" data-ix="${i}">${t[0]}</button>`).join('')}</div>
-    <h3>📔 OOC</h3><p>복사할 걸 골라 주세요</p><div class="ooc" id="ixL">${oocList(0)}</div>
-    <div class="md-btns"><button class="btn" data-close>닫기</button></div>`,
+  ooc: () => `<span class="rb">🎀</span><h3>📔 OOC</h3><p>${app.dataset.oocs === 'seg' ? '복사할 걸 골라 주세요' : '누르면 바로 복사돼요'}</p>${oocBody()}
+    <div class="md-btns" style="margin-top:12px"><button class="btn" data-close>닫기</button></div>`,
+  lk: () => `<span class="rb">🎀</span><h3>🔗 바로가기</h3><p>자주 가는 곳</p>${linkChips()}<div class="md-btns"><button class="btn" data-close>닫기</button></div>`,
   bk: () => `<span class="rb">🎀</span><h3>💾 로그 백업</h3><p>지금 STOP 문장을 확인하고 복사해요<br><small>고쳐 쓰면 새 문장으로 바뀌어요</small></p>
     <textarea class="bk-in" id="bkIn" rows="3">${stop}</textarea>
     <div class="md-btns"><button class="btn" data-close>닫기</button><button class="btn pri" data-copy="크랙 콘솔 명령어">복사</button></div>`
@@ -801,8 +838,9 @@ app.addEventListener('click', e => {
     if (tb && app.dataset.tabfx !== 'same' && now) app.dataset.now = +tb.dataset.t > +now.dataset.t ? 'tabR' : 'tabL'; else delete app.dataset.now;
     return go(g.dataset.go);
   }
+  const sn = e.target.closest('[data-soon]'); if (sn) { const tx = $('#toast'); tx.textContent = sn.dataset.soon; tx.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => tx.classList.remove('on'), 1800); return; }
   const m = e.target.closest('[data-md]'); if (m) return openMd(m.dataset.md);
-  const ix = e.target.closest('[data-ix]'); if (ix) { $$('.ix button').forEach(x => x.classList.toggle('on', x === ix)); const L = $('#ixL'); L.innerHTML = oocList(+ix.dataset.ix); L.animate([{ opacity: 0, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], 220); return; }
+  const ix = e.target.closest('[data-ix]'); if (ix) { $$('[data-ix]').forEach(x => x.classList.toggle('on', x === ix)); const L = $('#ixL'); L.innerHTML = oocList(+ix.dataset.ix); L.animate([{ opacity: 0, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], 220); return; }
   if (e.target.closest('[data-close]') || e.target.id === 'md') return $('#md').classList.remove('on');
   const sh = e.target.closest('[data-sh]'); if (sh) return app.classList.contains('sh') && sh.classList.contains('on') ? closeSheet() : openSheet(sh.dataset.sh);
   const f = e.target.closest('[data-f]'); if (f) {   // 아이콘판 묶음 칩
