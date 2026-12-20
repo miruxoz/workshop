@@ -379,6 +379,35 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .app[data-dev="pc"] .tb{flex:none;height:46px;flex-direction:row;justify-content:flex-start;gap:10px;padding-left:14px;font-size:12px}
 .app[data-dev="pc"] .scr{padding:66px 330px 24px 184px}
 .app[data-dev="pc"] .home-in{max-width:980px;margin:0 auto}
+.pc-only{display:none}
+.app[data-dev="pc"] .pc-only{display:block} .app[data-dev="pc"] .ph-only{display:none}
+.app[data-dev="pc"] .pc-top{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:4px}
+.app[data-dev="pc"] .pc-top .ct{margin:0}
+.pc-fv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc-fv .wide{grid-column:span 2;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;min-height:86px;padding-left:20px}
+.pc-fv .wide b{font-size:16px}
+.pc-fv .wide div>span{display:block;font-size:10.5px;color:var(--mute);margin-top:2px}
+.pc-fv .wide i{font-size:30px;margin:0}
+.pc-fv .fv:not(.wide){min-height:96px}
+.app[data-dev="pc"] .pc-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+.app[data-dev="pc"] .pc-2 .cp4{grid-template-columns:1fr 1fr}
+.app[data-dev="pc"] .pc-2 .cp{min-height:82px}
+/* 이어하기 카드 */
+.ct{position:relative;padding:14px 16px 12px}
+.ct .spark{position:absolute;right:14px;top:10px;font-size:12px;color:var(--sky);animation:kira 1.8s ease-in-out infinite}
+.ct .spark+.spark{right:30px;top:26px;font-size:8px;animation-delay:.6s}
+.ct-hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ct-hd b{font:15px var(--t-font);font-weight:normal}
+.ct-hd em{font:8.5px var(--t-font);font-style:normal;color:var(--sky-d);letter-spacing:1.5px;text-transform:uppercase}
+.ct-hd small{flex-basis:100%;color:var(--mute);font-size:10.5px;margin-top:2px}
+.ct-w{display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:9px 10px;border-radius:12px;background:var(--sky-pale);border:1px solid #d3e4f3}
+.ct-w>i{font-style:normal;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:16px;flex:none;border:1px solid #d3e4f3}
+.ct-w>div{flex:1;min-width:0} .ct-w b{display:block;font:13px var(--t-font);font-weight:normal}
+.ct-w span{display:block;font-size:10.5px;color:var(--mute)}
+.ct-memo{width:100%;box-sizing:border-box;font:12px/22px var(--b-font);color:var(--ink);padding:0 4px;border:0;outline:none;resize:none;
+  background:repeating-linear-gradient(transparent 0 21px,#d8e6f3 21px 22px)}
+.app[data-dev="pc"] .ct{display:flex;flex-direction:column}
+.app[data-dev="pc"] .ct-memo{flex:1;min-height:66px}
 .app[data-dev="pc"] .fav3{grid-template-columns:1.4fr 1fr 1fr}
 .app[data-dev="pc"] .fav3 .fv:first-child{grid-row:auto;min-height:130px}
 .app[data-dev="pc"] .ico4{grid-template-columns:repeat(8,1fr)}
@@ -611,7 +640,7 @@ app.addEventListener('pointerdown', e => {
 /* ---------- 메뉴 데이터 (한 곳에서 관리) ---------- */
 const GROUPS = [
   { k: 'book', name: '책장', en: 'log', items: [['✂️', '발췌', '로그 → 예쁜 그림', 'xs'], ['🛠', '작업대', '로그 붙여넣기 · 정리 · 변환'], ['🗂', '보관함', '정리한 로그 · 글 보기'], ['🔖', '북마크', '좋아하는 문장 모음']] },
-  { k: 'ooc', name: 'OOC', en: 'blog', items: [['📥', '스크랩', '공유받은 OOC · 유저노트 지침'], ['📔', '관찰일지', ''], ['🔐', '기밀문서', '감정선 · 무의식'], ['📰', '뉴스', ''], ['💬', '401ch', ''], ['✉️', '메일', ''], ['🧪', '실험', '시작 · 보고서'], ['📄', '논문', ''], ['🗓', '주간 일정', ''], ['🏫', '동호회', '결성 · 모임 글'], ['🔒', '대사 봉인함', '']] },
+  { k: 'ooc', name: 'OOC', en: 'blog', items: [['📥', '스크랩', '공유받은 OOC · 유저노트 지침'], ['📔', '관찰일지', ''], ['🔐', '기밀문서', '감정선 · 무의식'], ['📰', '뉴스', ''], ['💬', '401ch', ''], ['✉️', '메일', ''], ['🧪', '실험', '시작 · 보고서'], ['📄', '논문', ''], ['🗓', '주간 일정', '캘린더'], ['🏫', '동호회', '결성 · 모임 글'], ['🔒', '대사 봉인함', '']] },
   { k: 'deco', name: '꾸미기', en: 'deco', items: [['🎨', '실험실', ''], ['🖼', '이모지', ''], ['🔤', '폰트', ''], ['📅', '캘린더 꾸미기', '']] },
   { k: 'etc', name: 'ETC', en: 'etc', items: [['✅', 'TO DO', '남은 할 일 3개'], ['🔗', '바로가기', 'GitHub · Gmail · 티스토리 · Pinterest']] }
 ];
@@ -620,31 +649,48 @@ const COPY = [['📋', '요약·압축', '20~30턴마다', 'data-copy="요약·�
   ['📔', 'OOC', '일지 · 연구실 · 커뮤니티', 'data-md="ooc"', '고르기'], ['💌', 'OOC 메뉴', '관찰일지 · 기밀문서 · 뉴스 …', 'data-go="ooc"', '열기']];
 const LINKS = [['GitHub', '#24292f'], ['Gmail', '#d9534f'], ['티스토리', '#f06a32'], ['Pinterest', '#e60023']];
 const hop = t => [...t].map((c, i) => `<span style="--c:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-const copyGrid = () => `<div class="lb pp">복사 <em>copy</em></div><div class="cp4 pp">${COPY.map(c => `<button class="cd cp" ${c[3]}><i>${c[0]}</i><b>${hop(c[1])}</b><small>${c[2]}</small><span>${c[4]}</span></button>`).join('')}</div>`;
+const copyGrid = () => `<div class="lb pp">빠른 메뉴 <em>quick</em></div><div class="cp4 pp">${COPY.map(c => `<button class="cd cp" ${c[3]}><i>${c[0]}</i><b>${hop(c[1])}</b><small>${c[2]}</small><span>${c[4]}</span></button>`).join('')}</div>`;
 const linkChips = () => `<div class="lk">${LINKS.map(l => `<a class="lk-a" href="#" onclick="return false"><i style="background:${l[1]}">${l[0][0]}</i>${l[0]}<em>↗</em></a>`).join('')}<a class="lk-a add" href="#" onclick="return false">＋ 링크 추가</a></div>`;
 const act = it => it[1] === '바로가기' ? 'data-go="etc"' : it[3] === 'xs' ? 'data-go="xs"' : it[3] === 'md' ? 'data-md="ooc"' : it[3] === 'copy' ? 'data-go="copy"' : it[4] ? `data-copy="${it[1]}"` : '';
 const ib = it => `<button class="ib" ${act(it)}><i>${it[0]}</i>${it[1]}</button>`;
+const cont = `<div class="cd ct pp"><span class="spark">✦</span><span class="spark">✦</span>
+  <div class="ct-hd"><b>이어하기</b><em>continue</em><small>🕐 마지막 · 12/19 (어제) 23:41</small></div>
+  <div class="ct-w"><i>✂️</i><div><b>겨울방학 편 · 발췌</b><span>3화 정리하던 중 · 남은 할 일 3개</span></div><button class="btn pri" data-go="xs">이어서 ›</button></div>
+  <textarea class="ct-memo" rows="2" placeholder="✎ 다음에 이어할 것 메모">크리스마스 장면부터 다시 보기</textarea></div>`;
 const hello = `<div class="cd hi pp"><div class="hi-av">🐰</div><div><b>おかえり ♡</b><p>(어서 와) 今日もお疲れさま · 남은 할 일 3개</p></div><span class="spark">✦</span><span class="spark">✦</span></div>`;
 const fav = `<div class="lb pp">즐겨찾기 <em>favorite</em></div><div class="fav3">
   <button class="cd fv pp" data-go="xs"><em>EXCERPT</em><div><i>✂️</i><b>${hop('발췌')}</b></div><span>로그를 예쁜 그림으로<br>말풍선 · 형광펜 · 메모지</span></button>
   <button class="cd fv pp" data-copy="요약·압축 명령어"><em>COPY</em><i>📋</i><b>${hop('요약·압축')}</b><span>누르면 바로 복사</span></button>
   <button class="cd fv pp" data-md="ooc"><em>OOC</em><i>📔</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div>`;
 
+const lstH = g => `<div><div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd lst pp">${g.items.map(it => `<div class="li" ${act(it)}><i>${it[0]}</i><b>${hop(it[1])}</b><small>${it[2]}</small></div>`).join('')}</div></div>`;
+/* 💻 PC 홈: PC에서 자주 쓰는 것 위주 */
+const pcHome = () => { const G = k => GROUPS.find(g => g.k === k); return `<div class="pc-only">
+  <div class="pc-top">${cont}<div class="pc-fv">
+    <button class="cd fv wide pp" data-md="bk"><em>BACKUP</em><i>💾</i><div><b>${hop('로그 백업')}</b><span>STOP 문장 확인하고 크랙 콘솔 명령어 복사</span></div></button>
+    <button class="cd fv pp" data-go="book"><em>WORKBENCH</em><i>🛠</i><b>${hop('작업대')}</b><span>붙여넣기 · 정리 · 변환</span></button>
+    <button class="cd fv pp" data-md="ooc"><em>OOC</em><i>📔</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div></div>
+  <div class="pc-2">${lstH(G('book'))}<div>${copyGrid()}</div></div>
+  <div class="pc-2">${lstH(G('deco'))}${lstH(G('etc'))}</div></div>`; };
 const LAY = {
   card: () => hello + fav + GROUPS.map(g => `<div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd grp pp"><div class="ico4">${g.items.map(ib).join('')}</div></div>`).join(''),
-  list: () => `<div class="h-a">` + hello + fav + copyGrid() + `</div><div class="h-b"><div class="lists">` + GROUPS.filter(g => g.k !== 'ooc').map(g => `<div><div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd lst pp">${g.items.map(it => `<div class="li" ${act(it)}><i>${it[0]}</i><b>${hop(it[1])}</b><small>${it[2]}</small></div>`).join('')}</div></div>`).join('') + `</div></div>`,
+  list: () => `<div class="ph-only">` + cont + fav + copyGrid() + `<div class="lists">` + GROUPS.filter(g => g.k !== 'ooc').map(lstH).join('') + `</div></div>` + pcHome(),
   apps: () => hello + fav + `<div class="lb pp">전체 메뉴 <em>all</em></div><div class="seg pp"><button class="on" data-f="all">전체</button>${GROUPS.map(g => `<button data-f="${g.k}">${g.name}</button>`).join('')}</div>
     <div class="apps pp" id="apps">${GROUPS.map(g => g.items.map(it => `<button class="ib" data-g="${g.k}" ${act(it)}><i>${it[0]}</i>${it[1]}<em>${g.en}</em></button>`).join('')).join('')}</div>`,
   scrap: () => hello + fav + `<div class="scrap">${GROUPS.map(g => `<div class="cd sc pp"><span class="tape">${g.name}</span><div class="ico4">${g.items.slice(0, 4).map(ib).join('')}</div></div>`).join('')}</div>`
 };
 function drawHome() { document.getElementById('home').innerHTML = LAY[app.dataset.lay](); num($('.scr[data-s="home"]')); paint(document.getElementById('home')); }
+const OOC_SEC = [['즐겨찾기', 'favorite', ['관찰일지', '기밀문서', '주간 일정']], ['연구실', 'lab', ['실험', '논문']],
+  ['커뮤니티', 'community', ['뉴스', '401ch', '메일', '동호회', '대사 봉인함']], ['스크랩', 'scrap', ['스크랩']]];
 function drawSubs() {
   GROUPS.forEach(g => {
     const s = $(`.scr[data-s="${g.k}"]`);
-    s.innerHTML = (g.k === 'ooc' ? '<p class="sub-note pp">블로그에 올릴 글 만들기 · OOC 복사 + 결과 정리가 한 서랍에</p>' : '') +
-      `<div class="lb pp">${g.name} <em>${g.en}</em></div><div class="rows">` + g.items.map(it =>
-      `<div class="cd row pp" ${it[1] === '바로가기' ? '' : act(it)}><i>${it[0]}</i><div><b>${hop(it[1])}</b><span>${it[2] || (g.k === 'ooc' ? 'OOC 복사 · 결과 정리' : '꾸미기 도구')}</span></div><span class="btn">열기</span></div>` +
-      (it[1] === '바로가기' ? linkChips() : '')).join('') + '</div>';
+    const row = it => `<div class="cd row pp" ${it[1] === '바로가기' ? '' : act(it)}><i>${it[0]}</i><div><b>${hop(it[1])}</b><span>${it[2] || (g.k === 'ooc' ? 'OOC 복사 · 결과 정리' : '꾸미기 도구')}</span></div><span class="btn">열기</span></div>` +
+      (it[1] === '바로가기' ? linkChips() : '');
+    s.innerHTML = g.k === 'ooc'
+      ? '<p class="sub-note pp">블로그에 올릴 글 만들기 · OOC 복사 + 결과 정리가 한 서랍에</p>' + OOC_SEC.map(([n, en, ks]) =>
+        `<div class="lb pp">${n} <em>${en}</em></div><div class="rows">` + ks.map(k => row(g.items.find(it => it[1] === k))).join('') + '</div>').join('')
+      : `<div class="lb pp">${g.name} <em>${g.en}</em></div><div class="rows">` + g.items.map(row).join('') + '</div>';
     num(s);
   });
   const c = $('.scr[data-s="copy"]'); c.innerHTML = copyGrid(); num(c);
@@ -677,7 +723,7 @@ function fit() {
 addEventListener('resize', fit);
 
 /* ---------- 화면 이동 ---------- */
-const TT = { home: ['야옹이의 작업실', 'WORKBENCH'], book: ['책장', 'LOG'], ooc: ['OOC', 'BLOG'], deco: ['꾸미기', 'DECO'], etc: ['ETC', 'ETC'], copy: ['복사', 'COPY'], xs: ['발췌', 'EXCERPT'] };
+const TT = { home: ['야옹이의 작업실', 'WORKBENCH'], book: ['책장', 'LOG'], ooc: ['OOC', 'BLOG'], deco: ['꾸미기', 'DECO'], etc: ['ETC', 'ETC'], copy: ['빠른 메뉴', 'QUICK'], xs: ['발췌', 'EXCERPT'] };
 let cur = 'home', last = 'home';
 function go(s) {
   if (s === cur && s !== 'home') return;
