@@ -185,7 +185,6 @@ body.dk .pick-bar { background: #fff; box-shadow: var(--dk-shadow); border: 0; b
 body.dk .empty { color: var(--mute); }
 
 /* 💌 팝업 (Modal) */
-body.dk .md-overlay { background: rgba(80,110,140,.22); }
 body.dk .sg-all, body.dk .sg-bar { border: 0; border-radius: 99px; background: var(--sky-bg); overflow: hidden; }
 body.dk .sg-all i, body.dk .sg-bar i { background: var(--sky); border-radius: 99px; }
 
@@ -271,3 +270,10 @@ body.dk .md-choice input { accent-color: var(--sky); }
 body.dk .md-f { position: relative; padding: 6px 18px calc(var(--mc-pb) * 1px); justify-content: center; }
 body.dk .md-f .btn { background: #fff; border-color: var(--sky-line); }
 body.dk .md-f .btn.pink { background: #ddecf8; border-color: #ddecf8; color: #444; }
+
+/* 🖥 PC 바탕 = 하늘색 + 흰 별 */
+@media (min-width: 1100px) { body.dk { background: url(../pattern/3.jpg) 0 0 / 360px auto #eaf3fb; } }
+/* 팝업 뒤 어둡게 깔리는 막 없애기 (누르면 닫히는 건 그대로) */
+body.dk .md-overlay { background: none; }
+/* 복사 알림은 팝업보다 위에 */
+body.dk #toast { z-index: 3000; }
