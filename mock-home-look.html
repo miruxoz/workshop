@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 · 홈 카드 구분</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font:13px Mona12,sans-serif}
+.mk-sw{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid #e6eef6;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.mk-sw h1{font-size:14px;font-weight:normal;margin:0}
+.mk-g{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.mk-g > b{font-weight:normal;color:#8a96a3;font-size:11px;width:64px;flex:none}
+.mk-g button{font:12px Mona12,sans-serif;padding:4px 10px;border-radius:99px;border:1px solid #d3e4f3;background:#fff;color:#222;cursor:pointer}
+.mk-g button.on{background:#ddecf8;border-color:#b9d6ef}
+.mk-stage{display:flex;justify-content:center;padding:16px 10px 40px}
+.mk-ph{width:390px;height:844px;border:1px solid #d3e4f3;border-radius:28px;overflow:hidden;background:#fff}
+.mk-ph iframe{width:100%;height:100%;border:0;display:block}
+body.pc .mk-ph{width:min(100%,1100px);height:760px;border-radius:12px}
+.mk-note{max-width:700px;margin:0 auto;padding:0 16px 40px;color:#8a96a3;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="mk-sw">
+  <h1>🏠 홈 카드 구분 시안 <small style="color:#8a96a3">· 색은 그대로, 모양·무늬로만</small></h1>
+  <div class="mk-g" data-g="A"><b>즐겨찾기</b><button data-v="" class="on">지금</button><button data-v="mkA-pat">무늬 (별·땡땡이·줄)</button><button data-v="mkA-wm">큰 아이콘 워터마크</button></div>
+  <div class="mk-g" data-g="E"><b>즐찾 테두리</b><button data-v="" class="on">지금</button><button data-v="mkE">1px + 회색 딱딱 그림자</button></div>
+  <div class="mk-g" data-g="B"><b>빠른 메뉴</b><button data-v="" class="on">지금</button><button data-v="mkB-pill">알약 버튼</button><button data-v="mkB-list">한 장 목록</button></div>
+  <div class="mk-g" data-g="C"><b>섹션 제목</b><button data-v="" class="on">지금</button><button data-v="mkC-tab">스티커</button><button data-v="mkC-tape">별무늬 테이프</button></div>
+  <div class="mk-g" data-g="D"><b>아이콘</b><button data-v="" class="on">지금</button><button data-v="mkD-c">동그라미 안</button><button data-v="mkD-s">네모 안</button></div>
+  <div class="mk-g" data-g="P"><b>화면</b><button data-p="" class="on">폰</button><button data-p="pc">PC</button></div>
+</div>
+<div class="mk-stage"><div class="mk-ph"><iframe id="fr" src="index.html"></iframe></div></div>
+<p class="mk-note">· 진짜 홈 화면을 그대로 불러와서 위 스위치대로 모양만 바꿔 보여 줘요 (누르면 진짜로 움직여요).<br>
+· 추천 조합: 즐겨찾기 = 무늬 + 1px 테두리 · 빠른 메뉴 = 알약 버튼 · 섹션 제목 = 스티커 · 아이콘 = 동그라미 안</p>
+<script>
+const CSS = `
+/* 즐겨찾기: 카드마다 다른 무늬 (같은 하늘색) */
+.mkA-pat .hm-fav .hm-fv:nth-child(1), .mkA-pat .hm-pc-fv .hm-fv:nth-child(1) { background: url(pattern/3.jpg) 0 0 / 200px auto #eaf3fb; }
+.mkA-pat .hm-fv:nth-child(1) b, .mkA-pat .hm-fv:nth-child(1) em, .mkA-pat .hm-fv:nth-child(1) span { text-shadow: 1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff; }
+.mkA-pat .hm-fv:nth-child(1) > span, .mkA-pat .hm-fv:nth-child(1) div > span { color: #6a7785; }
+.mkA-pat .hm-fv:nth-child(2) { background: #fff radial-gradient(#d3e4f3 1.3px, transparent 1.5px) 0 0 / 11px 11px; }
+.mkA-pat .hm-fv:nth-child(3) { background: repeating-linear-gradient(135deg, #fff 0 7px, #f0f6fc 7px 14px); }
+/* 즐겨찾기: 아이콘을 크게 구석에 (워터마크) */
+.mkA-wm .hm-fv { overflow: hidden; }
+.mkA-wm .hm-fv i { position: absolute; right: -6px; bottom: -8px; width: 78px !important; height: 78px !important; margin: 0; opacity: .2; color: var(--sky-d); background: none !important; border: 0 !important; }
+.mkA-wm .hm-fav .hm-fv:first-child i { width: 130px !important; height: 130px !important; }
+.mkA-wm .hm-fv i svg { width: 100%; height: 100%; }
+.mkA-wm .hm-fv b { margin-top: 18px; }
+/* 즐겨찾기 테두리 = 팝업이랑 같은 느낌 */
+.mkE .hm-fv { box-shadow: none; border: 1px solid var(--sky-line); filter: drop-shadow(3px 3px 0 #d4d4d4); }
+/* 빠른 메뉴: 알약 버튼 */
+.mkB-pill .hm-cp4 { gap: 8px; }
+.mkB-pill .hm-cp { flex-direction: row; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 99px; min-height: 0 !important; border: 1px solid var(--sky-line); box-shadow: none; }
+.mkB-pill .hm-cp i { margin: 0; }
+.mkB-pill .hm-cp small, .mkB-pill .hm-cp > span { display: none; }
+/* 빠른 메뉴: 한 장 목록 */
+.mkB-list .hm-cp4 { display: block; background: #fff; border-radius: 22px; box-shadow: var(--dk-shadow); overflow: hidden; }
+.mkB-list .hm-cp { width: 100%; flex-direction: row; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 0; box-shadow: none; background: none; border-bottom: 1px solid #edf3f9; min-height: 0 !important; }
+.mkB-list .hm-cp:last-child { border-bottom: 0; }
+.mkB-list .hm-cp i { margin: 0; }
+.mkB-list .hm-cp small { flex: 1; text-align: right; margin-right: 6px; }
+.mkB-list .hm-cp > span { position: static; }
+/* 섹션 제목: 스티커 */
+.mkC-tab .hm-lb { display: inline-flex; padding: 5px 14px; margin: 22px 4px 10px; background: #fff; border: 1px solid var(--sky-line); border-radius: 99px; }
+.mkC-tab .hm-lb:after { display: none; }
+/* 섹션 제목: 별무늬 테이프 */
+.mkC-tape .hm-lb { display: inline-flex; padding: 5px 16px; margin: 22px 4px 10px; background: url(pattern/3.jpg) 0 0 / 150px auto #eaf3fb; rotate: -2deg; opacity: .95;
+  text-shadow: 1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff; }
+.mkC-tape .hm-lb:after { display: none; }
+/* 아이콘: 동그라미·네모 안에 */
+.mkD-c .hm-fv i, .mkD-c .hm-cp i, .mkD-s .hm-fv i, .mkD-s .hm-cp i { display: grid; place-items: center; width: 38px; height: 38px; background: var(--sky-pale); border: 1px solid var(--sky-line); border-radius: 50%; }
+.mkD-s .hm-fv i, .mkD-s .hm-cp i { border-radius: 12px; }
+.mkD-c .hm-fav .hm-fv:first-child i, .mkD-s .hm-fav .hm-fv:first-child i { width: 58px; height: 58px; }
+.mkB-pill.mkD-c .hm-cp i, .mkB-pill.mkD-s .hm-cp i, .mkB-list.mkD-c .hm-cp i, .mkB-list.mkD-s .hm-cp i { width: 28px; height: 28px; font-size: 13px; }
+`;
+const fr = document.getElementById('fr');
+const on = new Set();
+function apply() {
+  const d = fr.contentDocument; if (!d || !d.body) return;
+  if (!d.getElementById('mkcss')) { const s = d.createElement('style'); s.id = 'mkcss'; s.textContent = CSS; d.head.appendChild(s); }
+  d.body.className = d.body.className.split(' ').filter(c => !/^mk/.test(c)).concat([...on]).join(' ');
+}
+fr.addEventListener('load', () => { apply(); setTimeout(apply, 600); });
+document.querySelectorAll('.mk-g').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => { x.classList.remove('on'); if (x.dataset.v) on.delete(x.dataset.v); });
+  b.classList.add('on');
+  if (b.dataset.v) on.add(b.dataset.v);
+  if ('p' in b.dataset) document.body.classList.toggle('pc', b.dataset.p === 'pc');
+  apply();
+}));
+</script>
+</body>
+</html>
