@@ -57,7 +57,7 @@ const Modal = (() => {
       const ov = document.createElement('div');
       ov.className = 'md-overlay';
       ov.innerHTML = `
-        <div class="md-box" role="dialog" aria-modal="true">
+        <div class="md-box" role="dialog" aria-modal="true">${window.MD_DECO || ''}
           <div class="md-t${title ? '' : ' md-t0'}"><span>${esc(title)}</span><button class="md-x" aria-label="닫기">✕</button></div>
           <div class="md-b">${html}</div>
           <div class="md-f">${buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div>

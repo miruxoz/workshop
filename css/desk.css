@@ -186,14 +186,6 @@ body.dk .empty { color: var(--mute); }
 
 /* 💌 팝업 (Modal) */
 body.dk .md-overlay { background: rgba(80,110,140,.22); }
-body.dk .md-box { border: 0; border-radius: 22px; box-shadow: var(--dk-shadow), 0 10px 30px rgba(111,159,201,.25); overflow: visible; animation: dkModal .45s var(--spring) both; position: relative; }
-body.dk .md-box::before { content: "🎀"; position: absolute; left: 50%; top: -17px; transform: translateX(-50%); font: 26px MonaEmo, sans-serif; filter: drop-shadow(0 1px 0 #fff); }
-body.dk .md-t { background: none; border: 0; justify-content: center; padding: 22px 40px 4px; font: 15px var(--dk-font); text-shadow: none; position: relative; }
-body.dk .md-x { position: absolute; right: 12px; top: 12px; border-radius: 50%; width: 24px; height: 24px; border: 1px solid var(--sky-line); box-shadow: none; background: #fff; }
-body.dk .md-b { padding: 10px 16px 10px; }
-body.dk .md-f { padding: 4px 16px 16px; justify-content: center; }
-body.dk .md-choice { border-radius: 12px; border-color: var(--sky-line); background: var(--sky-pale); }
-body.dk .md-choice:has(input:checked) { border-color: var(--sky); background: var(--sky-bg); }
 body.dk .sg-all, body.dk .sg-bar { border: 0; border-radius: 99px; background: var(--sky-bg); overflow: hidden; }
 body.dk .sg-all i, body.dk .sg-bar i { background: var(--sky); border-radius: 99px; }
 
@@ -244,6 +236,38 @@ body.dk *::-webkit-scrollbar-thumb { background: #d3e4f3; border-radius: 99px; b
 }
 
 /* 제목 없는 팝업 (알림·확인) → 제목줄은 닫기 버튼 자리만 */
-body.dk .md-t.md-t0 { padding-top: 14px; padding-bottom: 0; min-height: 22px; }
 body.dk .md-f .btn:focus { outline: none; }
 body.dk .md-f .btn:focus-visible { box-shadow: 0 0 0 3px var(--sky-bg); }
+
+/* ================= 🍓 팝업 = 딸기 케이크 (시안 mock-popup.html · 안쪽 A 하늘) =================
+   위치 숫자는 팝업 너비 398 기준 px · 딸기 -31 · 위 레이스 1 · 아래 레이스 3 · 제목 28 · 버튼 34 */
+body.dk { --mc-st: -31; --mc-lt: 1; --mc-lb: 3; --mc-pt: 28; --mc-pb: 34; }
+body.dk .md-box { position: relative; max-width: 398px; background: #fff; border-radius: 0; overflow: visible;
+  border: 9px solid transparent; border-image: url("https://i.postimg.cc/jdM6yh46/qoxgh5.png") 8 / 9px / 0 round; background-clip: padding-box;
+  box-shadow: 0 3px 5px rgba(111,159,201,.16), 0 10px 30px rgba(111,159,201,.25); container-type: inline-size;
+  animation: dkModal .45s var(--spring) both; }
+body.dk .md-box.wide { max-width: 560px; }
+body.dk .md-box.hm-mdw { max-width: 398px; }
+body.dk .mc-deco { position: absolute; inset: -9px; pointer-events: none; z-index: 3; --u: calc((100cqw + 18px) / 398); }
+body.dk .mc-deco img { position: absolute; display: block; height: auto; margin: 0; max-width: none; }
+body.dk .mc-top { position: absolute; left: .75%; width: 99.25%; top: calc(var(--u) * var(--mc-st)); }
+body.dk .mc-top .mc-st { width: 35.44%; top: 0; }
+body.dk .mc-top .mc-wh { width: 100%; left: 0; top: calc(var(--u) * 17); z-index: 2; }
+body.dk .mc-lace { left: 50%; width: 99.25%; translate: -50% 0; }
+body.dk .mc-lt { top: calc(var(--u) * var(--mc-lt)); rotate: 180deg; }
+body.dk .mc-lb { bottom: calc(var(--u) * var(--mc-lb)); }
+
+body.dk .md-t { position: relative; background: none; border: 0; justify-content: center; align-items: center; min-height: 22px;
+  padding: calc(var(--mc-pt) * 1px) 40px 4px; font: 15px var(--dk-font); text-shadow: none; }
+body.dk .md-t.md-t0 { padding-bottom: 14px; }
+body.dk .md-x { position: absolute; right: 12px; top: calc(var(--mc-pt) * 1px - 6px); z-index: 4; border-radius: 50%; width: 24px; height: 24px;
+  border: 1px solid var(--sky-line); box-shadow: none; background: #fff; color: var(--ink); }
+body.dk .md-b { position: relative; padding: 10px 18px; }
+body.dk .md-b textarea, body.dk .md-b input.tx, body.dk .md-b select.tx { border-radius: 14px; background: #f4f9fd; border: 1px solid var(--sky-line); }
+body.dk .md-b textarea:focus, body.dk .md-b input.tx:focus { border-color: #b9d6ef; background: #fff; }
+body.dk .md-choice { border-radius: 12px; border: 1px solid #e3edf6; background: #f4f9fd; padding: 8px 12px; }
+body.dk .md-choice:has(input:checked) { border-color: #b9d6ef; background: #ddecf8; }
+body.dk .md-choice input { accent-color: var(--sky); }
+body.dk .md-f { position: relative; padding: 6px 18px calc(var(--mc-pb) * 1px); justify-content: center; }
+body.dk .md-f .btn { background: #fff; border-color: var(--sky-line); }
+body.dk .md-f .btn.pink { background: #ddecf8; border-color: #ddecf8; color: #444; }
