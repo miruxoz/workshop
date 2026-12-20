@@ -125,11 +125,11 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .ib:nth-child(4n+2) i{background:#fff6fa;border-color:#f0dbe5;box-shadow:0 2px 0 #f6e6ee}
 
 /* 레이아웃 B: 리스트 (설정 앱처럼) */
-.lst{padding:2px 0}
+.lst{padding:0;overflow:hidden}
 .app[data-card="soft"] .lst{overflow:hidden}
 .li{display:flex;align-items:center;gap:11px;padding:10px 14px;cursor:pointer;border-bottom:1px solid #edf3f9;transition:background .2s}
 .li:last-child{border-bottom:0}
-.li:active{background:var(--sky-pale)}
+.li:active{background:var(--sky-pale)} .li:active i{background:#fff}
 .li i{font-style:normal;width:30px;height:30px;border-radius:10px;background:var(--sky-pale);display:grid;place-items:center;font-size:15px;flex:none}
 .li b{flex:1;font:13px var(--t-font);font-weight:normal}
 .li small{color:var(--mute);font-size:10.5px}
@@ -166,8 +166,8 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 
 /* 누를 때 꾹 (スカッシュ) */
 /* 꾹 눌림은 큰 버튼·탭·발췌 버튼에만 (JS에서 scale만 따로 움직여서 등장 애니메이션과 안 부딪쳐요) · 나머지는 살짝만 눌림 */
-.li,.row,.chip,.seg button,.ib i,.sc{transition:scale .15s ease}
-.li:active,.row:active,.chip:active,.seg button:active,.ib:active i,.sc:active{scale:.97}
+.row,.chip,.seg button,.ib i,.sc{transition:scale .15s ease}
+.row:active,.chip:active,.seg button:active,.ib:active i,.sc:active{scale:.97}
 
 /* 줄 카드 (만들기·복사·보관) */
 .row{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
@@ -498,12 +498,10 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 
 <div class="mk-sw" data-sw="dev"><b>화면</b><button data-v="phone" class="on">📱 폰</button><button data-v="pc">🖥 PC</button></div>
 <div class="mk-sw" data-sw="tod"><b>낮·밤 미리보기</b><button data-v="auto" class="on">폰 설정 따라</button><button data-v="day">☀ 낮 미리보기</button><button data-v="night">🌙 밤 미리보기</button></div>
-<div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="mallow">마시멜로</button></div>
-<div class="mk-sw" data-sw="line"><b>선·그림자</b><button data-v="sky" class="on">하늘</button><button data-v="gray">회색</button></div>
 <div class="mk-sw" data-sw="font"><b>글꼴</b><button data-v="cherry" class="on">체리마멀레이드</button><button data-v="icecream">아이스크림</button><button data-v="pixel">모나+entergal</button><button data-v="umdot">움돋</button><button data-v="suit">SUIT</button></div>
 
 <div class="mk-stage" id="stage"><div class="mk-scale" id="scale">
-<div class="app" id="app" data-line="sky" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="soft" data-cur="ghost" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
+<div class="app" id="app" data-line="sky" data-dev="phone" data-lay="list" data-bg="auto" data-tod="auto" data-sz="1" data-card="mallow" data-cur="ghost" data-font="cherry" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
 
   <header class="ap-top">
     <button class="ap-back" id="back"><i>◀</i></button>
