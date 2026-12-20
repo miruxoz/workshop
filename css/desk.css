@@ -277,3 +277,10 @@ body.dk .md-f .btn.pink { background: #ddecf8; border-color: #ddecf8; color: #44
 body.dk .md-overlay { background: none; }
 /* 복사 알림은 팝업보다 위에 */
 body.dk #toast { z-index: 3000; }
+
+/* ── 화면 이동할 때 옛 디자인이 잠깐 보이지 않게 ──
+   desk.js 가 body 에 .dk 를 붙이기 전까지는 숨겨 둬요 (혹시 desk.js 가 안 불러와지면 1.5초 뒤 그냥 보여요) */
+html { background: #fff; }
+@media (min-width: 1100px) { html { background: #eaf3fb; } }
+body:not(.dk) { opacity: 0; animation: dkShowLate 0s 1.5s forwards; }
+@keyframes dkShowLate { to { opacity: 1; } }
