@@ -284,3 +284,6 @@ html { background: #fff; }
 @media (min-width: 1100px) { html { background: #eaf3fb; } }
 body:not(.dk) { opacity: 0; animation: dkShowLate 0s 1.5s forwards; }
 @keyframes dkShowLate { to { opacity: 1; } }
+
+/* 🍓 팝업 그림자 = 번짐 없는 회색 (장식 모양까지 따라가요) */
+body.dk .md-box { box-shadow: none; filter: drop-shadow(3px 3px 0 #d4d4d4); }
