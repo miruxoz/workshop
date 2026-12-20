@@ -853,7 +853,22 @@ const Excerpt = (() => {
     // 글 쓰기 시작하면 도구가 화면 맨 위에 오게 (키보드가 올라온 뒤)
     const toTop = () => { if (!phone.matches) return; const vv = window.visualViewport; window.scrollBy(0, tb.getBoundingClientRect().top - (vv ? vv.offsetTop : 0) - 64); };   // 위 제목줄(58px) 바로 밑
     if (window.visualViewport) visualViewport.addEventListener('resize', fitEd);
-    ed.addEventListener('focus', () => { body.classList.add('xe-typing'); fitEd(); setTimeout(() => { fitEd(); toTop(); }, 350); });
+    // 글 쓰는 동안: 도구가 보이는 화면 위쪽에 계속 붙어 있게
+    //   (아이폰은 키보드가 뜨면 화면 전체가 밀려서, 보이는 화면 위치를 매 순간 따라가요)
+    const pwrap = ed.parentElement, ph = document.createElement('div'); ph.className = 'xe-tb-ph'; tb.before(ph);
+    let raf = 0;
+    const unfloat = () => { if (tb.classList.contains('xe-float')) { tb.classList.remove('xe-float'); tb.style.top = ''; ph.style.height = '0px'; } };
+    const follow = () => {
+      if (!body.classList.contains('xe-typing') || !phone.matches) { unfloat(); raf = 0; return; }
+      const vv = window.visualViewport, want = Math.max((vv ? vv.offsetTop : 0) + 8, 62);   // 위 제목줄(58px)이 보이면 그 밑
+      const natural = ph.getBoundingClientRect().top, th = tb.offsetHeight;
+      if (natural < want && pwrap.getBoundingClientRect().bottom > want + th + 40) {
+        if (!tb.classList.contains('xe-float')) { ph.style.height = th + 8 + 'px'; tb.classList.add('xe-float'); }
+        tb.style.top = want + 'px';
+      } else unfloat();
+      raf = requestAnimationFrame(follow);
+    };
+    ed.addEventListener('focus', () => { body.classList.add('xe-typing'); fitEd(); if (!raf) raf = requestAnimationFrame(follow); setTimeout(() => { fitEd(); toTop(); }, 350); });
     ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) { body.classList.remove('xe-typing'); fitEd(); } }, 120));
     fitEd();
 
