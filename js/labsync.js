@@ -10,9 +10,12 @@
 const LabSync = (() => {
   function create(file, keys, { onPulled } = {}) {
     const STAMP = `sync.${file}.at`;
+    const DEL = `sync.${file}.del`;   // 지운 항목 id 기록 (다른 기기에서 다시 살아나지 않게)
+    const isList = v => Array.isArray(v) && v.length > 0 && v.every(x => x && typeof x === 'object' && x.id != null);
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const has = () => typeof Vault !== 'undefined' && Vault.configured();
     let timer = null, quiet = false;
-    const pack = () => { const o = { updatedAt: +store.get(STAMP, 0) || 0 }; keys.forEach(k => { o[k] = store.json(k, null); }); return o; };
+    const pack = () => { const o = { updatedAt: +store.get(STAMP, 0) || 0, _del: store.json(DEL, {}) || {} }; keys.forEach(k => { o[k] = store.json(k, null); }); return o; };
     function push() {
       if (!has()) return;
       clearTimeout(timer);
@@ -23,6 +26,13 @@ const LabSync = (() => {
     // store.setJson 을 감싸서, 지켜보는 키가 바뀌면 시간 도장 + 업로드
     const orig = store.setJson.bind(store);
     store.setJson = (k, v) => {
+      if (!quiet && keys.includes(k)) {   // 목록에서 빠진 id → 지운 기록
+        const old = store.json(k, null);
+        if (isList(old) && Array.isArray(v)) {
+          const now = new Set(v.map(x => x && x.id)), gone = old.filter(x => !now.has(x.id));
+          if (gone.length) { const d = store.json(DEL, {}) || {}; gone.forEach(x => d[x.id] = Date.now()); orig(DEL, d); }
+        }
+      }
       const ok = orig(k, v);
       if (!quiet && keys.includes(k)) { store.set(STAMP, String(Date.now())); push(); }
       return ok;
@@ -35,16 +45,32 @@ const LabSync = (() => {
       setStatus('☁️ 보관함과 맞추는 중…');
       try {
         const r = await Vault.getJson(file);
-        const mine = +store.get(STAMP, 0) || 0;
-        if (r && (r.data.updatedAt || 0) > mine) {
-          quiet = true;
-          keys.forEach(k => { if (r.data[k] !== undefined && r.data[k] !== null) store.setJson(k, r.data[k]); });
-          quiet = false;
-          store.set(STAMP, String(r.data.updatedAt));
-          setStatus('☁️ 보관함에서 불러왔어요');
-          if (onPulled) onPulled();
-        } else if (!r || mine > (r.data.updatedAt || 0)) { if (!mine) store.set(STAMP, String(Date.now())); push(); setStatus('☁️ 보관함에 올리는 중…'); }
-        else setStatus('☁️ 보관함과 같아요');
+        const mine = +store.get(STAMP, 0) || 0, theirs = r ? (r.data.updatedAt || 0) : 0;
+        if (!r) { if (!mine) store.set(STAMP, String(Date.now())); push(); setStatus('☁️ 보관함에 올리는 중…'); return; }
+        // 🤝 목록(id 있는 것)은 합치기: 이 기기에만 있는 것 + 보관함에만 있는 것 둘 다 남겨요 (지운 기록은 빼고)
+        //    그 밖의 값은 예전처럼 더 최근에 고친 쪽이 이겨요
+        const delAll = { ...(r.data._del || {}) };
+        Object.entries(store.json(DEL, {}) || {}).forEach(([id, t]) => { delAll[id] = Math.max(delAll[id] || 0, t); });
+        orig(DEL, delAll);
+        const cloudNewer = theirs > mine;
+        let pulled = false, needPush = false;
+        quiet = true;
+        keys.forEach(k => {
+          const L = store.json(k, null), R = r.data[k] === undefined ? null : r.data[k];
+          if (isList(L) || isList(R)) {
+            const Ls = Array.isArray(L) ? L : [], Rs = Array.isArray(R) ? R : [];
+            const [first, second] = cloudNewer ? [Rs, Ls] : [Ls, Rs];
+            const seen = new Set(first.map(x => x && x.id));
+            const merged = first.concat(second.filter(x => x && !seen.has(x.id))).filter(x => !(x && x.id != null && delAll[x.id]));
+            if (!same(merged, L)) { store.setJson(k, merged); pulled = true; }
+            if (!same(merged, R)) needPush = true;
+          } else if (cloudNewer) { if (R !== null && !same(R, L)) { store.setJson(k, R); pulled = true; } }
+          else if (!same(L, R)) needPush = true;
+        });
+        quiet = false;
+        if (needPush) { store.set(STAMP, String(Date.now())); push(); setStatus(pulled ? '☁️ 보관함이랑 합쳤어요' : '☁️ 보관함에 올리는 중…'); }
+        else { store.set(STAMP, String(Math.max(mine, theirs))); setStatus(pulled ? '☁️ 보관함에서 불러왔어요' : '☁️ 보관함과 같아요'); }
+        if (pulled && onPulled) onPulled();
       } catch (e) { setStatus('⚠️ 보관함 연결 실패: ' + e.message, true); }
     }
     return { sync, push };
