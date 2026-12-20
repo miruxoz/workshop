@@ -153,10 +153,9 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .ap-back .lc{width:22px;height:22px;stroke:var(--ink);vertical-align:middle}
 
 /* 누를 때 꾹 (スカッシュ) */
-.sq{animation:sq calc(.45s*var(--k)) ease both!important}
-@keyframes sq{0%,100%{transform:none}35%{transform:scale(1.12,.82)}70%{transform:scale(.95,1.06)}}
-.sc.sq{animation-name:sqR!important}
-@keyframes sqR{0%,100%{transform:rotate(var(--r))}35%{transform:rotate(var(--r)) scale(1.06,.9)}70%{transform:rotate(var(--r)) scale(.97,1.04)}}
+/* 꾹 눌림은 큰 버튼·탭·발췌 버튼에만 (JS에서 scale만 따로 움직여서 등장 애니메이션과 안 부딪쳐요) · 나머지는 살짝만 눌림 */
+.li,.row,.chip,.seg button,.ib i,.sc{transition:scale .15s ease}
+.li:active,.row:active,.chip:active,.seg button:active,.ib:active i,.sc:active{scale:.97}
 
 /* 줄 카드 (만들기·복사·보관) */
 .row{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
@@ -234,7 +233,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .heart{position:absolute;z-index:10;pointer-events:none;font-size:14px;color:#f2a9c6;animation:heartUp calc(1s*var(--k)) ease-out forwards}
 
 /* 순서대로 뿅 (ポップイン) — 크기 변화 작게 + 처음 12개만 */
-.scr.on .pp{animation:popIn calc(.5s*var(--k)) var(--spring) both;animation-delay:calc((var(--i,0)*28ms + 60ms)*var(--k))}
+.scr[data-s="home"].on .pp,.scr.first .pp{animation:popIn calc(.5s*var(--k)) var(--spring) both;animation-delay:calc((var(--i,0)*28ms + 60ms)*var(--k))}
 
 /* ===== PC 화면 ===== */
 .app[data-dev="pc"]{width:980px;height:640px;border-radius:18px}
@@ -290,6 +289,9 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .app[data-fx="bounce"]{--fx:bounceIn;--fxo:fadeO;--dur:.6s;--fxe:ease-out}
 .app[data-fx="flip"]{--fx:flipIn;--fxo:fadeO;--dur:.55s}
 .app[data-fx="circle"]{--fx:circleIn;--fxo:none;--dur:.6s;--fxe:cubic-bezier(.65,0,.35,1)}
+.app[data-mo="less"] .scr.on .pp{animation:none}
+.app[data-mo="less"]{--dur:.22s!important}
+.app[data-mo="less"][data-now],.app[data-mo="less"]{--fx:fade!important;--fxo:fadeO!important}
 @media (prefers-reduced-motion:reduce){.app *{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 /* ===== 움직임 체험판 (시안 페이지) ===== */
@@ -326,14 +328,15 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 <div class="mk-sw" data-sw="lay"><b>레이아웃</b><button data-v="card">A 카드 묶음</button><button data-v="list" class="on">B 리스트</button><button data-v="apps">C 아이콘판</button><button data-v="scrap">D 스크랩북</button></div>
 <div class="mk-sw" data-sw="fx"><b>기본 전환</b><button data-v="fade">페이드</button><button data-v="up">아래에서</button><button data-v="slide">옆으로</button><button data-v="down" class="on">위에서</button><button data-v="zoom">줌</button><button data-v="blur">블러</button><button data-v="bounce">통통</button><button data-v="flip">카드 넘기기</button><button data-v="circle">동그랗게</button></div>
 <div class="mk-sw" data-sw="tabfx"><b>탭 전환</b><button data-v="side" class="on">옆에서 (탭 방향 따라)</button><button data-v="same">기본과 같게</button></div>
+<div class="mk-sw" data-sw="mo"><b>움직임</b><button data-v="normal" class="on">보통</button><button data-v="less">적게 (멀미 방지)</button></div>
 <div class="mk-sw" data-sw="slow"><b>속도</b><button data-v="0" class="on">보통</button><button data-v="1">🐢 느리게 보기</button></div>
 <div class="mk-sw" data-sw="bg"><b>배경</b><button data-v="star3" class="on">별 3</button><button data-v="star4">별 4</button><button data-v="ging">깅엄</button><button data-v="dot">땡땡이</button></div>
 <div class="mk-sw" data-sw="card"><b>카드</b><button data-v="soft" class="on">폭신 둥글</button><button data-v="cloud">구름 테두리</button><button data-v="lace">하늘 레이스</button></div>
-<div class="mk-sw" data-sw="ic"><b>아이콘</b><button data-v="lucide" class="on">Lucide 선 아이콘</button><button data-v="emoji">이모지 (Mona12)</button></div>
+<div class="mk-sw" data-sw="ic"><b>아이콘</b><button data-v="lucide" class="on">Lucide 선 아이콘</button><button data-v="emoji">이모지 (Mona12)</button><button data-v="mix">섞기 (메뉴=이모지 · 탭·버튼=선)</button></div>
 <div class="mk-sw" data-sw="font"><b>글꼴</b><button data-v="pixel" class="on">모나+entergal</button><button data-v="umdot">움돋</button><button data-v="suit">SUIT</button></div>
 
 <div class="mk-stage" id="stage"><div class="mk-scale" id="scale">
-<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="star3" data-card="soft" data-font="pixel" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side">
+<div class="app" id="app" data-dev="phone" data-lay="list" data-bg="star3" data-card="soft" data-font="pixel" data-fx="down" data-slow="0" data-ic="lucide" data-tabfx="side" data-mo="normal">
 
   <header class="ap-top">
     <button class="ap-back" id="back"><i>◀</i></button>
@@ -430,17 +433,20 @@ function paint(root = app) {
   root.querySelectorAll('i, .ap-ic').forEach(el => {
     if (!el.dataset.e) { const t = el.textContent.trim(); if (!t || !(t in E2L)) return; el.dataset.e = t; }
     const n = E2L[el.dataset.e];
-    el.innerHTML = app.dataset.ic === 'lucide' && n && el.dataset.e !== '🐰' ? svg(n) : el.dataset.e === '◀' ? '‹' : el.dataset.e;
+    const ui = el.closest('.ap-tab,.xs-bar,.ap-top');
+    el.innerHTML = (app.dataset.ic === 'lucide' || (app.dataset.ic === 'mix' && ui)) && n && el.dataset.e !== '🐰' ? svg(n) : el.dataset.e === '◀' ? '‹' : el.dataset.e;
   });
 }
 
 /* ---------- 누르면 꾹 (スカッシュ) ---------- */
 app.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.fv,.ib,.btn,.tb,.li,.row,.chip,.xs-bar button,.sc,.seg button,.ap-ic,.hi');
+  if (app.dataset.mo === 'less') return;
+  const b = e.target.closest('.fv,.btn,.tb,.xs-bar button,.ap-ic');
   if (!b) return;
-  const t = b.matches('.ib,.tb') ? b.querySelector('i') : b;
-  t.classList.remove('sq'); void t.offsetWidth; t.classList.add('sq');
-  t.addEventListener('animationend', () => t.classList.remove('sq'), { once: true });
+  const t = b.matches('.tb') ? b.querySelector('i') : b;
+  const k = +app.dataset.slow ? 4 : 1, big = b.matches('.fv');
+  t.animate([{ scale: '1' }, { scale: big ? '1.05 .9' : '1.1 .85' }, { scale: big ? '.98 1.03' : '.96 1.05' }, { scale: '1' }],
+    { duration: 420 * k, easing: 'ease-out' });
 });
 
 
@@ -508,6 +514,7 @@ function go(s) {
   const a = $(`.scr[data-s="${cur}"]`), b = $(`.scr[data-s="${s}"]`);
   if (a !== b) { a.classList.remove('on', 'done'); a.classList.add('out'); setTimeout(() => a.classList.remove('out'), 200 * (+app.dataset.slow ? 4 : 1)); }
   b.scrollTop = 0; b.classList.remove('done'); replay(b);
+  if (!b.dataset.seen && s !== 'home') { b.dataset.seen = 1; b.classList.add('first'); setTimeout(() => b.classList.remove('first'), 1500 * (+app.dataset.slow ? 4 : 1)); }
   b.addEventListener('animationend', function f(e) { if (e.target === b) { b.classList.add('done'); b.removeEventListener('animationend', f); } });
   if (s !== 'xs') last = s;
   cur = s;
