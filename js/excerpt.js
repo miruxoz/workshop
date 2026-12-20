@@ -1,19 +1,17 @@
 /* =========================================================
-   📸 발췌 스튜디오 (트위터용 발췌 이미지)
+   📸 발췌 (excerpt.html) — 로그 → 트위터용 그림
    ---------------------------------------------------------
-   · 📝 본문 발췌 : ② 편집에서 📸 발췌 펜으로 표시한 문장을 불러와요
-   · 🎀 상태창 발췌 : 상태창 내용을 골라서 한 장으로
-   · 팝업 안 에디터에서 글 고치기 · 형광펜 · 줄 종류(대사/지문/속마음) 바꾸기
-   · 글꼴 · 크기 · 비율(세로 3:4 / 정사각 1:1 / 가로 16:9 / 세로 자동)
-   · 배경은 흰색 하나, 장식 없음
-   · 대사는 진하게, 지문은 연하게
+   · 글 칸이 곧 미리보기: 그림과 같은 글꼴 · 크기 · 여백으로 보여요
+   · ✏ 서식(대사/지문/속마음/메모) · 📄 메모지 색 · 형광펜 · 💬 말풍선 · ♡ 구분선
+   · ✂ 나누기: 그 자리부터 다음 장 (장 높이는 1장에 맞춰요 · 더 긴 장은 글씨를 줄여요)
+   · 꾸미기 설정(xp.style)은 보관함(excerpt.json)에 같이 저장 → PC · 폰이 같은 그림
    ========================================================= */
 const Excerpt = (() => {
   const SIZES = {
-    tall:   { w: 1080, h: 1440, label: '세로 3:4' },
-    square: { w: 1080, h: 1080, label: '정사각 1:1' },
-    wide:   { w: 1600, h: 900,  label: '가로 16:9' },
-    auto:   { w: 1080, h: 0,    label: '세로 자동 ↕' }      // 글 길이만큼 늘어나요
+    auto:   { w: 1080, h: 0,    label: '자동' },      // 글 길이만큼 늘어나요 (기본)
+    tall:   { w: 1080, h: 1440, label: '3:4' },
+    square: { w: 1080, h: 1080, label: '1:1' },
+    wide:   { w: 1600, h: 900,  label: '16:9' }
   };
   // 이모지는 기기 기본 이모지로 (SysEmoji = log-style.js 의 @font-face, 이모지 글자에만 적용)
   const EMOJI = '"SysEmoji"';
@@ -74,7 +72,7 @@ const Excerpt = (() => {
     milk:   { bg: '#faf6f0', label: '밀크티' }
   };
   let MEMO = MEMO_COL.yellow;
-  const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', h: '🏷 소제목', kv: '📋 라벨:값', memo: '📝 메모' };
+  const K_LABEL = { talk: '💬 대사', narr: '🍃 지문', thought: '💭 속마음', memo: '📝 메모' };
 
   /* =========================================================
      1. 본문 발췌 모으기 (줄바꿈·형광펜·대사/지문 구분 살려서)
@@ -134,36 +132,6 @@ const Excerpt = (() => {
   }
 
   /* =========================================================
-     2. 상태창 → 문단
-     ========================================================= */
-  const txt = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent.trim(); };
-  const P = (k, t) => ({ k, runs: String(t).split('\n').flatMap((s, i) => i ? [{ br: 1 }, { t: s }] : [{ t: s }]).filter(x => x.br || x.t) });
-  const SECTIONS = [
-    ['info', 'じょうほう'], ['chips', 'ステータス'], ['members', 'メンバー'], ['mission', 'ミッション'],
-    ['tmi', 'TMI'], ['talk', 'ひとこと'], ['qa', 'Q&A']
-  ];
-  function statusParas(d, on) {
-    const out = [];
-    const sec = (key, title, paras) => { if (!on[key] || !paras.length) return; out.push(P('h', title), ...paras); };
-    sec('info', 'じょうほう', [
-      ['턴', d.turn], ['날짜', txt(d.date)], ['시간', txt(d.time)], ['날씨', txt(d.weather)], ['장소', txt(d.location)]
-    ].filter(x => x[1]).map(([l, v]) => P('kv', `${l} : ${v}`)));
-    sec('chips', 'ステータス', d.chips.map(c => P('kv', c.label ? `${txt(c.label)} : ${txt(c.value)}` : txt(c.text))));
-    sec('members', 'メンバー', d.members.flatMap(m => [
-      P('kv', `${txt(m.name)} : ${m.tags.map(txt).join(' · ')}`),
-      ...(m.action ? [P('narr', txt(m.action))] : [])
-    ]));
-    sec('mission', 'ミッション', d.mission ? [P('kv', txt(d.mission))] : []);
-    sec('tmi', '内緒だよ', d.tmi ? [P('narr', txt(d.tmi))] : []);
-    sec('talk', 'ひとこと', d.talk ? [P('talk', `${txt(d.talk.who)}｜${txt(d.talk.say)}`)] : []);
-    sec('qa', 'おしえて！', (d.interview || []).flatMap(q => [
-      P('kv', `Q : ${txt(q.q)}`),
-      P('talk', `${q.who ? txt(q.who) + '｜' : ''}「${txt(q.ja).replace(/^「|」$/g, '')}」` + (q.ko ? `\n(${txt(q.ko)})` : ''))
-    ]));
-    return out;
-  }
-
-  /* =========================================================
      3. 문단 ↔ 편집기 HTML
      ========================================================= */
   const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -195,6 +163,7 @@ const Excerpt = (() => {
     ed.childNodes.forEach(c => {
       if (c.nodeType === 1 && /^(P|DIV)$/.test(c.tagName)) {
         flush();
+        if (c.dataset.k === 'cut') { paras.push({ k: 'cut', runs: [] }); return; }   // ✂ 여기서 다음 장
         const p = { k: c.dataset.k || 'narr', runs: [] };
         walkInline(c, p); paras.push(p);
       } else {
@@ -208,7 +177,7 @@ const Excerpt = (() => {
     return mergeTrans(paras.filter(Boolean).map(p => {
       while (p.runs.length && p.runs[p.runs.length - 1].br) p.runs.pop();     // 끝의 빈 줄
       return p;
-    }).filter(p => p.k === 'sep' || p.runs.some(r => r.t && r.t.trim())));
+    }).filter(p => p.k === 'sep' || p.k === 'cut' || p.runs.some(r => r.t && r.t.trim())));
   }
 
   /* 🇯🇵→🇰🇷 일본어 대사 바로 다음 줄의 (번역) 은 엔터로 나눠도 한 문단처럼 딱 붙여요 */
@@ -219,7 +188,7 @@ const Excerpt = (() => {
     const out = [];
     paras.forEach(p => {
       const prev = out[out.length - 1];
-      if (prev && p.k !== 'sep' && p.k !== 'h' && prev.k !== 'sep' && prev.k !== 'h' && isTrans(p) && isTalkish(prev) && !isTrans(prev)) {
+      if (prev && !/^(sep|h|cut)$/.test(p.k) && !/^(sep|h|cut)$/.test(prev.k) && isTrans(p) && isTalkish(prev) && !isTrans(prev)) {
         prev.runs.push({ br: 1 }, ...p.runs);
       } else out.push(p);
     });
@@ -475,23 +444,47 @@ const Excerpt = (() => {
     MEMO = MEMO_COL[opt.memo] || MEMO_COL.yellow;
     const fam = fontCss(opt.font);
     await fontsReady(fam);
-    const sz = SIZES[opt.size];
+    const sz = SIZES[opt.size] || SIZES.auto;
     const W = sz.w;
-    const { padX, padY } = margins(opt.size);
+    const { padX, padY } = margins(SIZES[opt.size] ? opt.size : 'auto');
     const maxW = W - padX * 2;
     const meas = document.createElement('canvas').getContext('2d');
-
-    // 고정 비율 + 한 장 맞추기 → 들어갈 때까지 글자 줄이기
-    let fs = opt.fs, lay = layout(meas, paras, maxW, fs, fam, opt.align);
-    if (sz.h && opt.fit) {
-      const room = sz.h - padY * 2;
-      for (const f of FIT.filter(f => f < opt.fs).reverse()) {
+    // 들어갈 때까지 글자 줄이기 (room 이 0 이면 안 줄여요)
+    const fit = (ps, room, f0) => {
+      let fs = f0, lay = layout(meas, ps, maxW, fs, fam, opt.align);
+      if (room) for (const f of FIT.filter(f => f < f0).reverse()) {
         if (lay.height <= room) break;
-        fs = f; lay = layout(meas, paras, maxW, fs, fam, opt.align);
+        fs = f; lay = layout(meas, ps, maxW, fs, fam, opt.align);
       }
+      return { fs, lay };
+    };
+    const blank = H => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); return [cv, g]; };
+
+    // ✂ 나눈 자리마다 한 장씩
+    const parts = [[]];
+    paras.forEach(p => { if (p.k === 'cut') parts.push([]); else parts[parts.length - 1].push(p); });
+    const groups = parts.map(g => { while (g.length && g[0].k === 'sep') g.shift(); while (g.length && g[g.length - 1].k === 'sep') g.pop(); return g; }).filter(g => g.length);
+    if (!groups.length) return { canvases: [], fs: opt.fs };
+
+    if (groups.length > 1) {
+      // 1장 높이에 맞춰요 · 더 긴 장은 글씨를 줄여서 (그래도 길면 그 장만 길게)
+      const first = fit(groups[0], sz.h && opt.fit ? sz.h - padY * 2 : 0, opt.fs);
+      const H = sz.h || Math.max(Math.round(W * .45), first.lay.height + padY * 2);
+      const room = H - padY * 2;
+      const canvases = groups.map((g0, i) => {
+        const { fs, lay } = i ? fit(g0, room, first.fs) : first;
+        const Hi = Math.max(H, lay.height + padY * 2);
+        const [cv, g] = blank(Hi);
+        const top = sz.h ? padY + Math.max(0, (room - lay.height) / 2) : padY;   // 자동 비율: 위에 붙여요 (짧으면 아래가 비어요)
+        drawLines(g, lay.lines, padX, top, maxW, fs, opt.align);
+        return cv;
+      });
+      return { canvases, fs: first.fs, cut: true };
     }
 
-    // 페이지 나누기
+    // 한 장 (고정 비율인데 넘치면 저절로 다음 장)
+    const one = groups[0];
+    const { fs, lay } = fit(one, sz.h && opt.fit ? sz.h - padY * 2 : 0, opt.fs);
     const H = sz.h || Math.max(Math.round(W * .45), lay.height + padY * 2);
     const room = H - padY * 2;
     const pages = [[]]; let used = 0;
@@ -502,14 +495,10 @@ const Excerpt = (() => {
       if (l.sep && !pages[pages.length - 1].length) return;           // 쪽 맨 위 구분선은 생략
       pages[pages.length - 1].push(l); used += l.gapBefore + l.h;
     });
-
     const canvases = pages.map((pl, i) => {
-      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-      const g = cv.getContext('2d');
-      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      const [cv, g] = blank(H);
       const h = pl.reduce((s, l) => s + l.gapBefore + l.h, 0);
-      const top = padY + Math.max(0, (room - h) / 2);          // 세로 가운데
-      drawLines(g, pl, padX, top, maxW, fs, opt.align);
+      drawLines(g, pl, padX, padY + Math.max(0, (room - h) / 2), maxW, fs, opt.align);
       if (pages.length > 1) {
         g.fillStyle = '#c4c4c4'; g.font = `${Math.round(fs * .6)}px ${fam}, sans-serif`; g.textAlign = 'right'; g.textBaseline = 'middle';
         g.fillText(`${i + 1} / ${pages.length}`, W - padX, H - padY / 2);
@@ -520,297 +509,98 @@ const Excerpt = (() => {
   }
 
   /* =========================================================
-     4-2. 🎨 상태창을 틀 디자인 그대로 이미지로
-     ---------------------------------------------------------
-     HTML → SVG(foreignObject) → 캔버스
-     · 글꼴·테두리 그림·GIF는 미리 받아서 data: 주소로 넣어요 (안 그러면 이미지에서 빠져요)
-     · github.com/…/blob/…?raw=true 주소는 raw.githubusercontent.com 으로 바꿔서 받아요
+     5. 📸 발췌 페이지 (excerpt.html)
      ========================================================= */
-  const SITE_FONTS = `
-@font-face { font-family: "Mona12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2") format("woff2"); }
-@font-face { font-family: "ThinMulmaru"; src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2") format("woff2"); }
-@font-face { font-family: "Umdot12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2") format("woff2"); }`;
-  const rawGh = u => u.replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^?#]+)(?:\?raw=true)?$/, 'https://raw.githubusercontent.com/$1/$2/$3');
-  const dataCache = new Map();
-  function toData(url) {
-    if (/^data:/.test(url)) return Promise.resolve(url);
-    if (!dataCache.has(url)) dataCache.set(url, (async () => {
-      try {
-        const r = await fetch(rawGh(url), { mode: 'cors' });
-        if (!r.ok) throw new Error(r.status);
-        const b = await r.blob();
-        return await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(null); fr.readAsDataURL(b); });
-      } catch (e) { return null; }
-    })());
-    return dataCache.get(url);
-  }
-  const URL_RE = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
-  async function inlineCss(css) {
-    const urls = [...new Set([...css.matchAll(URL_RE)].map(m => m[2].trim()).filter(u => /^https?:/.test(u)))];
-    const map = {};
-    await Promise.all(urls.map(async u => { map[u] = await toData(u); }));
-    return css.replace(URL_RE, (m, q, u) => map[u.trim()] ? `url("${map[u.trim()]}")` : m);
+  const STYLE_KEY = 'xp.style', DRAFT_KEY = 'qx.html';
+  function loadStyle() {
+    let st = store.json(STYLE_KEY, null);
+    if (!st) st = { font: store.get('xp.font', 'lib:Mona12'), fs: +store.get('xp.fs', 36), fit: store.get('xp.fit', '1') === '1', align: store.get('xp.align', 'left'), memo: store.get('xp.memo', 'yellow') };   // 예전 설정 이어받기 (비율은 자동부터)
+    st = { size: 'auto', font: 'lib:Mona12', fs: 36, fit: true, align: 'left', memo: 'yellow', ...st };
+    if (!SIZES[st.size]) st.size = 'auto';
+    st.fs = +st.fs || 36;
+    if (!FS.includes(st.fs)) st.fs = FS.reduce((a, f) => Math.abs(f - st.fs) < Math.abs(a - st.fs) ? f : a, FS[0]);
+    st.font = OLD_KEY[st.font] || st.font;
+    if (!MEMO_COL[st.memo]) st.memo = 'yellow';
+    return st;
   }
 
-  // 고른 칸만 남기기
-  function pickSections(d, on) {
-    const x = { ...d };
-    if (!on.info) Object.assign(x, { turn: '', date: '', time: '', weather: '', location: '', dateJa: '', year: '', month: '', day: '', wd: '', hasHeader: false });
-    if (!on.chips) Object.assign(x, { chips: [], f: {}, fi: {}, chipRows: [] });
-    if (!on.members) Object.assign(x, { members: [], hasMembers: false });
-    if (!on.mission) x.mission = '';
-    if (!on.tmi) x.tmi = '';
-    if (!on.talk) x.talk = null;
-    if (!on.qa) x.interview = [];
-    x.hasExtra = !!(x.tmi || x.talk || x.interview.length || (x.notes || []).length);
-    return x;
-  }
+  function mount() {
+    const $ = id => document.getElementById(id);
+    const ed = $('xeEd'), pagesEl = $('xePages'), info = $('xeInfo'), tb = $('xeTb'), body = document.body;
+    let opt = loadStyle(), canvases = [], lastFs = opt.fs;
+    const saveStyle = () => store.setJson(STYLE_KEY, opt);
+    const useFont = () => fontOk(opt.font) ? opt.font : 'lib:Mona12';
+    const keep = () => store.set(DRAFT_KEY, ed.innerHTML);
 
-  async function renderTplStatus(d, tpl, opt, on) {
-    const cssW = opt.cssW;
-    // 탭 있는 틀은 탭 버튼을 숨기고 칸을 전부 펼쳐서 세로로 이어 붙여요
-    const EXTRA = '.st-tabs{display:none !important;} .st-panel{display:block !important;}';
-    const k = OLD_KEY[opt.font] || opt.font;
-    const libFace = hasLib() && k.startsWith('lib:') && FontLib.get(k.slice(4)) && !FontLib.get(k.slice(4)).builtin ? FontLib.get(k.slice(4)).css : '';
-    const css = await inlineCss([SITE_FONTS, libFace, window.LOG_CSS || '', tpl ? tpl.css || '' : '', EXTRA].join('\n'));
-    const fam = fontCss(opt.font).replace(/"/g, "'");
-    const holder = document.createElement('div');
-    holder.innerHTML = LogConverter.statusHtml(d, tpl);
-    holder.querySelectorAll('details').forEach(x => x.setAttribute('open', ''));   // 접힌 おまけ 는 펼쳐서
-    // 체크 안 한 칸 지우기 (틀 안의 data-sec="info chips" → 둘 다 꺼져 있을 때만 지움)
-    holder.querySelectorAll('[data-sec]').forEach(el => {
-      if (!el.dataset.sec.split(/\s+/).some(k => on[k])) el.remove();
-    });
-    await Promise.all([...holder.querySelectorAll('img[src]')].map(async im => {
-      const v = await toData(im.getAttribute('src'));
-      if (v) im.setAttribute('src', v); else im.remove();
-    }));
+    ed.innerHTML = store.get(DRAFT_KEY, '') || (store.get('qx.text', '') ? toHtml(rawToParas(store.get('qx.text', ''))) : '');
 
-    // 숨은 칸에서 실제 높이 재기
-    const ifr = document.createElement('iframe');
-    ifr.style.cssText = `position:fixed;left:-99999px;top:0;width:${cssW}px;height:200px;border:0;visibility:hidden;`;
-    document.body.appendChild(ifr);
-    const doc = ifr.contentDocument;
-    doc.open();
-    doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style><style>html,body{margin:0;background:transparent;}</style></head><body>` +
-      `<div class="cl-log" id="xsRoot" style="width:${cssW}px;font-family:${fam}, sans-serif;margin:0;padding:0;box-sizing:border-box;display:flow-root;background:transparent;">${holder.innerHTML}</div></body></html>`);
-    doc.close();
-    try { await doc.fonts.ready; } catch (e) {}
-    await Promise.all([...doc.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-    await new Promise(r => setTimeout(r, 60));
-    const root = doc.getElementById('xsRoot');
-    const h = Math.ceil(root.getBoundingClientRect().height) || 10;
-    const xhtml = new XMLSerializer().serializeToString(root);
-    ifr.remove();
-
-    // 상태창 크기 그대로 × 배율 (바깥은 투명)
-    // SVG 자체 크기 = 잴 때 쓴 폭 → 틀의 @media 가 PC·폰 상관없이 똑같이 적용돼요
-    const sc = opt.scale || 3;
-    const W = Math.round(cssW * sc), H = Math.round(h * sc);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cssW}" height="${h}" viewBox="0 0 ${cssW} ${h}">` +
-      `<foreignObject x="0" y="0" width="${cssW}" height="${h}">` +
-      `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${cssW}px;"><style><![CDATA[${css.replace(/]]>/g, '')}\nhtml,body{margin:0}]]></style>${xhtml}</div>` +
-      `</foreignObject></svg>`;
-    const img = await new Promise((res, rej) => {
-      const im = new Image();
-      im.onload = () => res(im); im.onerror = () => rej(new Error('svg'));
-      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    });
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    cv.getContext('2d').drawImage(img, 0, 0, W, H);
-    return { canvases: [cv], fs: opt.fs };
-  }
-
-  /* =========================================================
-     5. 스튜디오 창
-     ========================================================= */
-  async function open(it, { mode } = {}) {
-    if (!it) return toast('작업할 글을 먼저 골라 주세요');
-    const groups = collect(it);
-    const stList = LogConverter.statusList ? LogConverter.statusList(it.text || '') : [];
-    const opt = {
-      size: store.get('xp.size', 'tall'), font: store.get('xp.font', 'mona'),
-      fs: +store.get('xp.fs', 36), fit: store.get('xp.fit', '1') === '1',
-      align: store.get('xp.align', 'left'),
-      memo: store.get('xp.memo', 'yellow'),                          // 📝 메모 쪽지 색
-      stStyle: store.get('xp.stStyle', 'tpl'),                       // 상태창: tpl = 틀 디자인 그대로 / text = 글자만
-      cssW: +store.get('xp.cssW', 420),
-      scale: +store.get('xp.scale', 3),
-      tplFile: store.get('xp.tpl', (typeof Templates !== 'undefined' && Templates.current() || {}).file || '')
-    };
-    const TPLS = typeof Templates !== 'undefined' ? Templates.cached() : [];
-    const tplObj = () => TPLS.find(t => t.file === opt.tplFile) || null;
-    if (!SIZES[opt.size]) opt.size = 'tall';
-    if (!FS.includes(opt.fs)) opt.fs = FS.reduce((a, f) => Math.abs(f - opt.fs) < Math.abs(a - opt.fs) ? f : a, FS[0]);   // 예전 크기(24 등) → 가까운 칸
-    opt.font = OLD_KEY[opt.font] || opt.font;
-    if (!fontOk(opt.font)) opt.font = 'lib:Mona12';
-    const secOn = Object.assign(Object.fromEntries(SECTIONS.map(s => [s[0], true])), store.json('xp.sec', {}));
-    let stIdx = 0;
-    const startMode = mode || (groups.length || it.xpDraft?.body || !stList.length ? 'body' : 'status');
-    mode = null;
-    // 고친 내용은 글마다 기억 (it.xpDraft)
-    const draft = it.xpDraft || {};
-    const html = { body: draft.body || groupsHtml(groups), status: draft.status || (stList.length ? toHtml(statusParas(stList[0], secOn)) : '') };
-    let canvases = [];
-
-    const ov = document.createElement('div');
-    ov.className = 'xs-ov';
-    ov.innerHTML = `
-      <div class="xs-box" role="dialog" aria-modal="true">
-        <div class="md-t"><span>📸 발췌 스튜디오</span><button class="md-x" aria-label="닫기">✕</button></div>
-        <div class="xs-tabs">
-          <button class="subtab" data-mode="body">📝 본문 발췌</button>
-          <button class="subtab" data-mode="status">🎀 상태창 발췌</button>
-        </div>
-        <div class="xs-main">
-          <div class="xs-left">
-            <div class="xs-row xs-txt"><span class="xs-lb">비율</span>
-              ${Object.entries(SIZES).map(([k, v]) => `<label class="xs-chip"><input type="radio" name="xsSize" value="${k}" ${k === opt.size ? 'checked' : ''}><span>${v.label}</span></label>`).join('')}
-            </div>
-            <div class="xs-row xs-st">
-              <span class="xs-lb">상태창</span>
-              <select class="tx sel" id="xsSt">${stList.map((d, i) => `<option value="${i}">#${i + 1} ${esc(txt([d.turn, d.date].filter(Boolean).join(' ')) || '상태창')}</option>`).join('')}</select>
-              <label class="xs-chip"><input type="radio" name="xsStStyle" value="tpl" ${opt.stStyle === 'tpl' ? 'checked' : ''}><span>🎨 틀 디자인</span></label>
-              <label class="xs-chip"><input type="radio" name="xsStStyle" value="text" ${opt.stStyle === 'text' ? 'checked' : ''}><span>📝 글자만</span></label>
-            </div>
-            <div class="xs-row xs-st xs-tplonly"><span class="xs-lb">틀</span>
-              <select class="tx sel" id="xsTpl"><option value="">기본 상태창</option>${TPLS.map(t => `<option value="${esc(t.file)}" ${t.file === opt.tplFile ? 'selected' : ''}>${esc(t.name || t.file)}</option>`).join('')}</select>
-              <select class="tx sel xs-fs" id="xsCssW" title="상태창 너비 (좁으면 폰 화면 모양, 넓으면 PC 화면 모양)">${[340, 420, 520, 660].map(w => `<option value="${w}" ${w === opt.cssW ? 'selected' : ''}>폭 ${w}</option>`).join('')}</select>
-              <select class="tx sel xs-fs" id="xsScale" title="크기 배율 (클수록 선명)">${[2, 3, 4].map(n => `<option value="${n}" ${n === opt.scale ? 'selected' : ''}>×${n}</option>`).join('')}</select>
-            </div>
-            <div class="xs-row xs-st"><div class="xs-secs">${SECTIONS.map(([k, l]) => `<label class="xs-check"><input type="checkbox" data-sec="${k}" ${secOn[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>
-            <div class="xs-row"><span class="xs-lb">글꼴</span>
-              <select class="tx sel" id="xsFont">${fontSelectHtml(opt.font)}</select>
-              <select class="tx sel xs-fs" id="xsFs">${FS.map(f => `<option value="${f}" ${f === opt.fs ? 'selected' : ''}>${f}px</option>`).join('')}</select>
-              <label class="xs-check" id="xsFitL"><input type="checkbox" id="xsFit" ${opt.fit ? 'checked' : ''}> 한 장에 맞추기</label>
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">정렬</span>
-              <label class="xs-chip"><input type="radio" name="xsAlign" value="left" ${opt.align !== 'justify' ? 'checked' : ''}><span>⫷ 왼쪽 정렬</span></label>
-              <label class="xs-chip"><input type="radio" name="xsAlign" value="justify" ${opt.align === 'justify' ? 'checked' : ''}><span>☰ 양쪽 맞춤</span></label>
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">메모지</span>
-              ${Object.entries(MEMO_COL).map(([k, v]) => `<label class="xs-chip xs-mc"><input type="radio" name="xsMemo" value="${k}" ${k === (MEMO_COL[opt.memo] ? opt.memo : 'yellow') ? 'checked' : ''}><span><i style="background:${v.bg};border-color:${v.line}"></i>${v.label}</span></label>`).join('')}
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">글</span>
-              <button class="ed-mode" id="xsPaste">📋 붙여넣기</button>
-              <button class="ed-mode" id="xsWipe">🧹 전체 비우기</button>
-              <small class="xs-tip">*지문* · \`속마음\` 은 붙여 넣으면 알아서 바뀌어요 (*지문*만 붙이면 진하게) · 바꾸고 싶으면 그 줄에 커서 두고 줄 종류 버튼</small>
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">형광펜</span>
-              <span class="ed-colors">${HL.map(c => `<button class="ed-color" data-hl="${c}" style="background:${c}" title="드래그한 곳 칠하기"></button>`).join('')}</span>
-              <button class="ed-mode" data-hl="">🧽 지우기</button>
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">줄 종류</span>
-              ${['talk', 'narr', 'thought', 'memo', 'h', 'kv'].map(k => `<button class="ed-mode xs-k" data-k="${k}">${K_LABEL[k]}</button>`).join('')}
-              <button class="ed-mode" data-sep="1">♡ 구분선</button>
-            </div>
-            <div class="xs-row xs-txt"><span class="xs-lb">말풍선</span>
-              <button class="ed-mode" id="xsBub">💬 말풍선 달기 · 고치기</button>
-              <small class="xs-tip">글을 드래그하고 누르면 새 말풍선 · 말풍선 단 글(점선 밑줄)에 커서를 두고 누르면 고치기/지우기</small>
-            </div>
- <div class="xs-ed xs-txt" id="xsEd" contenteditable="true" spellcheck="false"></div>
-            <div class="xs-help" id="xsHelp"></div>
-          </div>
-          <div class="xs-right">
-            <div class="xs-info" id="xsInfo">그리는 중… ✏</div>
-            <div class="xs-prev" id="xsPrev"></div>
-          </div>
-        </div>
-        <div class="md-f">
-          <button class="btn white" data-act="reload">↺ 처음부터</button>
-          <button class="btn white" data-act="close">닫기</button>
-          <button class="btn" data-act="copy">📋 이미지 복사</button>
-          <button class="btn pink" data-act="save">💾 PNG 저장</button>
-        </div>
-      </div>`;
-    document.body.appendChild(ov);
-    const $ = s => ov.querySelector(s);
-    const ed = $('#xsEd');
-
-    const keepDraft = () => {
-      html[mode] = ed.innerHTML;
-      it.xpDraft = { body: html.body, status: html.status };
-      if (it.id === 'quick') store.set('qx.html', html.body);       // 📸 바로 발췌는 이 브라우저에 기억
-      else if (typeof Drawer !== 'undefined') Drawer.quietSave();
+    /* --- 글 칸 = 그림을 줄인 모양 (글꼴 · 크기 · 여백 · 메모지 색) --- */
+    const paperCss = () => {
+      const size = SIZES[opt.size] ? opt.size : 'auto', sz = SIZES[size], { padX, padY } = margins(size);
+      const k = (ed.clientWidth || 300) / sz.w;
+      ed.style.setProperty('--e', lastFs * k + 'px');
+      ed.style.setProperty('--sh', Math.max(4, Math.round(lastFs * .2)) * k + 'px');
+      ed.style.setProperty('--bw', Math.max(1, Math.max(2, Math.round(lastFs / 18)) * k) + 'px');
+      ed.style.padding = `${padY * k}px ${padX * k}px`;
+      ed.style.minHeight = (sz.h ? sz.h : Math.round(sz.w * .45)) * k + 'px';
+      ed.style.fontFamily = `${EMOJI}, ${fontCss(useFont())}, sans-serif`;
+      const m = MEMO_COL[opt.memo]; ed.style.setProperty('--xm-bg', m.bg); ed.style.setProperty('--xm-ln', m.line);
+      ed.dataset.align = opt.align;
+      ed.querySelectorAll('p[data-k="cut"]').forEach((c, i) => { c.dataset.n = i + 2; c.contentEditable = 'false'; c.textContent = ''; });
     };
 
-    let busy = 0, again = false;
+    /* --- 그리기 --- */
+    const showPages = r => {
+      const n = canvases.length, c0 = canvases[0];
+      pagesEl.replaceChildren(...canvases.map((cv, i) => {
+        const f = document.createElement('figure'); f.className = 'xe-pg';
+        f.innerHTML = `<figcaption>${i + 1}장${n > 1 ? ` <button class="xe-pgc" data-i="${i}">📋 복사</button>` : ''}</figcaption>`;
+        f.prepend(cv); return f;
+      }));
+      body.classList.toggle('xe-multi', n > 1);
+      info.innerHTML = `${c0.width}×${c0.height} · <b>${n}장</b>` + (r.cut ? ' · ✂ 1장 높이에 맞췄어요' : n > 1 ? ' · 길어서 나뉘었어요' : '') +
+        (r.fs !== opt.fs ? ` · 글자를 ${r.fs}px로 줄였어요` : '');
+      $('xeCount').textContent = `${SIZES[opt.size].label} · ${n}장`;
+    };
+    let busy = false, again = false;
     const redraw = async () => {
       if (busy) { again = true; return; }
-      busy = 1;
-      const tplMode = mode === 'status' && opt.stStyle === 'tpl';
-      const paras = tplMode ? [] : readEditor(ed);
-      if (tplMode) {
-        if (!stList.length) { canvases = []; $('#xsPrev').innerHTML = ''; $('#xsInfo').textContent = '이 글에는 상태창이 없어요 (｡•́︿•̀｡)'; }
-        else {
-          $('#xsInfo').textContent = '상태창 그리는 중… ✏';
-          try {
-            const r = await renderTplStatus(pickSections(stList[stIdx], secOn), tplObj(), opt, secOn);
-            canvases = r.canvases;
-            const prev = $('#xsPrev'); prev.innerHTML = '';
-            const im = new Image(); im.src = canvases[0].toDataURL('image/png'); prev.appendChild(im);
-            $('#xsInfo').innerHTML = `${canvases[0].width}×${canvases[0].height} · 🎨 ${esc((tplObj() || {}).name || '기본 상태창')} · 상태창만 (바깥은 투명)`;
-          } catch (err) {
-            canvases = []; $('#xsPrev').innerHTML = '';
-            $('#xsInfo').innerHTML = '⚠️ 이 브라우저에선 틀 그대로 그리기가 안 돼요 → <b>📝 글자만</b>을 써 주세요';
-          }
+      busy = true;
+      try {
+        const paras = readEditor(ed);
+        if (!paras.some(p => p.k !== 'cut' && p.k !== 'sep')) {
+          canvases = []; pagesEl.replaceChildren(); body.classList.remove('xe-multi');
+          info.textContent = '글을 붙여 넣거나 바로 써 주세요 ✏'; $('xeCount').textContent = SIZES[opt.size].label;
+        } else {
+          const r = await render(paras, { ...opt, font: useFont() });
+          canvases = r.canvases;
+          if (r.fs !== lastFs) { lastFs = r.fs; paperCss(); }
+          showPages(r);
         }
-      } else if (!paras.length) {
-        canvases = [];
-        $('#xsPrev').innerHTML = '';
-        $('#xsInfo').textContent = '왼쪽에 글이 없어요 (｡•́︿•̀｡)';
-      } else {
-        const r = await render(paras, opt);
-        canvases = r.canvases;
-        const prev = $('#xsPrev'); prev.innerHTML = '';
-        canvases.forEach(cv => { const im = new Image(); im.src = cv.toDataURL('image/png'); prev.appendChild(im); });
-        const sz = SIZES[opt.size];
-        $('#xsInfo').innerHTML = `${canvases[0].width}×${canvases[0].height}` +
-          (canvases.length > 1 ? ` · <b>${canvases.length}장</b>으로 나뉘었어요` : ' · 1장') +
-          (r.fs !== opt.fs ? ` · 글자를 ${r.fs}px로 줄였어요` : '') +
-          (sz.h ? '' : ' · 글 길이만큼 세로가 늘어나요');
-      }
-      busy = 0;
+      } catch (e) { console.error(e); info.textContent = '⚠️ 그리다가 문제가 생겼어요: ' + e.message; }
+      busy = false;
       if (again) { again = false; redraw(); }
     };
     let tm;
-    const soon = () => { clearTimeout(tm); tm = setTimeout(redraw, 300); };
-
-    const setMode = m => {
-      if (ed.isConnected && mode) html[mode] = ed.innerHTML;
-      mode = m;
-      ov.querySelectorAll('.xs-tabs .subtab').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-      ed.innerHTML = html[m] || '';
-      showRows();
-      $('#xsHelp').innerHTML = m === 'body'
-        ? (groups.length || draft.body || it.id === 'quick' ? '글을 바로 고칠 수 있어요 · <b>Enter</b> = 새 문단, <b>Shift+Enter</b> = 줄바꿈 (📝 메모 안에선 Enter = 줄바꿈 · 빈 줄에서 한 번 더 = 메모 밖으로) · 드래그 후 형광펜 색을 누르면 칠해져요'
-          : '📸 발췌 표시한 문장이 없어요. ② 편집에서 📸 발췌 펜으로 드래그하거나, 여기에 바로 써도 돼요')
-        : (stList.length ? '📝 글자만: 보여줄 칸을 고르면 아래 글이 새로 채워져요 (고친 내용은 사라져요) · 글은 바로 고칠 수 있어요'
-          : '이 글에는 상태창이 없어요 (｡•́︿•̀｡)');
-      redraw();
-    };
-
-    // 탭·서식에 따라 보이는 줄 바꾸기
-    function showRows() {
-      const st = mode === 'status', tpl = st && opt.stStyle === 'tpl';
-      ov.querySelectorAll('.xs-st').forEach(r => r.hidden = !st);
-      ov.querySelectorAll('.xs-tplonly').forEach(r => r.hidden = !tpl);
-      ov.querySelectorAll('.xs-txt').forEach(r => r.hidden = tpl);
-      $('#xsHelp').hidden = tpl;
-      $('#xsFitL').hidden = opt.size === 'auto' || tpl;
-      $('#xsFs').hidden = tpl;                 // 틀 디자인은 글꼴만 바꾸고 크기는 틀 그대로
-    }
+    const soon = () => { clearTimeout(tm); tm = setTimeout(redraw, 350); };
+    const changed = () => { keep(); paperCss(); redraw(); };
 
     /* --- 편집기 --- */
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
-    ed.addEventListener('input', () => { keepDraft(); soon(); });
-    /* 🧹 붙여넣기 뒤 정리 — 브라우저가 몰래 붙인 글자색(span style) 을 걷어내고, 줄마다 <p data-k> 로 감싸요
-       (이게 남아 있으면 줄 종류 버튼을 눌러도 색이 안 바뀌었어요) */
+    const selIn = () => {
+      const s = window.getSelection();
+      if (!s.rangeCount) return null;
+      const r = s.getRangeAt(0);
+      return ed.contains(r.commonAncestorContainer) ? r : null;
+    };
+    const caretAt = (node, off = 0) => { const r = document.createRange(); r.setStart(node, off); r.collapse(true); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); };
+    /* 🧹 정리 — 브라우저가 몰래 붙인 글자색을 걷어내고, 줄마다 <p data-k> 로 감싸요 */
     const tidy = () => {
       const s = window.getSelection(), r = selIn();
-      const keep = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset];
+      const kp = r && [r.startContainer, r.startOffset, r.endContainer, r.endOffset];
       ed.querySelectorAll('span, font, b, strong, i, em').forEach(n => {
         if (n.dataset && n.dataset.hl) { n.setAttribute('style', 'background:' + n.dataset.hl); return; }
+        if (n.classList.contains('xs-bub')) return;
         n.replaceWith(...n.childNodes);
       });
       ed.querySelectorAll('[style]:not([data-hl])').forEach(n => n.removeAttribute('style'));
@@ -826,16 +616,17 @@ const Excerpt = (() => {
         if (!loose) { loose = document.createElement('p'); loose.dataset.k = 'talk'; c.before(loose); }
         loose.appendChild(c);
       });
-      if (keep) try { s.setBaseAndExtent(...keep); } catch (e) {}
+      if (kp) try { s.setBaseAndExtent(...kp); } catch (e) {}
     };
     const curPara = () => { const r = selIn(); if (!r) return null; let n = r.startContainer; while (n && n.parentNode !== ed) n = n.parentNode; return n && n.nodeType === 1 ? n : null; };
+    const loose = () => [...ed.childNodes].some(c => (c.nodeType === 3 && c.nodeValue.trim()) || (c.nodeType === 1 && (c.tagName !== 'P' || !c.dataset.k)));
 
-    ed.addEventListener('paste', e => {          // 붙여넣기는 글자만 · 여러 줄이면 대사/지문 나눠서 (번역 줄은 대사에 붙여요)
+    ed.addEventListener('input', () => { if (loose()) tidy(); keep(); soon(); });
+    ed.addEventListener('paste', e => {          // 붙여넣기는 글자만 · 여러 줄이면 대사/지문 나눠서
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text/plain');
       const lines = t.replace(/\r\n?/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);
-      // 지문만 붙여 넣었을 때 → 지문 서식 말고 대사처럼 진하게 (pasteParas)
-      if (lines.length <= 1 && !/class\s*=\s*["']cl-/.test(t)) {   // 한 줄 → 지금 줄에 글자만 넣어요
+      if (lines.length <= 1 && !/class\s*=\s*["']cl-/.test(t)) {   // 한 줄 → 지금 줄에 글자만
         const p0 = curPara(), wasEmpty = !p0 || !p0.textContent.trim();
         const s1 = (lines[0] || '').replace(/\*([^*]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/^[*`]+|[*`]+$/g, '').trim();
         document.execCommand('insertText', false, s1);
@@ -843,27 +634,21 @@ const Excerpt = (() => {
         const p1 = curPara();
         if (p1 && wasEmpty && p1.dataset.k !== 'sep') { const k = lineToPara(lines[0] || '').k; p1.dataset.k = k === 'narr' ? 'talk' : k; }
       } else {
-        const paras = pasteParas(t);
-        // 여러 줄 → 지금 줄 다음에 새 줄들로 (지금 줄과 섞이지 않게 · 빈 줄이면 그 자리에)
         tidy();
-        const box = document.createElement('div'); box.innerHTML = toHtml(paras);
+        const box = document.createElement('div'); box.innerHTML = toHtml(pasteParas(t));
         const nodes = [...box.childNodes], p0 = curPara();
-        if (!ed.textContent.trim()) ed.replaceChildren(...nodes);
-        else if (p0 && !p0.textContent.trim()) p0.replaceWith(...nodes);
+        if (!ed.textContent.trim() && !ed.querySelector('p[data-k="cut"]')) ed.replaceChildren(...nodes);
+        else if (p0 && !p0.textContent.trim() && p0.dataset.k !== 'cut') p0.replaceWith(...nodes);
         else if (p0) p0.after(...nodes);
         else ed.append(...nodes);
         const last = nodes[nodes.length - 1];
         if (last) { const r = document.createRange(); r.selectNodeContents(last); r.collapse(false); const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r); }
       }
-      keepDraft(); soon();
+      changed();
     });
-    ed.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); }
-    });
-    /* 📝 메모 쪽지 안에서 Enter = 줄바꿈 (새 쪽지 안 생김)
-         · 맨 끝에서 Enter 를 한 번 더 (빈 줄에서) 누르면 쪽지 밖으로 나가서 새 문단
-         · 폰 키보드도 되게 keydown 대신 beforeinput 으로 */
-    let memoBr = null;   // 방금 맨 끝에 줄바꿈을 넣은 쪽지
+    ed.addEventListener('keydown', e => { if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); } });
+    /* 📝 메모 안에서 Enter = 줄바꿈 · 빈 줄에서 한 번 더 = 메모 밖으로 */
+    let memoBr = null;
     const caretMemo = () => {
       const s = window.getSelection(); if (!s.rangeCount || !s.isCollapsed) return null;
       const n = s.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentNode);
@@ -875,30 +660,24 @@ const Excerpt = (() => {
       if (e.inputType !== 'insertParagraph') return;
       const c = caretMemo(); if (!c) return;
       e.preventDefault();
-      if (memoBr === c.m && atEnd(c.m, c.r)) {           // 빈 줄에서 한 번 더 → 쪽지 밖으로
+      if (memoBr === c.m && atEnd(c.m, c.r)) {
         while (c.m.lastChild && (c.m.lastChild.nodeName === 'BR' || (c.m.lastChild.nodeType === 3 && !c.m.lastChild.nodeValue.trim()))) c.m.lastChild.remove();
         const np = document.createElement('p'); np.dataset.k = 'talk'; np.appendChild(document.createElement('br'));
-        c.m.after(np); memoBr = null;
-        const r = document.createRange(); r.setStart(np, 0); r.collapse(true); const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+        c.m.after(np); memoBr = null; caretAt(np);
       } else {
         document.execCommand('insertLineBreak');
         memoBr = atEnd(c.m, window.getSelection().getRangeAt(0)) ? c.m : null;
       }
       ed.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    ed.addEventListener('input', e => { if (e.inputType && e.inputType !== 'insertLineBreak') memoBr = null; });   // 글자를 치면 「한 번 더」 초기화
+    ed.addEventListener('input', e => { if (e.inputType && e.inputType !== 'insertLineBreak') memoBr = null; });
 
-    const selIn = () => {
-      const s = window.getSelection();
-      if (!s.rangeCount) return null;
-      const r = s.getRangeAt(0);
-      return ed.contains(r.commonAncestorContainer) ? r : null;
-    };
     const textNodesIn = r => {
       const root = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentNode;
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => r.intersectsNode(n) && n.nodeValue ? 1 : 2 });
       const out = []; while (w.nextNode()) out.push(w.currentNode); return out;
     };
+    // 🖍 형광펜
     const paint = color => {
       const r = selIn();
       if (!r || r.collapsed) return toast('칠할 곳을 먼저 드래그해 주세요');
@@ -911,12 +690,12 @@ const Excerpt = (() => {
         if (e < t.nodeValue.length) t.splitText(e);
         if (s > 0) t = t.splitText(s);
         const old = t.parentElement.closest('[data-hl]');
-        if (old && old.textContent === t.nodeValue) {         // 이미 칠한 덩어리 → 색만 바꾸기/지우기
+        if (old && old.textContent === t.nodeValue) {
           if (color) { old.dataset.hl = color; old.style.background = color; } else old.replaceWith(...old.childNodes);
           return;
         }
         if (!color && !old) return;
-        if (old) {   // 칠한 덩어리 일부 → 바깥으로 빼서 따로 칠하기
+        if (old) {
           const before = old.cloneNode(false), after = old.cloneNode(false);
           let hit = false;
           [...old.childNodes].forEach(c => { if (c === t) hit = true; else (hit ? after : before).appendChild(c); });
@@ -927,18 +706,17 @@ const Excerpt = (() => {
         if (color) { const sp = document.createElement('span'); sp.dataset.hl = color; sp.style.background = color; t.before(sp); sp.appendChild(t); }
       });
       window.getSelection().removeAllRanges();
-      keepDraft(); redraw();
+      changed();
     };
-    // 💬 말풍선 달기 · 고치기
+    // 💬 말풍선
     const bubAsk = (cur = {}) => Modal.open({
       title: '💬 말풍선 메모',
       html: `<label class="md-field"><span>메모</span><textarea class="tx" name="note" rows="2" placeholder="말풍선에 쓸 메모">${escT(cur.note || '')}</textarea></label>
         <div class="xs-bubc">${Object.entries(BUB_COL).map(([k, v]) => `<label class="xs-chip"><input type="radio" name="bc" value="${k}" ${k === (cur.c || store.get('xp.bubC', 'white')) ? 'checked' : ''}><span><i style="background:${v.bg}"></i>${v.label}</span></label>`).join('')}</div>`,
-      buttons: [...(cur.note ? [{ label: '🗑 말풍선 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
+      buttons: [...(cur.note ? [{ label: '🗑 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
       focus: 'textarea'
     });
-    $('#xsBub').addEventListener('mousedown', e => e.preventDefault());
-    $('#xsBub').onclick = async () => {
+    const bubble = async () => {
       const r = selIn();
       if (!r) return toast('말풍선 달 글을 먼저 드래그해 주세요');
       const host = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.xs-bub');
@@ -949,163 +727,217 @@ const Excerpt = (() => {
         if (v === 'del') all.forEach(sp => sp.replaceWith(...sp.childNodes));
         else if (v && v.note.trim()) all.forEach(sp => { sp.dataset.note = v.note.trim(); sp.dataset.bc = v.bc; sp.title = '💬 ' + v.note.trim(); store.set('xp.bubC', v.bc); });
         else return;
-        ed.normalize(); keepDraft(); redraw(); return;
+        ed.normalize(); changed(); return;
       }
-      const keep = r.cloneRange(), nodes = textNodesIn(keep);
+      const kr = r.cloneRange(), nodes = textNodesIn(kr);
       const v = await bubAsk();
       if (!v || v === 'del' || !v.note.trim()) return;
       store.set('xp.bubC', v.bc);
       const bid = 'b' + Date.now().toString(36);
       nodes.forEach(n => {
         let s0 = 0, e0 = n.nodeValue.length;
-        if (n === keep.startContainer) s0 = keep.startOffset;
-        if (n === keep.endContainer) e0 = keep.endOffset;
+        if (n === kr.startContainer) s0 = kr.startOffset;
+        if (n === kr.endContainer) e0 = kr.endOffset;
         if (s0 >= e0) return;
         let t = n;
         if (e0 < t.nodeValue.length) t.splitText(e0);
         if (s0 > 0) t = t.splitText(s0);
-        const old = t.parentElement.closest('.xs-bub'); if (old) return;   // 이미 다른 말풍선이 있는 글자는 건너뛰기
+        if (t.parentElement.closest('.xs-bub')) return;
         const sp = document.createElement('span'); sp.className = 'xs-bub';
         Object.assign(sp.dataset, { bid, note: v.note.trim(), bc: v.bc }); sp.title = '💬 ' + v.note.trim();
         t.before(sp); sp.appendChild(t);
       });
       window.getSelection().removeAllRanges();
-      keepDraft(); redraw();
+      changed();
     };
-
-    ov.querySelectorAll('[data-hl]').forEach(b => {
-      if (!b.closest('.xs-row')) return;
-      b.addEventListener('mousedown', e => e.preventDefault());       // 선택이 안 풀리게
-      b.onclick = () => paint(b.dataset.hl);
-    });
-
-    // 커서·선택이 걸친 문단들
-    const parasInSel = () => {
-      const r = selIn(); if (!r) return [];
-      return [...ed.children].filter(p => r.intersectsNode(p));
+    // ✏ 서식 (커서·선택이 걸친 줄)
+    const parasInSel = () => { const r = selIn(); if (!r) return []; return [...ed.children].filter(p => r.intersectsNode(p) && p.dataset.k !== 'cut'); };
+    const setKind = k => {
+      if (selIn()) tidy();
+      const ps = parasInSel();
+      if (!ps.length && k === 'memo') {   // 커서 없이 📝 메모 → 맨 끝에 새 메모
+        const m = document.createElement('p'); m.dataset.k = 'memo'; m.textContent = '메모'; ed.appendChild(m);
+        const r = document.createRange(); r.selectNodeContents(m); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        return changed();
+      }
+      if (!ps.length) return toast('바꿀 줄에 커서를 두고 눌러 주세요');
+      ps.forEach(p => { if (p.dataset.k !== 'sep') p.dataset.k = k; });
+      changed();
     };
-    ov.querySelectorAll('.xs-k').forEach(b => {
-      b.addEventListener('mousedown', e => e.preventDefault());
-      b.onclick = () => {
-        if (selIn()) tidy();                          // 줄로 안 감싸진 글자·몰래 붙은 글자색 정리부터
-        const ps = parasInSel();
-        if (!ps.length && b.dataset.k === 'memo') {   // 커서 없이 📝 메모 → 맨 끝에 새 메모 쪽지
-          const m = document.createElement('p'); m.dataset.k = 'memo'; m.textContent = '메모'; ed.appendChild(m);
-          const r = document.createRange(); r.selectNodeContents(m); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-          keepDraft(); redraw(); return;
-        }
-        if (!ps.length) return toast('바꿀 줄에 커서를 두고 눌러 주세요');
-        ps.forEach(p => { if (p.dataset.k !== 'sep') p.dataset.k = b.dataset.k; });
-        keepDraft(); redraw();
-      };
-    });
-    // 📋 붙여넣기 · 🧹 전체 비우기
-    const addRaw = t => {
-      const add = toHtml(pasteParas(t));
-      if (!ed.textContent.trim()) ed.innerHTML = add; else ed.insertAdjacentHTML('beforeend', add);
-      keepDraft(); redraw(); ed.scrollTop = ed.scrollHeight;
-    };
-    $('#xsPaste').onclick = async () => {
-      try { const t = await navigator.clipboard.readText(); if (!t.trim()) return toast('복사된 글이 없어요'); addRaw(t); toast('📋 붙여 넣었어요'); }
-      catch (e) { ed.focus(); toast('이 브라우저에선 버튼이 안 돼요 · 글 칸을 길게 눌러 붙여넣기 해 주세요'); }
-    };
-    $('#xsWipe').onclick = async () => {
-      if (!ed.textContent.trim()) return;
-      if (!await Modal.confirm('글을 전부 지울까요?', { ok: '비우기' })) return;
-      ed.innerHTML = ''; keepDraft(); redraw(); ed.focus();
-    };
-    $('[data-sep]').addEventListener('mousedown', e => e.preventDefault());
-    $('[data-sep]').onclick = () => {
+    const addSep = () => {
       const ps = parasInSel();
       const sep = document.createElement('p'); sep.dataset.k = 'sep'; sep.textContent = '♡';
       if (ps.length) ps[ps.length - 1].after(sep); else ed.appendChild(sep);
-      keepDraft(); redraw();
+      changed();
+    };
+    // ✂ 나누기 — 커서 자리부터 다음 장
+    const newCut = () => { const c = document.createElement('p'); c.dataset.k = 'cut'; c.contentEditable = 'false'; return c; };
+    const addCut = () => {
+      if (selIn()) tidy();
+      const r = selIn(), p = r ? curPara() : null;
+      if (!p) { if (!ed.textContent.trim()) return toast('글을 먼저 써 주세요'); ed.appendChild(newCut()); return changed(); }
+      if (p.dataset.k === 'cut') return;
+      const head = document.createRange(); head.setStart(p, 0); head.setEnd(r.startContainer, r.startOffset);
+      const tail = document.createRange(); tail.setStart(r.startContainer, r.startOffset); tail.setEnd(p, p.childNodes.length);
+      const cut = newCut();
+      if (!head.toString().trim()) p.before(cut);
+      else if (!tail.toString().trim()) p.after(cut);
+      else {
+        const np = document.createElement('p'); np.dataset.k = p.dataset.k || 'talk';
+        np.appendChild(tail.extractContents());
+        while (np.firstChild && np.firstChild.nodeName === 'BR') np.firstChild.remove();
+        p.after(cut, np); caretAt(np);
+      }
+      changed(); toast('✂ 여기서 다음 장이에요');
+    };
+    const cutEvery = () => {
+      ed.querySelectorAll('p[data-k="cut"]').forEach(c => c.remove());
+      const ps = [...ed.children].filter(p => p.dataset.k !== 'sep' && p.textContent.trim());
+      if (ps.length < 2) return toast('나눌 문단이 하나뿐이에요');
+      ps.slice(1).forEach(p => p.before(newCut()));
+      changed(); toast(`✂ ${ps.length}장으로 나눴어요`);
+    };
+    const cutNone = () => {
+      const cs = ed.querySelectorAll('p[data-k="cut"]');
+      if (!cs.length) return toast('나눈 곳이 없어요');
+      cs.forEach(c => c.remove()); changed(); toast('↺ 한 장으로 합쳤어요');
+    };
+    ed.addEventListener('click', e => {   // ✂ 점선을 누르면 합치기
+      const c = e.target.closest && e.target.closest('p[data-k="cut"]');
+      if (c && ed.contains(c)) { c.remove(); changed(); toast('↺ 합쳤어요'); }
+    });
+
+    /* --- 도구 (두 줄) --- */
+    tb.addEventListener('mousedown', e => { if (!e.target.closest('select, input')) e.preventDefault(); });   // 글 칸 커서가 안 풀리게
+    tb.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const fold = b.closest('.xe-fold');
+      if (b.classList.contains('xe-head')) {
+        const open = !fold.classList.contains('open');
+        tb.querySelectorAll('.xe-fold').forEach(f => f.classList.remove('open'));
+        if (open) fold.classList.add('open');
+        return;
+      }
+      if (b.dataset.k) return setKind(b.dataset.k);
+      if (b.dataset.memo) { opt.memo = b.dataset.memo; saveStyle(); applyUI(); paperCss(); return redraw(); }
+      if (b.dataset.hl != null) return paint(b.dataset.hl);
+      ({ sep: addSep, cut: addCut, bub: bubble, done: () => ed.blur() })[b.dataset.act]?.();
+    });
+
+    /* --- 📱 폰: 도구는 키보드 바로 위 --- */
+    const placeTb = () => {
+      const vv = window.visualViewport;
+      tb.style.setProperty('--kb', (vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0) + 'px');
+    };
+    if (window.visualViewport) ['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, placeTb));
+    ed.addEventListener('focus', () => { body.classList.add('xe-typing'); placeTb(); });
+    ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) body.classList.remove('xe-typing'); }, 120));
+
+    /* --- 📋 붙여넣기 · 🧹 비우기 --- */
+    $('xePaste').onclick = async () => {
+      try {
+        const t = await navigator.clipboard.readText();
+        if (!t.trim()) return toast('복사된 글이 없어요');
+        const add = toHtml(pasteParas(t));
+        if (!ed.textContent.trim() && !ed.querySelector('p[data-k="cut"]')) ed.innerHTML = add; else ed.insertAdjacentHTML('beforeend', add);
+        changed(); toast('📋 붙여 넣었어요');
+      } catch (e) { ed.focus(); toast('이 브라우저에선 버튼이 안 돼요 · 글 칸을 길게 눌러 붙여넣기 해 주세요'); }
+    };
+    $('xeWipe').onclick = async () => {
+      if (!ed.textContent.trim() && !ed.children.length) return;
+      if (!await Modal.confirm('글을 전부 지울까요?', { ok: '비우기' })) return;
+      ed.innerHTML = ''; changed();
     };
 
-    /* --- 옵션 --- */
-    ov.querySelectorAll('input[name=xsSize]').forEach(r => r.onchange = () => {
-      opt.size = r.value; store.set('xp.size', opt.size);
-      showRows();
-      redraw();
-    });
-    ov.querySelectorAll('input[name=xsAlign]').forEach(r => r.onchange = () => { opt.align = r.value; store.set('xp.align', opt.align); ed.dataset.align = opt.align; redraw(); });
-    const memoCss = () => { const c = MEMO_COL[opt.memo] || MEMO_COL.yellow; ed.style.setProperty('--xm-bg', c.bg); ed.style.setProperty('--xm-ln', c.line); };
-    memoCss();
-    ov.querySelectorAll('input[name=xsMemo]').forEach(r => r.onchange = () => { opt.memo = r.value; store.set('xp.memo', opt.memo); memoCss(); redraw(); });
-    ed.dataset.align = opt.align;
-    ov.querySelectorAll('input[name=xsStStyle]').forEach(r => r.onchange = () => {
-      opt.stStyle = r.value; store.set('xp.stStyle', opt.stStyle);
-      if (opt.stStyle === 'text' && !ed.textContent.trim()) refillStatus(); else redraw();
-      showRows();
-    });
-    $('#xsTpl').onchange = e => { opt.tplFile = e.target.value; store.set('xp.tpl', opt.tplFile); redraw(); };
-    $('#xsScale').onchange = e => { opt.scale = +e.target.value; store.set('xp.scale', opt.scale); redraw(); };
-    $('#xsCssW').onchange = e => { opt.cssW = +e.target.value; store.set('xp.cssW', opt.cssW); redraw(); };
-    const edFont = () => { ed.style.fontFamily = fontCss(opt.font) + ', sans-serif'; };
-    $('#xsFont').onchange = e => { opt.font = e.target.value; store.set('xp.font', opt.font); edFont(); redraw(); };
-    edFont();
-    $('#xsFs').onchange = e => { opt.fs = +e.target.value; store.set('xp.fs', opt.fs); redraw(); };
-    $('#xsFit').onchange = e => { opt.fit = e.target.checked; store.set('xp.fit', opt.fit ? '1' : '0'); redraw(); };
-
-    const refillStatus = () => {
-      if (!stList.length) return;
-      if (opt.stStyle === 'tpl') { html.status = toHtml(statusParas(stList[stIdx], secOn)); ed.innerHTML = html.status; it.xpDraft = { body: html.body, status: html.status }; return redraw(); }
-      ed.innerHTML = toHtml(statusParas(stList[stIdx], secOn));
-      keepDraft(); redraw();
+    /* --- 🎨 꾸미기 --- */
+    const deco = $('xeDeco');
+    const fontSel = $('xeFont');
+    const fillFonts = () => {
+      const extra = [['sans', '기본 고딕 (폰 기본 글꼴)'], ['serif', '기본 명조']];
+      if (!fontOk(opt.font)) extra.unshift([opt.font, '🔒 ' + fontLabel(opt.font) + ' (불러오는 중…)']);
+      fontSel.innerHTML = hasLib() ? FontLib.optionsHtml(opt.font, extra) : Object.entries(FONTS).map(([k, v]) => `<option value="${k}" ${k === opt.font ? 'selected' : ''}>${v.label}</option>`).join('');
+      fontSel.value = opt.font;
+      $('xeFontWarn').hidden = fontOk(opt.font);
+      $('xeFontWarn').innerHTML = `🔒 「${esc(fontLabel(opt.font) || '')}」 글꼴을 아직 못 불러와서 Mona12로 보여요<br><small>내 폰트는 이 기기에 보관함 토큰이 있어야 불러와져요</small>`;
     };
-    $('#xsSt').onchange = e => { stIdx = +e.target.value; refillStatus(); };
-    ov.querySelectorAll('[data-sec]').forEach(c => c.onchange = () => {
-      secOn[c.dataset.sec] = c.checked; store.setJson('xp.sec', secOn); refillStatus();
+    $('xeFs').innerHTML = FS.map(f => `<option value="${f}">${f}px</option>`).join('');
+    function applyUI() {
+      deco.querySelectorAll('[data-size]').forEach(b => b.classList.toggle('on', b.dataset.size === opt.size));
+      deco.querySelectorAll('[data-align]').forEach(b => b.classList.toggle('on', b.dataset.align === opt.align));
+      tb.querySelectorAll('[data-memo]').forEach(b => b.classList.toggle('on', b.dataset.memo === opt.memo));
+      $('xeFs').value = opt.fs; $('xeFit').checked = opt.fit;
+      $('xeFitL').hidden = opt.size === 'auto';
+      fillFonts();
+    }
+    deco.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.size) { opt.size = b.dataset.size; lastFs = opt.fs; }
+      else if (b.dataset.align) opt.align = b.dataset.align;
+      else if (b.id === 'xeCutAll') return cutEvery();
+      else if (b.id === 'xeCutNone') return cutNone();
+      else if (b.id === 'xeDecoX') return body.classList.remove('xe-sheet');
+      else return;
+      saveStyle(); applyUI(); paperCss(); redraw();
     });
+    fontSel.onchange = () => { opt.font = fontSel.value; saveStyle(); applyUI(); paperCss(); redraw(); };
+    $('xeFs').onchange = e => { opt.fs = +e.target.value; lastFs = opt.fs; saveStyle(); paperCss(); redraw(); };
+    $('xeFit').onchange = e => { opt.fit = e.target.checked; lastFs = opt.fs; saveStyle(); paperCss(); redraw(); };
+    ['fontlib-priv', 'fontlib-priv-ready'].forEach(ev => addEventListener(ev, () => { applyUI(); paperCss(); redraw(); }));
+    $('xeDecoBtn').onclick = () => body.classList.add('xe-sheet');
+    $('xeDim').onclick = () => body.classList.remove('xe-sheet');
 
-    ov.querySelectorAll('.xs-tabs .subtab').forEach(b => b.onclick = () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
-
-    /* --- 버튼 --- */
-    const close = () => { clearTimeout(tm); keepDraft(); ov.remove(); document.removeEventListener('keydown', onKey); };
-    const onKey = e => { if (e.key === 'Escape') close(); };
-    document.addEventListener('keydown', onKey);
-    $('.md-x').onclick = close;
-    ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-    ov.querySelector('[data-act=close]').onclick = close;
-    ov.querySelector('[data-act=reload]').onclick = async () => {
-      if (!await Modal.confirm('지금 탭의 글을 처음 상태로 되돌릴까요?<br><small>고친 글·형광펜이 사라져요</small>', { ok: '되돌리기' })) return;
-      ed.innerHTML = mode === 'body' ? (it.quickSrc != null ? toHtml(rawToParas(it.quickSrc)) : groupsHtml(collect(it))) : (stList.length ? toHtml(statusParas(stList[stIdx], secOn)) : '');
-      keepDraft(); redraw();
+    /* --- 📋 이미지 복사 · 💾 PNG 저장 --- */
+    const copyPage = i => {
+      const cv = canvases[i]; if (!cv) return toast('그릴 글이 없어요');
+      const fail = () => toast('⚠️ 이 브라우저에선 이미지 복사가 안 돼요 · PNG 저장을 써 주세요');
+      try {
+        const item = new ClipboardItem({ 'image/png': new Promise(res => cv.toBlob(res, 'image/png')) });
+        navigator.clipboard.write([item]).then(() => toast(canvases.length > 1 ? `📋 ${i + 1}장을 복사했어요!` : '📋 이미지를 복사했어요!'), fail);
+      } catch (e) { fail(); }
     };
-    ov.querySelector('[data-act=save]').onclick = async () => {
-      await redraw();
+    const copyAsk = async () => {
       if (!canvases.length) return toast('그릴 글이 없어요');
-      const name = (typeof Drawer !== 'undefined' ? Drawer.fullTitle(it) : '') || 'log';
+      if (canvases.length === 1) return copyPage(0);
+      const v = await Modal.open({ title: '📋 몇 장을 복사할까요?', html: '<p style="margin:0;font-size:12px;color:var(--mute)">이미지 복사는 한 번에 한 장씩만 돼요</p>',
+        buttons: canvases.map((c, i) => ({ label: `${i + 1}장`, value: 'p' + i, cls: i ? 'white' : 'pink' })) });
+      if (v && /^p\d+$/.test(v)) copyPage(+v.slice(1));
+    };
+    const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`; };
+    const savePng = () => {
+      if (!canvases.length) return toast('그릴 글이 없어요');
+      const s = stamp();
       canvases.forEach((cv, n) => {
         const a = document.createElement('a');
-        a.download = `발췌_${name.replace(/[\\/:*?"<>|]/g, '')}${mode === 'status' ? '_상태창' : ''}${canvases.length > 1 ? '_' + (n + 1) : ''}.png`;
+        a.download = `발췌_${s}${canvases.length > 1 ? '_' + (n + 1) : ''}.png`;
         a.href = cv.toDataURL('image/png'); a.click();
       });
       toast('💾 PNG를 저장했어요!');
     };
-    ov.querySelector('[data-act=copy]').onclick = async () => {
-      await redraw();
-      if (!canvases.length) return toast('그릴 글이 없어요');
-      try {
-        const blob = await new Promise(r => canvases[0].toBlob(r, 'image/png'));
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        toast(canvases.length > 1 ? '📋 첫 장을 복사했어요 (나머지는 PNG 저장으로)' : '📋 이미지를 복사했어요!');
-      } catch (err) { toast('⚠️ 이 브라우저에선 이미지 복사가 안 돼요. PNG 저장을 써 주세요'); }
-    };
+    document.querySelectorAll('[data-xe="copy"]').forEach(b => b.onclick = copyAsk);
+    document.querySelectorAll('[data-xe="save"]').forEach(b => b.onclick = savePng);
+    pagesEl.addEventListener('click', e => { const b = e.target.closest('.xe-pgc'); if (b) copyPage(+b.dataset.i); });
 
-    setMode(startMode);
-    setTimeout(() => ed.focus(), 30);
+    /* --- ☁️ 꾸미기 설정은 보관함에 (PC · 폰이 같은 그림) --- */
+    if (typeof LabSync !== 'undefined') LabSync.create('excerpt.json', [STYLE_KEY], {
+      onPulled: () => { opt = loadStyle(); lastFs = opt.fs; applyUI(); paperCss(); redraw(); }
+    }).sync($('xeSync'));
+    else $('xeSync').textContent = '🔌 이 브라우저에만 저장';
+
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(paperCss, 120); });
+    applyUI(); paperCss(); redraw();
   }
 
-  /* 📸 서랍 없이 바로 발췌 (작업대 ⑤ 발췌하기) */
+  /* 예전 작업대 버튼 → 발췌 페이지로 */
+  function open(it) {
+    const g = it ? collect(it) : [];
+    if (g.length) store.set(DRAFT_KEY, groupsHtml(g));
+    location.href = 'excerpt.html';
+  }
   function quick(text) {
-    if (document.querySelector('.xs-ov')) return;                 // 이미 열려 있으면 그대로
-    if (text == null) text = '';
-    const saved = store.get('qx.html', ''), old = store.get('qx.text', '');
-    const body = text ? toHtml(pasteParas(text)) : saved || (old ? toHtml(rawToParas(old)) : '');
-    const it = { id: 'quick', base: '발췌', no: 1, text: '', edited: '', quickSrc: text || '', xpDraft: { body, status: '' } };
-    return open(it, { mode: 'body' });
+    if (text) store.set(DRAFT_KEY, toHtml(pasteParas(text)));
+    location.href = 'excerpt.html';
   }
 
-  return { open, collect, quick, rawToParas };
+  if (document.getElementById('xeEd')) mount();
+  return { open, quick, collect, rawToParas };
 })();

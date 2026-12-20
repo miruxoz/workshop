@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 발췌</title>
+  <link rel="stylesheet" href="css/site.css?v=1220b">
+<link rel="stylesheet" href="css/desk.css?v=1220j">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+/* 스크롤바 숨기기 */
+html:has(body.xe){scrollbar-width:none}
+html:has(body.xe)::-webkit-scrollbar,body.xe ::-webkit-scrollbar{display:none}
+body.xe *{scrollbar-width:none}
+
+body.xe .page{max-width:none}
+body.xe .main{display:block;padding:0}
+.xe-grid{display:flex;flex-direction:column;gap:14px}
+.xe-card{background:#fff;border-radius:22px;box-shadow:var(--dk-shadow);padding:14px 16px}
+.xe-card h3{font:12.5px var(--dk-font);margin:0 0 10px;display:flex;align-items:center;gap:7px;font-weight:normal}
+.xe-card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.xe-card h3 small{margin-left:auto;font-size:10.5px;color:var(--mute)}
+
+/* 공통 동글 버튼 */
+.xe-chip{flex:none;font:12px var(--dk-font);color:var(--ink);padding:6px 11px;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer;white-space:nowrap}
+.xe-chip.on{background:#ddecf8;border-color:#b9d6ef}
+.xe-chip.cut{border-style:dashed}
+.xe-chip:active{background:#ddecf8}
+
+/* 📋 붙여넣기 · 🧹 비우기 */
+.xe-acts{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.xe-acts button{flex:1;font:12.5px var(--dk-font);color:var(--ink);padding:9px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer}
+.xe-acts button.xe-pri{background:#ddecf8;border-color:#ddecf8}
+.xe-acts span{flex:none;font-size:10.5px;color:var(--mute);padding:0 2px}
+
+/* ---------- 도구 두 줄 ---------- */
+.xe-tb{background:rgba(250,252,254,.98);border:1px solid #e3edf6;border-radius:16px;margin-bottom:12px}
+.xe-tb .r{display:flex;gap:6px;align-items:center;padding:7px 10px;overflow-x:auto;white-space:nowrap}
+.xe-tb .r + .r{border-top:1px dashed #e3edf6}
+.xe-sepv{flex:none;width:1px;height:22px;background:#dfe7ef}
+.xe-hl{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #d6dde4;cursor:pointer;padding:0}
+.xe-done{display:none;flex:none;margin-left:auto;border:0;background:none;font:12px var(--dk-font);color:var(--sky-d);padding:6px 4px;cursor:pointer}
+/* 쪼르르 펼치기 */
+.xe-fold{display:flex;align-items:center;gap:6px;flex:none}
+.xe-fold > .opts{display:flex;gap:6px;align-items:center;max-width:0;overflow:hidden;opacity:0;transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s}
+.xe-fold.open > .opts{max-width:460px;opacity:1}
+.xe-fold > .opts > *{transform:translateX(-10px);transition:transform .3s}
+.xe-fold.open > .opts > *{transform:none}
+.xe-head::after{content:" ▸";font-size:10px;color:var(--mute)}
+.xe-fold.open > .xe-head{background:var(--sky-bg);border-color:#b9d6ef}
+.xe-fold.open > .xe-head::after{content:" ◂"}
+.xe-mc{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #bbb;cursor:pointer;padding:0}
+.xe-mc.on{outline:2px solid var(--sky);outline-offset:2px}
+
+/* ---------- 글 칸 = 그림을 줄인 모양 (크기는 excerpt.js 가 그림에 맞춰 넣어요) ---------- */
+.xe-paper{--e:13px;width:100%;background:#fff;border:1px solid #e3edf6;border-radius:6px;box-shadow:0 2px 10px rgba(111,159,201,.12);outline:0;
+  font-size:var(--e);line-height:1.75;color:#222;word-break:keep-all;overflow-wrap:anywhere;caret-color:var(--sky-d)}
+.xe-paper:focus{border-color:#b9d6ef}
+.xe-paper:empty::before{content:"여기에 붙여 넣거나 바로 써요 ✏";color:#bbb;font-size:13px}
+.xe-paper[data-align="justify"] p:not([data-k="sep"]){text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.xe-paper p{margin:calc(var(--e) * .8) 0 0}
+.xe-paper p:first-child{margin-top:0}
+.xe-paper p[data-k="talk"]{color:#222}
+.xe-paper p[data-k="narr"]{color:#8c8c8c}
+.xe-paper p[data-k="thought"]{color:#a3a3a3;font-size:calc(var(--e) * .9)}
+.xe-paper p[data-k="h"]{color:#b0b0b0;font-size:calc(var(--e) * .72);text-align:center}
+.xe-paper p[data-k="kv"]{color:#333}
+.xe-paper p[data-k="memo"],.xe-paper p[data-k="memo"] + p{margin-top:var(--e)}
+.xe-paper p[data-k="memo"]{font-size:calc(var(--e) * .9);line-height:2.15;color:#222;margin-right:var(--sh);
+  padding:calc(var(--e) * .26) calc(var(--e) * .75) calc(var(--e) * .6);border:var(--bw) solid #bbb;box-shadow:var(--sh) var(--sh) 0 #e6e6e6;
+  background:repeating-linear-gradient(transparent 0 calc(2.15em - var(--bw)),var(--xm-ln) calc(2.15em - var(--bw)) 2.15em) content-box,var(--xm-bg)}
+.xe-paper p[data-k="sep"],.xe-paper p[data-k="sep"] + p{margin-top:calc(var(--e) * 1.3)}
+.xe-paper p[data-k="sep"]{text-align:center;color:#a6a6a6;font-size:calc(var(--e) * .7);line-height:calc(var(--e) * 1.2);display:flex;align-items:center;justify-content:center;gap:calc(var(--e) * .55)}
+.xe-paper p[data-k="sep"]::before,.xe-paper p[data-k="sep"]::after{content:"";width:min(20%,calc(var(--e) * 5));height:max(1px,calc(var(--e) / 22));background:#a6a6a6}
+.xe-paper .xs-bub{border-bottom:2px dotted #bbb}
+/* ✂ 나누는 자리 */
+.xe-paper p[data-k="cut"]{position:relative;height:0;margin:calc(var(--e) * 1.6) -100vw;border-top:2px dashed #b9d6ef;cursor:pointer;user-select:none;-webkit-user-select:none}
+.xe-paper p[data-k="cut"] + p{margin-top:calc(var(--e) * 1.6)}
+.xe-paper p[data-k="cut"]::after{content:"✂ 여기서 " attr(data-n) "장  ✕";position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#fff;border:1px solid #b9d6ef;border-radius:99px;
+  padding:1px 10px;font:10.5px/20px var(--dk-font);color:var(--sky-d);white-space:pre}
+.xe-pwrap{overflow:hidden;padding:2px 4px 6px}
+.xe-cap{text-align:center;font-size:10.5px;color:var(--mute);margin-top:8px}
+
+/* 이렇게 나와요 (진짜 그림) */
+.xe-info{font-size:11px;color:var(--mute);line-height:1.7;margin-bottom:10px}
+.xe-info b{font-weight:normal;color:var(--sky-d)}
+.xe-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;align-items:start}
+body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
+.xe-pg{margin:0}
+.xe-pg canvas{display:block;width:100%;height:auto;border:1px solid #e3edf6;border-radius:4px;box-shadow:0 1px 4px rgba(111,159,201,.18)}
+.xe-pg figcaption{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;color:var(--mute);margin-top:5px}
+.xe-pgc{font:10.5px var(--dk-font);color:var(--ink);padding:2px 9px;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer}
+.xe-btns{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}
+.xe-btns button{font:12.5px var(--dk-font);color:var(--ink);padding:10px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer}
+.xe-btns button.xe-pri{background:#ddecf8;border-color:#ddecf8}
+
+/* 🎨 꾸미기 */
+.xe-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #eef3f8}
+.xe-row:last-child{border-bottom:0}
+.xe-row > b{font-weight:normal;font-size:11px;color:var(--mute);width:40px;flex:none}
+.xe-row select.tx.sel{font-size:12px;max-width:100%}
+.xe-row label{font-size:12px;display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.xe-row[hidden]{display:none}
+.xe-hint{font-size:10.5px;color:var(--mute);line-height:1.6;width:100%}
+.xe-warn{font-size:11px;color:#c05a7d;line-height:1.6;background:#fff6fa;border:1px dashed #f0c9d8;border-radius:10px;padding:6px 10px;margin-top:6px}
+.xe-warn small{color:var(--mute)}
+.xe-sync{font-size:10.5px;color:var(--mute);margin-top:8px}
+.xe-sync.bad{color:#c05a7d}
+#xeDecoX{display:none}
+
+/* ---------- 📱 폰 ---------- */
+.xe-bottom,.xe-dim{display:none}
+@media (max-width:1099px){
+  body.xe{padding-bottom:96px}
+  .xe-deco{order:3}
+  .xe-side{order:2}
+  .xe-side h3,.xe-side .xe-btns{display:none}
+  .xe-side{padding:10px 14px}
+  .xe-pages{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  body:not(.xe-multi) .xe-pages{grid-template-columns:minmax(0,120px);justify-content:center}
+  /* 도구 = 키보드 바로 위 (글 쓸 때만) */
+  .xe-tb{display:none;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:1200;margin:0;border-radius:0;border-width:1px 0 0;box-shadow:0 -4px 12px rgba(111,159,201,.12)}
+  body.xe-typing .xe-tb{display:block}
+  .xe-done{display:block}
+  body.xe-typing{padding-bottom:110px}
+  body.xe-typing .xe-bottom{display:none}
+  /* 아래 버튼 */
+  .xe-bottom{display:flex;position:fixed;left:10px;right:10px;bottom:12px;z-index:1100;gap:6px;padding:8px;background:#fff;border:1px solid #e3edf6;border-radius:20px;box-shadow:0 4px 16px rgba(111,159,201,.2)}
+  .xe-bottom button{flex:1;font:12px var(--dk-font);color:var(--ink);padding:10px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer;white-space:nowrap}
+  .xe-bottom button.xe-pri{background:#ddecf8;border-color:#ddecf8}
+  /* 🎨 꾸미기 = 아래에서 올라오는 시트 */
+  .xe-deco{display:none}
+  body.xe-sheet .xe-deco{display:block;position:fixed;left:0;right:0;bottom:0;z-index:1300;border-radius:22px 22px 0 0;max-height:80vh;overflow-y:auto;padding:10px 18px 26px;box-shadow:0 -6px 24px rgba(111,159,201,.25)}
+  body.xe-sheet .xe-deco::before{content:"";display:block;width:40px;height:4px;border-radius:99px;background:#dfe7ef;margin:0 auto 10px}
+  body.xe-sheet .xe-dim{display:block;position:fixed;inset:0;z-index:1250;background:rgba(255,255,255,.4)}
+  #xeDecoX{display:inline-block;margin-left:auto}
+}
+/* ---------- 💻 PC: 꾸미기 | 글 | 이렇게 나와요 ---------- */
+@media (min-width:1100px){
+  body.xe{padding-right:18px}
+  body.xe .dk-wg{display:none}
+  body.xe .dk-topbtn{right:28px}
+  .xe-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;align-items:start}
+  .xe-deco,.xe-side{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto}
+  .xe-tb{position:sticky;top:62px;z-index:5}
+  .xe-mid .xe-pwrap{max-width:620px;margin:0 auto}
+}
+</style>
+</head>
+<body class="xe">
+
+<div class="page">
+  <main class="main">
+    <div class="xe-grid">
+
+      <section class="xe-card xe-deco" id="xeDeco">
+        <h3>🎨 꾸미기 <button class="xe-chip" id="xeDecoX">닫기</button></h3>
+        <div class="xe-row"><b>비율</b>
+          <button class="xe-chip" data-size="auto">자동</button><button class="xe-chip" data-size="tall">3:4</button><button class="xe-chip" data-size="square">1:1</button><button class="xe-chip" data-size="wide">16:9</button>
+        </div>
+        <div class="xe-row"><b>글꼴</b><select class="tx sel" id="xeFont"></select><select class="tx sel" id="xeFs"></select>
+          <div class="xe-warn" id="xeFontWarn" hidden></div>
+        </div>
+        <div class="xe-row" id="xeFitL"><b></b><label><input type="checkbox" id="xeFit"> 한 장에 맞추기</label></div>
+        <div class="xe-row"><b>정렬</b><button class="xe-chip" data-align="left">⫷ 왼쪽</button><button class="xe-chip" data-align="justify">☰ 양쪽</button></div>
+        <div class="xe-row"><b>나누기</b><button class="xe-chip cut" id="xeCutAll">✂ 문단마다</button><button class="xe-chip" id="xeCutNone">↺ 전부 합치기</button>
+          <div class="xe-hint">글 쓰다가 도구의 <b>✂ 나누기</b>를 누르면 그 자리부터 다음 장이에요 · 장 높이는 1장에 맞추고, 더 긴 장은 글씨를 줄여요 · 점선을 누르면 다시 합쳐져요</div>
+        </div>
+        <div class="xe-sync" id="xeSync"></div>
+      </section>
+
+      <section class="xe-card xe-mid">
+        <div class="xe-acts"><button class="xe-pri" id="xePaste">📋 붙여넣기</button><button id="xeWipe">🧹 비우기</button><span id="xeCount"></span></div>
+        <div class="xe-tb" id="xeTb">
+          <div class="r">
+            <span class="xe-fold"><button class="xe-chip xe-head">✏ 서식</button><span class="opts">
+              <button class="xe-chip" data-k="talk">💬 대사</button><button class="xe-chip" data-k="narr">🍃 지문</button><button class="xe-chip" data-k="thought">💭 속마음</button><button class="xe-chip" data-k="memo">📝 메모</button>
+            </span></span>
+            <span class="xe-fold"><button class="xe-chip xe-head">📄 메모지</button><span class="opts">
+              <button class="xe-mc" data-memo="yellow" style="background:#fefef4" title="노랑"></button><button class="xe-mc" data-memo="pink" style="background:#fef6f9" title="핑크"></button><button class="xe-mc" data-memo="sky" style="background:#f5f9fe" title="하늘"></button><button class="xe-mc" data-memo="milk" style="background:#faf6f0" title="밀크티"></button>
+            </span></span>
+            <button class="xe-chip" data-act="sep">♡ 구분선</button>
+            <button class="xe-chip cut" data-act="cut">✂ 나누기</button>
+          </div>
+          <div class="r">
+            <button class="xe-hl" data-hl="#ffebf6" style="background:#ffebf6" title="분홍 형광펜"></button><button class="xe-hl" data-hl="#fcfade" style="background:#fcfade" title="노랑 형광펜"></button><button class="xe-hl" data-hl="#eaf3fb" style="background:#eaf3fb" title="하늘 형광펜"></button>
+            <button class="xe-chip" data-hl="">🧽 지우기</button>
+            <span class="xe-sepv"></span>
+            <button class="xe-chip" data-act="bub">💬 말풍선</button>
+            <button class="xe-done" data-act="done">완료 ⌄</button>
+          </div>
+        </div>
+        <div class="xe-pwrap"><div class="xe-paper" id="xeEd" contenteditable="true" spellcheck="false"></div></div>
+        <div class="xe-cap">이 종이 그대로 그림이 돼요 · *지문* · `속마음` 은 붙여 넣으면 알아서 바뀌어요</div>
+      </section>
+
+      <section class="xe-card xe-side">
+        <h3>이렇게 나와요</h3>
+        <div class="xe-info" id="xeInfo">그리는 중… ✏</div>
+        <div class="xe-pages" id="xePages"></div>
+        <div class="xe-btns"><button class="xe-pri" data-xe="save">💾 PNG 저장</button><button data-xe="copy">📋 이미지 복사</button></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="xe-bottom"><button id="xeDecoBtn">🎨 꾸미기</button><button data-xe="copy">📋 이미지 복사</button><button class="xe-pri" data-xe="save">💾 PNG 저장</button></div>
+<div class="xe-dim" id="xeDim"></div>
+
+<script src="js/common.js?v=1220d"></script>
+<script src="js/desk-icons.js?v=1220a"></script>
+<script src="js/desk.js?v=1220e"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/log-style.js?v=1207a"></script>
+<script src="js/fonts.js?v=1220c"></script>
+<script src="js/labsync.js"></script>
+<script src="js/excerpt.js?v=1220x"></script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>

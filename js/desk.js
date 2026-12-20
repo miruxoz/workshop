@@ -9,6 +9,7 @@ const Desk = (() => {
   /* [아이콘, 이름, 영어, 묶음] — 묶음 = 왼쪽 메뉴에서 켜질 칸 */
   const PAGES = {
     'workbench.html': ['🛠', '작업대', 'workbench', 'book'],
+    'excerpt.html': ['✂️', '발췌', 'excerpt', 'book'],
     'vault.html': ['🗂', '보관함', 'archive', 'book'],
     'view.html': ['🗂', '글 보기', 'view', 'book'],
     'fav.html': ['🔖', '북마크', 'bookmark', 'book'],

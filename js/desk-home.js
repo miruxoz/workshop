@@ -12,7 +12,7 @@
   /* ---------- 메뉴 표 ---------- [아이콘, 이름, 설명, 할 일]
      할 일: 'page.html' = 그 페이지로 · '#ooc' = 홈 안 화면 · '@bk' 같은 @ = 팝업 · '!' = 아직 준비 중 */
   const GROUPS = {
-    book: { name: '책장', en: 'log', items: [['✂️', '발췌', '로그 → 예쁜 그림', 'workbench.html#xs'], ['🛠', '작업대', '로그 붙여넣기 · 정리 · 변환', 'workbench.html'], ['🗂', '보관함', '정리한 로그 · 글 보기', 'vault.html'], ['🔖', '북마크', '좋아하는 문장 모음', 'fav.html']] },
+    book: { name: '책장', en: 'log', items: [['✂️', '발췌', '로그 → 예쁜 그림', 'excerpt.html'], ['🛠', '작업대', '로그 붙여넣기 · 정리 · 변환', 'workbench.html'], ['🗂', '보관함', '정리한 로그 · 글 보기', 'vault.html'], ['🔖', '북마크', '좋아하는 문장 모음', 'fav.html']] },
     deco: { name: '꾸미기', en: 'deco', items: [['🎨', '실험실', '블로그 꾸미기 실험', 'lab.html'], ['🖼', '이모지', 'GIF 이모지 모음', 'emoji.html'], ['🔤', '폰트', '폰트 모음', 'fonts.html'], ['📅', '캘린더 꾸미기', '캘린더 다꾸', 'cal-deco.html'], ['🧾', '기밀문서 틀', '기밀문서 양식', 'kim-tpl.html']] },
     etc: { name: 'ETC', en: 'etc', items: [['✅', 'TO DO', '할일노트', 'todo.html'], ['🔗', '바로가기', 'GitHub · Gmail · 티스토리 · Pinterest', '@lk'], ['⌨', '명령어', '백업 · 요약 명령어 모음', 'commands.html'], ['🗃', '링크 모음', '', 'links.html']] }
   };
@@ -53,7 +53,7 @@
       <textarea class="hm-memo" rows="2" placeholder="✎ 다음에 이어할 것 메모">${esc(store.get('desk.cont', ''))}</textarea></div>`;
   }
   const favPh = () => `<div class="hm-lb hm-pp">즐겨찾기 <em>favorite</em></div><div class="hm-fav">
-    <a class="hm-cd hm-fv hm-pp" href="workbench.html#xs"><em>EXCERPT</em><div><i>${I('✂️')}</i><b>${hop('발췌')}</b></div><span>로그를 예쁜 그림으로<br>말풍선 · 형광펜 · 메모지</span></a>
+    <a class="hm-cd hm-fv hm-pp" href="excerpt.html"><em>EXCERPT</em><div><i>${I('✂️')}</i><b>${hop('발췌')}</b></div><span>로그를 예쁜 그림으로<br>말풍선 · 형광펜 · 메모지</span></a>
     <button class="hm-cd hm-fv hm-pp" data-pop="sum"><em>COPY</em><i>${I('📋')}</i><b>${hop('요약·압축')}</b><span>누르면 바로 복사</span></button>
     <button class="hm-cd hm-fv hm-pp" data-pop="ooc"><em>OOC</em><i>${I('📔')}</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div>`;
   const favPc = () => `<div class="hm-pc-fv">
