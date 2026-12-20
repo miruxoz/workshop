@@ -38,20 +38,52 @@
   const act = to => to.startsWith('@') ? `data-pop="${to.slice(1)}"` : to.startsWith('#') ? `data-go="${to.slice(1)}"` : to === '!' ? 'data-soon="1"' : `href="${to}"`;
   const tag = to => /^[@#!]/.test(to) ? 'button' : 'a';
   const li = it => `<${tag(it[3])} class="hm-li" ${act(it[3])}><i>${I(it[0])}</i><b>${hop(it[1])}</b><small>${esc(it[2])}</small></${tag(it[3])}>`;
-  const lst = k => `<div><div class="hm-lb hm-pp">${GROUPS[k].name} <em>${GROUPS[k].en}</em></div><div class="hm-cd hm-lst hm-pp">${GROUPS[k].items.map(li).join('')}</div></div>`;
+  const lst = (k, home) => `<div${home ? ' class="hm-book"' : ''}><div class="hm-lb hm-pp">${GROUPS[k].name} <em>${GROUPS[k].en}</em></div><div class="hm-cd hm-lst hm-pp">${GROUPS[k].items.filter(it => !(home && it[3] === 'inbox.html')).map(li).join('')}</div></div>`;   // 홈 책장 칸: 우편함은 위젯에 있어서 빼요
   const quick = () => `<div><div class="hm-lb hm-pp">빠른 메뉴 <em>quick</em></div><div class="hm-cp4 hm-pp">${QUICK.map(q => `<button class="hm-cd hm-cp" ${act(q[3])}><i>${I(q[0])}</i><b>${hop(q[1])}</b><small>${q[2]}</small><span>${q[4]}</span></button>`).join('')}</div></div>`;
   const row = (it, to) => `<${tag(to)} class="hm-cd hm-row hm-pp" ${act(to)}><i>${I(it[0])}</i><div><b>${hop(it[1])}</b><span>${esc(it[2] || '')}</span></div><span class="btn">${to === '!' ? '준비 중' : '열기'}</span></${tag(to)}>`;
 
+  /* ---------- 🕐 프로필 위젯 (프사 · 한마디 · 디데이 · 이어하기/책갈피/우편 · 메모) ---------- */
+  const DDAY0 = '2026-03-27';    // 쿄헤이랑 1일째 (위젯에서 D+ 를 눌러 바꿀 수 있어요)
+  const PROF0 = 'apple-touch-icon.png';
+  const MOTTO = '一生分の好きを全部あげるよ <img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe" alt="">';
   function cont() {
-    const L = store.json('desk.last', null), d = L ? new Date(L.at) : null;
-    const when = d ? `${d.getMonth() + 1}/${d.getDate()} (${fmt.ago(L.at)}) ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '아직 기록이 없어요';
-    const drawer = (store.json('wb.drawer', []) || []).filter(x => !x.done).length;
+    const L = store.json('desk.last', null);
+    const start = store.get('desk.dday') || DDAY0;
+    const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(start + 'T00:00:00').getTime()) / 864e5) + 1;
+    const bm = (store.json('wb.drawer', []) || []).filter(x => x.bookmark != null).pop();
     return `<div class="hm-cd hm-ct hm-pp"><span class="hm-spark">✦</span><span class="hm-spark">✦</span>
-      <div class="hm-ct-hd"><b>이어하기</b><em>continue</em><small>${I('🕐')} 마지막 · ${when}</small></div>
-      <div class="hm-ct-w"><i>${I(L ? L.icon : '🛠')}</i><div><b>${esc(L ? L.title : '작업대')}</b><span>서랍에 안 올린 글 ${drawer}개 · <span class="hm-todo-n" style="display:inline">남은 할 일 …</span></span></div>
-        <a class="btn pink" href="${esc(L ? L.href : 'workbench.html')}">이어서 ›</a></div>
+      <div class="hm-pf-row"><img class="hm-pf" src="${esc(store.get('desk.prof') || PROF0)}" alt="" title="눌러서 사진 바꾸기">
+        <div class="hm-pf-tx"><div class="hm-motto">${MOTTO}</div><div class="hm-dday" title="눌러서 시작한 날 바꾸기">D+${days}日</div><div class="hm-dsince">${start.slice(2).replace(/-/g, '.')}~</div></div></div>
+      <div class="hm-go3">
+        <a href="${esc(L ? L.href : 'workbench.html')}"><i>${I('🕐')}</i><b>이어하기</b><small>${esc(L ? L.title : '작업대')}</small></a>
+        <a href="workbench.html#bookmark" class="${bm ? '' : 'off'}" data-bm="${bm ? esc(bm.id) : ''}"><i>${I('🔖')}</i><b>책갈피</b><small>${bm ? esc(bm.base || '제목 없음') : '없음'}</small></a>
+        <a href="inbox.html"><i>${I('📥')}</i><b>우편</b><small class="hm-inbox-n">${inboxN == null ? '…' : inboxN ? `새 로그 ${inboxN}통` : '새 로그 없음'}</small></a></div>
       <textarea class="hm-memo" rows="2" placeholder="✎ 다음에 이어할 것 메모">${esc(store.get('desk.cont', ''))}</textarea></div>`;
   }
+  let inboxN = null;
+  function inboxCount() {
+    const set = () => $$('.hm-inbox-n').forEach(x => x.textContent = inboxN ? `새 로그 ${inboxN}통` : '새 로그 없음');
+    if (typeof Inbox === 'undefined' || typeof Vault === 'undefined' || !Vault.configured()) { inboxN = 0; return set(); }
+    Inbox.list().then(l => { inboxN = Inbox.fresh(l).length; set(); }).catch(() => { inboxN = 0; set(); });
+  }
+  document.addEventListener('click', e => {
+    const pf = e.target.closest('.hm-pf'), dd = e.target.closest('.hm-dday'), bm = e.target.closest('.hm-go3 [data-bm]');
+    if (pf) {
+      Modal.prompt('🖼 프로필 사진', [{ name: 'u', label: '사진 주소 (https://…) · 비우면 기본 사진', value: store.get('desk.prof') || '' }]).then(r => {
+        if (!r) return; const u = r.u.trim();
+        if (u && !/^https:\/\//.test(u)) return toast('⚠️ https:// 로 시작하는 주소를 넣어 주세요');
+        u ? store.set('desk.prof', u) : store.remove('desk.prof'); drawHome();
+      });
+    }
+    if (dd) {
+      Modal.prompt('♡ 디데이', [{ name: 'd', label: '1일째 날짜 (예: 2026-03-27)', value: store.get('desk.dday') || DDAY0 }]).then(r => {
+        if (!r) return; const d = r.d.trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(new Date(d + 'T00:00:00'))) return toast('⚠️ 2026-03-27 처럼 써 주세요');
+        store.set('desk.dday', d); drawHome();
+      });
+    }
+    if (bm) { if (!bm.dataset.bm) { e.preventDefault(); toast('🔖 꽂힌 책갈피가 없어요'); return; } store.set('wb.pick', bm.dataset.bm); }
+  });
   const favPh = () => `<div class="hm-lb hm-pp">즐겨찾기 <em>favorite</em></div><div class="hm-fav">
     <a class="hm-cd hm-fv hm-pp" href="excerpt.html"><em>EXCERPT</em><div><i>${I('✂️')}</i><b>${hop('발췌')}</b></div><span>로그를 예쁜 그림으로<br>말풍선 · 형광펜 · 메모지</span></a>
     <button class="hm-cd hm-fv hm-pp" data-pop="sum"><em>COPY</em><i>${I('📋')}</i><b>${hop('요약·압축')}</b><span>누르면 바로 복사</span></button>
@@ -63,10 +95,11 @@
 
   function drawHome() {
     $('#hmHome').innerHTML =
-      `<div class="hm-ph">${cont()}${favPh()}${quick()}<div class="hm-lists">${lst('book')}${lst('deco')}${lst('etc')}</div></div>` +
-      `<div class="hm-pc"><div class="hm-top">${cont()}${favPc()}</div><div class="hm-2 eq">${lst('book')}${quick()}</div><div class="hm-2">${lst('deco')}${lst('etc')}</div></div>`;
+      `<div class="hm-ph">${cont()}${favPh()}<div class="hm-qb">${lst('book', true)}${quick()}</div><div class="hm-lists">${lst('deco')}${lst('etc')}</div></div>` +
+      `<div class="hm-pc"><div class="hm-top">${cont()}${favPc()}</div><div class="hm-2 eq">${lst('book', true)}${quick()}</div><div class="hm-2">${lst('deco')}${lst('etc')}</div></div>`;
     $$('#hmHome .hm-memo').forEach(m => m.addEventListener('input', () => { store.set('desk.cont', m.value); $$('#hmHome .hm-memo').forEach(o => o !== m && (o.value = m.value)); }));
     todoN();
+    if (inboxN == null) inboxCount();
   }
   function drawSubs() {
     ['book', 'deco', 'etc'].forEach(k => {

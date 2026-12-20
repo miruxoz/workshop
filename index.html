@@ -154,6 +154,71 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 @keyframes hmSlideR { from { opacity: 0; transform: translate3d(48px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes hmSlideL { from { opacity: 0; transform: translate3d(-48px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes hmKira { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+
+/* =========================================================
+   🏠 12/21 홈 새 모양 (시안 mock-home-look.html 4)
+   ========================================================= */
+/* 🕐 프로필 위젯 */
+.hm-pf-row { display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; }
+.hm-pf { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--sky-line); object-fit: cover; flex: none; cursor: pointer; background: var(--sky-pale); filter: drop-shadow(2px 2px 0 #d4d4d4); }
+.hm-pf-tx { flex: 1; min-width: 0; }
+.hm-motto { font: 13px var(--dk-font); line-height: 1.5; }
+.hm-dday { font: 15px var(--dk-font); color: var(--sky-d); margin-top: 3px; cursor: pointer; width: max-content; }
+.hm-dsince { font-size: 10px; color: var(--mute); letter-spacing: 1px; }
+.hm-go3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 10px; }
+.hm-go3 a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 9px; border-radius: 16px; border: 1px solid var(--sky-line); background: var(--sky-pale); color: var(--ink); text-decoration: none; text-align: center; min-width: 0; }
+.hm-go3 a i { width: 22px; height: 22px; display: grid; place-items: center; font-style: normal; }
+.hm-go3 a i .lc { width: 20px; height: 20px; }
+.hm-go3 a b { font: 12.5px var(--dk-font); font-weight: normal; }
+.hm-go3 a small { font-size: 9.5px; color: var(--mute); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm-go3 a.off { opacity: .55; }
+
+/* ⭐ 즐겨찾기: 무늬 + 큰 아이콘(옅은 색) + 1px 딱딱 그림자 · 글씨는 흰 테두리 */
+.hm-fv { overflow: hidden; box-shadow: none; border: 1px solid var(--sky-line); filter: drop-shadow(3px 3px 0 #d4d4d4); }
+.hm-fv b, .hm-fv em, .hm-fv span { text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff; }
+.hm-fv > span, .hm-fv div > span { position: relative; max-width: 80%; color: #6a7785; }
+.hm-fv i { position: absolute; right: -6px; bottom: -8px; width: 76px; height: 76px; margin: 0; color: #d6e6f4; }
+.hm-fv i .lc { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.6; }
+.hm-fv b { position: relative; margin-top: 22px; }
+.hm-pc-fv .wide i { width: 96px; height: 96px; margin: 0; }
+.hm-pc-fv .wide b { margin-top: 0; }
+.hm-fv:nth-child(2) { background: #fff radial-gradient(#d3e4f3 1.3px, transparent 1.5px) 0 0 / 11px 11px; }
+.hm-fv:nth-child(3) { background: repeating-linear-gradient(135deg, #fff 0 7px, #f0f6fc 7px 14px); }
+/* 큰 칸 (폰 = 발췌 · PC = 백업): 라이트 = 하늘 바탕 흰 별 + 흰 아이콘 / 다크 = 흰 바탕 하늘 별 + 아주 옅은 하늘 아이콘 */
+.hm-fv:nth-child(1), .hm-fav .hm-fv:first-child { background: url(pattern/3.jpg) 0 0 / 200px auto #eaf3fb; }
+.hm-fv:nth-child(1) i { color: #fff; }
+.hm-fav .hm-fv:first-child { justify-content: flex-start; }
+.hm-fav .hm-fv:first-child > div { margin: 6px 0 0; }
+.hm-fav .hm-fv:first-child b { margin: 0; font-size: 24px; letter-spacing: 1px; }
+.hm-fav .hm-fv:first-child > span { margin-top: auto; }
+.hm-fav .hm-fv:first-child i { width: 132px; height: 132px; right: -12px; bottom: -14px; font-size: inherit; }
+@media (prefers-color-scheme: dark) {
+  .hm-fv:nth-child(1), .hm-fav .hm-fv:first-child { background: url(pattern/4.jpg) 0 0 / 200px auto #fff; }
+  .hm-fv:nth-child(1) i { color: #e9f2fa; }
+}
+
+/* ⚡ 빠른 메뉴: 2×2 정사각형 */
+.hm-cp4 { grid-template-columns: 1fr 1fr; gap: 6px; }
+.hm-cp { aspect-ratio: 1 / 1; min-height: 0; align-items: center; justify-content: center; text-align: center; gap: 3px; padding: 8px; }
+.hm-cp i { width: 28px; height: 28px; margin: 0 0 6px; display: grid; place-items: center; }
+.hm-cp i .lc { width: 100%; height: 100%; }
+.hm-cp small, .hm-cp > span { display: none; }
+
+/* 📚 책장 | ⚡ 빠른 메뉴 나란히 · 책장은 빠른 메뉴 높이에 맞춰 줄 높이를 나눠요 (스크롤 없음) */
+.hm-qb { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: stretch; }
+.hm-qb > div, .hm-book { display: flex; flex-direction: column; min-width: 0; }
+.hm-book .hm-lst { flex: 1 1 0; height: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.hm-book .hm-li { flex: 1 1 0; min-height: 0; }
+.hm-qb .hm-book .hm-li { padding: 0 10px 0 12px; gap: 9px; }
+.hm-qb .hm-book .hm-li small { display: none; }
+.hm-qb .hm-book .hm-li i { width: 28px; height: 28px; }
+@media (min-width: 640px) and (max-width: 1099px) { .hm-qb .hm-cp4 { grid-template-columns: 1fr 1fr; } .hm-qb { max-width: 620px; } }
+@media (min-width: 1100px) {
+  .hm-2.eq .hm-book .hm-lst { flex: 1 1 0; height: 0; }
+  .hm-2.eq .hm-book .hm-li { flex: 1 1 0; }
+  .hm-2.eq .hm-cp4 { flex: none; grid-auto-rows: auto; }
+  .hm-2 .hm-cp { min-height: 0; aspect-ratio: auto; height: 118px; }
+}
 </style>
 </head>
 <body>
@@ -173,6 +238,7 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 <script src="js/repo.js"></script>
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>
+<script src="js/inbox.js?v=1221a"></script>
 <script src="data/default-commands.js"></script>
 <script src="data/journal-ooc.js?v=1218a"></script>
 <script src="data/exp-ooc.js?v=1130a"></script>
@@ -181,6 +247,6 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 <script src="data/cal-ooc.js?v=1207a"></script>
 <script src="data/club-ooc.js?v=1203a"></script>
 <script src="js/widget.js?v=1220b"></script>
-<script src="js/desk-home.js?v=1221a"></script>
+<script src="js/desk-home.js?v=1221b"></script>
 </body>
 </html>
