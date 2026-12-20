@@ -536,7 +536,7 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-wish b{display:block;font-weight:normal;font-size:11px;color:var(--ac);margin-bottom:4px}
 .kvb-wish ul{list-style:none;margin:0;padding:0}
 .kvb-wish li{position:relative;padding:2px 0 2px 16px}
-.kvb-wish li:before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border:1px solid #000;rotate:45deg;background:var(--hl)}
+.kvb-wish li:before{content:"";position:absolute;left:1px;top:.5em;width:8px;height:8px;border:1px solid #000;background:#fff;box-sizing:border-box}   /* ☐ 빈 체크박스 */
 /* 수면 · 꿈 */
 .kvb-qh{font:10px DenkiChip,Mona12;color:var(--mute);margin-bottom:6px}
 .kvb-none{text-align:center!important;color:#aaa}
@@ -612,7 +612,7 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 .kvb-cute .kvb-sin{border-color:var(--pl)}
 .kvb-cute .kvb-bub p{border-color:var(--pl);background:var(--soft)}
 .kvb-cute .kvb-mst span{border-radius:20px}
-.kvb-cute .kvb-wish li:before{border-color:var(--pl);background:var(--hl)}
+.kvb-cute .kvb-wish li:before{border-color:var(--pl);background:#fff}
 /* 맨 아래 */
 .kvb-cute .kvb-st{border-top:1px dashed var(--ln);background:#fde8f0;color:#b06a88}
 .kvb-cute .kvb-st>span:first-child:before{content:"♡ "}
