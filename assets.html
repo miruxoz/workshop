@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 소재</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1221e">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.as-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; }
+.as-tabs button { font: 12.5px var(--dk-font); padding: 9px 4px; border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.as-tabs button.on { background: var(--sky-bg); border-color: #b9d6ef; }
+.as-tabs button small { color: var(--sky-d); margin-left: 2px; }
+.as-tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 0 0 12px; }
+.as-tags button { font: 11px var(--dk-font); padding: 4px 10px; border-radius: 99px; border: 1px solid #e3edf6; background: var(--sky-pale); color: var(--ink); cursor: pointer; }
+.as-tags button.on { border-color: #b9d6ef; background: #ddecf8; }
+.as-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 11px; color: var(--mute); }
+.as-top a { margin-left: auto; text-decoration: none; color: inherit; }
+.as-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.as-it { border: 1px solid var(--sky-line); border-radius: 16px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.as-th { height: 110px; display: grid; place-items: center; overflow: hidden; background: #fff; }
+.as-th img { max-width: 90%; max-height: 90px; }
+.as-st .as-th { background: #fff radial-gradient(#e3edf6 1px, transparent 1.2px) 0 0 / 10px 10px; }
+.as-bg .as-th { background-repeat: repeat; background-size: auto; }
+.as-bg .as-th[data-mode="stretch"] { background-size: 100% 100%; }
+.as-bg .as-th[data-mode="cover"], .as-bg .as-th[data-mode="one"] { background-size: cover; background-position: center; }
+.as-bd .as-th { padding: 14px; }
+.as-bd .as-bx { width: 100%; height: 100%; display: grid; place-items: center; font-size: 10.5px; color: var(--mute); box-sizing: border-box; }
+.as-ft { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 10px; border-top: 1px solid #edf3f9; font-size: 11px; }
+.as-ft span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-ft button { flex: none; border: 0; background: none; cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.as-rp { font-size: 9.5px; color: var(--sky-d); }
+.as-fonts { display: flex; flex-direction: column; gap: 8px; }
+.as-ft-it { border: 1px solid var(--sky-line); border-radius: 16px; background: #fff; padding: 11px 14px; }
+.as-ft-it .as-fn { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mute); }
+.as-ft-it .as-fn b { font-weight: normal; color: var(--ink); font-size: 12px; }
+.as-ft-it .as-fn button { margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 12px; }
+.as-ft-it .as-fs { font-size: 20px; line-height: 1.4; margin-top: 4px; word-break: break-all; }
+.as-empty { text-align: center; color: var(--mute); padding: 30px 0; font-size: 12px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>🧺 소재 <small>실험실 모음 보기</small></span><a class="btn mini white" href="lab.html" style="text-decoration:none;color:inherit">🎨 실험실 ›</a></div>
+      <div class="win-b">
+        <div class="as-tabs" id="asTabs">
+          <button data-t="st">🌟 스티커 <small></small></button>
+          <button data-t="bg">🖼 배경 <small></small></button>
+          <button data-t="bd">🧩 테두리 <small></small></button>
+          <button data-t="ft">🔤 폰트 <small></small></button>
+        </div>
+        <div class="as-top" id="asTop"><span id="asSync"></span></div>
+        <div class="as-tags" id="asTags"></div>
+        <div id="asBody"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/common.js?v=1221a"></script>
+<script src="js/desk-icons.js?v=1221b"></script>
+<script src="js/desk.js?v=1221c"></script>
+<script src="js/repo.js?v=1125c"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/fonts.js?v=1220c"></script>
+<script>
+/* =========================================================
+   🧺 소재 — 실험실에 모아 둔 스티커 · 배경 · 테두리 · 폰트를 보기만 하는 곳
+   · 실험실(lab.html)에서 저장한 것 = 이 브라우저 + 보관함 lab.json 중 더 최근 것
+   · 여기선 읽기만 해요 (보관함 lab.json 을 덮어쓰지 않아요) · 고치는 건 실험실에서
+   ========================================================= */
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEYS = { st: 'lab.stickers', bg: 'lab.imgs', bd: 'lab.borders' };
+  const STAMP = 'sync.lab.json.at';
+  let data = { st: store.json(KEYS.st, []) || [], bg: store.json(KEYS.bg, []) || [], bd: store.json(KEYS.bd, []) || [] };
+  let tab = store.get('as.tab') || 'st', tag = '';
+  const repoImgs = f => (store.json('lab.repo.' + f, []) || []).map(x => ({ id: 'r:' + x.name, url: x.url, name: x.name.replace(/\.[^.]+$/, ''), tag: `📦 ${f} 폴더`, repo: true, mode: 'tile' }));
+
+  const stCode = x => x.html || `<img src="${x.url}"${x.style ? ` style="${x.style}"` : ''}>`;
+  const px = v => /^\d+(\.\d+)?$/.test(String(v).trim()) ? v + 'px' : v;
+  const bdCss = b => `border-style:solid;border-width:${px(b.width)};border-color:transparent;border-image-source:${b.url ? `url('${b.url}')` : 'none'};border-image-slice:${b.slice}${b.fill ? ' fill' : ''};border-image-width:${px(b.width)};border-image-outset:${px(b.out)};border-image-repeat:${b.rep}`;
+
+  const list = t => t === 'st' ? data.st.concat(repoImgs('stickers')) : t === 'bg' ? data.bg.concat(repoImgs('pattern')) : t === 'bd' ? data.bd
+    : FontLib.cached().map(f => ({ ...f, id: f.family, tag: f.group }));
+
+  function draw() {
+    store.set('as.tab', tab);
+    document.querySelectorAll('#asTabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === tab); b.querySelector('small').textContent = list(b.dataset.t).length; });
+    const all = list(tab);
+    const tags = [...new Set(all.map(x => x.tag).filter(Boolean))];
+    if (tag && !tags.includes(tag)) tag = '';
+    $('asTags').innerHTML = tags.length ? [['', `전부 ${all.length}`], ...tags.map(t => [t, `${t} ${all.filter(x => x.tag === t).length}`])]
+      .map(([v, l]) => `<button class="${v === tag ? 'on' : ''}" data-tag="${esc(v)}">${esc(l)}</button>`).join('') : '';
+    $('asTop').querySelector('a')?.remove();
+    if (tab === 'ft') $('asTop').insertAdjacentHTML('beforeend', '<a class="btn mini white" href="fonts.html">🔤 폰트 관리 ›</a>');
+    const items = all.filter(x => !tag || x.tag === tag);
+    const body = $('asBody');
+    if (!items.length) { body.innerHTML = `<div class="as-empty">아직 없어요 ♪<br><small>🎨 실험실에서 모아 두면 여기에 떠요</small></div>`; return; }
+    if (tab === 'ft') {
+      FontLib.inject();
+      body.innerHTML = `<div class="as-fonts">${items.map(f => `<div class="as-ft-it"><div class="as-fn"><b>${esc(f.family)}</b>${f.kind ? '· ' + esc(f.kind) : ''}${f.langs ? ' · ' + esc(f.langs) : ''}<button data-cp="${esc(f.family)}" title="이름 복사">📋</button></div>
+        <div class="as-fs" style="font-family:'${esc(f.family)}',sans-serif">一生分の好き ♡ 쿄냐통신 Kyonya 0123</div></div>`).join('')}</div>`;
+      return;
+    }
+    const cls = { st: 'as-st', bg: 'as-bg', bd: 'as-bd' }[tab];
+    body.innerHTML = `<div class="as-grid">${items.map(x => `<div class="as-it ${cls}">
+      ${tab === 'st' ? `<div class="as-th">${stCode(x)}</div>` : tab === 'bg' ? `<div class="as-th" data-mode="${esc(x.mode || 'tile')}" style="background-image:url('${esc(x.url)}')"></div>` : `<div class="as-th"><div class="as-bx" style="${esc(bdCss(x))}">${esc(x.name || '')}</div></div>`}
+      <div class="as-ft"><span>${x.repo ? '<i class="as-rp">📦</i> ' : ''}${esc(x.name || '이름 없음')}</span><button data-cp="${esc(x.id)}" title="코드 복사">📋</button></div></div>`).join('')}</div>`;
+  }
+
+  $('asTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; tag = ''; draw(); } };
+  $('asTags').onclick = e => { const b = e.target.closest('[data-tag]'); if (b) { tag = b.dataset.tag; draw(); } };
+  $('asBody').onclick = async e => {
+    const b = e.target.closest('[data-cp]'); if (!b) return;
+    const x = list(tab).find(y => y.id === b.dataset.cp); if (!x) return;
+    const text = tab === 'st' ? stCode(x) : tab === 'bg' ? x.url : tab === 'bd' ? bdCss(x) : (x.css && !x.priv ? x.css : x.family);
+    const what = tab === 'st' ? '스티커 코드' : tab === 'bg' ? '배경 주소' : tab === 'bd' ? '테두리 CSS' : (x.css && !x.priv ? '@font-face' : '폰트 이름');
+    toast(await copyText(text) ? `📋 ${what} 복사!` : '⚠️ 복사 실패');
+  };
+
+  draw();
+
+  // ☁️ 보관함 lab.json 이 더 최근이면 그걸로 보여 줘요 (읽기만)
+  (async () => {
+    if (!Vault.configured()) { $('asSync').textContent = '🔌 보관함 미연결 · 이 브라우저에 있는 것만 보여요'; return; }
+    $('asSync').textContent = '☁️ 보관함 확인 중…';
+    try {
+      const r = await Vault.getJson('lab.json');
+      if (r && (r.data.updatedAt || 0) > (+store.get(STAMP, 0) || 0)) {
+        Object.entries(KEYS).forEach(([t, k]) => { if (Array.isArray(r.data[k])) data[t] = r.data[k]; });
+        $('asSync').textContent = '☁️ 보관함의 최신 모음이에요';
+      } else $('asSync').textContent = '☁️ 보관함과 같아요';
+      draw();
+    } catch (e) { $('asSync').textContent = '⚠️ 보관함을 못 읽었어요 · 이 브라우저 것만 보여요'; }
+  })();
+  // 📦 저장소 stickers/ · pattern/ 폴더 사진
+  (async () => {
+    if (typeof Repo === 'undefined' || !Repo.info()) return;
+    for (const f of ['stickers', 'pattern']) {
+      try { store.setJson('lab.repo.' + f, (await Repo.list(f)).filter(x => /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(x.name)).map(x => ({ name: x.name, url: x.url }))); } catch (e) {}
+    }
+    draw();
+  })();
+  // 🔤 폰트 목록 새로 읽기
+  (async () => { try { if (typeof Repo !== 'undefined' && Repo.info()) { await FontLib.refresh(); if (tab === 'ft') draw(); } } catch (e) {} })();
+  window.addEventListener('fontlib-priv', () => tab === 'ft' && draw());
+})();
+</script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>
