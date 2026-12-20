@@ -60,7 +60,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .app[data-bg="dot"]{ background:radial-gradient(#d6e7f6 1.6px,transparent 1.7px) 0 0/14px 14px,radial-gradient(#d6e7f6 1.6px,transparent 1.7px) 7px 7px/14px 14px #fff }
 
 /* 카드 모양 (폭신 계열) */
-.cd{ background:#fff; border:1px solid #d3e4f3; border-radius:16px; box-shadow:0 3px 0 #e1edf8 }
+.cd{ background:#fff; border:1px solid #d3e4f3; border-radius:16px; box-shadow:0 3px 4px rgba(143,187,224,.3) }
 /* 마시멜로: 테두리 없이 말랑한 그림자 */
 .app[data-card="mallow"] .cd{ border:0; border-radius:22px; box-shadow:0 1px 0 #fff inset,0 3px 5px rgba(111,159,201,.16),0 1px 1px rgba(111,159,201,.12) }
 /* 젤리: 위쪽에 반짝 광택 */
@@ -126,7 +126,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .fv:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#fff 40%,var(--sky-bg))}
 .fv i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
 .fv b{display:block;font:14px var(--t-font);font-weight:normal}
-.fv span{font-size:10.5px;color:var(--mute);line-height:1.45;display:block}
+.fv>span{font-size:10.5px;color:var(--mute);line-height:1.45;display:block}
 .fv em{position:absolute;right:10px;top:9px;font:8.5px var(--t-font);font-style:normal;color:var(--sky-d);letter-spacing:1.5px}
 .fv:first-child i{font-size:34px}
 .fv:first-child b{font-size:17px}
@@ -188,7 +188,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .row i{font-style:normal;font-size:18px;width:36px;height:36px;border-radius:12px;background:var(--sky-pale);display:grid;place-items:center;flex:none}
 .row div{flex:1;min-width:0}
 .row b{display:block;font:13px var(--t-font);font-weight:normal}
-.row span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row div>span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn{font:11px var(--t-font);padding:6px 12px;border-radius:999px;border:1px solid var(--sky);background:#fff;color:var(--ink);cursor:pointer;transition:transform .2s var(--spring),background .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
 .btn.done{background:#eaf6ee;border-color:#9fd0b0;color:#3f7d56}
@@ -251,6 +251,16 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .md .ooc label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted #d3e4f3;font-size:12px}
 .md .ooc label:last-child{border-bottom:0}
 .md-btns{display:flex;gap:8px;justify-content:center}
+.md p small{color:var(--mute);font-size:10.5px}
+/* 인덱스 탭 (팝업 위에 꽂힌 색인 탭) */
+.md[data-k="ooc"]{margin-top:30px}
+.ix{position:absolute;left:14px;right:14px;top:1px;display:flex;gap:4px;transform:translateY(-100%)}
+.ix button{flex:1;font:11.5px var(--t-font);padding:7px 0 6px;border:1px solid #d3e4f3;border-bottom:0;border-radius:12px 12px 0 0;background:var(--sky-pale);color:var(--mute);cursor:pointer;translate:0 3px;transition:translate .2s var(--spring),background .2s}
+.ix button:nth-child(2){background:#fff6fa;border-color:#f0dbe5}
+.ix button:nth-child(3){background:#f6f8e9;border-color:#e2e8c6}
+.ix button.on{background:#fff;color:var(--ink);translate:0 0;border-color:#d3e4f3}
+.bk-in{width:100%;box-sizing:border-box;font:12.5px/1.6 var(--b-font);color:var(--ink);padding:9px 11px;border:1px dashed #c6dbee;border-radius:12px;background:var(--sky-pale);resize:none;margin-bottom:12px;outline:none}
+.bk-in:focus{border-style:solid;border-color:var(--sky);background:#fff}
 
 /* 토스트 + 하트 */
 .toast{position:absolute;z-index:10;left:50%;top:70px;transform:translate(-50%,-30px);opacity:0;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #d3e4f3;
@@ -325,7 +335,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 .cp i{font-style:normal;font-size:17px;margin-bottom:4px}
 .cp b{font:13px var(--t-font);font-weight:normal}
 .cp small{font-size:10px;color:var(--mute)}
-.cp span{position:absolute;right:10px;top:10px;font:9.5px var(--t-font);padding:2px 8px;border-radius:99px;background:var(--sky-pale);border:1px solid #d3e4f3;color:var(--sky-d)}
+.cp>span{position:absolute;right:10px;top:10px;font:9.5px var(--t-font);padding:2px 8px;border-radius:99px;background:var(--sky-pale);border:1px solid #d3e4f3;color:var(--sky-d)}
 .sub-note{margin:0 4px 6px;font-size:11px;color:var(--mute)}
 /* 🔗 바로가기 칩 */
 .lk{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px;padding:0 4px}
@@ -341,11 +351,10 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
 /* ===== 🖱 호버 (마우스 있는 PC에서만) ===== */
 @media (hover:hover) and (pointer:fine){
   .fv,.row,.wgc,.hi{transition:translate .25s var(--spring),box-shadow .25s}
-  .fv:hover,.row:hover,.cp:hover{translate:0 -2px;box-shadow:0 5px 0 #d6e7f6}
+  .fv:hover,.row:hover,.cp:hover{translate:0 -2px;box-shadow:0 5px 6px rgba(143,187,224,.34)}
   .cp{transition:translate .25s var(--spring),box-shadow .25s}
   .app[data-card="mallow"] .fv:hover,.app[data-card="mallow"] .row:hover{box-shadow:0 1px 0 #fff inset,0 6px 6px rgba(111,159,201,.2)}
   .fv:hover i,.cp:hover i,.row:hover i{animation:wig .6s ease-in-out}
-  .fv i,.cp i,.li i,.row i{display:inline-block;will-change:rotate}
   .li{transition:background .2s}
   .li:hover{background:var(--sky-pale)}
   .li:hover i{animation:wig .6s ease-in-out}
@@ -510,18 +519,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
   <div class="sheet-dim" id="shDim"></div>
   <div class="cd sheet" id="sheet"></div>
 
-  <div class="md-dim" id="md"><div class="cd md">
-    <span class="rb">🎀</span>
-    <h3>📔 일지 OOC</h3>
-    <p>복사할 걸 골라 주세요</p>
-    <div class="ooc">
-      <label>관찰 일지 <button class="btn" data-copy="관찰 일지 OOC">복사</button></label>
-      <label>기밀문서 · 감정선 <button class="btn" data-copy="감정선 OOC">복사</button></label>
-      <label>기밀문서 · 무의식 <button class="btn" data-copy="무의식 OOC">복사</button></label>
-      <label>캘린더 <button class="btn" data-copy="캘린더 OOC">복사</button></label>
-    </div>
-    <div class="md-btns"><button class="btn" data-close>닫기</button></div>
-  </div></div>
+  <div class="md-dim" id="md"><div class="cd md" id="mdIn"></div></div>
 
 
   <!-- 🧩 위젯 (PC = 오른쪽 칸 · 폰 = 위쪽 🧩 버튼으로 옆에서 열림) -->
@@ -618,22 +616,23 @@ const GROUPS = [
   { k: 'etc', name: 'ETC', en: 'etc', items: [['✅', 'TO DO', '남은 할 일 3개'], ['🔗', '바로가기', 'GitHub · Gmail · 티스토리 · Pinterest']] }
 ];
 /* 📋 복사: 메뉴랑 헷갈리지 않게 2×2 바둑판 */
-const COPY = [['📋', '요약·압축', '20~30턴마다'], ['💾', '로그 백업', '크랙 콘솔 명령어'], ['📔', '일지 OOC', '골라서', 'md'], ['🗒', '기타 OOC', '캘린더 · 동호회 …']];
+const COPY = [['📋', '요약·압축', '20~30턴마다', 'data-copy="요약·압축 명령어"', '복사'], ['💾', '로그 백업', 'STOP 문장 확인 → 복사', 'data-md="bk"', '확인'],
+  ['📔', 'OOC', '일지 · 연구실 · 커뮤니티', 'data-md="ooc"', '고르기'], ['💌', 'OOC 메뉴', '관찰일지 · 기밀문서 · 뉴스 …', 'data-go="ooc"', '열기']];
 const LINKS = [['GitHub', '#24292f'], ['Gmail', '#d9534f'], ['티스토리', '#f06a32'], ['Pinterest', '#e60023']];
 const hop = t => [...t].map((c, i) => `<span style="--c:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-const copyGrid = () => `<div class="lb pp">복사 <em>copy</em></div><div class="cp4 pp">${COPY.map(c => `<button class="cd cp" ${c[3] ? 'data-md="1"' : `data-copy="${c[1]}"`}><i>${c[0]}</i><b>${hop(c[1])}</b><small>${c[2]}</small><span>${c[3] ? '고르기' : '복사'}</span></button>`).join('')}</div>`;
+const copyGrid = () => `<div class="lb pp">복사 <em>copy</em></div><div class="cp4 pp">${COPY.map(c => `<button class="cd cp" ${c[3]}><i>${c[0]}</i><b>${hop(c[1])}</b><small>${c[2]}</small><span>${c[4]}</span></button>`).join('')}</div>`;
 const linkChips = () => `<div class="lk">${LINKS.map(l => `<a class="lk-a" href="#" onclick="return false"><i style="background:${l[1]}">${l[0][0]}</i>${l[0]}<em>↗</em></a>`).join('')}<a class="lk-a add" href="#" onclick="return false">＋ 링크 추가</a></div>`;
-const act = it => it[1] === '바로가기' ? 'data-go="etc"' : it[3] === 'xs' ? 'data-go="xs"' : it[3] === 'md' ? 'data-md="1"' : it[3] === 'copy' ? 'data-go="copy"' : it[4] ? `data-copy="${it[1]}"` : '';
+const act = it => it[1] === '바로가기' ? 'data-go="etc"' : it[3] === 'xs' ? 'data-go="xs"' : it[3] === 'md' ? 'data-md="ooc"' : it[3] === 'copy' ? 'data-go="copy"' : it[4] ? `data-copy="${it[1]}"` : '';
 const ib = it => `<button class="ib" ${act(it)}><i>${it[0]}</i>${it[1]}</button>`;
 const hello = `<div class="cd hi pp"><div class="hi-av">🐰</div><div><b>おかえり ♡</b><p>(어서 와) 今日もお疲れさま · 남은 할 일 3개</p></div><span class="spark">✦</span><span class="spark">✦</span></div>`;
 const fav = `<div class="lb pp">즐겨찾기 <em>favorite</em></div><div class="fav3">
   <button class="cd fv pp" data-go="xs"><em>EXCERPT</em><div><i>✂️</i><b>${hop('발췌')}</b></div><span>로그를 예쁜 그림으로<br>말풍선 · 형광펜 · 메모지</span></button>
   <button class="cd fv pp" data-copy="요약·압축 명령어"><em>COPY</em><i>📋</i><b>${hop('요약·압축')}</b><span>누르면 바로 복사</span></button>
-  <button class="cd fv pp" data-md="1"><em>OOC</em><i>📔</i><b>${hop('일지 OOC')}</b><span>골라서 복사</span></button></div>`;
+  <button class="cd fv pp" data-md="ooc"><em>OOC</em><i>📔</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div>`;
 
 const LAY = {
   card: () => hello + fav + GROUPS.map(g => `<div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd grp pp"><div class="ico4">${g.items.map(ib).join('')}</div></div>`).join(''),
-  list: () => `<div class="h-a">` + hello + fav + copyGrid() + `</div><div class="h-b"><div class="lists">` + GROUPS.map(g => `<div><div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd lst pp">${g.items.map(it => `<div class="li" ${act(it)}><i>${it[0]}</i><b>${hop(it[1])}</b><small>${it[2]}</small></div>`).join('')}</div></div>`).join('') + `</div></div>`,
+  list: () => `<div class="h-a">` + hello + fav + copyGrid() + `</div><div class="h-b"><div class="lists">` + GROUPS.filter(g => g.k !== 'ooc').map(g => `<div><div class="lb pp">${g.name} <em>${g.en}</em></div><div class="cd lst pp">${g.items.map(it => `<div class="li" ${act(it)}><i>${it[0]}</i><b>${hop(it[1])}</b><small>${it[2]}</small></div>`).join('')}</div></div>`).join('') + `</div></div>`,
   apps: () => hello + fav + `<div class="lb pp">전체 메뉴 <em>all</em></div><div class="seg pp"><button class="on" data-f="all">전체</button>${GROUPS.map(g => `<button data-f="${g.k}">${g.name}</button>`).join('')}</div>
     <div class="apps pp" id="apps">${GROUPS.map(g => g.items.map(it => `<button class="ib" data-g="${g.k}" ${act(it)}><i>${it[0]}</i>${it[1]}<em>${g.en}</em></button>`).join('')).join('')}</div>`,
   scrap: () => hello + fav + `<div class="scrap">${GROUPS.map(g => `<div class="cd sc pp"><span class="tape">${g.name}</span><div class="ico4">${g.items.slice(0, 4).map(ib).join('')}</div></div>`).join('')}</div>`
@@ -718,6 +717,24 @@ function copied(btn, what) {
 }
 
 /* ---------- 발췌 시트 ---------- */
+/* ---------- 팝업: OOC 고르기(인덱스 탭) · 로그 백업 ---------- */
+const OOC_TABS = [
+  ['즐겨찾기', ['관찰일지', '기밀문서 · 감정선', '기밀문서 · 무의식', '캘린더']],
+  ['연구실', ['실험 · 시작', '실험 · 보고서', '논문']],
+  ['커뮤니티', ['뉴스', '401ch', '메일', '동호회', '대사 봉인함']]
+];
+let stop = '"같이 가도 돼?" 쿄헤이는 …';
+const oocList = n => OOC_TABS[n][1].map(t => `<label>${t} <button class="btn" data-copy="${t} OOC">복사</button></label>`).join('');
+const MD = {
+  ooc: () => `<div class="ix">${OOC_TABS.map((t, i) => `<button class="${i ? '' : 'on'}" data-ix="${i}">${t[0]}</button>`).join('')}</div>
+    <h3>📔 OOC</h3><p>복사할 걸 골라 주세요</p><div class="ooc" id="ixL">${oocList(0)}</div>
+    <div class="md-btns"><button class="btn" data-close>닫기</button></div>`,
+  bk: () => `<span class="rb">🎀</span><h3>💾 로그 백업</h3><p>지금 STOP 문장을 확인하고 복사해요<br><small>고쳐 쓰면 새 문장으로 바뀌어요</small></p>
+    <textarea class="bk-in" id="bkIn" rows="3">${stop}</textarea>
+    <div class="md-btns"><button class="btn" data-close>닫기</button><button class="btn pri" data-copy="크랙 콘솔 명령어">복사</button></div>`
+};
+function openMd(k) { const m = $('#mdIn'); m.innerHTML = MD[k](); m.dataset.k = k; paint(m); replay(m); $('#md').classList.add('on'); }
+
 const SH = {
   text: ['📝 글', '붙여 넣기 · 종류 바꾸기', '<div class="chips"><button class="chip on">대사</button><button class="chip">지문</button><button class="chip">메모지</button><button class="chip">구분선</button><button class="chip">📋 붙여 넣기</button></div>'],
   style: ['🖍 서식', '형광펜 · 말풍선', '<div class="chips"><button class="chip on"><i style="background:#dcecf9"></i>하늘</button><button class="chip"><i style="background:#fbe3ee"></i>핑크</button><button class="chip"><i style="background:#fdf6c9"></i>노랑</button><button class="chip">💬 말풍선</button><button class="chip">지우개</button></div>'],
@@ -738,7 +755,8 @@ app.addEventListener('click', e => {
     if (tb && app.dataset.tabfx !== 'same' && now) app.dataset.now = +tb.dataset.t > +now.dataset.t ? 'tabR' : 'tabL'; else delete app.dataset.now;
     return go(g.dataset.go);
   }
-  const m = e.target.closest('[data-md]'); if (m) return $('#md').classList.add('on');
+  const m = e.target.closest('[data-md]'); if (m) return openMd(m.dataset.md);
+  const ix = e.target.closest('[data-ix]'); if (ix) { $$('.ix button').forEach(x => x.classList.toggle('on', x === ix)); const L = $('#ixL'); L.innerHTML = oocList(+ix.dataset.ix); L.animate([{ opacity: 0, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], 220); return; }
   if (e.target.closest('[data-close]') || e.target.id === 'md') return $('#md').classList.remove('on');
   const sh = e.target.closest('[data-sh]'); if (sh) return app.classList.contains('sh') && sh.classList.contains('on') ? closeSheet() : openSheet(sh.dataset.sh);
   const f = e.target.closest('[data-f]'); if (f) {   // 아이콘판 묶음 칩
@@ -754,6 +772,7 @@ app.addEventListener('click', e => {
 });
 
 drawHome(); drawSubs(); paint(); fit(); applyFont(); tdCount();
+app.addEventListener('input', e => { if (e.target.id === 'bkIn') { stop = e.target.value; const w = $('.st-stop small'); if (w && w.nextSibling) w.nextSibling.textContent = stop; } });
 app.querySelectorAll('.scr').forEach(sc => sc.addEventListener('scroll', () => $('#topBtn').classList.toggle('on', sc.scrollTop > 200), { passive: true }));
 function tdCount() { const all = $$('.td-it'), ok = all.filter(x => x.classList.contains('ok')).length; $('#tdN').textContent = `${ok}/${all.length}`; $('#ring').style.setProperty('--p', Math.round(ok / all.length * 100)); }
 
