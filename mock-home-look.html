@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시안 · 홈 카드 구분 3</title>
+<title>시안 · 홈 카드 구분 4</title>
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
@@ -25,16 +25,16 @@ body.pc .mk-ph iframe{width:1300px;height:905px;transform:scale(.84);transform-o
 </head>
 <body>
 <div class="mk-sw">
-  <h1>🏠 홈 시안 3 <small style="color:#8a96a3">· 즐찾 다듬기 · 책장 = 좁은 목록 · 이어하기 새 모양</small></h1>
+  <h1>🏠 홈 시안 4 <small style="color:#8a96a3">· 프로필 위젯 새 배치 · 책장 우편함 빼고 스크롤 없이</small></h1>
   <div class="mk-g"><b>발췌칸 모드</b><button data-m="" class="on">자동 (폰 설정 따라)</button><button data-m="mkM-l">라이트로 보기</button><button data-m="mkM-d">다크로 보기</button></div>
   <div class="mk-g"><b>이어하기</b><button data-c="" class="on">새 모양</button><button data-c="old">지금 모양</button></div>
   <div class="mk-g"><b>화면</b><button data-p="" class="on">폰</button><button data-p="pc">PC</button></div>
 </div>
 <div class="mk-stage"><div class="mk-ph"><iframe id="fr" src="index.html"></iframe></div></div>
 <p class="mk-note">· 진짜 홈 화면을 그대로 불러와서 모양만 바꿔 보여 줘요.<br>
-· 아이콘은 투명하게 말고 옅은 색으로 칠했어요: 라이트 발췌칸 = 흰색 · 다크 발췌칸 = 아주 옅은 하늘 · 나머지 = 옅은 하늘.<br>
-· 이어하기: 프로필 사진을 누르면 사진 주소를 바꿀 수 있고, D+ 를 누르면 시작한 날을 바꿀 수 있어요 (지금은 2026.03.27 = 1일째 → 오늘 D+269).<br>
-· 🔖 책갈피로 = 서랍에서 책갈피 꽂은 글을 골라 작업대 ② 편집의 책갈피 자리로 바로 가요.</p>
+· 프로필 사진을 누르면 사진 주소를, 디데이를 누르면 시작한 날을 바꿀 수 있어요 (1일째 = 26.03.27).<br>
+· 이어하기 = 마지막에 열었던 곳 · 책갈피 = 책갈피 꽂은 글의 그 자리로 · 우편 = 새로 온 로그 수.<br>
+· 책장 목록에서 우편함은 뺐어요 (위젯의 📥 우편으로 가요).</p>
 <script>
 const OUT = '1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff';
 const CSS = `
@@ -85,48 +85,61 @@ const CSS = `
 .hm-2.eq .hm-cp4 { flex: none !important; }
 
 /* 🕐 이어하기 새 모양 */
-.mk-ct2 .hm-ct-top { display: flex; align-items: center; gap: 12px; }
-.mk-ct2 .mk-pf { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--sky-line); object-fit: cover; flex: none; cursor: pointer; background: var(--sky-pale); filter: drop-shadow(2px 2px 0 #d4d4d4); }
+@font-face { font-family: 'EmojiFont'; src: url('fonts/EmojiFont.woff') format('woff'); font-display: block; }
+.mk-ct2 .hm-ct-hd, .mk-ct2 .hm-ct-w { display: none !important; }
+.mk-ct2 .hm-ct-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; }
+.mk-ct2 .mk-pf { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--sky-line); object-fit: cover; flex: none; cursor: pointer; background: var(--sky-pale); filter: drop-shadow(2px 2px 0 #d4d4d4); }
 .mk-ct2 .mk-dd { flex: 1; min-width: 0; }
-.mk-ct2 .mk-dd small { display: block; font-size: 10.5px; color: var(--mute); }
-.mk-ct2 .mk-dd b { display: block; font: 22px var(--dk-font); letter-spacing: 1px; cursor: pointer; }
-.mk-ct2 .mk-dd b span { color: var(--sky-d); }
-.mk-ct2 .mk-dd em { font: 8.5px var(--dk-font); font-style: normal; color: var(--sky-d); letter-spacing: 1.5px; }
-.mk-ct2 .mk-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
-.mk-ct2 .mk-chips a { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; font: 11px var(--dk-font); color: var(--ink); text-decoration: none; }
-.mk-ct2 .mk-chips a b { color: var(--sky-d); font-weight: normal; }
-.mk-ct2 .mk-chips a.off { color: var(--mute); }
+.mk-ct2 .mk-nm { font: 13px var(--dk-font); line-height: 1.5; }
+.mk-ct2 .mk-dn { font: 20px var(--dk-font); letter-spacing: 4px; color: var(--sky-d); margin-top: 2px; cursor: pointer; }
+.mk-ct2 .mk-dn span { font-family: 'EmojiFont'; letter-spacing: 0; margin-right: 4px; }
+.mk-ct2 .mk-ds { font-size: 10px; color: var(--mute); letter-spacing: 1px; }
+.mk-ct2 .mk-go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 10px; }
+.mk-ct2 .mk-go a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 9px; border-radius: 16px; border: 1px solid var(--sky-line); background: var(--sky-pale); color: var(--ink); text-decoration: none; text-align: center; min-width: 0; }
+.mk-ct2 .mk-go a i { width: 22px; height: 22px; display: grid; place-items: center; }
+.mk-ct2 .mk-go a i svg { width: 20px; height: 20px; }
+.mk-ct2 .mk-go a b { font: 12.5px var(--dk-font); font-weight: normal; }
+.mk-ct2 .mk-go a small { font-size: 9.5px; color: var(--mute); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-ct2 .mk-go a.off { opacity: .55; }
+/* 📚 책장: 우편함 빼고 · 스크롤 없이 칸 높이를 나눠 가짐 */
+.mk-book .hm-li[href="inbox.html"] { display: none !important; }
+.mk-qb .mk-book .hm-lst { overflow: hidden !important; display: flex; flex-direction: column; }
+.mk-qb .mk-book .hm-li { flex: 1 1 0 !important; min-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; }
+.hm-2.eq .mk-book .hm-lst { overflow: hidden !important; display: flex !important; flex-direction: column; }
+.hm-2.eq .mk-book .hm-li { flex: 1 1 0 !important; }
 `;
 const fr = document.getElementById('fr');
 const cls = { m: '', c: '' };
 const D0 = '2026-03-27';   // 1일째
 function newCont(d) {
-  const st = d.defaultView.store, Meta = d.defaultView.Meta;
+  const W = d.defaultView, st = W.store, I = e => (W.DeskIcons ? W.DeskIcons.of(e) : e);
   const start = (st && st.get('desk.dday')) || D0;
   const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(start + 'T00:00:00').getTime()) / 864e5) + 1;
   const pf = (st && st.get('desk.prof')) || 'apple-touch-icon.png';
-  const items = JSON.parse(d.defaultView.localStorage.getItem('wb.drawer') || '[]');
+  const L = JSON.parse(W.localStorage.getItem('desk.last') || 'null');
+  const items = JSON.parse(W.localStorage.getItem('wb.drawer') || '[]');
   const bm = items.filter(x => x.bookmark != null).pop();
-  const sd = items.map(x => x.storyDate).filter(Boolean).sort().pop();
   d.querySelectorAll('.hm-ct').forEach(ct => {
     if (ct.querySelector('.hm-ct-top')) return;
     ct.classList.add('mk-ct2');
-    const hd = ct.querySelector('.hm-ct-hd');
     const top = d.createElement('div'); top.className = 'hm-ct-top';
-    top.innerHTML = `<img class="mk-pf" src="${pf}" alt="" title="눌러서 사진 바꾸기"><div class="mk-dd"><em>WITH KYOHEI</em><b title="눌러서 시작한 날 바꾸기">쿄헤이랑 ♡ <span>D+${days}</span></b><small>${start.replace(/-/g, '.')} 부터</small></div>`;
-    ct.insertBefore(top, hd);
-    const chips = d.createElement('div'); chips.className = 'mk-chips';
-    chips.innerHTML = `<a href="workbench.html#bookmark" class="${bm ? '' : 'off'}" data-bm="${bm ? bm.id : ''}">🔖 책갈피로${bm ? ' · <b>' + (bm.base || '제목 없음').slice(0, 10) + '</b>' : ' (없음)'}</a>` +
-      `<a href="inbox.html">📥 우편 <b>…</b></a>` + (sd ? `<a href="workbench.html">📅 작중 <b>${sd}</b></a>` : '');
-    ct.querySelector('.hm-memo').before(chips);
-    top.querySelector('.mk-pf').onclick = () => { const u = d.defaultView.prompt('프로필 사진 주소 (https://…)', pf); if (u) { st.set('desk.prof', u.trim()); top.querySelector('.mk-pf').src = u.trim(); } };
-    top.querySelector('.mk-dd b').onclick = () => { const u = d.defaultView.prompt('시작한 날 (1일째) · 예: 2026-03-27', start); if (u && /^\d{4}-\d{2}-\d{2}$/.test(u.trim())) { st.set('desk.dday', u.trim()); ct.querySelector('.hm-ct-top').remove(); chips.remove(); newCont(d); } };
-    const b = chips.querySelector('[data-bm]'); b.onclick = e => { if (!b.dataset.bm) { e.preventDefault(); return; } st.set('wb.pick', b.dataset.bm); };
+    top.innerHTML = `<img class="mk-pf" src="${pf}" alt="" title="눌러서 사진 바꾸기"><div class="mk-dd">
+      <div class="mk-nm">一生分の好きを全部あげるよ <img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe" alt=""></div>
+      <div class="mk-dn" title="눌러서 시작한 날 바꾸기"><span>i</span>+${days}日</div>
+      <div class="mk-ds">${start.slice(2).replace(/-/g, '.')}~</div></div>`;
+    ct.prepend(top);
+    const go = d.createElement('div'); go.className = 'mk-go';
+    go.innerHTML = `<a href="${L ? L.href : 'workbench.html'}"><i>${I('🕐')}</i><b>이어하기</b><small>${L ? L.title : '작업대'}</small></a>` +
+      `<a href="workbench.html#bookmark" class="${bm ? '' : 'off'}" data-bm="${bm ? bm.id : ''}"><i>${I('🔖')}</i><b>책갈피</b><small>${bm ? (bm.base || '제목 없음') : '없음'}</small></a>` +
+      `<a href="inbox.html"><i>${I('📥')}</i><b>우편</b><small class="mk-in">…</small></a>`;
+    ct.querySelector('.hm-memo').before(go);
+    top.querySelector('.mk-pf').onclick = () => { const u = W.prompt('프로필 사진 주소 (https://…)', pf); if (u) { st.set('desk.prof', u.trim()); top.querySelector('.mk-pf').src = u.trim(); } };
+    top.querySelector('.mk-dn').onclick = () => { const u = W.prompt('시작한 날 (1일째) · 예: 2026-03-27', start); if (u && /^\d{4}-\d{2}-\d{2}$/.test(u.trim())) { st.set('desk.dday', u.trim()); top.remove(); go.remove(); newCont(d); } };
+    const b = go.querySelector('[data-bm]'); b.onclick = e => { if (!b.dataset.bm) { e.preventDefault(); return; } st.set('wb.pick', b.dataset.bm); };
   });
-  // 📥 우편 수
-  const W = d.defaultView;
-  if (W.Inbox && W.Vault && W.Vault.configured()) W.Inbox.list().then(l => d.querySelectorAll('.mk-chips a[href="inbox.html"] b').forEach(x => x.textContent = W.Inbox.fresh(l).length + '통')).catch(() => {});
-  else d.querySelectorAll('.mk-chips a[href="inbox.html"] b').forEach(x => x.textContent = '0통');
+  const setN = t => d.querySelectorAll('.mk-in').forEach(x => x.textContent = t);
+  if (W.Inbox && W.Vault && W.Vault.configured()) W.Inbox.list().then(l => { const n = W.Inbox.fresh(l).length; setN(n ? `새 로그 ${n}통` : '새 로그 없음'); }).catch(() => setN('—'));
+  else setN('새 로그 없음');
 }
 function apply() {
   const d = fr.contentDocument; if (!d || !d.body) return;
@@ -140,7 +153,7 @@ function apply() {
   }
   const pcb = d.querySelector('.hm-2.eq > div:first-child'); if (pcb) pcb.classList.add('mk-book');
   if (cls.c !== 'old') newCont(d);
-  else d.querySelectorAll('.hm-ct').forEach(ct => { ct.classList.remove('mk-ct2'); ct.querySelector('.hm-ct-top')?.remove(); ct.querySelector('.mk-chips')?.remove(); });
+  else d.querySelectorAll('.hm-ct').forEach(ct => { ct.classList.remove('mk-ct2'); ct.querySelector('.hm-ct-top')?.remove(); ct.querySelector('.mk-go')?.remove(); });
 }
 fr.addEventListener('load', () => { apply(); setTimeout(apply, 500); setTimeout(apply, 1500); });
 document.querySelectorAll('.mk-g').forEach(g => g.addEventListener('click', e => {
