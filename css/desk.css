@@ -68,6 +68,8 @@ body.dk-wgo .dk-wg { transform: none; }
 body.dk-wgo .dk-wg-dim { opacity: 1; pointer-events: auto; }
 .dk-wg-x { position: absolute; top: 22px; left: 14px; right: 14px; display: flex; justify-content: space-between; border: 0; background: none; font: 14px var(--dk-font); color: var(--ink); cursor: pointer; padding: 0; }
 .dk-wg-x span { font-size: 11px; color: var(--mute); }
+.dk-wg-x .dk-wg-tt { font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 2px; }
+.dk-wg-x .dk-wg-tt img { height: 1.3em; margin: 0 2px 0 0; }
 .dk-wgc { background: #fff; border-radius: 22px; box-shadow: var(--dk-shadow); padding: 12px 14px; margin-bottom: 12px; }
 .dk-wgc h4 { margin: 0 0 10px; font: 13px var(--dk-font); font-weight: normal; display: flex; justify-content: space-between; align-items: baseline; }
 .dk-wgc h4 i { font-style: normal; }

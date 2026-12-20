@@ -20,9 +20,9 @@
     '관찰일지': ['📔', 'OOC 복사 · 일지 변환', 'journal.html'], '기밀문서': ['🔐', '감정선 · 무의식', 'journal.html#exp'], '주간 일정': ['🗓', '캘린더', 'journal.html#exp'],
     '실험': ['🧪', '시작 · 보고서', 'journal.html#exp'], '논문': ['📄', '학회 논문', 'journal.html#exp'],
     '뉴스': ['📰', '2014 인터넷 뉴스', 'news.html'], '401ch': ['💬', '스레 · 장부', '2ch.html'], '메일': ['✉️', '메일 책상', 'mail-desk.html'], '동호회': ['🏫', '결성 · 모임 글', 'journal.html#exp'], '대사 봉인함': ['🔒', 'CHAT 대사 봉인', 'chat-seal.html'],
-    '스크랩': ['📥', '공유받은 OOC · 유저노트 지침', '!']
+    '스크랩': ['📎', 'OOC 모아 두기 · 복사', 'scrap.html']
   };
-  const OOC_SEC = [['즐겨찾기', 'favorite', ['관찰일지', '주간 일정', '기밀문서']], ['연구실', 'lab', ['실험', '논문']], ['커뮤니티', 'community', ['뉴스', '401ch', '메일', '동호회', '대사 봉인함']], ['스크랩', 'scrap', ['스크랩']]];
+  const OOC_SEC = [['즐겨찾기', 'favorite', ['스크랩', '관찰일지', '주간 일정', '기밀문서']], ['연구실', 'lab', ['실험', '논문']], ['커뮤니티', 'community', ['뉴스', '401ch', '메일', '동호회', '대사 봉인함']]];
   const QUICK = [['📋', '요약·압축', '20~30턴마다', '@sum', '복사'], ['💾', '로그 백업', 'STOP 문장 확인 → 복사', '@bk', '확인'], ['📔', 'OOC', '일지 · 연구실 · 커뮤니티', '@ooc', '고르기'], ['💌', 'OOC 메뉴', '관찰일지 · 기밀문서 · 뉴스 …', '#ooc', '열기']];
   /* OOC 고르기 팝업: [아이콘, 이름, 작은 글씨, 복사할 OOC(window 이름) 또는 열 페이지, 복사 후 알림] */
   const OOC_POP = [
@@ -57,7 +57,7 @@
       <div class="hm-go3">
         <a href="${esc(L ? L.href : 'workbench.html')}"><i>${I('🕐')}</i><b>이어하기</b><small>${esc(L ? L.title : '작업대')}</small></a>
         <a href="workbench.html#bookmark" class="${bm ? '' : 'off'}" data-bm="${bm ? esc(bm.id) : ''}"><i>${I('🔖')}</i><b>책갈피</b><small>${bm ? esc(bm.base || '제목 없음') : '없음'}</small></a>
-        <a href="inbox.html"><i>${I('📥')}</i><b>우편</b><small class="hm-inbox-n">${inboxN == null ? '…' : inboxN ? `새 로그 ${inboxN}통` : '새 로그 없음'}</small></a></div>
+        <a href="inbox.html"><i>${I('📥')}</i><b>우편함</b><small class="hm-inbox-n">${inboxN == null ? '…' : inboxN ? `새 로그 ${inboxN}통` : '새 로그 없음'}</small></a></div>
       <textarea class="hm-memo" rows="2" placeholder="✎ 다음에 이어할 것 메모">${esc(store.get('desk.cont', ''))}</textarea></div>`;
   }
   let inboxN = null;

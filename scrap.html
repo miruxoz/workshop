@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 스크랩</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1221f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.sc-cats { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.sc-cats button { font: 12px var(--dk-font); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; color: var(--ink); cursor: pointer; }
+.sc-cats button.on { background: var(--sky-bg); border-color: #b9d6ef; }
+.sc-cats button small { color: var(--sky-d); margin-left: 3px; }
+.sc-cats .sc-cset { border-color: #e3edf6; background: var(--sky-pale); color: var(--mute); }
+.sc-bar { display: flex; gap: 6px; margin: 0 0 12px; }
+.sc-bar .tx { flex: 1; min-width: 0; }
+.sc-list { display: flex; flex-direction: column; gap: 10px; }
+.sc-it { border: 1px solid var(--sky-line); border-radius: 16px; background: #fff; padding: 12px 14px 10px; }
+.sc-hd { display: flex; align-items: center; gap: 6px; }
+.sc-hd b { font-weight: normal; font-size: 14px; color: var(--ink); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-tag { flex: none; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: var(--sky-pale); border: 1px solid #e3edf6; color: var(--sky-d); }
+.sc-body { margin: 8px 0 0; padding: 9px 11px; border-radius: 10px; background: #f7fafd; border: 1px solid #edf3f9; font-size: 12px; line-height: 1.7; white-space: pre-wrap; text-align: justify; word-break: break-word; overflow-wrap: anywhere; max-height: 7.4em; overflow: hidden; position: relative; cursor: pointer; }
+.sc-body.long::after { content: '··· 눌러서 펼치기'; position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 0 4px; text-align: center; font-size: 10.5px; color: var(--sky-d); background: linear-gradient(transparent, #f7fafd 60%); }
+.sc-body.open { max-height: none; }
+.sc-body.open::after { display: none; }
+.sc-ft { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.sc-ft small { flex: 1; font-size: 10.5px; color: var(--mute); }
+.sc-ft button { font: 11.5px var(--dk-font); padding: 5px 12px; border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; color: var(--ink); cursor: pointer; }
+.sc-ft button.sc-cp { background: var(--sky-bg); border-color: #b9d6ef; }
+.sc-ft button.sc-del { border-color: #eee; color: var(--mute); padding: 5px 9px; }
+.sc-empty { text-align: center; color: var(--mute); padding: 30px 0; font-size: 12px; line-height: 1.8; }
+.sc-sync { font-size: 11px; color: var(--mute); margin: 0 0 10px; }
+.sc-sync.bad { color: #c0392b; }
+.sc-chips { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0 0; }
+.sc-chips button { font: 11px var(--dk-font); padding: 3px 9px; border-radius: 99px; border: 1px solid #e3edf6; background: var(--sky-pale); color: var(--ink); cursor: pointer; }
+.md-box .sc-ed textarea { min-height: 220px; }
+.sc-cl { display: flex; flex-direction: column; gap: 6px; }
+.sc-cl div { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--sky-line); border-radius: 12px; font-size: 12.5px; }
+.sc-cl div span { flex: 1; }
+.sc-cl div small { color: var(--mute); }
+.sc-cl button { border: 0; background: none; cursor: pointer; font-size: 12px; padding: 2px 4px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>📎 스크랩 <small>OOC 모아 두기</small></span><button class="btn mini pink" id="scAdd">＋ 새 OOC</button></div>
+      <div class="win-b">
+        <p class="sc-sync" id="scSync"></p>
+        <div class="sc-cats" id="scCats"></div>
+        <div class="sc-bar"><input class="tx" id="scQ" placeholder="🔍 이름·내용에서 찾기"></div>
+        <div class="sc-list" id="scList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/common.js?v=1221a"></script>
+<script src="js/desk-icons.js?v=1221c"></script>
+<script src="js/desk.js?v=1221d"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/labsync.js?v=1221a"></script>
+<script>
+/* =========================================================
+   📎 스크랩 — 공유받은 OOC · 유저노트 지침 같은 걸 모아 두고 바로 복사
+   · 항목: { id, cat(카테고리), name(이름), text(내용), ts(넣은 시각), up(고친 시각) }
+   · 이 브라우저 + 보관함(scrap.json)에 같이 저장 (보관함 연결돼 있을 때)
+   ========================================================= */
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'scrap.items', CKEY = 'scrap.cats';
+  const DEF_CATS = ['공유받은 OOC', '유저노트 지침'];
+  let list = store.json(KEY, []) || [];
+  let cats = store.json(CKEY, null) || DEF_CATS.slice();
+  let cur = store.get('scrap.cur', '');
+  const save = () => store.setJson(KEY, list);
+  const saveCats = () => store.setJson(CKEY, cats);
+  const allCats = () => [...new Set([...cats, ...list.map(x => x.cat).filter(Boolean)])];
+
+  function render() {
+    const cs = allCats();
+    if (cur && !cs.includes(cur)) cur = '';
+    $('scCats').innerHTML = [['', '전부', list.length], ...cs.map(c => [c, c, list.filter(x => x.cat === c).length])]
+      .map(([v, l, n]) => `<button class="${v === cur ? 'on' : ''}" data-cat="${esc(v)}">${esc(l)}<small>${n}</small></button>`).join('') +
+      '<button class="sc-cset" data-cset="1">⚙ 카테고리</button>';
+    const q = $('scQ').value.trim().toLowerCase();
+    const items = list.filter(x => (!cur || x.cat === cur) && (!q || [x.name, x.text, x.cat].join(' ').toLowerCase().includes(q)));
+    $('scList').innerHTML = items.map(x => `<div class="sc-it" data-id="${x.id}">
+        <div class="sc-hd"><b>${esc(x.name || '이름 없음')}</b>${x.cat ? `<span class="sc-tag">${esc(x.cat)}</span>` : ''}</div>
+        <div class="sc-body">${esc(x.text || '')}</div>
+        <div class="sc-ft"><small>${(x.text || '').length}자 · ${fmt.date(x.up || x.ts)}</small>
+          <button class="sc-del" data-del="1" title="지우기">✕</button><button data-edit="1">✎ 수정</button><button class="sc-cp" data-copy="1">📋 복사</button></div></div>`).join('')
+      || `<div class="sc-empty">${list.length ? '찾는 OOC가 없어요' : '아직 모아 둔 OOC가 없어요 ♪<br>위의 ＋ 새 OOC 로 넣어 주세요'}</div>`;
+    $('scList').querySelectorAll('.sc-body').forEach(b => { if (b.scrollHeight > b.clientHeight + 4) b.classList.add('long'); });
+  }
+
+  async function edit(x) {
+    const cs = allCats();
+    const v = await Modal.open({
+      title: x ? '✎ OOC 수정' : '＋ 새 OOC',
+      html: `<div class="sc-ed">
+        <label class="md-field"><span>이름</span><input class="tx" name="name" value="${esc(x ? x.name : '')}" placeholder="예: 질투 이벤트 OOC" autocomplete="off"></label>
+        <label class="md-field"><span>카테고리</span><input class="tx" name="cat" id="scCatIn" value="${esc(x ? x.cat || '' : cur || cs[0] || '')}" placeholder="골라 쓰거나 새로 적기" autocomplete="off">
+          <div class="sc-chips">${cs.map(c => `<button type="button" data-pick="${esc(c)}">${esc(c)}</button>`).join('')}</div></label>
+        <label class="md-field"><span>내용</span><textarea class="tx" name="text" rows="10" placeholder="OOC 내용을 붙여 넣어 주세요">${esc(x ? x.text : '')}</textarea></label></div>`,
+      buttons: [{ label: '취소', value: null, cls: 'white' }, { label: x ? '✔ 저장' : '💾 넣기', value: 'form', cls: 'pink', primary: true }]
+    });
+    if (!v) return;
+    const name = v.name.trim(), cat = v.cat.trim(), text = v.text.replace(/\s+$/, '');
+    if (!name && !text) return toast('이름이나 내용을 적어 주세요');
+    if (cat && !cats.includes(cat)) { cats.push(cat); saveCats(); }
+    if (x) { Object.assign(x, { name, cat, text, up: Date.now() }); toast('✎ 고쳤어요'); }
+    else { const now = Date.now(); list.unshift({ id: now.toString(36), name, cat, text, ts: now, up: now }); toast('💾 넣었어요!'); }
+    save(); render();
+  }
+  // 팝업 안 카테고리 칩 → 칸 채우기
+  document.addEventListener('click', e => { const p = e.target.closest('[data-pick]'); if (p) { e.preventDefault(); const i = document.getElementById('scCatIn'); if (i) i.value = p.dataset.pick; } });
+
+  async function catSet() {
+    const draw = () => `<div class="sc-cl">${allCats().map(c => `<div><span>${esc(c)}</span><small>${list.filter(x => x.cat === c).length}개</small>
+      <button data-cren="${esc(c)}" title="이름 바꾸기">✎</button><button data-cdel="${esc(c)}" title="지우기">✕</button></div>`).join('') || '<small>카테고리가 없어요</small>'}</div>`;
+    const v = await Modal.open({ title: '⚙ 카테고리', html: draw(), buttons: [{ label: '＋ 추가', value: 'add', cls: 'white' }, { label: '닫기', value: null, cls: 'pink', primary: true }] });
+    if (v === 'add') {
+      const r = await Modal.prompt('＋ 카테고리 추가', [{ name: 'n', label: '이름', placeholder: '예: 이벤트 OOC' }]);
+      if (r && r.n.trim() && !allCats().includes(r.n.trim())) { cats.push(r.n.trim()); saveCats(); render(); }
+      return catSet();
+    }
+  }
+  document.addEventListener('click', async e => {
+    const rn = e.target.closest('[data-cren]'), dl = e.target.closest('[data-cdel]');
+    if (!rn && !dl) return;
+    const c = (rn || dl).dataset[rn ? 'cren' : 'cdel'];
+    document.querySelector('.md-overlay .md-x')?.click();
+    if (rn) {
+      const r = await Modal.prompt('✎ 카테고리 이름 바꾸기', [{ name: 'n', label: '새 이름', value: c }]);
+      const n = r && r.n.trim();
+      if (n && n !== c) {
+        cats = [...new Set(cats.map(x => x === c ? n : x).concat(cats.includes(c) ? [] : [n]))];
+        list.forEach(x => { if (x.cat === c) { x.cat = n; x.up = Date.now(); } });
+        if (cur === c) { cur = n; store.set('scrap.cur', n); }
+        saveCats(); save(); render();
+      }
+    } else {
+      const n = list.filter(x => x.cat === c).length;
+      if (await Modal.confirm(`「${esc(c)}」 카테고리를 지울까요?${n ? `<br><small>안에 있는 OOC ${n}개는 지워지지 않고 「카테고리 없음」이 돼요</small>` : ''}`, { ok: '지울래요' })) {
+        cats = cats.filter(x => x !== c);
+        list.forEach(x => { if (x.cat === c) { x.cat = ''; x.up = Date.now(); } });
+        saveCats(); save(); render();
+      }
+    }
+    catSet();
+  });
+
+  $('scAdd').onclick = () => edit(null);
+  $('scQ').oninput = render;
+  $('scCats').onclick = e => {
+    if (e.target.closest('[data-cset]')) return catSet();
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    cur = b.dataset.cat; store.set('scrap.cur', cur); render();
+  };
+  $('scList').onclick = async e => {
+    const it = e.target.closest('.sc-it'); if (!it) return;
+    const x = list.find(y => y.id === it.dataset.id); if (!x) return;
+    if (e.target.closest('[data-copy]')) return toast(await copyText(x.text || '') ? `📋 「${x.name || 'OOC'}」 복사 완료!` : '⚠️ 복사 실패');
+    if (e.target.closest('[data-edit]')) return edit(x);
+    if (e.target.closest('[data-del]')) {
+      if (await Modal.confirm(`「${esc(x.name || '이름 없음')}」 을(를) 지울까요?`, { ok: '지울래요' })) { list = list.filter(y => y !== x); save(); render(); toast('지웠어요'); }
+      return;
+    }
+    const b = e.target.closest('.sc-body.long'); if (b) b.classList.toggle('open');
+  };
+
+  render();
+  LabSync.create('scrap.json', [KEY, CKEY], {
+    onPulled: () => { list = store.json(KEY, []) || []; cats = store.json(CKEY, null) || DEF_CATS.slice(); render(); }
+  }).sync($('scSync'));
+})();
+</script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>
