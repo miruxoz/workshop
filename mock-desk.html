@@ -419,6 +419,7 @@ body{margin:0;padding:22px 10px 60px;font:12px/1.7 Mona12,sans-serif;color:#000;
     <br>· 통통: 아래에서 올라와 살짝 튕겨요 · 카드 넘기기: 카드처럼 돌아 나와요 · 동그랗게: 아래 탭 쪽에서 동그라미가 퍼지듯 열려요</li>
   <li><b>버벅임 줄인 것</b>: 위치·투명도만 움직이게 바꿨어요 (휴대폰이 제일 빨리 그리는 방법) · 탭 바의 배경 흐림 효과 뺌 · 뿅 효과 크기 변화를 작게 · 끝날 때 스르르 멈추는 곡선으로 · 이전 화면은 짧게 사라지게</li>
   <li><b>PC 화면</b>: 아래 탭이 왼쪽 세로 메뉴로 바뀌고, 발췌는 미리보기(왼쪽)와 편집(오른쪽)이 나란히 보여요</li>
+  <li><b>🔤 내 폰트</b>: 비공개 저장소 workshop-fonts 의 fonts/ 에 넣은 폰트가 「글꼴」 스위치 끝에 저절로 생겨요 (토큰 있는 브라우저에서만)</li>
   <li>모양만 보는 시안이라 실제 복사·저장은 안 돼요 (˶ᵔ ᵕ ᵔ˶)</li>
 </ul>
 
@@ -493,6 +494,10 @@ document.querySelectorAll('.mk-sw').forEach(g => g.addEventListener('click', e =
   if (k === 'fx') { delete app.dataset.now; go(cur === 'home' ? 'make' : 'home'); }
   if (k === 'dev') fit();
   if (k === 'ic') { paint(); }
+  if (k === 'font') {   // 🔤 내 폰트 (비공개 저장소에서 받아온 것)
+    const v = b.dataset.v, my = v.startsWith('my:') ? v.slice(3) : '';
+    ['--t-font', '--b-font'].forEach(p => my ? app.style.setProperty(p, `MonaEmo,"${my}",Mona12,sans-serif`) : app.style.removeProperty(p));
+  }
 }));
 function replay(el) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 
@@ -597,6 +602,13 @@ const PG = [
 const pg = document.getElementById('pg');
 pg.innerHTML = PG.map((p, i) => `<button data-i="${i}"><span class="sh ${p[6] || ''}" style="--a:${p[0]};--d:${p[4] || '.6s'};${p[5] ? '--e:' + p[5] : ''}">${p[3]}</span>${p[1]}<small>${p[2]}</small></button>`).join('');
 pg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.querySelector('.sh'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); });
+
+/* 🔤 내 폰트가 들어오면 글꼴 스위치에 버튼 추가 */
+addEventListener('myfonts', e => {
+  const sw = document.querySelector('.mk-sw[data-sw="font"]');
+  e.detail.forEach(n => sw.insertAdjacentHTML('beforeend', `<button data-v="my:${n}" style="font-family:'${n}'">🔤 ${n}</button>`));
+});
 </script>
+<script src="js/myfonts.js"></script>
 </body>
 </html>
