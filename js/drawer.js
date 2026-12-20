@@ -59,6 +59,8 @@ const Drawer = (() => {
   let items = store.json(KEY, []);
   items.forEach(it => { it.type = it.type || 'main'; it.cat = it.cat || Meta.defaultCat(); });
   let tab = store.get('wb.drawerTab', 'main');
+  const PIN = ['main', 'journal', 'kim'];
+  let pickMode = false; const picked = new Set();
 
   const save = () => store.setJson(KEY, items);
   const CIRCLE = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
@@ -140,11 +142,14 @@ const Drawer = (() => {
 
   function render() {
     // 탭
-    $('drawerTabs').innerHTML = Object.entries(TYPES).map(([k, t]) => {
-      const n = items.filter(x => x.type === k).length;
-      const left = items.filter(x => x.type === k && !x.done).length;
-      return `<button class="dtab ${k === tab ? 'on' : ''}" data-tab="${k}">${t.icon} ${t.name} <b>${n}</b>${left ? `<small>(안 올림 ${left})</small>` : ''}</button>`;
-    }).join('');
+    // 자주 쓰는 서랍(본편·관찰일지·기밀 문서)은 늘 · 나머지는 글이 있거나 지금 보고 있을 때만 · 전부는 ⋯ 기타
+    const cnt = k => items.filter(x => x.type === k).length;
+    const shown = Object.keys(TYPES).filter(k => PIN.includes(k) || k === tab || cnt(k));
+    const rest = Object.keys(TYPES).filter(k => !shown.includes(k));
+    $('drawerTabs').innerHTML = shown.map(k => {
+      const t = TYPES[k], n = cnt(k), left = items.filter(x => x.type === k && !x.done).length;
+      return `<button class="dtab ${k === tab ? 'on' : ''} ${n ? '' : 'zero'}" data-tab="${k}">${t.icon} ${t.name} <b>${n}</b>${left && left !== n ? `<small>안 올림 ${left}</small>` : ''}</button>`;
+    }).join('') + (rest.length ? `<button class="dtab dtab-more" data-more="1">⋯ 기타 <small>${rest.length}</small></button>` : '');
     // 📮 아직 안 올린 것 한눈에
     let lf = $('drawerLeft');
     if (!lf) { lf = document.createElement('div'); lf.id = 'drawerLeft'; lf.className = 'dw-left'; $('drawerTabs').before(lf); }
@@ -152,7 +157,7 @@ const Drawer = (() => {
     lf.innerHTML = lefts.length ? '📮 아직 안 올린 것 · ' + lefts.map(([k, t, n]) => `<button data-tab="${k}">${t.icon} ${t.name} <b>${n}</b></button>`).join(' ') : '📮 전부 올렸어요 ♡';
     lf.onclick = e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); };
 
-    const list = items.filter(x => x.type === tab).sort((a, b) => addedAt(b) - addedAt(a));   // 최근에 담은 게 위로
+    const list = items.filter(x => x.type === tab).sort((a, b) => addedAt(a) - addedAt(b));   // 최근에 담은 게 맨 아래
     $('drawerEmpty').hidden = list.length > 0;
     $('drawerEmpty').innerHTML = tab === 'main'
       ? '본편 서랍이 비어 있어요 ♪<br><small>위에서 ✂ 여기까지! 를 누르면 커서까지의 글이 여기에 담겨요</small>'
@@ -162,8 +167,8 @@ const Drawer = (() => {
       const s = summary(it.text);
       const ft = fullTitle(it);
       return `
-      <li class="dw ${it.done ? 'done' : ''}" data-id="${it.id}">
-        <div class="dw-no">${String(i + 1).padStart(2, '0')}</div>
+      <li class="dw ${it.done ? 'done' : ''} ${pickMode && picked.has(it.id) ? 'picked' : ''}" data-id="${it.id}">
+        <div class="dw-no">${pickMode ? `<input type="checkbox" class="dw-chk" ${picked.has(it.id) ? 'checked' : ''} aria-label="고르기">` : String(i + 1).padStart(2, '0')}</div>
         <div class="dw-main">
           <div class="dw-top">
             <button class="dw-cat" data-act="cat" title="채팅방 바꾸기">🏷 ${esc(Meta.catName(it.cat))}</button>
@@ -182,23 +187,39 @@ const Drawer = (() => {
         </div>
         <div class="dw-btns">
           ${it.type === 'main' ? '<button class="btn mini pink" data-act="edit">✎ 편집</button>' : ''}
-          <button class="btn mini${it.type === 'main' ? '' : ' pink'}" data-act="copy" title="${POST[it.type] ? '블로그 일반 편집기에 그냥 붙여넣기' : '블로그에 바로 붙일 글 (HTML 모드)'}">📋 복사</button>
-          ${it.type !== 'ooc' ? '<button class="btn mini" data-act="title" title="블로그 글 제목 복사">🏷 제목</button>' : ''}
-          ${OPEN[it.type] ? `<button class="btn mini white" data-act="open" title="${OPEN[it.type][2]} 탭에서 다듬기">✏ 열기</button>` : ''}
-          <button class="btn mini white" data-act="view">👀 보기</button>
-          <button class="btn mini white" data-act="vault">💾 보관함</button>
-          <button class="btn mini white" data-act="done">${it.done ? '↺ 안 올림' : '✓ 올렸어요'}</button>
-          ${it.type === 'main'
-            ? '<button class="btn mini white" data-act="back" title="붙여넣기 칸 맨 위로">↩ 되돌리기</button>'
-            : '<button class="btn mini white" data-act="move" title="다른 서랍으로">🔀 옮기기</button>'}
-          <button class="btn mini white" data-act="del">🗑 지우기</button>
+          ${it.type === 'main' ? '<button class="btn mini" data-act="back" title="붙여넣기 칸 맨 위로">↩ 되돌리기</button>' : ''}
+          <button class="btn mini${it.type === 'main' ? ' white' : ' pink'}" data-act="copy" title="${POST[it.type] ? '블로그 일반 편집기에 그냥 붙여넣기' : '블로그에 바로 붙일 글 (HTML 모드)'}">📋 복사</button>
+          <button class="btn mini white dw-more" data-act="more" title="제목 · 보기 · 보관함 · 옮기기 · 지우기">⋯</button>
         </div>
       </li>`;
     }).join('');
+    // ✓ 올린 글 정리 = 고르기 모드
+    $('drawerWin').classList.toggle('dw-picking', pickMode);
+    let bar = $('dwPickBar');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'dwPickBar'; bar.className = 'dw-pickbar'; $('drawer').after(bar); }
+    bar.hidden = !pickMode;
+    if (pickMode) {
+      const n = [...picked].filter(id => items.some(x => x.id === id)).length;
+      bar.innerHTML = `<span class="dw-pick-n">✓ <b>${n}</b>개 골랐어요</span>
+        <button class="btn mini white" data-pk="all">${list.length && list.every(x => picked.has(x.id)) ? '다 풀기' : '이 서랍 전부'}</button>
+        <button class="btn mini pink" data-pk="done" ${n ? '' : 'disabled'}>✓ 올렸어요</button>
+        <button class="btn mini white" data-pk="undone" ${n ? '' : 'disabled'}>↺ 안 올림</button>
+        <button class="btn mini white" data-pk="del" ${n ? '' : 'disabled'}>🗑 지우기</button>
+        <button class="btn mini white" data-pk="close">닫기</button>`;
+    }
+    $('drawerClear').textContent = pickMode ? '✕ 그만 고르기' : '✓ 올린 글 정리';
     window.dispatchEvent(new Event('drawer-changed'));
   }
 
-  $('drawerTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+  $('drawerTabs').addEventListener('click', async e => {
+    if (e.target.closest('[data-more]')) {
+      const pick = await Modal.choose('🗄 어느 서랍을 볼까요?', Object.entries(TYPES).map(([k, t]) => {
+        const n = items.filter(x => x.type === k).length; return { value: k, label: `${t.icon} ${t.name} · ${n}개` }; }), tab);
+      if (pick) showTab(pick);
+      return;
+    }
+    const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab);
+  });
 
   /* ---------- 글 하나 → 보관함용 정보 ---------- */
   const toPost = it => ({
@@ -209,6 +230,10 @@ const Drawer = (() => {
 
   /* ---------- 서랍 안 버튼들 ---------- */
   $('drawer').addEventListener('click', async e => {
+    if (pickMode) {
+      const li = e.target.closest('.dw'); if (!li || e.target.closest('.dw-title')) return;
+      const id = li.dataset.id; picked.has(id) ? picked.delete(id) : picked.add(id); render(); return;
+    }
     const btn = e.target.closest('[data-act]');
     if (!btn) return;
     const it = items.find(x => x.id === btn.closest('.dw').dataset.id);
@@ -246,6 +271,26 @@ const Drawer = (() => {
       case 'edit':
         Steps.go(2, it.id);
         break;
+      case 'more': {
+        const acts = [
+          it.type !== 'ooc' && { value: 'title', label: '🏷 블로그 글 제목 복사' },
+          OPEN[it.type] && { value: 'open', label: `✏ ${OPEN[it.type][2]} 탭에서 다듬기` },
+          { value: 'view', label: '👀 미리보기' },
+          { value: 'vault', label: it.vaultAt ? `💾 보관함에 다시 저장 (${fmt.date(it.vaultAt).slice(5)})` : '💾 보관함에 저장' },
+          { value: 'done', label: it.done ? '↺ 안 올림으로' : '✓ 올렸어요' },
+          it.type !== 'main' && { value: 'move', label: '🔀 다른 서랍으로 옮기기' },
+          { value: 'cat', label: '🏷 채팅방 바꾸기' },
+          { value: 'del', label: '🗑 서랍에서 지우기' }
+        ].filter(Boolean);
+        let a = null;
+        const ask = Modal.open({ title: name, html: `<div class="wb-acts">${acts.map(x => `<button data-v="${x.value}" class="${x.value === 'del' ? 'wb-del' : ''}">${x.label}</button>`).join('')}</div>`, buttons: [{ label: '닫기', value: null, cls: 'white' }] });
+        setTimeout(() => { const box = [...document.querySelectorAll('.md-box')].pop(); if (box) box.querySelector('.wb-acts').onclick = e => { const v = e.target.closest('[data-v]'); if (v) { a = v.dataset.v; box.querySelector('.md-x').click(); } }; }, 0);
+        await ask;
+        if (!a) return;
+        const fake = document.createElement('button'); fake.dataset.act = a;
+        const li = btn.closest('.dw'); li.appendChild(fake); fake.click(); fake.remove();
+        break;
+      }
       case 'done':
         it.done = !it.done; save(); render();
         break;
@@ -292,19 +337,34 @@ const Drawer = (() => {
     if (base !== it.base) { it.base = base; it.no = nextNo(it); save(); render(); }
   });
 
-  // 올린 글 정리
-  $('drawerClear').onclick = async () => {
-    const n = items.filter(x => x.done).length;
-    if (!n) return toast('✓ 올렸어요 표시한 글이 없어요');
-    const fv = window.Fav ? Fav.fromDrawer(items.filter(x => x.done), true) : 0;
-    if (fv) {   // ⭐ 표시만 하고 즐겨찾기엔 아직 안 담은 곳이 있으면 먼저 옮기기
-      const r = await Modal.open({ title: '⭐ 잠깐만요!', html: `<p class="md-msg">지울 글 안에 <b>⭐ 표시만 하고 즐겨찾기엔 안 담은 곳 ${fv}개</b>가 있어요.<br>서랍에서 지우면 같이 사라져요!</p>`,
-        buttons: [{ label: '취소', value: null, cls: 'white' }, { label: '그냥 지우기', value: 'skip', cls: 'white' }, { label: '⭐ 옮기고 정리', value: 'move', cls: 'pink', primary: true }] });
-      if (!r) return;
-      if (r === 'move') toast(`⭐ ${Fav.fromDrawer(items.filter(x => x.done))}개 즐겨찾기로 옮겼어요`);
-    } else if (!await Modal.confirm(`올린 글 ${n}개를 서랍에서 지울까요?`, { ok: '정리할래요' })) return;
-    items = items.filter(x => !x.done); save(); render();
-  };
+  // ✓ 올린 글 정리 = 체크박스로 골라서 한꺼번에 「올렸어요」 · 「안 올림」 · 지우기
+  $('drawerClear').onclick = () => { pickMode = !pickMode; picked.clear(); render(); };
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('#dwPickBar [data-pk]'); if (!b) return;
+    const sel = items.filter(x => picked.has(x.id));
+    switch (b.dataset.pk) {
+      case 'close': pickMode = false; picked.clear(); render(); break;
+      case 'all': {
+        const list = items.filter(x => x.type === tab), allOn = list.length && list.every(x => picked.has(x.id));
+        list.forEach(x => allOn ? picked.delete(x.id) : picked.add(x.id)); render(); break;
+      }
+      case 'done': case 'undone':
+        sel.forEach(x => x.done = b.dataset.pk === 'done'); save();
+        toast(b.dataset.pk === 'done' ? `✓ ${sel.length}개 UP♡ 도장 꾹!` : `↺ ${sel.length}개를 안 올림으로`);
+        pickMode = false; picked.clear(); render(); break;
+      case 'del': {
+        const fv = window.Fav ? Fav.fromDrawer(sel, true) : 0;
+        if (fv) {   // ⭐ 표시만 하고 즐겨찾기엔 아직 안 담은 곳이 있으면 먼저 옮기기
+          const r = await Modal.open({ title: '⭐ 잠깐만요!', html: `<p class="md-msg">지울 글 안에 <b>⭐ 표시만 하고 즐겨찾기엔 안 담은 곳 ${fv}개</b>가 있어요.<br>서랍에서 지우면 같이 사라져요!</p>`,
+            buttons: [{ label: '취소', value: null, cls: 'white' }, { label: '그냥 지우기', value: 'skip', cls: 'white' }, { label: '⭐ 옮기고 지우기', value: 'move', cls: 'pink', primary: true }] });
+          if (!r) return;
+          if (r === 'move') toast(`⭐ ${Fav.fromDrawer(sel)}개 즐겨찾기로 옮겼어요`);
+        } else if (!await Modal.confirm(`고른 글 ${sel.length}개를 서랍에서 지울까요?` + (sel.some(x => x.vaultAt) ? '<br><small>(보관함에 저장된 건 그대로 남아요)</small>' : ''), { ok: '지울래요' })) return;
+        items = items.filter(x => !picked.has(x.id)); save();
+        pickMode = false; picked.clear(); render(); break;
+      }
+    }
+  });
 
   window.addEventListener('meta-changed', render);
   render();

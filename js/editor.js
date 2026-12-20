@@ -23,6 +23,7 @@ const Steps = (() => {
   function go(n, id) {
     if (id) { curId = id; store.set('wb.pick', id); }
     step = n;
+    document.body.classList.remove('wb-s1', 'wb-s2', 'wb-s4', 'wb-s5'); document.body.classList.add('wb-s' + n);
     document.querySelectorAll('#steps .step').forEach(b => b.classList.toggle('on', +b.dataset.step === n));
     [1, 2, 3, 4, 5].forEach(i => { if ($('step' + i)) $('step' + i).hidden = i !== n; });
     $('pickBar').hidden = n === 1 || n === 5;
@@ -32,6 +33,7 @@ const Steps = (() => {
     if (n === 5 && typeof Excerpt !== 'undefined') setTimeout(() => Excerpt.quick(), 0);   // 📸 발췌하기 = 스튜디오 바로
     window.scrollTo({ top: $('steps').offsetTop - 8, behavior: 'smooth' });
   }
+  document.body.classList.add('wb', 'wb-s' + step);
   $('steps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) go(+b.dataset.step); });
 
   function renderPick() {
@@ -341,8 +343,12 @@ const Steps = (() => {
     $('cpCode').value = html;
     const tmp = document.createElement('div'); tmp.innerHTML = it.edited || '';
     const hl = tmp.querySelectorAll('span[style*="background-color"]').length, cm = tmp.querySelectorAll('.hl-comment').length, xp = new Set([...tmp.querySelectorAll('.xp')].map(x => x.dataset.xp)).size;
-    $('cpStats').innerHTML = `<span>${Drawer.TYPES[it.type].icon} ${esc(titleOf(it))}</span><span>사진<b>${stats.images || 0}</b></span><span>형광펜<b>${hl}</b>· 코멘트<b>${cm}</b></span><span>발췌<b>${xp}</b></span>` +
-      (it.done ? '<span>UP♡ 올림</span>' : '') + (it.vaultAt ? `<span>💾 ${fmt.date(it.vaultAt).slice(5)}</span>` : '');
+    // 글자 수 = 블로그에 보이는 글자 (HTML·스타일 빼고)
+    const txt = document.createElement('div'); txt.innerHTML = html; txt.querySelectorAll('style,script').forEach(x => x.remove());
+    const plain = (txt.textContent || '').replace(/[ \t]+\n/g, '\n').trim(), all = plain.replace(/\n/g, '').length, noSp = plain.replace(/\s/g, '').length;
+    $('cpHead').innerHTML = `<span class="cp-ic">${Drawer.TYPES[it.type].icon}</span><b>${esc(titleOf(it))}</b>` +
+      (it.done ? '<em class="cp-up">UP♡</em>' : '') + (it.vaultAt ? `<em class="cp-sv">💾 ${fmt.date(it.vaultAt).slice(5)}</em>` : '');
+    $('cpStats').innerHTML = `<span>글자 <b>${all.toLocaleString()}</b>자 <small>공백 빼고 ${noSp.toLocaleString()}</small></span><span>사진 <b>${stats.images || 0}</b></span><span>형광펜 <b>${hl}</b> · 코멘트 <b>${cm}</b></span>`;
     $('cpDone').textContent = it.done ? '↺ 안 올림으로' : '✓ 올렸어요';
     renderFav(it);
   }
@@ -377,10 +383,6 @@ const Steps = (() => {
   };
   $('cpXp').onclick = () => Excerpt.open(cur());
 
-  // 위젯의 📸 발췌 바로가기 (index.html#excerpt)
-  if (location.hash === '#excerpt') setTimeout(() => { go(2); setMode('xp'); }, 50);
-  // 📱 폰에선 발췌를 제일 많이 하니까 처음 탭 = 📸 발췌하기
-  if (!location.hash && window.matchMedia && matchMedia('(max-width: 820px)').matches) setTimeout(() => go(5), 0);
   if (location.hash === '#bookmark') setTimeout(() => { go(2); setTimeout(() => $('edGoBm').click(), 200); }, 50);
 
   return { go, current: cur, setMode };

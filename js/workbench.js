@@ -20,6 +20,13 @@ const Workbench = (() => {
     const isDef = currentCat === Meta.defaultCat();
     $('catDefault').textContent = isDef ? '★ 기본' : '☆ 기본으로';
     $('catDefault').disabled = isDef;
+    setNow();
+  }
+  // ⚙ 접힌 줄에 지금 고른 채팅방 · 상태창
+  function setNow() {
+    const el = $('wbSetNow'); if (!el) return;
+    const t = typeof Templates !== 'undefined' && Templates.current();
+    el.innerHTML = `🏷 ${esc(Meta.catName(currentCat))} <small>·</small> 🎨 ${esc(t ? t.name : '기본 디자인')}`;
   }
   catSel.onchange = () => { currentCat = catSel.value; store.set('wb.cat', currentCat); renderCats(); };
 
@@ -61,14 +68,14 @@ const Workbench = (() => {
     tplSel.innerHTML = '<option value="">기본 디자인</option>' +
       Templates.cached().map(t => `<option value="${esc(t.file)}" ${cur && cur.file === t.file ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
   }
-  tplSel.onchange = () => { Templates.select(tplSel.value); run(false); toast('🎨 상태창 디자인을 바꿨어요'); };
+  tplSel.onchange = () => { Templates.select(tplSel.value); setNow(); toast('🎨 상태창 디자인을 바꿨어요'); };
   async function reloadTpls(showToast) {
-    try { const list = await Templates.refresh(); renderTpls(); if (showToast) toast(`🎨 틀 ${list.length}개를 읽었어요`); }
+    try { const list = await Templates.refresh(); renderTpls(); setNow(); if (showToast) toast(`🎨 틀 ${list.length}개를 읽었어요`); }
     catch (e) { if (showToast) Modal.alert('🎨 ' + esc(e.message)); }
   }
   $('tplReload').onclick = () => reloadTpls(true);
   renderTpls();
-  if (Repo.info()) reloadTpls(false).then(() => run(false));
+  if (Repo.info()) reloadTpls(false);
 
   /* =========================================================
      👀 미리보기 (티스토리 스킨 본문과 비슷하게)
@@ -85,42 +92,22 @@ const Workbench = (() => {
   img { max-width: 100%; }
 </style>`;
 
-  function showPreview(html) {
-    const frame = $('preview');
-    frame.onload = () => {
-      const fit = () => { try { frame.style.height = frame.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} };
-      fit();
-      frame.contentDocument.querySelectorAll('img').forEach(img => img.addEventListener('load', fit));
-      setTimeout(fit, 600);
-      // ⭐ 드래그하면 즐겨찾기 담기 버튼
-      if (window.Fav) Fav.attach(frame.contentDocument.body, () => ({ ...lastCtx }), { frame });
-    };
-    frame.srcdoc = `<!DOCTYPE html><html><head>${PREVIEW_HEAD}</head><body>${html}</body></html>`;
+  // 👀 미리보기 = 팝업 (서랍 ⋯ → 미리보기)
+  function show(text, ttl, label) {
+    if (!text.trim()) return toast('보여줄 글이 없어요 (｡•́︿•̀｡)');
+    const { html } = LogConverter.convert(text, { title: ttl });
+    Modal.open({ title: label || '👀 미리보기', html: '<div class="wb-pv"><iframe class="preview-frame" id="wbPv" sandbox="allow-same-origin" title="미리보기"></iframe></div>', buttons: [{ label: '닫기', value: true, cls: 'white' }] });
+    setTimeout(() => {
+      const box = [...document.querySelectorAll('.md-box')].pop(); if (box) box.classList.add('wide');
+      const frame = $('wbPv'); if (!frame) return;
+      frame.onload = () => {
+        const fit = () => { try { frame.style.height = Math.min(frame.contentDocument.documentElement.scrollHeight, innerHeight * .62) + 'px'; } catch (e) {} };
+        fit(); frame.contentDocument.querySelectorAll('img').forEach(img => img.addEventListener('load', fit)); setTimeout(fit, 600);
+        if (window.Fav) Fav.attach(frame.contentDocument.body, () => ({ title: (ttl || '').trim(), date: Classifier.headerDate(text) || '' }), { frame });
+      };
+      frame.srcdoc = `<!DOCTYPE html><html><head>${PREVIEW_HEAD}</head><body>${html}</body></html>`;
+    }, 0);
   }
-
-  /* ---------- 변환 ---------- */
-  let lastHtml = '', lastCtx = {};
-  function show(text, ttl, label, showToast) {
-    if (!text.trim()) {
-      if (showToast) toast('붙여넣은 로그가 없어요 (｡•́︿•̀｡)');
-      $('result').hidden = true; $('empty').hidden = false; $('resultHint').textContent = ''; $('resultLabel').textContent = '';
-      return;
-    }
-    const { html, stats } = LogConverter.convert(text, { title: ttl });
-    lastHtml = html;
-    lastCtx = { title: (ttl || '').trim(), date: (typeof Classifier !== 'undefined' && Classifier.headerDate(text)) || '' };
-    $('resultLabel').textContent = label ? ' — ' + label : '';
-    $('stats').innerHTML =
-      `<span>상태창<b>${stats.status}</b>개</span>` +
-      `<span>사진<b>${stats.images}</b>장</span>` +
-      `<span>HTML<b>${html.split('\n').length}</b>줄</span>`;
-    $('output').value = html;
-    showPreview(html);
-    $('empty').hidden = true; $('result').hidden = false;
-    $('resultHint').textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 변환';
-    if (showToast) toast('✨ 변환 완료!');
-  }
-  const run = showToast => show(input.value, title.value, '', showToast);
 
   /* =========================================================
      🔍 자동 분류 (붙여넣을 때)
@@ -166,32 +153,21 @@ const Workbench = (() => {
       Drawer.removeIds(undo.ids);
       input.value = undo.input; input.dispatchEvent(new Event('wb-changed'));
       undo = null; $('classifyBar').hidden = true;
-      run(false); toast('↩ 분류 전으로 되돌렸어요');
+      toast('↩ 분류 전으로 되돌렸어요');
     };
     { const first = ['journals:journal', 'exps:exp', 'paps:pap', 'kims:kim', 'cals:cal', 'clubs:club', 'news:news', 'ch2s:ch2', 'oocs:ooc'].map(x => x.split(':')).find(([k]) => r[k] && r[k].length); if (first) Drawer.showTab(first[1]); }
     return true;
   }
 
-  input.addEventListener('paste', () => setTimeout(() => { if (autoClassify()) run(false); }, 0));
+  input.addEventListener('paste', () => setTimeout(() => autoClassify(), 0));
 
   /* ---------- 버튼 ---------- */
-  $('convertBtn').onclick = () => { autoClassify(); run(true); };
   $('clearBtn').onclick = async () => {
     if (input.value && !await Modal.confirm('붙여넣은 로그를 지울까요?', { ok: '지울래요' })) return;
     input.value = ''; title.value = '';
     store.remove('wb.input'); store.remove('wb.title');
     $('classifyBar').hidden = true; undo = null;
-    run(false);
   };
-  $('copyBtn').onclick = async () => {
-    if (!lastHtml) return;
-    toast(await copyText(lastHtml) ? '📋 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사가 안 됐어요. HTML 코드 탭에서 직접 복사해 주세요');
-  };
-  document.querySelectorAll('.subtab').forEach(tab => tab.onclick = () => {
-    document.querySelectorAll('.subtab').forEach(t => t.classList.toggle('on', t === tab));
-    document.querySelectorAll('.subpane').forEach(p => p.hidden = p.id !== tab.dataset.pane);
-  });
-
   /* ---------- 새로고침해도 남아 있게 저장 ---------- */
   input.value = store.get('wb.input');
   title.value = store.get('wb.title');
@@ -201,11 +177,10 @@ const Workbench = (() => {
   title.addEventListener('input', save);
   input.addEventListener('wb-changed', () => store.set('wb.input', input.value));
 
-  setTimeout(() => { if (input.value.trim()) run(false); }, 0);
 
   return {
-    show(text, ttl, label) { show(text, ttl, label, false); $('resultWin').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
-    refresh() { run(false); },
+    show(text, ttl, label) { show(text, ttl, label); },
+    refresh() {},
     currentCat: () => currentCat
   };
 })();

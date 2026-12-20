@@ -3,6 +3,7 @@
    ---------------------------------------------------------
    📖 본편     : [ T66 | … ] 헤더로 시작          → 붙여넣기 칸에 남김
    🗑 요약본   : 🔸[ 로 시작 / 📋유저노트 / 💬세션명대사 → 지움
+   🔒 기밀 문서 : 첫 줄 '기밀 문서' · 바로 뒤에 온 🧠 무의식 열람(■ … 무의식 열람)은 같은 한 장에 이어 붙여요
    📓 관찰일지 : 첫 줄(코드블록 표시 빼고)이 '관찰일지' · 바로 앞 내 메시지에 📔 또는 「세이 관찰일지」 → 관찰일지 서랍
    💬 OOC     : 그 밖의 AI 메시지 (바로 앞 내 메시지 = 요청문) → OOC 서랍
    본편에 쓴 내 메시지는 버려요
@@ -54,6 +55,11 @@ const Classifier = (() => {
       else if (/^(쿄헤이\s*)?주간\s*일정/.test(firstReal)) res.cals.push({ text: m.text, request: prevMe });
       else if (/^동호회\s*(결성|활동)/.test(firstReal)) res.clubs.push({ text: m.text, request: prevMe });
       else if (/^기밀\s*문서$/.test(firstReal)) res.kims.push({ text: m.text, request: prevMe });
+      // 🧠 무의식 열람 = 바로 앞 기밀 문서(감정선)에 이어 붙여요 (블로그에서 옆 탭으로 보여요) · 앞에 없으면 따로 한 장
+      else if (/^■?\s*(사쿠라바\s*)?(쿄헤이\s*)?무의식\s*열람/.test(firstReal)) {
+        const last = res.kims[res.kims.length - 1];
+        if (last) last.text = last.text.replace(/\s+$/, '') + '\n\n' + m.text; else res.kims.push({ text: m.text, request: prevMe });
+      }
       else if (/^\[뉴스\]$/.test(firstReal)) res.news.push({ text: m.text, request: prevMe });
       else if (/^\[2ch\]$/i.test(firstReal)) res.ch2s.push({ text: m.text, request: prevMe });
       else if (/^(쿄헤이\s*)?학회\s*논문/.test(firstReal) || /「쿄헤이 학회 논문」/.test(prevMe)) res.paps.push({ text: m.text, request: prevMe, title: papTitle(m.text) });

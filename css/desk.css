@@ -287,3 +287,115 @@ body:not(.dk) { opacity: 0; animation: dkShowLate 0s 1.5s forwards; }
 
 /* 🍓 팝업 그림자 = 번짐 없는 회색 (장식 모양까지 따라가요) */
 body.dk .md-box { box-shadow: none; filter: drop-shadow(3px 3px 0 #d4d4d4); }
+
+/* =========================================================
+   🛠 작업대 (workbench.html · body.wb) — 12/20 정리
+   ========================================================= */
+body.dk .win { overflow: clip; }                                   /* 안쪽 sticky(편집 도구 고정)가 먹게 */
+
+/* ⚙ 채팅방 · 상태창 (접힘) */
+body.wb .wb-set { margin: 0 0 12px; border: 1px solid var(--sky-line); border-radius: 14px; background: var(--sky-pale); }
+body.wb .wb-set > summary { list-style: none; cursor: pointer; padding: 9px 14px; font-size: 12px; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+body.wb .wb-set > summary::-webkit-details-marker { display: none; }
+body.wb .wb-set > summary::after { content: "펼치기 ▾"; margin-left: auto; font-size: 10.5px; color: var(--mute); }
+body.wb .wb-set[open] > summary::after { content: "접기 ▴"; }
+body.wb .wb-set > summary small { color: var(--mute); margin: 0 2px; }
+body.wb .wb-set .cat-bar { margin: 0 10px 8px; background: #fff; border: 1px dashed var(--sky-line); border-radius: 12px; }
+body.wb .wb-set .cat-bar + .cat-bar { margin-top: 0; }
+body.wb .wb-clear { justify-content: flex-end; margin-top: 2px; }
+body.wb .wb-clear .btn { flex: none; }
+
+/* 하늘색으로 맞추기 (예전 분홍·노랑 상자) */
+body.wb .cut-bar, body.wb .pick-bar, body.wb .classify-bar { background: var(--sky-pale); border: 1px dashed var(--sky-line); border-radius: 14px; }
+body.wb .classify-bar b, body.wb .stats b, body.wb .dw-num { color: var(--sky-d); }
+body.wb .dw-left { background: var(--sky-pale); border: 1px dashed var(--sky-line); border-radius: 14px; }
+body.wb .dw-left button { border-color: var(--sky-line); border-radius: 99px; }
+body.wb .dw-left button b, body.wb .dw-post b { color: var(--sky-d); }
+body.wb .dw-post { color: var(--mute); }
+body.wb .dw-req { background: #f7fafd; border: 1px dashed var(--sky-line); border-radius: 8px; }
+body.wb .dw-req span { color: var(--sky-d); }
+body.wb .stats span { background: var(--sky-pale); border: 1px solid #e3edf6; border-radius: 99px; padding: 2px 10px; }
+
+/* 🗄 서랍 탭 = 옆으로 밀어 보는 한 줄 */
+body.wb .dtabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; border: 0; padding: 2px 2px 8px; margin-bottom: 8px; scrollbar-width: none; }
+body.wb .dtabs::-webkit-scrollbar { display: none; }
+body.wb .dtab { flex: none; white-space: nowrap; border: 1px solid var(--sky-line); border-radius: 99px; background: #fff; padding: 5px 12px; font-size: 12px; }
+body.wb .dtab.on { background: var(--sky-bg); border-color: #b9d6ef; }
+body.wb .dtab.zero { color: var(--mute); }
+body.wb .dtab b { color: var(--sky-d); margin-left: 2px; }
+body.wb .dtab small { margin-left: 4px; color: var(--pink); }
+body.wb .dtab-more { color: var(--mute); border-style: dashed; }
+
+/* 🗄 서랍 카드 */
+body.wb .dw { border: 1px solid #e3edf6; border-radius: 16px; box-shadow: none; overflow: hidden; flex-wrap: wrap; background: #fff; }
+body.wb .dw-no { width: 34px; background: var(--sky-pale); color: var(--sky-d); border: 0; border-right: 1px dashed #e3edf6; font: 13px var(--dk-font); }
+body.wb .dw-no::before, body.wb .dw-no::after { display: none; }
+body.wb .dw-main { padding: 9px 11px 6px; }
+body.wb .dw-cat { border-radius: 99px; border-color: var(--sky-line); background: var(--sky-pale); }
+body.wb .dw-title { border-radius: 8px; }
+body.wb .dw-peek span { border-radius: 99px; background: var(--sky-pale); border-color: #e3edf6; }
+body.wb .dw-stamp { color: var(--sky-d); border-color: var(--sky); }
+body.wb .dw-btns { flex: 1 1 100%; width: auto; flex-direction: row; flex-wrap: wrap; gap: 5px; padding: 7px 10px; border: 0; border-top: 1px dashed #e3edf6; background: #fbfdff; }
+body.wb .dw-btns .btn { width: auto; flex: 1 1 auto; text-align: center; }
+body.wb .dw-btns .dw-more { flex: none; width: 34px; padding-left: 0; padding-right: 0; letter-spacing: 1px; }
+body.wb .dw.done { opacity: .75; }
+body.wb .dw.done .dw-main, body.wb .dw.done .dw-no { opacity: .6; }
+
+/* ✓ 올린 글 정리 = 고르기 */
+body.wb .dw-picking .dw { cursor: pointer; }
+body.wb .dw-picking .dw-btns { display: none; }
+body.wb .dw-chk { width: 18px; height: 18px; accent-color: var(--sky); pointer-events: none; }
+body.wb .dw.picked { border-color: #b9d6ef; background: var(--sky-pale); }
+body.wb .dw-pickbar { position: sticky; bottom: 10px; z-index: 5; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 9px 12px;
+  background: #fff; border: 1px solid var(--sky-line); border-radius: 16px; box-shadow: 0 4px 14px rgba(111,159,201,.2); }
+body.wb .dw-pickbar[hidden] { display: none; }
+body.wb .dw-pick-n { flex: 1 1 100%; font-size: 12px; } body.wb .dw-pick-n b { color: var(--sky-d); }
+
+/* ✎ ② 편집: 도구는 위에 고정 · 글은 꽉 차게 (회색 바둑판 없앰) */
+body.wb .ed-tools { position: sticky; top: 58px; z-index: 30; background: rgba(255,255,255,.97); margin: -14px -16px 12px; padding: 12px 16px 10px; border-bottom: 1px dashed #e3edf6; }
+body.wb .ed-mode { border-radius: 99px; border-color: var(--sky-line); padding: 5px 11px; font-size: 12px; }
+body.wb .ed-mode.on { background: var(--sky-bg); border-color: #b9d6ef; box-shadow: none; }
+body.wb .ed-sub { background: var(--sky-pale); border: 1px dashed var(--sky-line); border-radius: 12px; padding: 6px 10px; }
+body.wb .ed-row2 { flex-wrap: wrap; }
+body.wb .ed-frame { background: none; padding: 0; }
+body.wb .ed-body { max-width: none; border: 0; padding: 4px 2px 20px; }
+
+/* 📋 ③ 복사 */
+body.wb .cp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; margin-bottom: 10px; }
+body.wb .cp-head b { font-weight: normal; }
+body.wb .cp-head .cp-ic { width: 32px; height: 32px; border-radius: 11px; background: var(--sky-pale); display: grid; place-items: center; }
+body.wb .cp-head em { font-style: normal; font-size: 10.5px; padding: 2px 9px; border-radius: 99px; background: var(--sky-pale); color: var(--sky-d); }
+body.wb .cp-stats { justify-content: flex-start; margin-bottom: 14px; }
+body.wb .cp-stats small { color: var(--mute); margin-left: 3px; }
+body.wb .cp-main { width: 100%; }
+body.wb .cp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 9px 0 4px; }
+body.wb .cp-row .btn { width: 100%; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+body.wb .cp-code { margin-top: 12px; }
+body.wb .cp-code > summary { cursor: pointer; font-size: 11.5px; color: var(--mute); padding: 4px 2px; }
+body.wb .cp-code textarea { margin-top: 6px; border-radius: 14px; }
+body.wb .cp-favs { border-color: var(--sky-line); background: var(--sky-pale); border-radius: 14px; }
+body.wb .wb-pv .preview-frame { width: 100%; border: 1px solid #e3edf6; border-radius: 12px; background: #fff; display: block; }
+
+/* 📱 폰: 서랍은 ① 붙여넣기에서만 */
+@media (max-width: 1099px) {
+  body.wb:not(.wb-s1) #drawerWin { display: none; }
+  body.wb #drawerWin { margin-top: 14px; }
+}
+/* 💻 PC: 오른쪽 칸 = 위젯 대신 🗄 서랍 (어느 단계에서나) */
+@media (min-width: 1100px) {
+  body.wb .dk-wg { display: none; }
+  body.wb #drawerWin { position: fixed; z-index: 900; top: 70px; right: 18px; bottom: 16px; width: 300px; margin: 0; display: flex; flex-direction: column; }
+  body.wb #drawerWin > .win-b { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 12px 12px 14px; }
+  body.wb #drawerWin .dw-no { width: 28px; font-size: 11px; }
+  body.wb #drawerWin .dw-meta { line-height: 1.5; }
+  body.wb .ed-tools { top: 58px; }
+}
+body.wb .dw-btns { display: flex; flex-wrap: nowrap; }
+body.wb .dw-btns .btn { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; padding-right: 4px; }
+body.wb .dw-btns .dw-more { flex: 0 0 34px; }
+body.wb .ed-body { box-shadow: none; }
+/* ⋯ 메뉴 = 한 번 누르면 바로 */
+body.dk .wb-acts { display: flex; flex-direction: column; gap: 6px; }
+body.dk .wb-acts button { font: 13px var(--dk-font); color: var(--ink); text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid #e3edf6; background: #f4f9fd; cursor: pointer; }
+body.dk .wb-acts button:active { background: #ddecf8; }
+body.dk .wb-acts button.wb-del { color: #c05a7d; background: #fff; }
