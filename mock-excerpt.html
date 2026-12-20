@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시안 · 발췌 페이지 2</title>
+<title>시안 · 발췌 페이지 3</title>
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:MonaEmo;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");
   unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-21AA,U+231A-23FF,U+24C2,U+25AA-27BF,U+2934-2935,U+2B05-2B55,U+3030,U+303D,U+3297,U+3299,U+1F000-1FAFF}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
-:root{--f:MonaEmo,MongCherryMarmalade,MikiyuKanji,Mona12,sans-serif;--sky:#8fbbe0;--sky-d:#6f9fc9;--sky-bg:#e7f1fa;--sky-pale:#f4f9fd;--line:#d3e4f3;--mute:#8a96a3;--paper:#fff8d8}
+:root{--f:MonaEmo,MongCherryMarmalade,MikiyuKanji,Mona12,sans-serif;--sky:#8fbbe0;--sky-d:#6f9fc9;--sky-bg:#e7f1fa;--line:#d3e4f3;--mute:#8a96a3;--paper:#fff8d8}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#222;font:13px var(--f)}
-button{font:inherit;color:inherit}
+button,select{font:inherit;color:inherit}
 
 /* 스위치 */
 .mx-sw{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #e6eef6;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -26,27 +26,28 @@ body[data-dev="pc"] .mx-phonly{opacity:.35;pointer-events:none}
 .mx-note b{font-weight:normal;color:var(--sky-d)}
 .mx-stage{padding:28px 16px 60px;display:flex;justify-content:center}
 
-/* ---------- 화면 틀 ---------- */
-.dev{position:relative;overflow:hidden;background:#fff}
-body[data-dev="ph"] .dev{width:390px;height:844px;border:1px solid #e6eef6;border-radius:38px}
-body[data-dev="pc"] .dev{width:1200px;height:760px;border:1px solid #e6eef6;border-radius:18px;background:url(pattern/3.jpg) 0 0/360px auto #eaf3fb}
-.pc-nav{display:none}
-body[data-dev="pc"] .pc-nav{display:flex;position:absolute;left:16px;top:66px;width:130px;flex-direction:column;gap:4px;padding:10px 8px;background:#fff;border-radius:18px;font-size:12px}
-.pc-nav span{padding:10px 12px;border-radius:12px} .pc-nav span.on{background:var(--sky-bg)}
-.top{height:54px;display:flex;align-items:center;gap:8px;padding:8px 18px 0;font-size:16px}
-.top small{font-size:9px;color:var(--mute);letter-spacing:2px}
-/* PC 도 폰이랑 같은 폭 · 같은 글자 크기로 가운데 한 줄 */
-.col{position:absolute;top:54px;bottom:0;left:0;right:0;display:flex;flex-direction:column}
-body[data-dev="pc"] .col{left:50%;right:auto;width:430px;margin-left:-215px;top:62px;bottom:16px;background:#fff;border-radius:22px;box-shadow:0 1px 0 #fff inset,0 3px 5px rgba(111,159,201,.16)}
+/* ---------- 공통 조각 ---------- */
+.chip{flex:none;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip.on{background:#ddecf8;border-color:#b9d6ef}
+.chip.cut{border-style:dashed}
+.sep-v{flex:none;width:1px;height:22px;background:#dfe7ef}
+.hl{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #d6dde4;cursor:pointer}
+.fold{display:flex;align-items:center;gap:6px;flex:none}
+.fold > .opts{display:flex;gap:6px;align-items:center;max-width:0;overflow:hidden;opacity:0;transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s}
+.fold.open > .opts{max-width:420px;opacity:1}
+.fold > .opts > *{transform:translateX(-10px);transition:transform .3s}
+.fold.open > .opts > *{transform:none}
+.fold > .head::after{content:" ▸";font-size:10px;color:var(--mute)}
+.fold.open > .head::after{content:" ◂"}
+.fold.open > .head{background:var(--sky-bg);border-color:#b9d6ef}
+.mc{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer}
+.mc.on{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #eef3f8}
+.lb{font-size:11px;color:var(--mute);width:44px;flex:none}
+.sel{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px}
+.hint{font-size:10.5px;color:var(--mute);line-height:1.6;width:100%;padding-left:50px}
 
-/* 붙여넣기 · 비우기 (예전 글/미리보기/상태창 자리) */
-.acts{display:flex;gap:6px;padding:6px 14px 10px}
-.acts button{flex:1;padding:9px 0;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer}
-.acts button.main{background:#ddecf8;border-color:#ddecf8}
-.acts .info{flex:none;align-self:center;font-size:10.5px;color:var(--mute);padding:0 4px}
-
-/* 글 칸 = 그대로 미리보기 (메모지 색 · 글꼴 · 자동 비율) */
-.paper-wrap{flex:1;min-height:0;overflow:auto;padding:4px 16px 16px}
+/* 종이 = 진짜 그림을 작게 줄인 것 (1080px 기준 그대로 줄바꿈) */
 .paper{background:var(--paper);border-radius:6px;padding:30px 26px 34px;box-shadow:0 2px 8px rgba(0,0,0,.08);line-height:1.95;font-size:13.5px;transition:background .3s;outline:0}
 .paper p{margin:0 0 12px}
 .paper .t{font-weight:bold}
@@ -54,135 +55,198 @@ body[data-dev="pc"] .col{left:50%;right:auto;width:430px;margin-left:-215px;top:
 .paper .th{color:#7d8ea3}
 .paper .m{display:block;background:rgba(255,255,255,.7);padding:6px 10px;border-radius:4px;font-size:12.5px}
 .paper mark{background:#ffd9ea}
-.paper .sep{text-align:center;color:#e3a3bf;letter-spacing:6px;font-size:11px}
 .paper .cur{border-right:2px solid var(--sky);animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{border-color:transparent}}
+/* ✂ 나누는 자리 */
+.cutline{display:none;position:relative;margin:22px -26px 24px;height:0;border-top:2px dashed #b9d6ef;user-select:none}
+.cutline span{position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:#fff;border:1px solid #b9d6ef;border-radius:99px;padding:1px 10px;font-size:10.5px;color:var(--sky-d);white-space:nowrap}
+.cutline span b{font-weight:normal;cursor:pointer;margin-left:6px;color:#c4689a}
+body[data-cut="1"] .cutline{display:block}
 .paper-cap{text-align:center;font-size:10.5px;color:var(--mute);margin-top:8px}
+body[data-cut="1"] .cap0,body[data-cut="0"] .cap1{display:none!important}
 
-/* 아래 버튼 (키보드 닫혔을 때) */
+/* 장 미리보기 (작은 그림) */
+.pages{display:flex;gap:10px;justify-content:center;align-items:flex-start;margin-top:12px;padding-bottom:18px}
+.pg{width:64px;background:var(--paper);border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:3px;position:relative}
+.pg i{display:block;height:3px;border-radius:2px;background:rgba(0,0,0,.18)}
+.pg em{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-style:normal;font-size:9.5px;color:var(--mute)}
+.pg .pad{flex:1}
+.pg.p2{display:none} body[data-cut="1"] .pg.p2{display:flex}
+body[data-cut="0"] .pg.p1 .more{display:block}
+.pg .more{display:none}
+
+/* ---------- 📱 폰 ---------- */
+.ph{position:relative;overflow:hidden;width:390px;height:844px;border:1px solid #e6eef6;border-radius:38px;background:#fff}
+body[data-dev="pc"] .ph{display:none}
+.top{height:54px;display:flex;align-items:center;gap:8px;padding:8px 18px 0;font-size:16px}
+.top small{font-size:9px;color:var(--mute);letter-spacing:2px}
+.col{position:absolute;top:54px;bottom:0;left:0;right:0;display:flex;flex-direction:column;overflow:hidden}
+.acts{display:flex;gap:6px;padding:6px 14px 10px}
+.acts button{flex:1;padding:9px 0;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer}
+.acts button.main{background:#ddecf8;border-color:#ddecf8}
+.acts .info{flex:none;align-self:center;font-size:10.5px;color:var(--mute);padding:0 4px}
+.paper-wrap{flex:1;min-height:0;overflow:auto;padding:4px 16px 10px}
 .bottom{display:flex;gap:6px;padding:8px;margin:0 12px 14px;background:#fff;border:1px solid #e3edf6;border-radius:20px;box-shadow:0 4px 16px rgba(111,159,201,.2)}
 .bottom button{flex:1;padding:10px 0;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer}
 .bottom button.main{background:#ddecf8;border-color:#ddecf8;color:#444}
-
-/* ---------- 도구 두 줄 (폰 = 키보드 바로 위 · PC = 아래에 늘) ---------- */
-.tb{background:rgba(250,252,254,.98);border-top:1px solid #e3edf6;box-shadow:0 -4px 12px rgba(111,159,201,.12)}
+.tb{background:rgba(250,252,254,.98);border-top:1px solid #e3edf6;box-shadow:0 -4px 12px rgba(111,159,201,.12);display:none}
 .tb .r{display:flex;gap:6px;align-items:center;padding:7px 10px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .tb .r::-webkit-scrollbar{display:none}
 .tb .r + .r{border-top:1px dashed #e3edf6}
-.chip{flex:none;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
-.chip.on{background:#ddecf8;border-color:#b9d6ef}
-.sep-v{flex:none;width:1px;height:22px;background:#dfe7ef}
-.hl{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #d6dde4;cursor:pointer}
 .done{flex:none;margin-left:auto;border:0;background:none;font-size:12px;color:var(--sky-d);padding:6px 4px;cursor:pointer}
-/* 쪼르르 펼치기 */
-.fold{display:flex;align-items:center;gap:6px;flex:none}
-.fold > .opts{display:flex;gap:6px;align-items:center;max-width:0;overflow:hidden;opacity:0;transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .25s}
-.fold.open > .opts{max-width:420px;opacity:1}
-.fold > .opts > *{transform:translateX(-10px);transition:transform .3s}
-.fold.open > .opts > *{transform:none}
-.fold.open > .opts > *:nth-child(2){transition-delay:.04s} .fold.open > .opts > *:nth-child(3){transition-delay:.08s} .fold.open > .opts > *:nth-child(4){transition-delay:.12s}
-.fold > .head::after{content:" ▸";font-size:10px;color:var(--mute)}
-.fold.open > .head::after{content:" ◂"}
-.fold.open > .head{background:var(--sky-bg);border-color:#b9d6ef}
-.mc{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer}
-.mc.on{outline:2px solid var(--sky);outline-offset:2px}
-
-/* 폰: 키보드 */
 .kb{display:none;height:290px;background:#d1d5db;padding:8px 4px;gap:6px;flex-direction:column;flex:none}
 .kb i{display:flex;gap:5px;justify-content:center}
 .kb i span{width:31px;height:40px;background:#fff;border-radius:6px;box-shadow:0 1px 0 #999}
 .kb em{font-style:normal;text-align:center;font-size:11px;color:#666;margin-top:6px}
-body[data-dev="ph"] .tb{display:none}
-body[data-dev="ph"][data-kb="1"] .tb{display:block}
-body[data-dev="ph"][data-kb="1"] .kb{display:flex}
-body[data-dev="ph"][data-kb="1"] .bottom{display:none}
-body[data-dev="pc"] .tb{border-radius:0;margin:0} body[data-dev="pc"] .done{display:none} .col{overflow:hidden}
-body[data-dev="pc"] .bottom{margin-top:10px}
-
-/* 🎨 꾸미기 시트 */
+body[data-kb="1"] .ph .tb{display:block}
+body[data-kb="1"] .ph .kb{display:flex}
+body[data-kb="1"] .ph .bottom{display:none}
+body[data-kb="1"] .ph .pages{display:none}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(111,159,201,.25);padding:10px 18px 24px;display:none}
 .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:99px;background:#dfe7ef;margin:0 auto 10px}
 body[data-sheet="1"] .sheet{display:block}
-.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #eef3f8}
-.lb{font-size:11px;color:var(--mute);width:44px;flex:none}
-.sel{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px}
+
+/* ---------- 💻 PC (아까처럼 세 칸) ---------- */
+.pc{display:none;width:100%;max-width:1300px;border:1px solid #e6eef6;border-radius:18px;overflow:hidden;background:url(pattern/3.jpg) 0 0/360px auto #eaf3fb}
+body[data-dev="pc"] .pc{display:block}
+.pc-top{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;font-size:16px;background:linear-gradient(#fff,rgba(255,255,255,.7))}
+.pc-top small{font-size:9px;color:var(--mute);letter-spacing:2px}
+.pc-body{display:grid;grid-template-columns:130px 270px 1fr 280px;gap:14px;padding:6px 16px 18px;height:680px}
+.card{background:#fff;border-radius:18px;min-height:0}
+.pc-nav{padding:10px 8px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.pc-nav span{padding:10px 12px;border-radius:12px} .pc-nav span.on{background:var(--sky-bg)}
+.card h3{font:12.5px var(--f);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.pc-tools{padding:14px;overflow:auto}
+.pc-tools .row{padding:7px 0}
+.pc-tools .lb{width:40px}
+.pc-tools .hint{padding-left:0}
+.pc-ed{padding:14px 18px;display:flex;flex-direction:column}
+.pc-ed .acts{padding:0 0 10px}
+.pc-ed .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 0;border-top:1px dashed #e3edf6}
+.pc-ed .pw{flex:1;overflow:auto;padding:10px 40px 20px;border-top:1px dashed #e3edf6}
+.pc-pv{padding:14px;display:flex;flex-direction:column;gap:10px}
+.pc-pv .pages{flex:1;margin-top:4px}
+.pc-pv .pg{width:100px;padding:10px;gap:5px}
+.pc-pv .pg i{height:4px}
+.pc-pv .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0}
+.pc-pv .acts button:first-child{grid-column:1/-1}
 </style>
 </head>
-<body data-dev="ph" data-kb="1" data-sheet="0">
+<body data-dev="ph" data-kb="0" data-sheet="0" data-cut="1">
 
 <div class="mx-sw">
-  <h1>📸 발췌 시안 2</h1>
+  <h1>📸 발췌 시안 3</h1>
   <div class="mx-g" data-k="dev"><b>기기</b><button data-v="ph" class="on">📱 폰</button><button data-v="pc">💻 PC</button></div>
-  <div class="mx-g mx-phonly" data-k="kb"><b>폰 키보드</b><button data-v="0">닫힘</button><button data-v="1" class="on">열림 (글 쓰는 중)</button></div>
-  <div class="mx-g" data-k="sheet"><b>🎨 꾸미기</b><button data-v="0" class="on">닫힘</button><button data-v="1">열림</button></div>
+  <div class="mx-g mx-phonly" data-k="kb"><b>폰 키보드</b><button data-v="0" class="on">닫힘</button><button data-v="1">열림 (글 쓰는 중)</button></div>
+  <div class="mx-g mx-phonly" data-k="sheet"><b>🎨 꾸미기</b><button data-v="0" class="on">닫힘</button><button data-v="1">열림</button></div>
+  <div class="mx-g" data-k="cut"><b>✂ 나누기</b><button data-v="0">안 함 (1장)</button><button data-v="1" class="on">2장으로</button></div>
 </div>
 <div class="mx-note">
-  · <b>글 칸 = 미리보기</b>: 메모지 색 · 글꼴 · 글자 크기가 그대로 보이는 종이에 바로 써요. 따로 미리보기 칸 · 상태창 발췌는 없앴어요. 비율은 <b>자동</b>이 기본.<br>
-  · <b>📋 붙여넣기 · 🧹 비우기</b>는 맨 위 (예전 글/미리보기/상태창 자리).<br>
-  · 도구는 <b>두 줄</b>: <b>✏ 서식</b>을 누르면 대사 · 지문 · 속마음 · 메모가, <b>📄 메모지</b>를 누르면 색이 옆으로 쪼르르 나와요 (직접 눌러 보세요). 소제목 · 라벨:값은 뺐어요.<br>
-  · <b>💻 PC</b>도 폰이랑 같은 폭 · 같은 글자 크기로 가운데 한 줄이고, 도구 두 줄은 아래에 늘 붙어 있어요.
+  · <b>✂ 나누기</b>: 글을 쓰다가 커서 자리에서 <b>✂ 나누기</b>를 누르면 거기에 점선이 생기고, 그 아래부터 다음 장이 돼요. <b>장 높이는 1장에 맞춰요.</b> 2장이 짧으면 아래가 비고, 길면 글씨를 살짝 줄여서 한 장에 넣어요.<br>
+  · 점선 옆 <b>✕</b>를 누르면 다시 한 장으로 합쳐져요. 🎨 꾸미기에는 <b>「✂ 빈 줄마다」</b>(한 번에 여러 장) · <b>「↺ 전부 합치기」</b>도 있어요.<br>
+  · <b>📋 이미지 복사</b>는 브라우저 규칙상 한 번에 한 장만 돼요 → 「1장 복사 · 2장 복사」. <b>💾 PNG 저장</b>은 전부 한꺼번에.<br>
+  · 💻 PC는 아까처럼 세 칸 (꾸미기 | 글 | 이렇게 나와요). 서식은 깃허브에 하나만 저장해서 <b>PC · 폰이 같은 그림</b>이 나오게 할게요.
 </div>
 
 <div class="mx-stage">
-  <div class="dev">
+  <!-- 📱 폰 -->
+  <div class="ph">
     <div class="top">‹ &nbsp;발췌 <small>EXCERPT</small></div>
-    <div class="pc-nav"><span>🏠 홈</span><span class="on">📚 책장</span><span>💌 OOC</span><span>🎨 꾸미기</span><span>✨ ETC</span></div>
     <div class="col">
-      <div class="acts"><button class="main">📋 붙여넣기</button><button>🧹 비우기</button><span class="info">자동 · 5줄</span></div>
+      <div class="acts"><button class="main">📋 붙여넣기</button><button>🧹 비우기</button><span class="info"><span class="cap0">자동 · 1장</span><span class="cap1">자동 · 2장</span></span></div>
       <div class="paper-wrap">
-        <div class="paper" contenteditable="true" spellcheck="false" id="paper">
-          <p class="t">쿄헤이｜「ずるいよね、セイって。」</p>
-          <p class="n">(세이는 진짜 치사해.)</p>
-          <p>숨에 섞어 내뱉은 말이었다. <mark>알기 쉬운 얼굴</mark>이라는 건, 그냥 편해 보인다는 뜻이었다.</p>
-          <p class="sep">♡ ♡ ♡</p>
-          <p class="m">📝 이 집에서, 자기 옆에서.</p>
-          <p class="th">‘…좋아하는 사람 옆이니까.’</p>
-          <p>쿄헤이는 그 사실 하나로 가슴 안쪽이 묵직하게 차오르는 걸 느꼈다.<span class="cur"></span></p>
-        </div>
-        <div class="paper-cap">이 종이 그대로 그림이 돼요 · 1080 × 자동</div>
+        <div class="paper slot-paper"></div>
+        <div class="paper-cap"><span class="cap0">1080 × 자동</span><span class="cap1">✂ 2장 · 둘 다 1장 높이로 맞춰요</span></div>
+        <div class="pages slot-pages"></div>
       </div>
       <div class="tb">
-        <div class="r">
-          <span class="fold" id="fFmt"><span class="chip head">✏ 서식</span><span class="opts"><span class="chip">💬 대사</span><span class="chip">🍃 지문</span><span class="chip">💭 속마음</span><span class="chip">📝 메모</span></span></span>
-          <span class="fold" id="fPaper"><span class="chip head">📄 메모지</span><span class="opts"><span class="mc on" data-c="#fff8d8" style="background:#fff8d8" title="노랑"></span><span class="mc" data-c="#fdeef4" style="background:#fdeef4" title="핑크"></span><span class="mc" data-c="#eef5fc" style="background:#eef5fc" title="하늘"></span><span class="mc" data-c="#f5ece2" style="background:#f5ece2" title="밀크티"></span></span></span>
-          <span class="chip">♡ 구분선</span>
-        </div>
-        <div class="r">
-          <span class="hl" style="background:#ffebf6" title="분홍"></span><span class="hl" style="background:#fcfade" title="노랑"></span><span class="hl" style="background:#eaf3fb" title="하늘"></span><span class="chip">🧽 지우기</span>
-          <span class="sep-v"></span><span class="chip">💬 말풍선</span>
-          <button class="done" id="kbDone">완료 ⌄</button>
-        </div>
+        <div class="r slot-r1"></div>
+        <div class="r slot-r2"><button class="done" id="kbDone">완료 ⌄</button></div>
       </div>
       <div class="kb"><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><i><span></span><span></span><span></span><span></span><span></span><span></span><span></span></i><em>(아이폰 키보드 자리)</em></div>
       <div class="bottom"><button id="openSheet">🎨 꾸미기</button><button>📋 이미지 복사</button><button class="main">💾 PNG 저장</button></div>
-      <div class="sheet">
-        <div class="row"><span class="lb">비율</span><span class="chip on">자동</span><span class="chip">세로 3:4</span><span class="chip">1:1</span><span class="chip">16:9</span></div>
-        <div class="row"><span class="lb">글꼴</span><select class="sel"><option>MongCherryMarmalade</option></select><select class="sel"><option>36px</option></select></div>
-        <div class="row"><span class="lb"></span><label style="font-size:12px"><input type="checkbox" checked> 한 장에 맞추기</label></div>
-        <div class="row"><span class="lb">정렬</span><span class="chip on">⫷ 왼쪽</span><span class="chip">☰ 양쪽</span></div>
+      <div class="sheet"><div class="slot-deco"></div>
         <div class="row" style="border:0;justify-content:flex-end"><button class="chip" id="closeSheet" style="background:#ddecf8">닫기</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💻 PC -->
+  <div class="pc">
+    <div class="pc-top">‹ &nbsp;발췌 <small>EXCERPT</small></div>
+    <div class="pc-body">
+      <div class="card pc-nav"><span>🏠 홈</span><span class="on">📚 책장</span><span>💌 OOC</span><span>🎨 꾸미기</span><span>✨ ETC</span></div>
+      <div class="card pc-tools"><h3>꾸미기</h3><div class="slot-deco"></div></div>
+      <div class="card pc-ed">
+        <div class="acts"><button class="main">📋 붙여넣기</button><button>🧹 비우기</button></div>
+        <div class="bar slot-r1"></div>
+        <div class="bar slot-r2"></div>
+        <div class="pw"><div class="paper slot-paper"></div></div>
+      </div>
+      <div class="card pc-pv"><h3>이렇게 나와요</h3>
+        <div class="paper-cap" style="margin:0"><span class="cap0">1080 × 자동 · 1장</span><span class="cap1">✂ 2장 · 둘 다 1장 높이</span></div>
+        <div class="pages slot-pages"></div>
+        <div class="acts"><button style="background:#ddecf8;border-color:#ddecf8">💾 PNG 저장 (전부)</button><button>📋 1장 복사</button><button class="cap1">📋 2장 복사</button></div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- 조각들 (폰 · PC 둘 다에 넣어요) -->
+<template id="tPaper">
+  <p class="t">쿄헤이｜「ずるいよね、セイって。」</p>
+  <p class="n">(세이는 진짜 치사해.)</p>
+  <p>숨에 섞어 내뱉은 말이었다. <mark>알기 쉬운 얼굴</mark>이라는 건, 그냥 편해 보인다는 뜻이었다.</p>
+  <div class="cutline" contenteditable="false"><span>✂ 여기서 2장 <b title="합치기">✕</b></span></div>
+  <p class="m">📝 이 집에서, 자기 옆에서.</p>
+  <p class="th">‘…좋아하는 사람 옆이니까.’</p>
+  <p>쿄헤이는 그 사실 하나로 가슴 안쪽이 묵직하게 차오르는 걸 느꼈다.<span class="cur"></span></p>
+</template>
+<template id="tR1">
+  <span class="fold"><span class="chip head">✏ 서식</span><span class="opts"><span class="chip">💬 대사</span><span class="chip">🍃 지문</span><span class="chip">💭 속마음</span><span class="chip">📝 메모</span></span></span>
+  <span class="fold"><span class="chip head">📄 메모지</span><span class="opts"><span class="mc on" data-c="#fff8d8" style="background:#fff8d8" title="노랑"></span><span class="mc" data-c="#fdeef4" style="background:#fdeef4" title="핑크"></span><span class="mc" data-c="#eef5fc" style="background:#eef5fc" title="하늘"></span><span class="mc" data-c="#f5ece2" style="background:#f5ece2" title="밀크티"></span></span></span>
+  <span class="chip">♡ 구분선</span>
+  <span class="chip cut" data-act="cut">✂ 나누기</span>
+</template>
+<template id="tR2">
+  <span class="hl" style="background:#ffebf6" title="분홍"></span><span class="hl" style="background:#fcfade" title="노랑"></span><span class="hl" style="background:#eaf3fb" title="하늘"></span><span class="chip">🧽 지우기</span>
+  <span class="sep-v"></span><span class="chip">💬 말풍선</span>
+</template>
+<template id="tDeco">
+  <div class="row"><span class="lb">비율</span><span class="chip on">자동</span><span class="chip">3:4</span><span class="chip">1:1</span><span class="chip">16:9</span></div>
+  <div class="row"><span class="lb">글꼴</span><select class="sel"><option>MongCherryMarmalade</option></select><select class="sel"><option>36px</option></select></div>
+  <div class="row"><span class="lb"></span><label style="font-size:12px"><input type="checkbox" checked> 한 장에 맞추기</label></div>
+  <div class="row"><span class="lb">정렬</span><span class="chip on">⫷ 왼쪽</span><span class="chip">☰ 양쪽</span></div>
+  <div class="row" style="border:0"><span class="lb">나누기</span><span class="chip">✂ 빈 줄마다</span><span class="chip">↺ 전부 합치기</span>
+    <div class="hint">장 높이는 1장에 맞춰요 · 더 긴 장은 글씨를 살짝 줄여요</div></div>
+</template>
+<template id="tPages">
+  <div class="pg p1"><i></i><i style="width:70%"></i><i></i><i></i><i style="width:55%"></i><i class="more"></i><i class="more" style="width:60%"></i><i class="more"></i><i class="more" style="width:80%"></i><em>1장</em></div>
+  <div class="pg p2"><i style="width:75%"></i><i></i><i></i><i style="width:40%"></i><span class="pad"></span><em>2장</em></div>
+</template>
+
 <script>
-const set = (k, v) => { document.body.dataset[k] = v; document.querySelectorAll(`.mx-g[data-k="${k}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
+const fill = (sel, tpl) => document.querySelectorAll(sel).forEach(el => el.prepend(document.getElementById(tpl).content.cloneNode(true)));
+fill('.slot-paper', 'tPaper'); fill('.slot-r1', 'tR1'); fill('.slot-r2', 'tR2'); fill('.slot-deco', 'tDeco'); fill('.slot-pages', 'tPages');
+// 2장 높이 = 1장 높이
+const fitPages = () => document.querySelectorAll('.slot-pages').forEach(w => { const [a, b] = w.children; b.style.height = a.offsetHeight + 'px'; });
+const set = (k, v) => { document.body.dataset[k] = v; document.querySelectorAll(`.mx-g[data-k="${k}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); fitPages(); };
+document.querySelectorAll('.slot-paper').forEach(p => { p.contentEditable = 'true'; p.spellcheck = false; p.addEventListener('focus', () => { if (document.body.dataset.dev === 'ph') set('kb', '1'); }); });
 document.querySelectorAll('.mx-g').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (b) set(g.dataset.k, b.dataset.v); });
-document.getElementById('paper').addEventListener('focus', () => set('kb', '1'));
 document.getElementById('kbDone').onclick = () => set('kb', '0');
 document.getElementById('openSheet').onclick = () => set('sheet', '1');
 document.getElementById('closeSheet').onclick = () => set('sheet', '0');
-// 쪼르르: 하나 열면 다른 건 접혀요
-document.querySelectorAll('.fold > .head').forEach(h => h.onclick = () => {
-  const f = h.parentElement, open = !f.classList.contains('open');
-  document.querySelectorAll('.fold').forEach(x => x.classList.remove('open'));
-  if (open) f.classList.add('open');
+document.addEventListener('click', e => {
+  const h = e.target.closest('.fold > .head');
+  if (h) { const f = h.parentElement, open = !f.classList.contains('open');
+    f.parentElement.querySelectorAll('.fold').forEach(x => x.classList.remove('open')); if (open) f.classList.add('open'); }
+  const c = e.target.closest('.mc');
+  if (c) { document.querySelectorAll('.mc').forEach(x => x.classList.toggle('on', x.dataset.c === c.dataset.c)); document.documentElement.style.setProperty('--paper', c.dataset.c); }
+  if (e.target.closest('[data-act="cut"]')) set('cut', '1');
+  if (e.target.closest('.cutline b')) set('cut', '0');
 });
-document.querySelectorAll('.mc').forEach(c => c.onclick = () => {
-  document.querySelectorAll('.mc').forEach(x => x.classList.toggle('on', x === c));
-  document.documentElement.style.setProperty('--paper', c.dataset.c);
-});
+fitPages();
 </script>
 <script src="js/myfonts.js?v=1220c"></script>
 </body>
