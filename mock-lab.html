@@ -31,7 +31,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* 왼쪽 아이콘 줄 */
 .ml-bar{grid-column:2/4;grid-row:1}.ml-stage{grid-column:2;grid-row:2}.ml-side{grid-column:3;grid-row:2}
 .ml-ib,.ml-btn,.ml-tab{white-space:nowrap}
-.ml.fs:not(.side-off) .ml-view{padding-right:376px}
+
 .ml-rail{grid-row:1/3;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
 .ml-rail a{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--mute);cursor:pointer}
 .ml-rail a.on{background:var(--sky-bg);color:var(--sky-d)}
@@ -50,7 +50,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ml-btn{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12.5px}
 .ml-btn.pri{background:var(--sky-bg);border-color:#b9d6ef}
 .ml-sync{font-size:10.5px;color:var(--mute);display:flex;align-items:center;gap:4px}
-.ml-dd{position:absolute;top:62px;right:372px;width:220px;padding:6px;z-index:30;display:none}
+.ml-dd{position:absolute;width:220px;padding:6px;z-index:30;display:none}
 .ml-dd.open{display:block}
 .ml-dd button{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left;font-size:12.5px}
 .ml-dd button:hover{background:var(--sky-pale)}
@@ -132,6 +132,19 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .pad{display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px);gap:3px}
 .pad button{border:1px solid #e3edf6;background:#fff;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:#4b5866}
 .pad button.c{color:var(--sky-d)}
+.seg.full{display:flex;width:100%}.seg.full button{flex:1}
+/* 여백 상자 (예전 실험실 그림 → 지금 디자인) */
+.bm{position:relative;border:1px solid var(--sky-line);border-radius:16px;background:var(--sky-pale);padding:26px 40px}
+.bm-p{position:relative;border:1px solid #b9d6ef;border-radius:12px;background:var(--sky-bg);padding:26px 40px}
+.bm-c{background:#fff;border:1px solid var(--sky-line);border-radius:8px;text-align:center;font-size:10.5px;color:var(--mute);padding:8px 0}
+.bm-tag{position:absolute;left:10px;top:5px;font-size:9.5px;color:var(--sky-d)}
+.bm-n{position:absolute;width:36px;height:22px;border:1px solid var(--sky-line);border-radius:7px;background:#fff;text-align:center;font:11px var(--f);padding:0}
+.bm-n.t{top:3px;left:50%;translate:-50% 0}.bm-n.b{bottom:3px;left:50%;translate:-50% 0}
+.bm-n.l{left:3px;top:50%;translate:0 -50%}.bm-n.r{right:3px;top:50%;translate:0 -50%}
+.bm-auto{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.bm-auto .ml-btn{height:32px;font-size:11px;justify-content:center;padding:0 6px}
+.bm-auto .ml-btn:first-child{grid-column:1/3;background:var(--sky-bg);border-color:#b9d6ef}
+.chk{font-size:11px;color:#4b5866;display:flex;align-items:center;gap:5px}
 .zline{display:flex;align-items:center;gap:4px}
 .zline .ml-ib{border:1px solid #e3edf6;background:#fff;height:32px;flex:1;font-size:10.5px;flex-direction:column;gap:1px;padding:4px 0;height:auto}
 .znum{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--mute)}
@@ -157,8 +170,12 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ml.fs .ml-side{position:absolute;z-index:24;right:12px;top:70px;bottom:12px;width:330px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:translate .35s cubic-bezier(.2,.8,.3,1)}
 .ml.fs.side-off .ml-side{translate:calc(100% + 20px) 0}
 .ml.fs .ml-crumb{padding-top:64px}
-.ml.fs .ml-dd{right:auto;left:50%;top:62px}
 .side-tg{display:none}
+.ml-grip{display:none;align-items:center;gap:6px;padding:7px 12px;font-size:10.5px;color:var(--mute);cursor:grab;border-bottom:1px solid #edf3f9;user-select:none;touch-action:none}
+.ml-grip:active{cursor:grabbing}
+.ml.fs .ml-grip{display:flex}
+.ml.fs .ml-side{right:auto;bottom:auto;resize:both;min-width:280px;min-height:280px}
+.ml-side::-webkit-resizer{background:linear-gradient(135deg,transparent 55%,var(--sky) 55%,var(--sky) 62%,transparent 62%,transparent 72%,var(--sky) 72%,var(--sky) 79%,transparent 79%)}
 .ml.fs .side-tg{display:flex}
 .ml.fs .tx-bar{position:absolute;z-index:22;top:64px;left:12px;right:354px;border-radius:16px;border:1px solid #e3edf6;box-shadow:0 4px 14px rgba(111,159,201,.2)}
 .ml.fs[data-mode="text"][data-tx="top"] .ml-view{padding-top:96px}
@@ -168,7 +185,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <div class="mp-sw">
   <h1>🎨 새 실험실</h1>
   <div class="mp-g" data-k="mode"><b>모드</b><button data-v="pick" class="on">👆 상자</button><button data-v="text">✏️ 글자</button></div>
-  <div class="mp-g" data-k="tx"><b>글자 도구 자리</b><button data-v="top" class="on">미리보기 위 (밀어내기)</button><button data-v="side">오른쪽 칸</button><button data-v="float">고른 글자 옆에 뜨기</button></div>
+  <div class="mp-g" data-k="tx"><b>글자 도구 자리</b><button data-v="top">미리보기 위 (밀어내기)</button><button data-v="side" class="on">오른쪽 칸 ✓</button><button data-v="float">고른 글자 옆에 뜨기</button></div>
   <div class="mp-g" data-k="fs"><b>전체화면</b><button data-v="off" class="on">끔</button><button data-v="on">켬</button></div>
 </div>
 <p class="mp-note">
@@ -177,7 +194,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   · <b>글자 도구 자리</b> 3가지: 위에 뜨면 미리보기를 <b>가리지 않고 밀어내요</b> / 오른쪽 칸 🔤글자 탭으로 / 드래그한 글자 바로 위에 작게
 </p>
 <div class="mp-wrap">
-<div class="ml" id="ml" data-mode="pick" data-tx="top">
+<div class="ml" id="ml" data-mode="pick" data-tx="side">
 
   <!-- 왼쪽 아이콘 줄 -->
   <nav class="ml-rail ml-card">
@@ -227,7 +244,8 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   </section>
 
   <!-- 오른쪽 칸 -->
-  <aside class="ml-side ml-card">
+  <aside class="ml-side ml-card" id="mlSide">
+    <div class="ml-grip" id="mlGrip"><svg class="i" viewBox="0 0 24 24" data-p="grip"></svg><span>끌어서 옮기기 · 오른쪽 아래 귀퉁이로 크기 조절</span></div>
     <div class="ml-sh">
       <div class="ml-sh-t"><span class="ic"><svg class="i" viewBox="0 0 24 24" data-p="sticker"></svg></span><div><span id="shName">스티커 · nya.gif</span><small id="shSub">74 × 74px · 겹침 3</small></div></div>
       <div class="ml-sh-a">
@@ -247,6 +265,43 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
     <!-- 📐 배치 -->
     <div class="ml-pane on" data-p="lay">
+      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="move"></svg>위치<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
+        <div class="sec-b" style="display:flex;gap:14px;align-items:flex-start">
+          <div class="pad"><span></span><button data-ic="chev-up"></button><span></span><button data-ic="chev-l"></button><button class="c" data-ic="target"></button><button data-ic="chev-r"></button><span></span><button data-ic="chev"></button><span></span></div>
+          <div style="flex:1">
+            <div class="seg" style="width:max-content"><button class="on">1px</button><button>5px</button><button>10px</button></div>
+            <p class="hint">키보드 화살표로도 · Shift = 10px<br>● = 제자리로</p>
+            <button class="ml-btn" style="height:30px;font-size:11px;margin-top:6px" data-ic="center" data-txt="감싼 상자 정중앙"></button>
+          </div>
+        </div>
+      </details>
+      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="frame"></svg>여백 <small style="color:var(--mute);font-size:10.5px">margin · padding</small><svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
+        <div class="sec-b">
+          <div class="bm">
+            <span class="bm-tag">바깥 여백</span>
+            <input class="bm-n t" placeholder="0"><input class="bm-n r" placeholder="0"><input class="bm-n b" placeholder="0"><input class="bm-n l" placeholder="0">
+            <div class="bm-p">
+              <span class="bm-tag">안쪽 여백</span>
+              <input class="bm-n t" placeholder="0"><input class="bm-n r" placeholder="0"><input class="bm-n b" placeholder="0"><input class="bm-n l" placeholder="0">
+              <div class="bm-c">74 × 39</div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px"><label class="chk"><input type="checkbox"> 네 방향 한꺼번에</label></div>
+          <div class="bm-auto">
+            <button class="ml-btn" data-ic="alC" data-txt="가로 가운데 (auto)"></button>
+            <button class="ml-btn" data-ic="center" data-txt="위아래도 가운데"></button>
+            <button class="ml-btn" data-ic="rotate" data-txt="여백 0"></button>
+          </div>
+          <p class="hint">숫자만 쓰면 px · 칸에 <b>auto</b> 라고 써도 돼요 · 「가로 가운데」= margin: 0 auto</p>
+        </div>
+      </details>
+      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="resize"></svg>크기<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
+        <div class="sec-b">
+          <div class="row"><span class="lbl">크기</span><input type="range" class="rng" id="szR" min="20" max="240" value="74"><b id="szV" style="font-weight:normal;font-size:11px;width:40px;text-align:right">74px</b></div>
+          <div class="row"><span class="lbl">너비</span><input class="inp" id="wIn" value="74"><span class="lbl" style="width:auto">높이</span><input class="inp" value="auto"><button class="ml-ib on" data-ic="lock" data-tip="비율 유지" style="height:30px"></button></div>
+          <p class="hint">미리보기에서 <b>↖ ↘ 귀퉁이</b>를 끌어도 돼요 · Shift 누르고 끌면 비율 그대로</p>
+        </div>
+      </details>
       <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="layers"></svg>겹침 순서 <small style="color:var(--mute);font-size:10.5px">z-index</small><svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
         <div class="sec-b">
           <div class="zline">
@@ -259,25 +314,9 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
           <p class="hint">💡 겹치기가 안 되는 상자를 고르면 여기에 「<b>겹치기 켜기</b>」 버튼이 떠요 (position 을 붙여 줘요)</p>
         </div>
       </details>
-      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="resize"></svg>크기<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
-        <div class="sec-b">
-          <div class="row"><span class="lbl">크기</span><input type="range" class="rng" id="szR" min="20" max="240" value="74"><b id="szV" style="font-weight:normal;font-size:11px;width:40px;text-align:right">74px</b></div>
-          <div class="row"><span class="lbl">너비</span><input class="inp" id="wIn" value="74"><span class="lbl" style="width:auto">높이</span><input class="inp" value="auto"><button class="ml-ib on" data-ic="lock" data-tip="비율 유지" style="height:30px"></button></div>
-          <p class="hint">미리보기에서 <b>↖ ↘ 귀퉁이</b>를 끌어도 돼요 · Shift 누르고 끌면 비율 그대로</p>
-        </div>
-      </details>
-      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="move"></svg>위치<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
-        <div class="sec-b" style="display:flex;gap:14px;align-items:flex-start">
-          <div class="pad"><span></span><button data-ic="chev-up"></button><span></span><button data-ic="chev-l"></button><button class="c" data-ic="target"></button><button data-ic="chev-r"></button><span></span><button data-ic="chev"></button><span></span></div>
-          <div style="flex:1">
-            <div class="seg" style="width:max-content"><button class="on">1px</button><button>5px</button><button>10px</button></div>
-            <p class="hint">키보드 화살표로도 · Shift = 10px<br>● = 제자리로</p>
-            <button class="ml-btn" style="height:30px;font-size:11px;margin-top:6px" data-ic="center" data-txt="감싼 상자 정중앙"></button>
-          </div>
-        </div>
-      </details>
-      <details class="sec"><summary><svg class="i" viewBox="0 0 24 24" data-p="frame"></svg>여백 · 둥글기<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
-        <div class="sec-b"><div class="row"><span class="lbl">바깥</span><input class="inp" placeholder="0"><span class="lbl" style="width:auto">안쪽</span><input class="inp" placeholder="0"></div><div class="row"><span class="lbl">둥글기</span><input class="inp" placeholder="px"></div></div>
+      <details class="sec" open><summary><svg class="i" viewBox="0 0 24 24" data-p="round"></svg>둥글기<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
+        <div class="sec-b"><div class="row"><span class="lbl">둥글기</span><input type="range" class="rng" min="0" max="40" value="14"><input class="inp" value="14" style="width:56px"></div>
+          <div class="seg full"><button>네모</button><button class="on">살짝</button><button>둥글게</button><button>알약</button></div></div>
       </details>
       <details class="sec"><summary><svg class="i" viewBox="0 0 24 24" data-p="list"></svg>글 속 순서<svg class="i chev" viewBox="0 0 24 24" data-p="chev"></svg></summary>
         <div class="sec-b"><div class="row"><button class="ml-btn" style="height:30px;font-size:11px">앞으로</button><button class="ml-btn" style="height:30px;font-size:11px">뒤로</button><button class="ml-btn" style="height:30px;font-size:11px">앞 상자 안으로</button><button class="ml-btn" style="height:30px;font-size:11px">밖으로</button></div></div>
@@ -286,7 +325,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
     <!-- 🎨 꾸밈 -->
     <div class="ml-pane" data-p="deco">
-      <div class="seg" style="margin:0 0 12px;width:max-content"><button class="on">색</button><button>배경</button><button>테두리</button><button>스티커</button></div>
+      <div class="seg full" style="margin:0 0 12px"><button class="on">색</button><button>배경</button><button>테두리</button><button>스티커</button></div>
       <div class="row"><span class="lbl">칠할 곳</span><div class="seg"><button class="on">배경</button><button>글자</button><button>테두리</button><button>그림자</button></div></div>
       <div class="row" style="margin:10px 0"><span style="width:34px;height:34px;border-radius:10px;background:#f2a9c6;border:1px solid #e3edf6"></span><input class="inp" value="#f2a9c6" style="width:100px"><button class="ml-btn pri" style="height:32px">칠하기</button></div>
       <div class="sw"><i style="background:#fff"></i><i style="background:#fbe3ee"></i><i style="background:#f2a9c6"></i><i style="background:#e27aa6"></i><i style="background:#e7f1fa"></i><i style="background:#8fbbe0"></i><i style="background:#6f9fc9"></i><i style="background:#fcfade"></i><i style="background:#333"></i></div>
@@ -373,6 +412,8 @@ const P = {
   target:'<circle cx="12" cy="12" r="3" fill="currentColor"/>',
   center:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>',
   resize:'<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+  round:'<path d="M4 20V10a6 6 0 0 1 6-6h10"/>',
+  grip:'<circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>',
   lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   frame:'<rect width="18" height="18" x="3" y="3" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/>',
   list:'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
@@ -410,8 +451,11 @@ function setMode(m) {
   document.querySelectorAll('.mp-g[data-k="mode"] button').forEach(b => b.classList.toggle('on', b.dataset.v === m));
   if (m === 'text') { placeFloat(); if (ml.dataset.tx === 'side') tab('txt'); }
 }
+const side = document.getElementById('mlSide');
 function setFs(on) {
   ml.classList.toggle('fs', on); ml.classList.remove('side-off');
+  if (on) { side.style.left = (ml.clientWidth - 342) + 'px'; side.style.top = '70px'; side.style.width = '330px'; side.style.height = (ml.clientHeight - 82) + 'px'; }
+  else side.removeAttribute('style');
   const b = document.getElementById('mlFs'); b.innerHTML = svg(on ? 'min' : 'max') + `<span>${on ? '나가기' : '전체화면'}</span>`;
   document.querySelectorAll('.mp-g[data-k="fs"] button').forEach(x => x.classList.toggle('on', x.dataset.v === (on ? 'on' : 'off')));
   setTimeout(placeFloat, 50);
@@ -428,7 +472,12 @@ document.getElementById('mlMode').onclick = e => { const b = e.target.closest('[
 document.getElementById('mlFs').onclick = () => setFs(!ml.classList.contains('fs'));
 document.getElementById('mlSideTg').onclick = () => ml.classList.toggle('side-off');
 const dd = document.getElementById('mlDd');
-document.getElementById('mlMore').onclick = e => { e.stopPropagation(); dd.classList.toggle('open'); };
+document.getElementById('mlMore').onclick = e => {
+  e.stopPropagation();
+  const b = e.currentTarget.getBoundingClientRect(), r = ml.getBoundingClientRect();
+  dd.style.top = (b.bottom - r.top + 6) + 'px'; dd.style.left = (b.right - r.left - 220) + 'px';   // 버튼 바로 밑, 오른쪽 끝 맞춤
+  dd.classList.toggle('open');
+};
 function tab(t) {
   document.querySelectorAll('.ml-tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('.ml-pane').forEach(p => p.classList.toggle('on', p.dataset.p === t));
@@ -441,6 +490,18 @@ function placeFloat() {
   if (!s) return; const a = s.getBoundingClientRect(), b = st.getBoundingClientRect();
   f.style.left = (a.left - b.left + a.width / 2 - 120) + 'px'; f.style.top = (a.top - b.top - 46) + 'px';
 }
+
+/* ---------- ⛶ 전체화면 도구 칸 끌어서 옮기기 ---------- */
+document.getElementById('mlGrip').addEventListener('pointerdown', e => {
+  if (!ml.classList.contains('fs')) return;
+  e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, l0 = side.offsetLeft, t0 = side.offsetTop;
+  const mv = ev => {
+    side.style.left = Math.max(0, Math.min(ml.clientWidth - 80, l0 + ev.clientX - x0)) + 'px';
+    side.style.top = Math.max(0, Math.min(ml.clientHeight - 40, t0 + ev.clientY - y0)) + 'px';
+  };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up);
+});
 
 /* ---------- 스티커 고르기 · ↖↘ 크기 · 끌어서 옮기기 ---------- */
 let sel = null;
