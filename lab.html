@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 꾸미기 실험실</title>
   <link rel="stylesheet" href="css/site.css?v=1221a">
-  <link rel="stylesheet" href="css/lab.css?v=1221b">
+  <link rel="stylesheet" href="css/lab.css?v=1221c">
 <link rel="stylesheet" href="css/desk.css?v=1221k">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,410 +15,404 @@
 <meta name="apple-mobile-web-app-title" content="작업실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body>
+<body class="lbx">
 
-<div class="page wide">
-  <header class="top">
-    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
-    <p>🎨 꾸미기 실험실 ♪ 이것저것 바꿔 보고 마음에 들면 코드를 가져가요</p>
-  </header>
+<!-- 🎨 새 실험실 (시안 mock-lab.html · 12/21) -->
+<main class="lb-app" id="lbApp">
 
-  <nav class="menu">
-    <a href="index.html">작업대</a>
-    <a href="journal.html">📔 일지</a>
-    <a href="vault.html">🗂 보관함</a>
-    <a href="commands.html">⌨ 명령어</a>
-    <a href="emoji.html">🖼 이모지</a>
-    <a href="fonts.html">🔤 폰트</a>
-    <a href="lab.html" class="on">♡ 실험실 ♡</a>
-    <a href="links.html">🔗 링크</a>
-  </nav>
-
-  <main class="main">
-    <!-- 위 도구막대 -->
-    <div class="lab-bar">
-      <div class="lab-grp">
-        <button class="btn mini pink" id="bCode">🧾 코드</button>
-        <button class="btn mini" id="bCopy">📋 코드 복사</button>
-        <button class="btn mini white" id="bUrl" title="파일 주소로 열기 · css·js·그림이 제대로 붙어요">🔗 주소</button>
-        <button class="btn mini white" id="bDiff" title="원본과 비교해서 바뀐 것만 모아 보기">✨ 바뀐 것만</button>
-      </div>
-      <div class="lab-grp">
-        <button class="btn mini white" id="bUndo" title="되돌리기 (Ctrl+Z)">↶</button>
-        <button class="btn mini white" id="bRedo" title="다시 하기 (Ctrl+Y)">↷</button>
-      </div>
-      <div class="lab-grp">
-        <button class="btn mini white" id="bSnap">📸 찍기</button>
-        <button class="btn mini white" id="bSnaps">🗂 스냅샷 <small id="snapN"></small></button>
-      </div>
-      <div class="lab-grp seg" id="modeSeg">
-        <button data-mode="pick" class="on" title="눌러서 상자 고르기">👆 상자</button>
-        <button data-mode="text" title="미리보기에서 글자 고치기 · 드래그해서 폰트/색 바꾸기">✏️ 글자</button>
-        <button data-mode="view" title="탭 누르기 등 원래대로 써 보기">👀 보기</button>
-      </div>
-      <span class="lab-sync" id="syncSt"></span>
-      <div class="lab-grp seg" id="wSeg">
-        <button data-w="pc" class="on">🖥 PC</button>
-        <button data-w="phone">📱 폰</button>
-      </div>
-      <button class="btn mini white fs-btn" id="bFs" title="미리보기를 화면 가득 · 도구는 리모컨으로">⛶ 전체화면</button>
-      <!-- ✏️ 글자 도구 (글자 모드일 때만) -->
-      <div class="lab-tbar" id="tbar" hidden>
-        <select class="tx sel tb-font" id="tbFont" title="폰트"></select>
-        <span class="tb-g"><button data-tb="size-" title="작게">A−</button><select class="tx sel tb-size" id="tbSize" title="글자 크기"><option value="">크기</option></select><button data-tb="size+" title="크게">A＋</button></span>
-        <span class="tb-g"><button data-tb="color" class="tb-col" title="글자색"><b>가</b><i id="tbColBar"></i></button><button data-tb="mark" class="tb-col" title="형광펜"><b>🖍</b><i id="tbMarkBar"></i></button></span>
-        <span class="tb-g"><button data-tb="b" title="굵게"><b>B</b></button><button data-tb="i" title="기울임"><i>I</i></button><button data-tb="s" title="취소선"><s>S</s></button><button data-tb="u" title="밑줄"><u>U</u></button></span>
-        <span class="tb-g"><button data-tb="box" title="글자 테두리">▢ 테두리</button><button data-tb="outline" title="흰 외곽선">外 외곽선</button><button data-tb="ruby" title="후리가나(루비)">ルビ</button></span>
-        <span class="tb-g"><button data-tb="al-left" title="왼쪽">⇤</button><button data-tb="al-center" title="가운데">↔</button><button data-tb="al-right" title="오른쪽">⇥</button><button data-tb="al-justify" title="양쪽 정렬">☰</button></span>
-        <span class="tb-g"><button data-tb="vert" title="세로쓰기">縦</button><button data-tb="horiz" title="가로쓰기">横</button></span>
-        <span class="tb-g"><button data-tb="ls-" title="자간 좁게">자간−</button><button data-tb="ls+" title="자간 넓게">자간＋</button><button data-tb="lh" title="줄 간격">줄간격</button></span>
-        <span class="tb-g"><button data-tb="emoji" title="텍스트 이모지">🖼 이모지</button><button data-tb="clear" title="드래그한 글자 꾸밈 지우기">⌫ 지우기</button></span>
-      </div>
+  <!-- 위 도구막대 (한 줄) -->
+  <div class="lb-bar lb-card">
+    <div class="lb-grp"><button class="lb-ib" id="bUndo" data-ic="undo" data-tip="되돌리기 Ctrl+Z"></button><button class="lb-ib" id="bRedo" data-ic="redo" data-tip="다시 하기 Ctrl+Y"></button></div>
+    <div class="lb-grp" id="modeSeg">
+      <button class="lb-ib on" data-mode="pick" data-ic="pointer" data-txt="상자" data-tip="눌러서 상자 고르기"></button>
+      <button class="lb-ib" data-mode="text" data-ic="type" data-txt="글자" data-tip="미리보기에서 글자 고치기 · 드래그해서 꾸미기"></button>
+      <button class="lb-ib" data-mode="view" data-ic="eye" data-txt="보기" data-tip="탭 누르기 등 원래대로 써 보기"></button>
     </div>
+    <div class="lb-grp" id="wSeg"><button class="lb-ib on" data-w="pc" data-ic="monitor" data-tip="PC 폭"></button><button class="lb-ib" data-w="phone" data-ic="phone" data-tip="폰 폭"></button></div>
+    <span class="lb-sp"></span>
+    <span class="lab-sync lb-sync" id="syncSt"></span>
+    <button class="lb-btn pri" id="bCopy" data-ic="copy" data-txt="코드 복사"></button>
+    <button class="lb-btn" id="bFs" data-ic="max" data-txt="전체화면"></button>
+    <button class="lb-btn lb-sidetg" id="bSide" data-ic="panel" data-txt="도구"></button>
+    <div class="lb-grp"><button class="lb-ib" id="bMore" data-ic="more" data-tip="더 보기"></button></div>
+  </div>
+  <div class="lb-dd lb-card" id="moreDd">
+    <button id="bCode"><svg class="i" data-p="code"></svg>코드 열기 · 붙여넣기</button>
+    <button id="bUrl"><svg class="i" data-p="link"></svg><span>주소로 열기</span><small id="urlNow"></small></button>
+    <button id="bDiff"><svg class="i" data-p="sparkles"></svg>바뀐 것만 보기</button>
+    <hr>
+    <button id="bSnap"><svg class="i" data-p="camera"></svg>지금 모습 찍기<small>스냅샷</small></button>
+    <button id="bSnaps"><svg class="i" data-p="layers"></svg>스냅샷 모음<small id="snapN"></small></button>
+  </div>
 
-    <!-- 코드 칸 (접었다 폈다) -->
+  <!-- 미리보기 -->
+  <section class="lb-stage lb-card lab-stage" id="stage">
+    <div class="lb-crumb"><span class="lab-target" id="target"></span><div class="lab-crumb" id="crumb"></div></div>
+    <!-- 코드 칸 (⋯ → 코드 열기) -->
     <div class="lab-code" id="codeBox" hidden>
       <textarea class="tx" id="codeTa" rows="10" spellcheck="false" placeholder="상태창·관찰일지 html 을 통째로 붙여 넣으세요"></textarea>
       <div class="lab-row">
-        <button class="btn pink" id="codeApply">✔ 이 코드로 미리보기</button>
-        <button class="btn white" id="codeClose">접기</button>
+        <button class="lb-btn pri" id="codeApply" data-ic="check" data-txt="이 코드로 미리보기"></button>
+        <button class="lb-btn" id="codeClose" data-txt="접기"></button>
       </div>
     </div>
+    <div class="lab-scroll" id="scroll">
+      <div class="lab-frame-wrap" id="frameWrap"><iframe id="frame" title="미리보기"></iframe></div>
+    </div>
+    <!-- 고른 것 표시 + ↖↘ 크기 손잡이 -->
+    <div class="lb-hd" id="hdBox" hidden>
+      <i class="hd tl" data-c="tl"></i><i class="hd tr" data-c="tr"></i><i class="hd bl" data-c="bl"></i><i class="hd br" data-c="br"></i>
+      <span class="hd-sz" id="hdSz"></span>
+    </div>
+  </section>
 
-    <div class="lab-wrap">
-      <!-- 미리보기 -->
-      <section class="lab-stage">
-        <div class="lab-target" id="target">👆 미리보기에서 상자를 눌러 고르세요</div>
-        <div class="lab-scroll" id="scroll">
-          <div class="lab-frame-wrap" id="frameWrap"><iframe id="frame" title="미리보기"></iframe></div>
-        </div>
-      </section>
+  <!-- 오른쪽 칸 -->
+  <aside class="lb-side lb-card lab-tools" id="side">
+    <div class="lb-grip" id="grip"><svg class="i" data-p="grip"></svg><span>끌어서 옮기기 · 오른쪽 아래 귀퉁이로 크기 조절</span></div>
+    <div class="lb-sh">
+      <div class="lb-sh-t"><span class="ic" id="shIc"></span><div><span id="shName">고른 것 없음</span><small id="shSub">미리보기에서 눌러 고르세요</small></div></div>
+      <div class="lb-sh-a" id="shAct">
+        <button class="lb-ib" id="bxDup" data-ic="dup" data-txt="복제" data-tip="Ctrl+D"></button>
+        <button class="lb-ib" data-z="1" data-ic="up" data-txt="앞으로" data-tip="겹침 순서 앞으로"></button>
+        <button class="lb-ib" data-z="-1" data-ic="down" data-txt="뒤로" data-tip="겹침 순서 뒤로"></button>
+        <button class="lb-ib red" id="bxDel" data-ic="trash" data-txt="지우기" data-tip="Delete"></button>
+      </div>
+    </div>
+    <div class="lb-tabs" id="tabs">
+      <button data-tab="lay" data-ic="move" data-txt="배치"></button>
+      <button data-tab="deco" data-ic="palette" data-txt="꾸밈"></button>
+      <button data-tab="txt" data-ic="type" data-txt="글자"></button>
+      <button data-tab="ins" data-ic="plus" data-txt="넣기"></button>
+      <button data-tab="css" data-ic="code" data-txt="CSS"></button>
+    </div>
 
-      <!-- 도구 -->
-      <div class="lab-side">
-      <aside class="lab-tools">
-        <div class="lab-tabs" id="tabs">
-          <button data-tab="box" class="on">📦 상자</button>
-          <button data-tab="list">🔍 목록</button>
-          <button data-tab="font">🔤 폰트</button>
-          <button data-tab="img">🖼 이미지</button>
-          <button data-tab="border">✨ 꾸미기</button>
-          <button data-tab="color">🎨 색</button>
-          <button data-tab="ins" class="fs-only">➕ 넣기·위치</button>
-        </div>
-
-        <!-- 📦 상자 -->
-        <div class="lab-pane" data-pane="box">
-          <div class="lab-empty" id="boxEmpty">미리보기에서 상자를 하나 눌러 주세요 ♪</div>
-          <div id="boxBody" hidden>
-            <div class="lab-crumb" id="crumb"></div>
-            <div class="lab-kids" id="kids"></div>
-            <div class="bx-nudge">
+    <!-- 📐 배치 -->
+    <div class="lab-pane" data-pane="lay">
+      <div class="lab-empty" id="boxEmpty">미리보기에서 상자를 하나 눌러 주세요 ♪<br><small>Ctrl+클릭 = 여러 개 같이 · 마우스 오른쪽 = 메뉴</small></div>
+      <div id="boxBody" hidden>
+        <details class="sec" open><summary><svg class="i" data-p="move"></svg>위치<svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="lb-nudge">
               <div class="nd-pad" id="ndPad">
-                <button data-d="0,-1" class="u" title="위로">▲</button>
-                <button data-d="-1,0" class="l" title="왼쪽으로">◀</button>
-                <button data-d="reset" class="c" title="제자리로">●</button>
-                <button data-d="1,0" class="r" title="오른쪽으로">▶</button>
-                <button data-d="0,1" class="d" title="아래로">▼</button>
+                <button data-d="0,-1" class="u" title="위로" data-ic="chev-up"></button>
+                <button data-d="-1,0" class="l" title="왼쪽으로" data-ic="chev-l"></button>
+                <button data-d="reset" class="c" title="제자리로" data-ic="target"></button>
+                <button data-d="1,0" class="r" title="오른쪽으로" data-ic="chev-r"></button>
+                <button data-d="0,1" class="d" title="아래로" data-ic="chev"></button>
               </div>
               <div class="nd-side">
-                <div class="lab-mini">✥ 십자키로 옮기기</div>
-                <div class="seg small" id="ndStep"><button data-s="1" class="on">1px</button><button data-s="5">5px</button><button data-s="10">10px</button></div>
+                <div class="seg" id="ndStep"><button data-s="1" class="on">1px</button><button data-s="5">5px</button><button data-s="10">10px</button></div>
                 <div class="nd-now" id="ndNow">제자리</div>
-                <p class="lab-help">키보드 ← ↑ → ↓ 로도 옮겨져요 (Shift = 10px) · ● 는 제자리로 · <b>Ctrl+클릭</b>으로 여러 개 같이</p>
-                <button class="btn mini pink" id="ndCenter" title="고른 상자를 감싸는 상자의 한가운데로">⊕ 감싸는 상자 정중앙으로</button>
+                <p class="hint">키보드 화살표로도 · Shift = 10px · ● = 제자리로</p>
+                <button class="lb-btn sm" id="ndCenter" data-ic="center" data-txt="감싼 상자 정중앙" title="고른 상자를 감싸는 상자의 한가운데로"></button>
               </div>
             </div>
-            <div class="lab-row wrap bx-move">
-              <span class="lab-mini">↕ 순서</span>
-              <button class="btn mini white" id="mvUp" title="같은 줄에서 한 칸 앞(위)으로">⬆ 앞으로</button>
-              <button class="btn mini white" id="mvDown" title="같은 줄에서 한 칸 뒤(아래)로">⬇ 뒤로</button>
-              <button class="btn mini white" id="mvIn" title="바로 앞 상자의 맨 끝으로 쏙">⤵ 앞 상자 안으로</button>
-              <button class="btn mini white" id="mvOut" title="감싸고 있는 상자 바로 뒤로">⤴ 밖으로 꺼내기</button>
-            </div>
-            <div class="bx-model">
-              <div class="bx-m"><span class="bx-tag">margin 바깥 여백</span>
-                <input class="bx-n t" data-p="margin-top"><input class="bx-n r" data-p="margin-right"><input class="bx-n b" data-p="margin-bottom"><input class="bx-n l" data-p="margin-left">
-                <div class="bx-p"><span class="bx-tag">padding 안쪽 여백</span>
-                  <input class="bx-n t" data-p="padding-top"><input class="bx-n r" data-p="padding-right"><input class="bx-n b" data-p="padding-bottom"><input class="bx-n l" data-p="padding-left">
-                  <div class="bx-c" id="bxSize">내용</div>
-                </div>
+            <div class="lab-empty small" id="posEmpty">페이지 전체(body)는 옮길 수 없어요</div>
+            <div id="posBody" hidden>
+              <div class="row"><span class="lbl">줄 맞춤</span>
+                <div class="seg" id="posAlign"><button data-a="left" data-ic="alL" title="왼쪽"></button><button data-a="center" data-ic="alC" title="가운데"></button><button data-a="right" data-ic="alR" title="오른쪽"></button></div>
               </div>
-            </div>
-            <label class="lab-chk"><input type="checkbox" id="bxLink"> 네 방향 한꺼번에 바꾸기</label>
-            <div class="lab-props">
-              <label>너비<input class="tx" data-p="width" placeholder="auto"></label>
-              <label>높이<input class="tx" data-p="height" placeholder="auto"></label>
-              <label>최소 높이<input class="tx" data-p="min-height" placeholder="0"></label>
-              <label>둥글기<input class="tx" data-p="border-radius" placeholder="px"></label>
-              <label>글자 크기<input class="tx" data-p="font-size" placeholder="px"></label>
-              <label>줄 간격<input class="tx" data-p="line-height" placeholder="1.6"></label>
-              <label>글자 간격<input class="tx" data-p="letter-spacing" placeholder="px"></label>
-              <label class="full">그림자 <small>(가로 세로 번짐 색 · 예: 3px 3px 0 #f689b6)</small><input class="tx" data-p="box-shadow" placeholder="none"></label>
-              <label>정렬<select class="tx" data-p="text-align"><option value="">-</option><option>left</option><option>center</option><option>right</option><option>justify</option></select></label>
-            </div>
-            <p class="lab-help">숫자만 쓰면 px 로 들어가요 · <b>%</b>, <b>auto</b> 도 OK</p>
-
-            <!-- 바로 꾸미기 -->
-            <div class="qk">
-              <div class="qk-tabs" id="qkTabs">
-                <button data-qk="color" class="on">🎨 색</button>
-                <button data-qk="img">🖼 배경 이미지</button>
-                <button data-qk="border">🧩 테두리</button>
-              </div>
-              <div class="qk-pane" data-qkp="color">
-                <div class="lab-row wrap">
-                  <span class="lab-mini">칠할 곳</span>
-                  <div class="seg" id="qkWhere">
-                    <button data-w="background-color" class="on">배경색</button>
-                    <button data-w="color">글자색</button>
-                    <button data-w="border-color">테두리색</button>
-                    <button data-w="box-shadow">그림자색</button>
+              <label class="chk big"><input type="checkbox" id="posFloat"> 🎈 띄우기 <small>(끌어서 아무 데나 옮기기)</small></label>
+              <div id="posFree" hidden>
+                <div class="pos-wrap">
+                  <div class="pos-grid" id="posGrid">
+                    <button data-g="0,0">↖</button><button data-g="50,0">↑</button><button data-g="100,0">↗</button>
+                    <button data-g="0,50">←</button><button data-g="50,50">●</button><button data-g="100,50">→</button>
+                    <button data-g="0,100">↙</button><button data-g="50,100">↓</button><button data-g="100,100">↘</button>
+                  </div>
+                  <div class="pos-nums">
+                    <label>가로 (왼쪽에서)<span class="lab-row"><input class="inp" id="posX"><select class="inp" id="posXu"><option>%</option><option>px</option></select></span></label>
+                    <label>세로 (위에서)<span class="lab-row"><input class="inp" id="posY"><select class="inp" id="posYu"><option>px</option><option>%</option></select></span></label>
                   </div>
                 </div>
-                <div class="lab-row">
-                  <label class="lab-cur-sw big qk-pick" id="curSw2" title="지금 색 · 누르면 컬러피커"><input type="color" id="qkPick" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer"></label>
-                  <input class="tx mono" id="qkHex" placeholder="#f689b6">
-                  <button class="btn mini pink" id="qkApply">칠하기</button>
-                </div>
-                <p class="lab-help" id="qkNow"></p>
-                <p class="lab-help">아래 색을 누르면 <b>바로 칠해져요</b> · 왼쪽 네모를 누르면 컬러피커 · 칠한 색은 🕘 최근 색에 남아요</p>
-                <div class="lab-sw-list" id="qkSw"></div>
-                <label class="lab-chk"><input type="checkbox" id="qkBgOnly"> 배경색 칠할 때 배경 이미지·무늬는 빼기</label>
-              </div>
-              <div class="qk-pane" data-qkp="img" hidden>
-                <div class="lab-row wrap">
-                  <div class="seg small" id="qkMode">
-                    <button data-m="tile">타일</button><button data-m="stretch">늘이기</button><button data-m="cover">덮기</button><button data-m="one">한 장</button>
-                  </div>
-                  <select class="tx sel" id="qkTag"></select>
-                </div>
-                <div class="lab-gal small" id="qkGal"></div>
-              </div>
-              <div class="qk-pane" data-qkp="border" hidden>
-                <div class="bd-list" id="qkBd"></div>
+                <p class="hint">👆 상자 모드에서 띄운 요소를 <b>끌어서</b> 옮겨요 · 9칸 = 모서리·정중앙에 착</p>
               </div>
             </div>
+          </div>
+        </details>
 
-            <div class="lab-row wrap">
-              <button class="btn mini white" id="bxNoBg">배경 이미지 빼기</button>
-              <button class="btn mini white" id="bxNoBorder">테두리 이미지 빼기</button>
-              <button class="btn mini white" id="bxDup">📄 복제</button>
-              <button class="btn mini white danger" id="bxDel">🗑 상자 지우기</button>
-            </div>
-            <details class="lab-det" id="cssDet"><summary>✍ 이 상자에 걸린 CSS 보기 · 고치기</summary>
-              <div class="css-blk">
-                <div class="css-h"><b>style="…"</b><small>이 상자에만 붙은 꾸밈 (제일 강해요)</small></div>
-                <textarea class="tx mono" id="bxStyle" rows="3" spellcheck="false" placeholder="(없음)"></textarea>
-                <button class="btn mini pink" id="bxStyleApply">적용</button>
-              </div>
-              <div id="cssRules"></div>
-            </details>
-          </div>
-        </div>
-
-        <!-- 🔍 목록 -->
-        <div class="lab-pane" data-pane="list" hidden>
-          <p class="lab-help">코드 안의 색·이미지·폰트를 모았어요. 하나를 누르면 그게 <b>바꿀 대상</b>이 돼요 → 🎨 색 / 🖼 이미지 / 🔤 폰트 탭에서 고르면 <b>쓰인 곳이 전부</b> 바뀌어요.</p>
-          <div class="lab-sub">🎨 색 <small id="lcN"></small></div>
-          <div class="lab-sw-list" id="lColors"></div>
-          <div class="lab-sub">🖼 이미지 <small id="liN"></small></div>
-          <div class="lab-img-list" id="lImgs"></div>
-          <div class="lab-sub">🔤 폰트 <small id="lfN"></small></div>
-          <div class="lab-font-list" id="lFonts"></div>
-        </div>
-
-        <!-- 🔤 폰트 -->
-        <div class="lab-pane" data-pane="font" hidden>
-          <div id="fontGoal"></div>
-          <div class="lab-row">
-            <input class="tx" id="fQ" placeholder="🔍 폰트 찾기">
-            <button class="btn mini white" id="fReload" title="fonts 폴더 다시 읽기">🔄</button>
-          </div>
-          <input class="tx" id="fSample" placeholder="미리보기 문구">
-          <div class="lab-fonts" id="fList"></div>
-        </div>
-
-        <!-- 🖼 이미지 -->
-        <div class="lab-pane" data-pane="img" hidden>
-          <div id="imgGoal"></div>
-          <input class="tx" id="gUrl" placeholder="🔗 이미지 주소를 붙여 넣으면 바로 저장돼요">
-          <p class="lab-help" id="gWhere"></p>
-          <div class="lab-row wrap">
-            <span class="lab-mini">넣는 방식</span>
-            <div class="seg small" id="gMode">
-              <button data-m="tile" class="on">타일</button>
-              <button data-m="stretch">늘이기</button>
-              <button data-m="cover">덮기</button>
-              <button data-m="one">한 장</button>
-            </div>
-          </div>
-          <label class="lab-range">타일 크기 <input type="range" id="gSize" min="0" max="200" value="0"><b id="gSizeV">원래대로</b></label>
-          <div class="lk-tags" id="gTags"></div>
-          <p class="lab-help">PC에선 마우스를 올리면 잠깐 미리 입혀 보고, 누르면 확정돼요. 마음에 안 들면 ↶ · <b>📦 pattern 폴더</b> 사진도 같이 떠요</p>
-          <div class="bulk-bar" id="gBulk"></div>
-          <div class="lab-gal" id="gal"></div>
-        </div>
-
-        <!-- 🧩 테두리 -->
-        <div class="lab-pane" data-pane="border" hidden>
-          <div class="qk-tabs deco-tabs" id="decoTabs">
-            <button data-dt="border" class="on">🧩 테두리</button>
-            <button data-dt="sticker">🌟 스티커</button>
-          </div>
-          <div class="deco-pane" data-dp="border">
-          <div id="bdGoal"></div>
-          <div class="bd-prev-wrap"><div class="bd-prev" id="bdPrev">미리보기 ♡</div></div>
-          <input class="tx" id="bdUrl" placeholder="🔗 border-image 이미지 주소">
-          <div class="lab-props">
-            <label>자르기(slice)<input class="tx" id="bdSlice" value="8"></label>
-            <label>두께 px<input class="tx" id="bdWidth" value="8"></label>
-            <label>바깥으로 px<input class="tx" id="bdOut" value="0"></label>
-            <label>반복<select class="tx" id="bdRep"><option>round</option><option>repeat</option><option>stretch</option><option>space</option></select></label>
-          </div>
-          <label class="lab-chk"><input type="checkbox" id="bdFill" checked> 가운데도 채우기 (fill)</label>
-          <div class="lab-row wrap">
-            <button class="btn mini pink" id="bdApply">선택한 상자에 입히기</button>
-            <button class="btn mini white" id="bdSave">💾 모음에 저장</button>
-            <button class="btn mini white" id="bdFrom">선택한 상자에서 가져오기</button>
-            <button class="btn mini white" id="bdPaste">코드로 붙여넣기</button>
-          </div>
-          <div class="lab-sub">🧩 모아둔 테두리</div>
-          <div class="lk-tags" id="bdTags"></div>
-          <div class="bulk-bar" id="bdBulk"></div>
-          <div class="bd-list" id="bdList"></div>
-                  </div>
-          <div class="deco-pane" data-dp="sticker" hidden>
-            <input class="tx" id="stUrl" placeholder="🔗 스티커 이미지 주소를 붙여 넣으면 바로 저장돼요">
-            <div class="lab-row wrap">
-              <button class="btn mini white" id="stCode">📝 코드로 추가</button>
-              <span class="lab-mini">넣을 자리 → 아래 ➕ 칸의 "고른 상자 안/앞/뒤"를 따라가요</span>
-            </div>
-            <div class="lk-tags" id="stTags"></div>
-            <p class="lab-help">누르면 고른 상자에 쏙 들어가요 · 넣은 뒤엔 📐 위치에서 줄 맞춤·띄우기 · <b>📦 stickers 폴더</b> 사진도 같이 떠요</p>
-            <div class="bulk-bar" id="stBulk"></div>
-            <div class="st-grid" id="stGrid"></div>
-          </div>
-        </div>
-
-        <!-- 🎨 색 -->
-        <div class="lab-pane" data-pane="color" hidden>
-          <div id="colorGoal"></div>
-          <canvas class="cp-sv" id="cpSv" width="300" height="170"></canvas>
-          <label class="cp-bar"><span>색조</span><input type="range" id="cpH" min="0" max="360"></label>
-          <label class="cp-bar"><span>채도</span><input type="range" id="cpS" min="0" max="100"></label>
-          <label class="cp-bar"><span>밝기</span><input type="range" id="cpV" min="0" max="100"></label>
-          <div class="cp-out">
-            <span class="cp-big" id="cpBig"></span>
-            <label>HEX<input class="tx mono" id="cpHex"></label>
-            <label>R<input class="tx mono" id="cpR"></label>
-            <label>G<input class="tx mono" id="cpG"></label>
-            <label>B<input class="tx mono" id="cpB"></label>
-          </div>
-          <div class="lab-row wrap">
-            <button class="btn mini pink" id="cpCopy">📋 HEX 복사</button>
-            <button class="btn mini white" id="cpCopyRgb">📋 rgb() 복사</button>
-            <button class="btn mini white" id="cpScreen" hidden>💧 화면에서 뽑기</button>
-            <button class="btn mini white" id="cpSel">✏️ 드래그한 글자에 색</button>
-          </div>
-          <div class="lab-sub">💧 이미지에서 뽑기</div>
-          <div class="cp-drop" id="cpDrop" tabindex="0">
-            <canvas id="cpImg" hidden></canvas>
-            <span id="cpDropMsg">여기를 누르고 <b>Ctrl+V</b> 로 이미지 붙여넣기<br>또는 이미지를 끌어다 놓기 / <label class="lab-link">파일 고르기<input type="file" id="cpFile" accept="image/*" hidden></label></span>
-          </div>
-          <div class="lab-row wrap">
-            <button class="btn mini white" id="cpPal">🎨 이 이미지 팔레트 뽑기</button>
-            <button class="btn mini white" id="cpImgClear">이미지 지우기</button>
-          </div>
-          <div class="lab-sw-list" id="cpPalOut"></div>
-          <div class="lab-sub">🕘 최근 색 <button class="lab-x" id="cpHistClear" title="기록 지우기">✕</button></div>
-          <div class="lab-sw-list" id="cpHist"></div>
-          <div class="lab-sub">🎀 팔레트</div>
-          <div class="lab-row"><div class="lab-sw-list grow" id="cpWork"></div><button class="btn mini white" id="cpWorkAdd" title="지금 색 넣기">＋</button><button class="btn mini pink" id="cpWorkSave">저장</button></div>
-          <div id="cpPals"></div>
-        </div>
-      </aside>
-
-      <!-- ➕ 요소 넣기 · 위치 -->
-      <section class="lab-ins">
-        <div class="lab-ins-t">➕ 요소 넣기 · 위치 잡기</div>
-        <div class="lab-pane" data-pane="ins">
-          <textarea class="tx mono" id="insCode" rows="4" spellcheck="false" placeholder="버튼·이미지·글상자 같은 코드를 붙여 넣으세요&#10;예) <button class=&quot;my-btn&quot;>♡ 눌러줘</button>"></textarea>
-          <div class="lab-row wrap">
-            <select class="tx sel" id="insWhere">
-              <option value="beforeend">고른 상자 안 · 맨 끝</option>
-              <option value="afterbegin">고른 상자 안 · 맨 앞</option>
-              <option value="beforebegin">고른 상자 바로 앞</option>
-              <option value="afterend">고른 상자 바로 뒤</option>
-              <option value="sticker">🌟 스티커로 (고른 상자 위에 둥실 · 끌어서 옮기기)</option>
-            </select>
-            <button class="btn mini pink" id="insGo">➕ 넣기</button>
-            <button class="btn mini white" id="insSave" title="자주 쓰는 요소로 저장">💾</button>
-          </div>
-          <div class="ins-pin" id="insPinRow">🌟 스티커는 끌어서 자리를 잡은 뒤 <button class="btn mini pink" id="insPin">📌 위치 확정 · 코드 받기</button></div>
-          <div class="lab-row wrap">
-            <button class="btn mini white" id="insGrab">📥 고른 요소 코드 가져오기</button>
-          </div>
-          <div class="ins-link" id="insLink" hidden></div>
-          <div class="ins-snips" id="insSnips"></div>
-
-          <div class="lab-sub">📐 고른 요소 위치</div>
-          <div class="lab-empty small" id="posEmpty">미리보기에서 요소를 골라 주세요</div>
-          <div id="posBody" hidden>
-            <div class="lab-row wrap">
-              <span class="lab-mini">줄 맞춤</span>
-              <div class="seg" id="posAlign">
-                <button data-a="left">⇤ 왼쪽</button><button data-a="center">↔ 가운데</button><button data-a="right">오른쪽 ⇥</button>
+        <details class="sec" open><summary><svg class="i" data-p="frame"></svg>여백 <small>margin · padding</small><svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="bx-m"><span class="bx-tag">바깥 여백</span>
+              <input class="bx-n t" data-p="margin-top"><input class="bx-n r" data-p="margin-right"><input class="bx-n b" data-p="margin-bottom"><input class="bx-n l" data-p="margin-left">
+              <div class="bx-p"><span class="bx-tag">안쪽 여백</span>
+                <input class="bx-n t" data-p="padding-top"><input class="bx-n r" data-p="padding-right"><input class="bx-n b" data-p="padding-bottom"><input class="bx-n l" data-p="padding-left">
+                <div class="bx-c" id="bxSize">내용</div>
               </div>
             </div>
-            <label class="lab-chk big"><input type="checkbox" id="posFloat"> 🎈 띄우기 (드래그로 자유롭게 옮기기)</label>
-            <div id="posFree" hidden>
-              <div class="pos-wrap">
-                <div class="pos-grid" id="posGrid">
-                  <button data-g="0,0">↖</button><button data-g="50,0">↑</button><button data-g="100,0">↗</button>
-                  <button data-g="0,50">←</button><button data-g="50,50">●</button><button data-g="100,50">→</button>
-                  <button data-g="0,100">↙</button><button data-g="50,100">↓</button><button data-g="100,100">↘</button>
-                </div>
-                <div class="pos-nums">
-                  <label>가로 (왼쪽에서)<span class="lab-row"><input class="tx mono" id="posX"><select class="tx" id="posXu"><option>%</option><option>px</option></select></span></label>
-                  <label>세로 (위에서)<span class="lab-row"><input class="tx mono" id="posY"><select class="tx" id="posYu"><option>px</option><option>%</option></select></span></label>
-                  <label>겹침 순서<span class="lab-row"><input class="tx mono" id="posZ" placeholder="auto"><button class="btn mini white" id="posUp" title="앞으로">▲</button><button class="btn mini white" id="posDown" title="뒤로">▼</button></span></label>
-                </div>
-              </div>
-              <p class="lab-help">👆상자 모드에서 띄운 요소를 <b>끌어서</b> 옮겨요 · 숫자 칸에서 ↑↓ 키 = 1씩 (Shift = 10씩) · 9칸 버튼 = 모서리·정중앙에 착 붙이기</p>
+            <div class="row"><label class="chk"><input type="checkbox" id="bxLink"> 네 방향 한꺼번에</label></div>
+            <div class="bm-auto">
+              <button class="lb-btn" id="mAutoX" data-ic="alC" data-txt="가로 가운데 (auto)"></button>
+              <button class="lb-btn" id="mAutoY" data-ic="center" data-txt="위아래도 가운데"></button>
+              <button class="lb-btn" id="mZero" data-ic="rotate" data-txt="여백 0"></button>
             </div>
+            <p class="hint">숫자만 쓰면 px · 칸에 <b>auto</b> 라고 써도 돼요 · 칸에서 ↑↓ = 1씩 (Shift = 10)<br>「가로 가운데」= margin: 0 auto</p>
           </div>
-        </div>
-      </section>
+        </details>
+
+        <details class="sec" open><summary><svg class="i" data-p="resize"></svg>크기<svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="row"><span class="lbl">크기</span><input type="range" class="rng" id="szR" min="10" max="600" value="100"><b class="rng-v" id="szV">-</b></div>
+            <div class="lab-props sz-props">
+              <label>너비<input class="inp" data-p="width" placeholder="auto"></label>
+              <label>높이<input class="inp" data-p="height" placeholder="auto"></label>
+              <button class="lb-ib" id="szLock" data-ic="lock" data-tip="비율 유지"></button>
+              <label>최소 높이<input class="inp" data-p="min-height" placeholder="0"></label>
+            </div>
+            <p class="hint">미리보기에서 <b>↖ ↘ 귀퉁이</b>를 끌어도 돼요 · Shift 누르고 끌면 비율 그대로 · <b>%</b>, <b>auto</b> 도 OK</p>
+          </div>
+        </details>
+
+        <details class="sec" open><summary><svg class="i" data-p="layers"></svg>겹침 순서 <small>z-index</small><svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="zline" id="zLine">
+              <button class="lb-ib" data-z="back"><svg class="i" data-p="chevs-down"></svg>맨 뒤</button>
+              <button class="lb-ib" data-z="-1"><svg class="i" data-p="chev"></svg>뒤로</button>
+              <button class="lb-ib" data-z="1"><svg class="i" data-p="chev-up"></svg>앞으로</button>
+              <button class="lb-ib" data-z="front"><svg class="i" data-p="chevs-up"></svg>맨 앞</button>
+            </div>
+            <div class="znum">숫자로 <input class="inp" id="posZ" placeholder="auto"><span id="zInfo"></span></div>
+            <div class="z-off" id="zOff" hidden>💡 이 상자는 지금 <b>겹치기가 꺼져 있어서</b> 숫자를 바꿔도 안 움직여요 <button class="lb-btn sm pri" id="zOn" data-txt="겹치기 켜기"></button></div>
+          </div>
+        </details>
+
+        <details class="sec" open><summary><svg class="i" data-p="round"></svg>둥글기<svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="row lab-props rd-props"><span class="lbl">둥글기</span><input type="range" class="rng" id="rdR" min="0" max="60" value="0"><input class="inp" data-p="border-radius" placeholder="0"></div>
+            <div class="seg full" id="rdSeg"><button data-r="0">네모</button><button data-r="6px">살짝</button><button data-r="14px">둥글게</button><button data-r="999px">알약</button></div>
+          </div>
+        </details>
+
+        <details class="sec"><summary><svg class="i" data-p="list"></svg>글 속 순서 <small>앞뒤 · 안쪽</small><svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b">
+            <div class="row">
+              <button class="lb-btn sm" id="mvUp" title="같은 줄에서 한 칸 앞(위)으로" data-txt="앞으로"></button>
+              <button class="lb-btn sm" id="mvDown" title="같은 줄에서 한 칸 뒤(아래)로" data-txt="뒤로"></button>
+              <button class="lb-btn sm" id="mvIn" title="바로 앞 상자의 맨 끝으로 쏙" data-txt="앞 상자 안으로"></button>
+              <button class="lb-btn sm" id="mvOut" title="감싸고 있는 상자 바로 뒤로" data-txt="밖으로"></button>
+            </div>
+            <div class="lab-kids" id="kids"></div>
+            <p class="hint">안쪽 상자 이름을 누르면 골라지고, 끌어서 순서를 바꿀 수 있어요</p>
+          </div>
+        </details>
       </div>
     </div>
-  </main>
-  <footer class="foot">실험실 작업은 이 브라우저에만 저장돼요 · 새로고침해도 이어서 할 수 있어요 ♡</footer>
-</div>
 
-<!-- 드래그한 글자 위에 뜨는 작은 도구 -->
-<div class="lab-float" id="float" hidden>
-  <select class="tx sel" id="flFont"></select>
-  <select class="tx sel" id="flSize"><option value="">크기</option></select>
-  <button class="btn mini white" id="flColor" title="🎨 색 탭의 지금 색">🎨</button>
-  <button class="btn mini white" id="flBold"><b>B</b></button>
-  <button class="btn mini white" id="flClear" title="꾸밈 지우기">⌫</button>
+    <!-- 🎨 꾸밈 -->
+    <div class="lab-pane" data-pane="deco" hidden>
+      <div class="seg full" id="decoTabs"><button data-dt="color">색</button><button data-dt="bg">배경</button><button data-dt="border">테두리</button><button data-dt="sticker">스티커</button></div>
+
+      <!-- 색 -->
+      <div class="deco-pane" data-dp="color">
+        <div class="row"><span class="lbl">칠할 곳</span>
+          <div class="seg wrap" id="qkWhere">
+            <button data-w="background-color" class="on">배경색</button><button data-w="color">글자색</button><button data-w="border-color">테두리색</button><button data-w="box-shadow">그림자색</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="lab-cur-sw big qk-pick" id="curSw2" title="지금 색 · 누르면 컬러피커"><input type="color" id="qkPick"></label>
+          <input class="inp mono" id="qkHex" placeholder="#f689b6">
+          <button class="lb-btn pri sm" id="qkApply" data-txt="칠하기"></button>
+        </div>
+        <p class="hint" id="qkNow"></p>
+        <div class="lab-sw-list" id="qkSw"></div>
+        <label class="chk"><input type="checkbox" id="qkBgOnly"> 배경색 칠할 때 배경 이미지·무늬는 빼기</label>
+        <div class="lab-props"><label class="full">그림자 <small>(가로 세로 번짐 색 · 예: 3px 3px 0 #f689b6)</small><input class="inp" data-p="box-shadow" placeholder="none"></label></div>
+
+        <details class="sec"><summary><svg class="i" data-p="palette"></svg>컬러피커 · 이미지에서 뽑기 · 팔레트<svg class="i chev" data-p="chev"></svg></summary>
+          <div class="sec-b cp-box" data-pane="color">
+            <div id="colorGoal"></div>
+            <canvas class="cp-sv" id="cpSv" width="300" height="170"></canvas>
+            <label class="cp-bar"><span>색조</span><input type="range" id="cpH" min="0" max="360"></label>
+            <label class="cp-bar"><span>채도</span><input type="range" id="cpS" min="0" max="100"></label>
+            <label class="cp-bar"><span>밝기</span><input type="range" id="cpV" min="0" max="100"></label>
+            <div class="cp-out">
+              <span class="cp-big" id="cpBig"></span>
+              <label>HEX<input class="inp mono" id="cpHex"></label>
+              <label>R<input class="inp mono" id="cpR"></label>
+              <label>G<input class="inp mono" id="cpG"></label>
+              <label>B<input class="inp mono" id="cpB"></label>
+            </div>
+            <div class="row">
+              <button class="lb-btn sm pri" id="cpCopy" data-txt="HEX 복사"></button>
+              <button class="lb-btn sm" id="cpCopyRgb" data-txt="rgb() 복사"></button>
+              <button class="lb-btn sm" id="cpScreen" data-txt="💧 화면에서 뽑기" hidden></button>
+              <button class="lb-btn sm" id="cpSel" data-txt="✏️ 드래그한 글자에 색"></button>
+            </div>
+            <div class="lab-sub">💧 이미지에서 뽑기</div>
+            <div class="cp-drop" id="cpDrop" tabindex="0">
+              <canvas id="cpImg" hidden></canvas>
+              <span id="cpDropMsg">여기를 누르고 <b>Ctrl+V</b> 로 이미지 붙여넣기<br>또는 이미지를 끌어다 놓기 / <label class="lab-link">파일 고르기<input type="file" id="cpFile" accept="image/*" hidden></label></span>
+            </div>
+            <div class="row">
+              <button class="lb-btn sm" id="cpPal" data-txt="🎨 이 이미지 팔레트 뽑기"></button>
+              <button class="lb-btn sm" id="cpImgClear" data-txt="이미지 지우기"></button>
+            </div>
+            <div class="lab-sw-list" id="cpPalOut"></div>
+            <div class="lab-sub">🕘 최근 색 <button class="lab-x" id="cpHistClear" title="기록 지우기">✕</button></div>
+            <div class="lab-sw-list" id="cpHist"></div>
+            <div class="lab-sub">🎀 팔레트</div>
+            <div class="lab-row"><div class="lab-sw-list grow" id="cpWork"></div><button class="lb-btn sm" id="cpWorkAdd" title="지금 색 넣기" data-txt="＋"></button><button class="lb-btn sm pri" id="cpWorkSave" data-txt="저장"></button></div>
+            <div id="cpPals"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 배경 -->
+      <div class="deco-pane" data-dp="bg" hidden>
+        <div id="imgGoal"></div>
+        <input class="inp wide" id="gUrl" placeholder="🔗 이미지 주소를 붙여 넣으면 바로 저장돼요">
+        <p class="hint" id="gWhere"></p>
+        <div class="row"><span class="lbl">넣는 방식</span>
+          <div class="seg" id="gMode"><button data-m="tile" class="on">타일</button><button data-m="stretch">늘이기</button><button data-m="cover">덮기</button><button data-m="one">한 장</button></div>
+        </div>
+        <label class="lab-range">타일 크기 <input type="range" class="rng" id="gSize" min="0" max="200" value="0"><b id="gSizeV">원래대로</b></label>
+        <div class="lk-tags" id="gTags"></div>
+        <p class="hint">PC에선 마우스를 올리면 잠깐 입혀 보고, 누르면 확정 · 마음에 안 들면 ↶ · <b>📦 pattern 폴더</b> 사진도 같이 떠요</p>
+        <div class="bulk-bar" id="gBulk"></div>
+        <div class="lab-gal" id="gal"></div>
+        <button class="lb-btn sm" id="bxNoBg" data-ic="eraser" data-txt="고른 상자 배경 이미지 빼기"></button>
+      </div>
+
+      <!-- 테두리 -->
+      <div class="deco-pane" data-dp="border" hidden>
+        <div id="bdGoal"></div>
+        <div class="bd-prev-wrap"><div class="bd-prev" id="bdPrev">미리보기 ♡</div></div>
+        <input class="inp wide" id="bdUrl" placeholder="🔗 border-image 이미지 주소">
+        <div class="lab-props bd-props">
+          <label>자르기(slice)<input class="inp" id="bdSlice" value="8"></label>
+          <label>두께 px<input class="inp" id="bdWidth" value="8"></label>
+          <label>바깥으로 px<input class="inp" id="bdOut" value="0"></label>
+          <label>반복<select class="inp" id="bdRep"><option>round</option><option>repeat</option><option>stretch</option><option>space</option></select></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="bdFill" checked> 가운데도 채우기 (fill)</label>
+        <div class="row">
+          <button class="lb-btn sm pri" id="bdApply" data-txt="고른 상자에 입히기"></button>
+          <button class="lb-btn sm" id="bdSave" data-txt="💾 모음에 저장"></button>
+          <button class="lb-btn sm" id="bdFrom" data-txt="고른 상자에서 가져오기"></button>
+          <button class="lb-btn sm" id="bdPaste" data-txt="코드로 붙여넣기"></button>
+          <button class="lb-btn sm" id="bxNoBorder" data-ic="eraser" data-txt="테두리 이미지 빼기"></button>
+        </div>
+        <div class="lab-sub">🧩 모아둔 테두리</div>
+        <div class="lk-tags" id="bdTags"></div>
+        <div class="bulk-bar" id="bdBulk"></div>
+        <div class="bd-list" id="bdList"></div>
+      </div>
+
+      <!-- 스티커 -->
+      <div class="deco-pane" data-dp="sticker" hidden>
+        <input class="inp wide" id="stUrl" placeholder="🔗 스티커 이미지 주소를 붙여 넣으면 바로 저장돼요">
+        <div class="row"><button class="lb-btn sm" id="stCode" data-txt="📝 코드로 추가"></button></div>
+        <div class="lk-tags" id="stTags"></div>
+        <p class="hint">누르면 고른 상자 위에 <b>둥실</b> 붙어요 → 끌어서 옮기고 <b>↖ ↘ 귀퉁이</b>로 크기 조절 · 마우스 오른쪽 = 복제·겹침 메뉴 · <b>📦 stickers 폴더</b> 사진도 같이 떠요</p>
+        <div class="bulk-bar" id="stBulk"></div>
+        <div class="st-grid" id="stGrid"></div>
+      </div>
+    </div>
+
+    <!-- 🔤 글자 -->
+    <div class="lab-pane" data-pane="txt" hidden>
+      <div class="tx-note" id="txNote">✏️ <b>글자 모드</b>에서 미리보기 글자를 드래그한 뒤 눌러요 <button class="lb-btn sm pri" id="txGo" data-ic="type" data-txt="글자 모드 켜기"></button></div>
+      <div class="lab-tbar" id="tbar">
+        <div class="tb-r"><select class="inp tb-font" id="tbFont" title="폰트"></select><button data-tb="size-" title="작게" class="tb-t">A−</button><select class="inp tb-size" id="tbSize" title="글자 크기"><option value="">크기</option></select><button data-tb="size+" title="크게" class="tb-t">A＋</button></div>
+        <div class="tb-r">
+          <button data-tb="b" title="굵게" data-ic="bold"></button><button data-tb="i" title="기울임" data-ic="italic"></button><button data-tb="u" title="밑줄" data-ic="underline"></button><button data-tb="s" title="취소선" data-ic="strike"></button><i class="vl"></i>
+          <button data-tb="color" class="tb-col" title="글자색"><svg class="i" data-p="color"></svg><i id="tbColBar"></i></button><button data-tb="mark" class="tb-col" title="형광펜"><svg class="i" data-p="mark"></svg><i id="tbMarkBar"></i></button><i class="vl"></i>
+          <button data-tb="emoji" title="텍스트 이모지" data-ic="smile"></button><button data-tb="clear" title="드래그한 글자 꾸밈 지우기" data-ic="eraser"></button>
+        </div>
+        <div class="tb-r">
+          <button data-tb="al-left" title="왼쪽" data-ic="alL"></button><button data-tb="al-center" title="가운데" data-ic="alC"></button><button data-tb="al-right" title="오른쪽" data-ic="alR"></button><button data-tb="al-justify" title="양쪽 정렬" data-ic="alJ"></button><i class="vl"></i>
+          <button data-tb="vert" title="세로쓰기" class="tb-t">縦</button><button data-tb="horiz" title="가로쓰기" class="tb-t">横</button>
+        </div>
+        <div class="tb-r">
+          <button data-tb="box" title="글자 테두리" class="tb-t">▢ 테두리</button><button data-tb="outline" title="흰 외곽선" class="tb-t">外 외곽선</button><button data-tb="ruby" title="후리가나(루비)" class="tb-t">ルビ</button>
+        </div>
+        <div class="tb-r">
+          <button data-tb="ls-" title="자간 좁게" class="tb-t">자간−</button><button data-tb="ls+" title="자간 넓게" class="tb-t">자간＋</button><button data-tb="lh" title="줄 간격" class="tb-t">줄간격</button>
+        </div>
+      </div>
+      <details class="sec"><summary><svg class="i" data-p="frame"></svg>고른 상자 글자 <small>크기 · 줄 간격 · 정렬</small><svg class="i chev" data-p="chev"></svg></summary>
+        <div class="sec-b">
+          <div class="lab-props">
+            <label>글자 크기<input class="inp" data-p="font-size" placeholder="px"></label>
+            <label>줄 간격<input class="inp" data-p="line-height" placeholder="1.6"></label>
+            <label>글자 간격<input class="inp" data-p="letter-spacing" placeholder="px"></label>
+            <label>정렬<select class="inp" data-p="text-align"><option value="">-</option><option>left</option><option>center</option><option>right</option><option>justify</option></select></label>
+          </div>
+        </div>
+      </details>
+      <div class="lab-sub">🔤 폰트</div>
+      <div id="fontGoal"></div>
+      <div class="row">
+        <input class="inp grow" id="fQ" placeholder="🔍 폰트 찾기">
+        <button class="lb-ib bd" id="fReload" title="fonts 폴더 다시 읽기" data-ic="rotate"></button>
+      </div>
+      <input class="inp wide" id="fSample" placeholder="미리보기 문구">
+      <div class="lab-fonts" id="fList"></div>
+    </div>
+
+    <!-- ➕ 넣기 -->
+    <div class="lab-pane" data-pane="ins" hidden>
+      <textarea class="inp ta mono" id="insCode" rows="4" spellcheck="false" placeholder="버튼·이미지·글상자 같은 코드를 붙여 넣으세요&#10;예) <button class=&quot;my-btn&quot;>♡ 눌러줘</button>"></textarea>
+      <div class="row">
+        <select class="inp grow" id="insWhere">
+          <option value="beforeend">고른 상자 안 · 맨 끝</option>
+          <option value="afterbegin">고른 상자 안 · 맨 앞</option>
+          <option value="beforebegin">고른 상자 바로 앞</option>
+          <option value="afterend">고른 상자 바로 뒤</option>
+          <option value="sticker">🌟 스티커로 (고른 상자 위에 둥실)</option>
+        </select>
+        <button class="lb-btn pri sm" id="insGo" data-ic="plus" data-txt="넣기"></button>
+        <button class="lb-ib bd" id="insSave" title="자주 쓰는 요소로 저장" data-ic="save"></button>
+      </div>
+      <div class="ins-pin" id="insPinRow">🌟 스티커는 끌어서 자리를 잡은 뒤 <button class="lb-btn sm pri" id="insPin" data-txt="📌 위치 확정 · 코드 받기"></button></div>
+      <div class="row"><button class="lb-btn sm" id="insGrab" data-ic="download" data-txt="고른 요소 코드 가져오기"></button></div>
+      <div class="ins-link" id="insLink" hidden></div>
+      <div class="lab-sub">💾 자주 쓰는 요소</div>
+      <div class="ins-snips" id="insSnips"></div>
+      <p class="hint">🌟 스티커 그림은 🎨 꾸밈 → 스티커 에서 누르면 쏙 · 넣은 뒤 끌어서 자리 잡기</p>
+    </div>
+
+    <!-- </> CSS -->
+    <div class="lab-pane" data-pane="css" hidden>
+      <div class="css-blk">
+        <div class="css-h"><b>style="…"</b><small>이 상자에만 붙은 꾸밈 (제일 강해요)</small></div>
+        <textarea class="inp ta mono" id="bxStyle" rows="4" spellcheck="false" placeholder="(없음)"></textarea>
+        <button class="lb-btn sm pri" id="bxStyleApply" data-txt="적용"></button>
+      </div>
+      <div id="cssRules"></div>
+    </div>
+  </aside>
+
+  <!-- 🖱 오른쪽 클릭 메뉴 -->
+  <div class="lb-ctx lb-card" id="ctx" hidden>
+    <button data-c="dup"><svg class="i" data-p="dup"></svg>복제<kbd>Ctrl+D</kbd></button>
+    <button data-c="copy"><svg class="i" data-p="copy"></svg>코드 복사</button>
+    <hr>
+    <button data-c="front"><svg class="i" data-p="chevs-up"></svg>맨 앞으로</button>
+    <button data-c="1"><svg class="i" data-p="chev-up"></svg>앞으로</button>
+    <button data-c="-1"><svg class="i" data-p="chev"></svg>뒤로</button>
+    <button data-c="back"><svg class="i" data-p="chevs-down"></svg>맨 뒤로</button>
+    <hr>
+    <button data-c="reset"><svg class="i" data-p="rotate"></svg>크기 원래대로</button>
+    <button data-c="del" class="red"><svg class="i" data-p="trash"></svg>지우기<kbd>Del</kbd></button>
+  </div>
+</main>
+
+<!-- (안 보이는 칸) 🔍 목록 — 메뉴에선 뺐지만 바꾸기 기능이 씀 -->
+<div hidden>
+  <small id="lcN"></small><div id="lColors"></div><small id="liN"></small><div id="lImgs"></div><small id="lfN"></small><div id="lFonts"></div>
+  <div class="lab-float" id="float" hidden>
+    <select id="flFont"></select><select id="flSize"><option value="">크기</option></select>
+    <button id="flColor"></button><button id="flBold"></button><button id="flClear"></button>
+  </div>
 </div>
 
 <div class="tb-pop" id="tbPop" hidden></div>
 
-<!-- 🎀 전체화면 리모컨 -->
-<div class="rc" id="rc" hidden>
-  <div class="rc-t" id="rcT"><span>🎀 실험실 리모컨</span>
-    <button id="rcFold" title="접기 (제목줄만)">_</button><button id="rcMini" title="동그라미로 쪼그라들기">◐</button><button id="rcExit" title="전체화면 끄기 (원래 실험실로)">⤢</button>
-  </div>
-  <div class="rc-b" id="rcB"></div>
-</div>
-<button class="rc-dot" id="rcDot" title="리모컨 펼치기" hidden>🎀</button>
-
 <!-- 비교 화면 -->
 <div class="lab-cmp" id="cmp" hidden>
-  <div class="lab-cmp-bar"><span id="cmpTitle"></span><button class="btn mini white" id="cmpClose">✕ 닫기</button></div>
+  <div class="lab-cmp-bar"><span id="cmpTitle"></span><button class="lb-btn sm" id="cmpClose" data-txt="✕ 닫기"></button></div>
   <div class="lab-cmp-body">
     <div><div class="lab-cmp-t" id="cmpA"></div><iframe id="cmpFa"></iframe></div>
     <div><div class="lab-cmp-t">지금</div><iframe id="cmpFb"></iframe></div>
@@ -433,7 +427,7 @@
 <script src="js/meta.js"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/lab.js?v=1221b"></script>
+<script src="js/lab.js?v=1221c"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>
