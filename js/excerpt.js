@@ -45,7 +45,7 @@ const Excerpt = (() => {
   const FS = [30, 32, 34, 36, 38, 40, 42, 44, 46, 48];          // 글자 크기 고르기 (2px 간격)
   const FIT = [24, 26, 28].concat(FS);                          // 「한 장에 맞추기」는 28·26·24 까지 줄여 봐요
   // 형광펜 색 = ② 편집 형광펜과 같은 3색
-  const HL = ['#ffebf6', '#fcfade', '#eaf3fb'];
+  const HL = ['#fff6fe', '#fcfade', '#eaf3fb'];
   // 줄 종류별 글자 모양
   const KIND = {
     talk:    { color: '#222' },
