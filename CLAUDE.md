@@ -34,6 +34,7 @@
 - 따로 말 없으면 border 1px. 분홍은 코랄 말고 **쿨핑크**. 여백은 넉넉하게.
 - CSS에 꼭 넣기: `.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}`
 - 「양쪽 정렬」 = `text-align:justify;word-break:break-word;overflow-wrap:anywhere`
+- 🫧 유리 스타일(맑은·뿌연·유리 방울·하늘·사파리 유리)은 `css/glass.css` 에 모아 둠 (`.gl-clear` 등). 시안 = `mock-glass.html`, `mock-glass-card.html`. 지금은 아래 탭만 맑은 유리.
 - 클래스 이름은 사이트 것과 겹치지 않게 접두어 붙이기 (예전에 `.hd` 가 머리 부분이랑 겹쳐서 깨졌음).
 
 ## 대화 방식
