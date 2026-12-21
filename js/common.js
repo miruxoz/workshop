@@ -236,6 +236,62 @@ const Storage = (() => {
   return { list, pct, show, kb };
 })();
 
+/* ---------- 💾 작업실 한 번에 백업 (위젯 「저장 공간」 칸) ----------
+   · 이 브라우저에 저장된 것 전부를 파일 하나(.json)로 받기 / 불러오기
+   · 🔑 보관함 토큰(vault.cfg)은 절대 안 넣어요 · 다시 받아 오는 캐시(폰트 파일·저장소 목록 등)도 빼요
+   · 불러오기: 「합치기」 = 없는 것만 채우고 목록(id 있는 것)은 둘 다 남기기 / 「덮어쓰기」 = 백업 때 상태로 */
+const Backup = (() => {
+  const SKIP = ['vault.cfg', 'vault.index', 'lab.repo.', 'lib:', 'emoji.list', 'tpl.list', 'journal.tpls', 'ky_'];
+  const skip = k => SKIP.some(x => k === x || k.startsWith(x));
+  const isList = v => Array.isArray(v) && v.length > 0 && v.every(x => x && typeof x === 'object' && x.id != null);
+  const day = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`; };
+  function pack() {
+    const keys = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!skip(k)) keys[k] = localStorage.getItem(k); }
+    return { app: 'kyonya-workshop', v: 1, at: Date.now(), keys };
+  }
+  function download() {   // 파일 이름은 영어로 (한글 이름은 브라우저에 따라 깨져요)
+    const d = pack(), txt = JSON.stringify(d), n = Object.keys(d.keys).length;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+    a.download = `workshop-backup_${day()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`💾 ${n}가지 · ${Storage.kb(txt.length)} 백업 파일을 받았어요`);
+  }
+  const pick = () => new Promise(res => {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = () => res(i.files[0] || null); i.click();
+  });
+  async function restore() {
+    const f = await pick(); if (!f) return;
+    let d; try { d = JSON.parse(await f.text()); } catch (e) { return Modal.alert('⚠️ 백업 파일을 못 읽었어요'); }
+    if (!d || d.app !== 'kyonya-workshop' || !d.keys) return Modal.alert('⚠️ 작업실 백업 파일이 아니에요');
+    const keys = Object.entries(d.keys).filter(([k]) => !skip(k));
+    const when = new Date(d.at).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+    const how = await Modal.choose('⬆ 백업 불러오기', [
+      { value: 'merge', label: '🤝 합치기 — 지금 것은 그대로 두고, 없는 것만 채워요 (서랍·스티커 같은 목록은 둘 다 남겨요)' },
+      { value: 'over', label: '⏪ 덮어쓰기 — 백업했을 때 상태로 되돌려요 (지금 것 중 겹치는 건 바뀌어요)' }
+    ], 'merge', { ok: '불러오기', msg: `<b>${esc(when)}</b> 에 만든 백업 · ${keys.length}가지<br><small>🔑 보관함 연결은 그대로 둬요</small>` });
+    if (!how) return;
+    let n = 0, fail = 0;
+    keys.forEach(([k, v]) => {
+      try {
+        const cur = localStorage.getItem(k);
+        if (how === 'over' || cur == null) { if (cur !== v) { localStorage.setItem(k, v); n++; } return; }
+        let L, R; try { L = JSON.parse(cur); R = JSON.parse(v); } catch (e) { return; }
+        if (isList(L) && isList(R)) {
+          const seen = new Set(L.map(x => x.id)), add = R.filter(x => !seen.has(x.id));
+          if (add.length) { localStorage.setItem(k, JSON.stringify(L.concat(add))); n++; }
+        }
+      } catch (e) { fail++; }
+    });
+    if (fail) await Modal.alert(`⚠️ ${fail}가지는 저장 공간이 모자라서 못 넣었어요<br><small>💽 정리하기로 공간을 비우고 다시 해 주세요</small>`);
+    toast(n ? `⬆ ${n}가지를 불러왔어요! 새로고침할게요` : '바뀐 게 없어요 (이미 다 있어요)');
+    if (n) setTimeout(() => location.reload(), 900);
+  }
+  return { pack, download, restore };
+})();
+
 (function floatBtns() {
   const st = document.createElement('style');
   st.textContent = `

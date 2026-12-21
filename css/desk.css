@@ -98,6 +98,8 @@ body.dk-wgo .dk-wg-dim { opacity: 1; pointer-events: auto; }
 .dk-stop-b { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 4px; }
 .dk-mini { font: 10px var(--dk-font); padding: 3px 10px; border-radius: 99px; border: 1px solid var(--sky); background: #fff; color: var(--ink); cursor: pointer; }
 .dk-mini.pri { background: var(--sky); color: #fff; }
+.dk-sg-bk { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.dk-sg-bk .dk-mini { padding: 6px 4px; font-size: 11px; }
 .dk-num { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .dk-num button { text-align: center; padding: 6px; border-radius: 12px; background: var(--pink-pale); border: 1px solid #f0dbe5; font: 10.5px var(--dk-font); color: var(--mute); cursor: pointer; }
 .dk-num button:first-child { background: var(--sky-pale); border-color: var(--sky-line); }

@@ -107,8 +107,10 @@ const Desk = (() => {
     if (typeof Storage === 'undefined' || !Storage.list) return;
     const { total } = Storage.list(), p = Math.min(100, Math.round(total / (5 * 1024 * 1024) * 100));
     wg.querySelector('#dkSg').innerHTML = `<div class="dk-sg-bar${p >= 80 ? ' warn' : ''}"><i style="width:${Math.max(2, p)}%"></i></div>
-      <div class="dk-st-row"><span>${Storage.kb(total)} / 5MB (${p}%)</span><button class="dk-mini" id="dkSgBtn">정리하기</button></div>`;
+      <div class="dk-st-row"><span>${Storage.kb(total)} / 5MB (${p}%)</span><button class="dk-mini" id="dkSgBtn">정리하기</button></div>
+      <div class="dk-sg-bk"><button class="dk-mini pri" id="dkBkDn">⬇ 한 번에 백업</button><button class="dk-mini" id="dkBkUp">⬆ 불러오기</button></div>`;
     wg.querySelector('#dkSgBtn').onclick = () => Storage.show();
+    if (typeof Backup !== 'undefined') { wg.querySelector('#dkBkDn').onclick = () => Backup.download(); wg.querySelector('#dkBkUp').onclick = () => Backup.restore(); }
   }
 
   /* ---------- ⬆ TOP ---------- */
