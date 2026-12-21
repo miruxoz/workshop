@@ -6,6 +6,16 @@
    · common.js 바로 다음에 불러와요 (widget.js 보다 먼저)
    ========================================================= */
 const Desk = (() => {
+  /* 🔤 내 폰트가 붙을 때까지 글자를 잠깐 숨겨요 (Mona → 몽폰트로 바뀌는 깜빡임 없애기 · 최대 1.2초) */
+  (() => {
+    const H = document.documentElement;
+    let on = false;
+    try { on = !!(JSON.parse(localStorage.getItem('vault.cfg') || '{}') || {}).token && !!localStorage.getItem('myfonts.faces'); } catch (e) {}
+    if (on && !H.classList.contains('dk-fok')) { H.classList.add('dk-fw'); setTimeout(() => H.classList.add('dk-fok'), 1200); }
+    if (!window.MyFonts && !document.querySelector('script[src*="myfonts.js"]')) {
+      const s = document.createElement('script'); s.src = 'js/myfonts.js?v=1221a'; document.head.appendChild(s);
+    }
+  })();
   /* [아이콘, 이름, 영어, 묶음] — 묶음 = 왼쪽 메뉴에서 켜질 칸 */
   const PAGES = {
     'workbench.html': ['🛠', '작업대', 'workbench', 'book'],
@@ -163,7 +173,6 @@ const Desk = (() => {
   const has = n => { try { return typeof window.eval(n) !== 'undefined'; } catch (e) { return false; } };
   addEventListener('load', async () => {
     drawSg(); drawTodo();
-    if (!window.MyFonts) load('js/myfonts.js?v=1220c');
     if (!window.__dkWidget) {   // widget.js 가 없는 페이지 → 로그 현황·메모를 위해 불러오기
       for (const [n, src] of [['Repo', 'js/repo.js'], ['Vault', 'js/vault.js'], ['Meta', 'js/meta.js']]) if (!has(n)) await load(src);
       if (!window.__dkWidget) await load('js/widget.js?v=1220b');

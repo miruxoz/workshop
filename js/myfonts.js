@@ -37,8 +37,25 @@
     await face.load(); document.fonts.add(face);
   }
 
-  async function load() {
-    if (!cfg().token) return { ok: false, why: '토큰 없음 (🗂 보관함에서 연결해 주세요)' };
+  /* 지난번 목록 (글꼴 이름·파일·sha 만 · 토큰 없음) → 다음에 열 때 바로 보관해 둔 파일로 붙여요 */
+  const LS = 'myfonts.faces';
+  const saved = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { return null; } };
+  async function quick(list) {
+    let box = null;
+    try { box = await caches.open(CACHE); } catch (e) { return false; }
+    const got = [];
+    for (const s of list) {
+      const hit = await box.match(`https://myfonts.local/${s.sha}`); if (!hit) return false;
+      got.push([s, await hit.arrayBuffer()]);
+    }
+    for (const [s, buf] of got) {
+      bufs[s.file] = buf;
+      try { await addFace(s.family, buf, s); specs[s.family] = s; loaded.push(s.family); } catch (e) {}
+    }
+    return true;
+  }
+
+  async function fetchAll() {
     const r = await api(DIR);
     if (r.status === 404) return { ok: false, why: '저장소나 fonts 폴더를 못 찾았어요 (토큰에 workshop-fonts 읽기 권한이 있는지 확인)' };
     if (!r.ok) return { ok: false, why: `목록 받기 실패 (${r.status})` };
@@ -47,15 +64,30 @@
     try { const j = await api('fonts.json', true); if (j.ok) faces = (await j.json()).faces || []; } catch (e) {}
     // fonts.json 에 없는 파일은 파일 이름 그대로
     list.forEach(f => { if (!faces.some(x => x.file === f.name)) faces.push({ family: f.name.replace(/\.[^.]+$/, ''), file: f.name }); });
+    const keep = [];
     for (const s of faces) {
       const f = list.find(x => x.name === s.file); if (!f) continue;
+      const spec = { ...s, sha: f.sha }; keep.push(spec);
+      const old = specs[s.family];
+      if (old && old.sha === f.sha && old.sizeAdjust === s.sizeAdjust && old.unicodeRange === s.unicodeRange) continue;
       try {
-        bufs[f.name] = bufs[f.name] || await fileBuf(f);
-        await addFace(s.family, bufs[f.name], s);
-        specs[s.family] = s; loaded.push(s.family);
+        bufs[f.name] = (old && old.sha === f.sha && bufs[f.name]) || await fileBuf(f);
+        await addFace(s.family, bufs[f.name], spec);
+        specs[s.family] = spec; if (!loaded.includes(s.family)) loaded.push(s.family);
       } catch (e) { console.warn('🔤 내 폰트', s.family, e); }
     }
+    try { localStorage.setItem(LS, JSON.stringify(keep)); } catch (e) {}
     return { ok: true, fonts: loaded.slice() };
+  }
+
+  async function load() {
+    if (!cfg().token) return { ok: false, why: '토큰 없음 (🗂 보관함에서 연결해 주세요)' };
+    const list = saved();
+    if (list && list.length && await quick(list)) {
+      fetchAll().catch(() => {});   // 바뀐 게 있나 뒤에서 살짝 확인
+      return { ok: true, fonts: loaded.slice() };
+    }
+    return fetchAll();
   }
 
   /* 같은 글꼴을 크기만 k배 바꿔서 한 벌 더 (예: 1.1 → 기본 보정값 × 1.1) */
@@ -72,6 +104,7 @@
   const ready = load().catch(e => ({ ok: false, why: e.message })).then(res => {
     window.dispatchEvent(new CustomEvent('myfonts', { detail: res.fonts || [] }));
     if (!res.ok) console.info('🔤 내 폰트:', res.why);
+    document.documentElement.classList.add('dk-fok');
     return res;
   });
   window.MyFonts = { ready, list: () => loaded.slice(), variant, made: n => made[n], spec: n => specs[n] || null };

@@ -67,6 +67,7 @@
     smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
     eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
     save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+    pixel: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'
   };
   const svg = k => `<svg class="i" viewBox="0 0 24 24">${P[k] || ''}</svg>`;
@@ -340,7 +341,7 @@ body[contenteditable]{outline:none}`;
     document.querySelectorAll('.lab-props [data-p]').forEach(inp => { inp.value = sel.style.getPropertyValue(inp.dataset.p) || ''; inp.placeholder = cs.getPropertyValue(inp.dataset.p); });
     $('bxStyle').value = (sel.getAttribute('style') || '').replace(/;\s*/g, ';\n').trim();
     if (ui.tab === 'css') drawRules();
-    drawCur(); drawNd(); drawSz(); drawZ(); drawRound();
+    drawCur(); drawNd(); drawSz(); drawZ(); drawRound(); drawPx();
   }
 
 
@@ -711,6 +712,23 @@ body[contenteditable]{outline:none}`;
     G.forEach(el => ['width', 'height', 'min-height', 'max-width'].forEach(p => el.style.removeProperty(p)));
     commit(); fitFrame(); showBox(); toast('⤢ 크기를 원래대로');
   }
+
+  /* ---- 🔲 픽셀 선명하게 (image-rendering: pixelated) — 작은 도트 그림을 키워도 안 흐려져요 ---- */
+  function pxOn(el) { try { return !!el && frame.contentWindow.getComputedStyle(el).imageRendering === 'pixelated'; } catch (e) { return false; } }
+  function pxToggle() {
+    const G = group(); if (!G.length || G[0] === doc().body) { toast('스티커나 그림을 먼저 골라 주세요'); return; }
+    const on = !pxOn(G[0]);
+    G.forEach(el => { if (on) el.style.setProperty('image-rendering', 'pixelated'); else { el.style.removeProperty('image-rendering'); if (pxOn(el)) el.style.setProperty('image-rendering', 'auto'); } });
+    commit(); showBox(); toast(on ? '🔲 픽셀 선명하게 켰어요' : '픽셀 선명하게 껐어요');
+  }
+  function drawPx() {
+    const ok = !!sel && sel !== doc()?.body, on = ok && pxOn(sel);
+    $('stPx').classList.toggle('on', on); $('stPx').disabled = !ok;
+    $('stPx').querySelector('span').textContent = on ? '픽셀 선명하게 켜짐' : '고른 것 픽셀 선명하게';
+  }
+  $('stPx').onclick = pxToggle;
+  $('stPxNew').checked = !!ui.stPx;
+  $('stPxNew').onchange = () => { ui.stPx = $('stPxNew').checked; saveUi(); };
 
   $('bxStyleApply').onclick = () => { if (!sel) return; sel.setAttribute('style', $('bxStyle').value.replace(/\n/g, ' ').trim()); commit(); fitFrame(); showBox(); toast('적용했어요'); };
 
@@ -1115,8 +1133,9 @@ body[contenteditable]{outline:none}`;
       const tags = [...new Set(list.map(x => x.tag).filter(Boolean).concat(extra))].sort((a, b) => a.localeCompare(b, 'ko'));
       if (repoStks().length) tags.push(STK_TAG);
       if (ui.stTag && !tags.includes(ui.stTag)) ui.stTag = '';
-      $('stTags').innerHTML = [['', `전부 ${A.length}`], ...tags.map(t => [t, `${t === STK_TAG ? '' : '📁 '}${t} ${A.filter(x => x.tag === t).length}`])]
-        .map(([v, l]) => `<button class="lk-tag ${v === (ui.stTag || '') ? 'on' : ''}" data-st="${esc(v)}">${esc(l)}</button>`).join('') + `<button class="lk-tag add" data-st-new>＋ 새 분류</button>`;
+      $('stTags').innerHTML = `<select class="inp st-sel" id="stSel" title="분류">${[['', `🌟 전부 (${A.length})`], ...tags.map(t => [t, `${t === STK_TAG ? '' : '📁 '}${t} (${A.filter(x => x.tag === t).length})`])]
+        .map(([v, l]) => `<option value="${esc(v)}" ${v === (ui.stTag || '') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="lb-btn sm" data-st-new title="새 분류">${svg('plus')}<span>새 분류</span></button>`;
+      $('stSel').onchange = () => { ui.stTag = $('stSel').value; saveUi(); draw(); };
       const items = A.filter(x => !ui.stTag || x.tag === ui.stTag);
       $('stGrid').innerHTML = items.map(x => `<div class="st-it${x.repo ? ' repo' : ''}" data-id="${esc(x.id)}">${x.repo ? '<span class="rp">📦</span>' : ''}<div class="st-th" title="${esc(x.name || x.url || '코드')}">${code(x)}</div>
         <div class="g-ft"><span>${esc(x.name || '')}</span>${x.repo ? '' : `<button data-sted="${x.id}">✎</button>`}<button data-stcp="${esc(x.id)}" title="코드 복사">📋</button>${x.repo ? '' : `<button data-stdel="${x.id}">✕</button>`}</div></div>`).join('')
@@ -1143,7 +1162,6 @@ body[contenteditable]{outline:none}`;
         const r = await Modal.prompt('📁 새 분류', [{ name: 'tag', label: '분류 이름', placeholder: '예: 구분선 / 리본 / 하트' }], { ok: '만들기 ♡' });
         const t = r && r.tag.trim(); if (!t) return; if (!extra.includes(t)) { extra.push(t); store.setJson('lab.stTags', extra); } ui.stTag = t; saveUi(); draw(); return;
       }
-      const b = e.target.closest('[data-st]'); if (!b) return; ui.stTag = b.dataset.st; saveUi(); draw();
     };
     $('stGrid').onclick = async e => {
       const get = id => all().find(x => x.id === id);
@@ -1157,7 +1175,13 @@ body[contenteditable]{outline:none}`;
       const cp = e.target.closest('[data-stcp]'); if (cp) { toast(await copyText(code(get(cp.dataset.stcp))) ? '📋 코드 복사!' : '⚠️ 복사 실패'); return; }
       const dl = e.target.closest('[data-stdel]'); if (dl) { if (await Modal.confirm('이 스티커를 뺄까요?')) { list = list.filter(x => x.id !== dl.dataset.stdel); save(); draw(); } return; }
       const it = e.target.closest('.st-th'); if (!it) return;
-      Pos.insert(code(get(it.parentElement.dataset.id)), 'sticker');   // 누르면 바로 🌟 스티커로 둥실
+      let html = code(get(it.parentElement.dataset.id));
+      if (ui.stPx) {   // 🔲 픽셀 선명하게 켜져 있으면 그림마다 image-rendering: pixelated
+        const t = document.createElement('template'); t.innerHTML = html;
+        t.content.querySelectorAll('img').forEach(im => im.style.setProperty('image-rendering', 'pixelated'));
+        html = t.innerHTML;
+      }
+      Pos.insert(html, 'sticker');   // 누르면 바로 🌟 스티커로 둥실
     };
     // 처음 한 번 기본 스티커 넣기 (같은 주소는 건너뛰어요)
     function seed(items) {
@@ -1397,11 +1421,20 @@ body[contenteditable]{outline:none}`;
       $('tbFont').options[0].textContent = cs.fontFamily.split(',')[0].replace(/['"]/g, '').trim() || '폰트';
     }
     // 팝업
-    function openPop(btn, html, onPick) {
+    function openPop(btn, html, onPick, wide) {
       if (!pop.hidden && pop.dataset.for === btn.dataset.tb) { pop.hidden = true; return; }
       pop.innerHTML = html; pop.dataset.for = btn.dataset.tb; pop.hidden = false;
-      const r = btn.getBoundingClientRect();
-      pop.style.top = (r.bottom + 4) + 'px'; pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+      pop.classList.toggle('wide', !!wide); pop.style.width = '';
+      if (wide) {
+        // 🖼 이모지처럼 큰 건 미리보기 위쪽에 가로로 길게
+        const st = $('stage').getBoundingClientRect(), W = Math.min(st.width - 24, 980);
+        pop.style.width = W + 'px'; pop.style.left = (st.left + (st.width - W) / 2) + 'px'; pop.style.top = Math.max(8, st.top + 12) + 'px';
+      } else {
+        // 버튼 밑에 · 아래가 모자라면 버튼 위로
+        const r = btn.getBoundingClientRect(), h = pop.offsetHeight;
+        let top = r.bottom + 4; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 4);
+        pop.style.top = top + 'px'; pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+      }
       pop.onclick = e => onPick(e);
       wireSq();
     }
@@ -1531,7 +1564,7 @@ body[contenteditable]{outline:none}`;
         <div class="tp-emos big" id="tpEmoGrid">${grid(g)}</div>` : '<p class="lab-help">아직 이모지가 없어요 · 위에 주소를 넣어 보세요</p>'}`, e => {
         const b = e.target.closest('[data-u]'); if (!b) return; insertEmoji(b.dataset.u);
         store.setJson('lab.tbEmoRecent', [b.dataset.u, ...recent.filter(u => u !== b.dataset.u)].slice(0, 16));
-      });
+      }, true);
       if ($('tpEmoG')) $('tpEmoG').onchange = () => { store.set('lab.tbEmoG', $('tpEmoG').value); $('tpEmoGrid').innerHTML = grid($('tpEmoG').value); };
       // ➕ 새 이모지: 저장소 emoji/ 폴더에 추가하고 바로 넣기
       let files = [];
@@ -2225,6 +2258,7 @@ body[contenteditable]{outline:none}`;
       m.style.top = Math.max(4, Math.min(y - r.top, r.height - h - 6)) + 'px';
       const d = doc(), body = !sel || sel === d.body;
       m.querySelectorAll('button').forEach(b => b.disabled = body && b.dataset.c !== 'copy');
+      const px = m.querySelector('[data-c="px"] span'); if (px) px.textContent = !body && pxOn(sel) ? '픽셀 선명하게 끄기' : '픽셀 선명하게';
     }
     const close = () => { m.hidden = true; };
     m.addEventListener('click', async e => {
@@ -2233,6 +2267,7 @@ body[contenteditable]{outline:none}`;
       if (c === 'dup') dupSel();
       else if (c === 'del') delSel();
       else if (c === 'reset') sizeReset();
+      else if (c === 'px') pxToggle();
       else if (c === 'copy') { if (!sel) return; clearTimeout(ct); toast(await copyText(sel === doc().body ? cur : cleanCode(sel)) ? '📋 코드를 복사했어요' : '⚠️ 복사 실패'); }
       else zDo(c);
     });

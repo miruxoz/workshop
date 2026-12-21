@@ -7,6 +7,10 @@
 @font-face { font-family: MonaEmo; src: url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");
   unicode-range: U+1F000-1FAFF, U+2300-23FF, U+2600-2660, U+2662-2664, U+2666-26FF, U+2702-2725, U+2727-27BF, U+2B50-2B55, U+FE0F, U+200D, U+20E3; }
 
+/* 🔤 내 폰트가 붙을 때까지 잠깐 숨기기 (desk.js 가 dk-fw → myfonts.js 가 dk-fok) */
+html.dk-fw body { opacity: 0; }
+html.dk-fw.dk-fok body { opacity: 1; transition: opacity .18s ease; }
+
 :root {
   --sky: #8fbbe0; --sky-d: #6f9fc9; --sky-bg: #e7f1fa; --sky-pale: #f4f9fd; --sky-line: #d3e4f3; --mute: #8a96a3;
   --ink: #222; --ink-soft: #8a96a3; --line: #d3e4f3;
@@ -182,6 +186,7 @@ body.dk .btn small { color: var(--mute); }
 body.dk .steps { gap: 6px; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.9); box-shadow: var(--dk-shadow); }
 body.dk .step { border: 0; border-radius: 99px; background: none; box-shadow: none; font: 12px var(--dk-font); color: var(--mute); padding: 8px 4px; min-width: 0; flex: 1; white-space: nowrap; transition: background .25s, color .25s; }
 body.dk .step.on { background: var(--sky-bg); color: var(--ink); transform: none; box-shadow: none; }
+body.dk .step:not(:disabled):not(.on):hover { background: var(--sky-pale); color: var(--sky-d); }
 body.dk .subtab, body.dk .dtab, body.dk .seg button, body.dk .ed-mode { font-family: var(--dk-font); border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; box-shadow: none; }
 body.dk .subtab.on, body.dk .dtab.on, body.dk .seg button.on, body.dk .ed-mode.on { background: var(--sky-bg); border-color: var(--sky); }
 body.dk .seg { border: 0; background: none; gap: 4px; }

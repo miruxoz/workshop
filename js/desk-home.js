@@ -89,7 +89,7 @@
     <button class="hm-cd hm-fv hm-pp" data-pop="sum"><em>COPY</em><i>${I('📋')}</i><b>${hop('요약·압축')}</b><span>누르면 바로 복사</span></button>
     <button class="hm-cd hm-fv hm-pp" data-pop="ooc"><em>OOC</em><i>${I('📔')}</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div>`;
   const favPc = () => `<div class="hm-pc-fv">
-    <button class="hm-cd hm-fv wide hm-pp" data-pop="bk"><em>BACKUP</em><i>${I('💾')}</i><div><b>${hop('로그 백업')}</b><span>STOP 문장 확인하고 크랙 콘솔 명령어 복사</span></div></button>
+    <button class="hm-cd hm-fv wide hm-pp" data-pop="bk"><em>BACKUP</em><i>${I('💾')}</i><div><b>${hop('로그 백업')}</b><span>STOP 문장 확인하고<br>크랙 콘솔 명령어 복사</span></div></button>
     <a class="hm-cd hm-fv hm-pp" href="workbench.html"><em>WORKBENCH</em><i>${I('🛠')}</i><b>${hop('작업대')}</b><span>붙여넣기 · 정리 · 변환</span></a>
     <button class="hm-cd hm-fv hm-pp" data-pop="ooc"><em>OOC</em><i>${I('📔')}</i><b>${hop('OOC')}</b><span>골라서 복사</span></button></div>`;
 

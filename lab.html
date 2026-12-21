@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 꾸미기 실험실</title>
   <link rel="stylesheet" href="css/site.css?v=1221a">
-  <link rel="stylesheet" href="css/lab.css?v=1221c">
-<link rel="stylesheet" href="css/desk.css?v=1221k">
+  <link rel="stylesheet" href="css/lab.css?v=1221d">
+<link rel="stylesheet" href="css/desk.css?v=1221l">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -200,7 +200,7 @@
 
     <!-- 🎨 꾸밈 -->
     <div class="lab-pane" data-pane="deco" hidden>
-      <div class="seg full" id="decoTabs"><button data-dt="color">색</button><button data-dt="bg">배경</button><button data-dt="border">테두리</button><button data-dt="sticker">스티커</button></div>
+      <div class="deco-stk"><div class="seg full" id="decoTabs"><button data-dt="color">색</button><button data-dt="bg">배경</button><button data-dt="border">테두리</button><button data-dt="sticker">스티커</button></div></div>
 
       <!-- 색 -->
       <div class="deco-pane" data-dp="color">
@@ -303,8 +303,12 @@
       <div class="deco-pane" data-dp="sticker" hidden>
         <input class="inp wide" id="stUrl" placeholder="🔗 스티커 이미지 주소를 붙여 넣으면 바로 저장돼요">
         <div class="row"><button class="lb-btn sm" id="stCode" data-txt="📝 코드로 추가"></button></div>
-        <div class="lk-tags" id="stTags"></div>
-        <p class="hint">누르면 고른 상자 위에 <b>둥실</b> 붙어요 → 끌어서 옮기고 <b>↖ ↘ 귀퉁이</b>로 크기 조절 · 마우스 오른쪽 = 복제·겹침 메뉴 · <b>📦 stickers 폴더</b> 사진도 같이 떠요</p>
+        <div class="st-px">
+          <button class="lb-btn sm" id="stPx" data-ic="pixel" data-txt="고른 것 픽셀 선명하게" title="image-rendering: pixelated"></button>
+          <label class="chk"><input type="checkbox" id="stPxNew"> 새로 붙일 때도</label>
+        </div>
+        <div class="st-cat" id="stTags"></div>
+        <p class="hint">누르면 <b>둥실</b> 붙어요 · <b>↖↘</b> 크기 · 오른쪽 클릭 = 메뉴</p>
         <div class="bulk-bar" id="stBulk"></div>
         <div class="st-grid" id="stGrid"></div>
       </div>
@@ -395,6 +399,7 @@
     <button data-c="back"><svg class="i" data-p="chevs-down"></svg>맨 뒤로</button>
     <hr>
     <button data-c="reset"><svg class="i" data-p="rotate"></svg>크기 원래대로</button>
+    <button data-c="px"><svg class="i" data-p="pixel"></svg><span>픽셀 선명하게</span></button>
     <button data-c="del" class="red"><svg class="i" data-p="trash"></svg>지우기<kbd>Del</kbd></button>
   </div>
 </main>
@@ -421,13 +426,13 @@
 
 <script src="js/common.js?v=1221b"></script>
 <script src="js/desk-icons.js?v=1221d"></script>
-<script src="js/desk.js?v=1221f"></script>
+<script src="js/desk.js?v=1221g"></script>
 <script src="js/repo.js?v=1125c"></script>
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/lab.js?v=1221c"></script>
+<script src="js/lab.js?v=1221d"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>

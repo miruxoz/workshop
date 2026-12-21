@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>♡ 야옹이의 작업실 ♡</title>
 <link rel="stylesheet" href="css/site.css?v=1221a">
-<link rel="stylesheet" href="css/desk.css?v=1221k">
+<link rel="stylesheet" href="css/desk.css?v=1221l">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -182,6 +182,12 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 .hm-fv b { position: relative; margin-top: 22px; }
 .hm-pc-fv .wide i { width: 96px; height: 96px; margin: 0; }
 .hm-pc-fv .wide b { margin-top: 0; }
+/* 💻 PC 책장 카드: 백업 = 글씨 위쪽 · 작업대·OOC = 글씨 아래쪽 · 제목 크게 */
+.hm-pc-fv .wide { align-items: flex-start; padding-top: 18px; min-height: 120px; }
+.hm-pc-fv .wide b { font-size: 21px; letter-spacing: 1px; margin-bottom: 6px; }
+.hm-pc-fv .wide div > span { max-width: none; font-size: 11px; line-height: 1.6; }
+.hm-pc-fv .hm-fv:not(.wide) { display: flex; flex-direction: column; justify-content: flex-end; min-height: 120px; padding-bottom: 16px; }
+.hm-pc-fv .hm-fv:not(.wide) b { font-size: 19px; letter-spacing: 1px; margin: 0 0 4px; }
 .hm-fv:nth-child(2) { background: #fff radial-gradient(#d3e4f3 1.3px, transparent 1.5px) 0 0 / 11px 11px; }
 .hm-fv:nth-child(3) { background: repeating-linear-gradient(135deg, #fff 0 7px, #f0f6fc 7px 14px); }
 /* 큰 칸 (폰 = 발췌 · PC = 백업): 라이트 = 하늘 바탕 흰 별 + 흰 아이콘 / 다크 = 흰 바탕 하늘 별 + 아주 옅은 하늘 아이콘 */
@@ -263,7 +269,7 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 
 <script src="js/common.js?v=1221b"></script>
 <script src="js/desk-icons.js?v=1221d"></script>
-<script src="js/desk.js?v=1221f"></script>
+<script src="js/desk.js?v=1221g"></script>
 <script src="js/repo.js"></script>
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>
@@ -277,6 +283,6 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 <script src="data/cal-ooc.js?v=1207a"></script>
 <script src="data/club-ooc.js?v=1203a"></script>
 <script src="js/widget.js?v=1220b"></script>
-<script src="js/desk-home.js?v=1221e"></script>
+<script src="js/desk-home.js?v=1221f"></script>
 </body>
 </html>

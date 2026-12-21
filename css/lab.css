@@ -793,3 +793,28 @@ body.dk.lbx .css-blk .btn.mini { border-radius: 99px; }
   .lab-fs .lb-side .lab-pane { overflow-y: auto; }
   .lab-fs .lb-bar { flex-wrap: nowrap; overflow-x: auto; height: auto; }
 }
+
+/* 🖼 텍스트 이모지 = 미리보기 위쪽에 가로로 긴 판 (12/21) */
+body.dk.lbx .tb-pop.wide { max-height: min(56vh, 460px); display: grid; grid-template-columns: 300px minmax(0, 1fr); align-content: start; gap: 8px 14px; }
+body.dk.lbx .tb-pop.wide > .tp-t, body.dk.lbx .tb-pop.wide > .tp-add, body.dk.lbx .tb-pop.wide > .tp-s, body.dk.lbx .tb-pop.wide > .tp-emos:not(.big) { grid-column: 1; }
+body.dk.lbx .tb-pop.wide > select { grid-column: 2; grid-row: 1; justify-self: start; width: 220px; }
+body.dk.lbx .tb-pop.wide > .tp-emos.big { grid-column: 2; grid-row: 2 / span 5; max-height: calc(min(56vh, 460px) - 70px); align-self: start; align-content: start; grid-auto-rows: max-content; }
+body.dk.lbx .tb-pop.wide .tp-emos { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
+body.dk.lbx .tb-pop.wide .tp-emos:not(.big) { grid-template-columns: repeat(8, 1fr); }
+@media (max-width: 760px) {
+  body.dk.lbx .tb-pop.wide { grid-template-columns: 1fr; }
+  body.dk.lbx .tb-pop.wide > * { grid-column: 1 !important; grid-row: auto !important; }
+}
+
+/* 🎨 꾸밈 작은 탭 = 스크롤해도 위에 붙어 있기 */
+body.dk.lbx .deco-stk { position: sticky; top: -12px; z-index: 6; margin: -12px -14px 0; padding: 12px 14px 8px; background: #fff; border-bottom: 1px solid #edf3f9; }
+.lab-fs body.dk.lbx .deco-stk, html.lab-fs body.dk.lbx .deco-stk { background: rgba(255,255,255,.97); }
+body.dk.lbx .deco-stk #decoTabs { margin: 0; }
+@media (max-width: 1099px) { body.dk.lbx .deco-stk { position: static; margin: 0; padding: 0; border: 0; background: none; } }
+/* 🌟 스티커: 픽셀 선명하게 · 분류 드롭다운 */
+body.dk.lbx .st-px { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+body.dk.lbx #stPx.on { background: var(--sky-bg); border-color: #b9d6ef; color: var(--ink); }
+body.dk.lbx #stPx:disabled { opacity: .45; cursor: default; }
+body.dk.lbx .st-cat { display: flex; gap: 6px; align-items: center; }
+body.dk.lbx .st-cat .st-sel { flex: 1; min-width: 0; }
+body.dk.lbx .st-cat .lb-btn { flex: none; }
