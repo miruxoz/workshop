@@ -1115,6 +1115,37 @@
   document.title=document.title.replace(/^\s*[【{｛]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2})?\s*[】}｝]\s*/,'');
 })();
 
+/* =========================== 🗂 로그 아카이브 새 모양 (12/21 · 디자인은 kyonya.css 맨 아래 .ky-arc) =========================== */
+(function(){
+  var B=document.body, nh=document.querySelector('.not-home');
+  if(!nh || B.id==='tt-body-index' || B.id==='tt-body-guestbook') return;
+  var K=window.KY||{}, p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat'), ct=c?c.textContent.trim():'';
+  var skip=[(K.CAT&&K.CAT.news)||'にゃにゃニュース',(K.LAB&&K.LAB.cat)||'研究室',K.CAL_CAT||'カレンダー','401채널'];   // 자기 화면이 따로 있는 곳은 빼요
+  if(skip.some(function(n){ return p.indexOf('/category/'+n)>-1 || (ct && ct.indexOf(n)===0); })) return;
+  if(!document.querySelector('.la-list, .not-home>.la-post, .not-home>.la-lk, .not-home>article.la-tw')) return;
+  B.classList.add('ky-arc');
+  /* 제목 아래 별 점선 */
+  var tb=document.querySelector('.not-home>.la-post .la-tb');
+  if(tb){ var r=document.createElement('div'); r.className='ar-rule'; r.textContent='☆'; tb.parentNode.insertBefore(r,tb.nextSibling); }
+  /* 쪽 번호를 목록 상자 안으로 */
+  var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
+  if(pg && list) list.appendChild(pg);
+  /* 🔒 → 픽셀 자물쇠 그림 */
+  var LOCK='<svg class="ar-lk" viewBox="0 0 9 11" aria-hidden="true"><path fill="#a9b4bf" d="M2 0h5v1H2zM1 1h1v4H1zM7 1h1v4H7z"/><path fill="#8fb4d6" d="M0 5h9v6H0z"/><path fill="#cfe3f5" d="M1 6h7v1H1z"/><path fill="#fff" d="M4 7h1v2H4z"/></svg>';
+  [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
+    if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
+  /* PC: 내리면 헤더 숨기기 · 올리면 다시 (폰은 CSS 에서 안 숨겨요) */
+  var lastY=window.scrollY, busy=false;
+  window.addEventListener('scroll',function(){
+    if(busy) return; busy=true;
+    requestAnimationFrame(function(){ busy=false;
+      var y=window.scrollY, d=y-lastY;
+      if(y<80) B.classList.remove('ky-up'); else if(d>6) B.classList.add('ky-up'); else if(d<-6) B.classList.remove('ky-up');
+      if(Math.abs(d)>6 || y<80) lastY=y;
+    });
+  },{passive:true});
+})();
+
 /* =========================== ☎ 고객센터 (방명록 페이지 + 3단 작은 창) =========================== */
 (function(){
   var B=document.body;

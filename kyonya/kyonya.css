@@ -1398,3 +1398,72 @@ html.lab-wait body,html.ky-wait body,html.ky-hold body,html.mob-wait body{visibi
 /* ☎ 고객센터: 안내 표(窓口·受付時間·担当) 박스와 문의 양식 박스를 이어 붙여 한 박스처럼 (표는 옮기지 않고 모양만) */
 body:not(.in-frame) .cs-top .la-tw{margin-bottom:0;padding-bottom:0;border-bottom:0;outline:0;box-shadow:0 -1px #ddd8d6,1px 0 #ddd8d6,-1px 0 #ddd8d6,1px -1px #ddd8d6,-1px -1px #ddd8d6}
 body:not(.in-frame) .gb-page .tt-area-write{margin-top:0;padding-top:0;border-top:0;outline:0;box-shadow:0 1px #ddd8d6,1px 0 #ddd8d6,-1px 0 #ddd8d6,1px 1px #ddd8d6,-1px 1px #ddd8d6}
+
+/* ==================== 🗂 로그 아카이브 새 모양 (12/21) ====================
+   kyonya.js 가 로그 목록·글 보기에만 body 에 .ky-arc 를 붙여요 (뉴스·연구실·캘린더·401ch 는 빼고)
+   하늘 별 상자 하나 + 넉넉한 여백 · 지문 #878787 / 대사 #573e33 · 오른쪽 단 숨김 · PC 에선 내리면 헤더 숨김
+   색·무늬·흰 막 세기는 아래 첫 줄 변수만 바꾸면 돼요 (시안: ?mock=archive) */
+body.ky-arc .not-home{--ar-pat:url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto;--ar-w1:.66;--ar-w2:.36;
+  --ar-bd:#bebebe;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--ar-fs:13px}
+/* 헤더: PC 에서만 내리면 쏙 숨고 올리면 다시 (폰은 ♡ 메뉴 줄 늘 보이게) */
+@media (min-width:781px){body.ky-arc .topbar{transition:transform .28s ease}body.ky-arc.ky-up .topbar{transform:translateY(-100%)}
+  body.ky-arc .cols{grid-template-columns:minmax(0,1fr)}
+  body.ky-arc aside.right{display:none}
+  body.ky-arc .not-home{max-width:760px;margin:0 auto;width:100%}}
+/* 상자 하나 */
+body.ky-arc .la-list,body.ky-arc .not-home>.la-post,body.ky-arc .not-home>.la-lk,body.ky-arc .not-home>article.la-tw{
+  margin:0 0 16px;padding:34px 40px 40px;box-sizing:border-box;outline:0;border:1px solid var(--ar-bd);border-radius:10px;
+  background:linear-gradient(rgba(255,255,255,var(--ar-w1)),rgba(255,255,255,var(--ar-w2))),var(--ar-pat),#fff}
+@media (max-width:780px){body.ky-arc .la-list,body.ky-arc .not-home>.la-post,body.ky-arc .not-home>.la-lk,body.ky-arc .not-home>article.la-tw{padding:26px 18px 30px;border-radius:8px}}
+body.ky-arc .la-hb,body.ky-arc .la-tb th,body.ky-arc .la-nav a,body.ky-arc .la-cap{text-shadow:none}
+/* 글 보기: 표 → 가운데 제목 + 한 줄 정보 */
+body.ky-arc .la-tw .la-tb{display:block;border-spacing:0;margin:0 0 6px}
+body.ky-arc .la-tw .la-tb tbody{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 0}
+body.ky-arc .la-tw .la-tb tr{display:contents}
+body.ky-arc .la-tw .la-tb th{display:none}
+body.ky-arc .la-tw .la-tb td{display:block;padding:0;border:0;background:none;font:11px Mona12;color:var(--ar-blue)}
+body.ky-arc .la-tw .la-tb td.tt{flex:0 0 100%;margin-bottom:8px;text-align:center;font:16px/1.5 entergal,Mona12,sans-serif;color:#000}
+body.ky-arc .la-post .la-tb tr:nth-child(3) td:before{content:"·";margin:0 7px;color:var(--ar-line)}
+body.ky-arc .la-post .la-tb td a{color:var(--ar-blue)}
+body.ky-arc .la-post .la-tb td a:hover{color:var(--hot)}
+body.ky-arc .la-post .la-tags:before{font-size:11px;color:var(--ar-line)}
+body.ky-arc .la-post .la-tags a{font-size:11px}
+body.ky-arc .ar-rule{display:flex;align-items:center;gap:10px;margin:14px 0 30px;color:#9cc6e8;font:12px Mona12}
+body.ky-arc .ar-rule:before,body.ky-arc .ar-rule:after{content:"";flex:1;height:5px;background:radial-gradient(circle,#9cc6e8 .9px,transparent 1.2px) 0 50%/6px 5px repeat-x}
+/* 본문: 흰 종이 없이 상자 바로 위에 */
+body.ky-arc .la-tw .la-body{margin:0;padding:0 6px;border:0;background:none;font-size:var(--ar-fs);line-height:1.85}
+@media (max-width:780px){body.ky-arc .la-tw .la-body{padding:0}}
+body.ky-arc .la-body .cl-log{--cl-ink:#573e33!important;--cl-narr:#878787!important;--cl-thought:#9a9a9a!important}
+body.ky-arc .la-body .cl-sep:before{background:rgba(255,255,255,.85);border-radius:9px}
+/* 이전 · 목차 · 다음 */
+body.ky-arc .la-post .la-nav{margin:36px 0 0;padding:14px 4px 0;border:0;border-top:1px dashed var(--ar-line);background:none;font:11px Mona12}
+body.ky-arc .la-post .la-nav a{color:var(--ar-deep)}
+body.ky-arc .la-post .la-nav .toc{padding:2px 12px;background:rgba(255,255,255,.85);border:1px solid var(--ar-line);border-radius:9px}
+body.ky-arc .la-post .la-nav a:hover{color:var(--hot)}
+/* 비번 화면 */
+body.ky-arc .not-home>.la-lk{width:auto;max-width:420px;margin:30px auto;text-align:center}
+body.ky-arc .la-lk .la-cap{margin:0 0 14px;padding:0;border:0;background:none;font:12px Mona12;color:var(--ar-deep)}
+body.ky-arc .la-lk .la-lkin{padding:0;border:0;background:none;color:#555}
+body.ky-arc .la-lk .la-lkin input{border:1px solid var(--ar-line);border-radius:6px;padding:4px 8px}
+body.ky-arc .la-lk .la-lkin button{border:1px solid var(--ar-line);border-radius:6px;padding:4px 12px;background:#fff}
+/* 글 목록 (줄 모양) */
+body.ky-arc .la-hb{margin:0 0 24px;padding:0;border:0;text-align:center;font:15px entergal,Mona12,sans-serif;color:#000}
+body.ky-arc .la-hb small{display:block;margin-top:4px;font:11px Mona12;color:var(--ar-blue)}
+body.ky-arc .la-list ul{margin:0;padding:0}
+body.ky-arc .la-list li{display:flex;align-items:baseline;gap:10px;padding:12px 8px;border-bottom:1px dashed var(--ar-line);transition:background .15s}
+body.ky-arc .la-list li:first-child{border-top:1px dashed var(--ar-line)}
+body.ky-arc .la-list li:hover{background:rgba(255,255,255,.75)}
+body.ky-arc .la-list li:before{display:none}
+body.ky-arc .la-list li a{flex:1;font:13px/1.6 entergal,Mona12,sans-serif;color:#000;text-decoration:none}
+body.ky-arc .la-list li a:hover{color:var(--hot);text-decoration:none}
+body.ky-arc .la-list .d{flex:none;width:auto;font:11px Mona12;color:var(--ar-blue)}
+body.ky-arc .la-list .d.no{color:#b9cde0}
+body.ky-arc .la-list .w{font:10px Mona12;color:#9fb4c8}
+body.ky-arc .la-list li.lock a{color:#888}
+body.ky-arc .la-empty{padding:30px 0 10px;color:var(--ar-blue)}
+/* 🔒 대신 픽셀 자물쇠 그림 */
+.ar-lk{display:inline-block;width:11px;height:13px;margin:0 5px 0 1px;vertical-align:-1px;shape-rendering:crispEdges}
+/* 쪽 번호 (kyonya.js 가 목록 상자 안으로 옮겨요) */
+body.ky-arc .la-list .paging{margin:26px 0 0;gap:4px}
+body.ky-arc .la-list .paging a{min-width:22px;padding:2px 4px;text-align:center;color:var(--ar-deep);border:1px solid transparent;border-radius:6px}
+body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{color:#000;text-decoration:none;background:#fff;border-color:var(--ar-line)}
