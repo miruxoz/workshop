@@ -7,7 +7,7 @@
 (function(){
   var body=document.querySelector('.la-post .la-body'); if(!body) return;
   var $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
-  var KEY='kyMockBm', S={look:'band',fx:'hop',open:0,min:0};
+  var KEY='kyMockBm', S={look:'side',fx:'hop',pos:'thumb',spk:'0',open:0,min:0};
   try{ var sv=JSON.parse(localStorage.getItem(KEY)||'{}'); for(var k in sv) if(k in S) S[k]=sv[k]; }catch(e){}
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 
@@ -57,12 +57,37 @@
   '.bmx.drop summary:after{content:" ▾";color:#c79ab0}',
   '.bmx.drop ol{position:absolute;left:50%;top:calc(100% + 6px);width:min(320px,86vw);transform:translateX(-50%);text-align:left;padding:6px 14px;background:#fff;border:1px solid #e3c8d4;border-radius:8px;box-shadow:2px 3px 0 rgba(199,154,176,.25);animation:bmDrop .18s ease}',
   '@keyframes bmDrop{from{opacity:0;margin-top:-6px}}',
-  /* 모양 E: 서랍 인덱스 (화면 오른쪽 끝 탭 → 옆으로 스르르) */
-  '.bmx.side{margin:0}',
-  '.bmx.side summary{position:fixed;right:0;top:22vh;z-index:70;padding:12px 5px;writing-mode:vertical-rl;letter-spacing:2px;font-size:11px;color:#7d5d4f;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:8px 0 0 8px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}',
-  '.bmx.side[open] summary{right:min(280px,80vw)}',
-  '.bmx.side ol{position:fixed;right:0;top:22vh;z-index:70;width:min(280px,80vw);max-height:60vh;overflow:auto;box-sizing:border-box;padding:8px 14px;background:#fff;border:1px solid #e3c8d4;border-right:0;border-radius:8px 0 0 8px;box-shadow:-3px 3px 0 rgba(199,154,176,.25);animation:bmSide .25s ease}',
+  /* 모양 E: 서랍 인덱스 (화면 오른쪽 끝 · 반쯤 숨은 아이콘 탭 → 옆으로 스르르) */
+  '.bmx .ic{display:none}',
+  '.bmx.side{margin:0;--bt:22vh}',
+  '.bmx.side.p-top{--bt:max(72px,10vh)}',
+  '.bmx.side.p-thumb{--bt:62vh}',
+  '.bmx.side summary b{display:none}',
+  '.bmx.side summary{position:fixed;right:0;top:var(--bt);z-index:70;padding:6px 8px 6px 7px;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25);transform:translateX(6px);transition:transform .32s cubic-bezier(.2,.9,.3,1.2),opacity .25s}',
+  '.bmx.side summary:hover{transform:none}',
+  '.bmx.side .ic{display:block;position:relative;line-height:0}',
+  '.bmx.side .ic img{display:block;width:22px;height:auto;image-rendering:pixelated}',
+  '.bmx.side .ic i{position:absolute;right:-5px;bottom:-4px;min-width:13px;padding:0 3px;box-sizing:border-box;font:9px/13px Mona12;font-style:normal;text-align:center;color:#fff;background:#e8a0bb;border-radius:7px}',
+  /* 숨기기 (3 スライドイン ↔ 27 スライドアウト) */
+  '.bmx.side.out:not([open]) summary{transform:translateX(110%);opacity:0;pointer-events:none}',
+  /* 처음 나타날 때 한 번 살랑 (11 ゆらゆら) */
+  '@keyframes bmYura{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}}',
+  '.bmx.side .ic.yura{animation:bmYura .7s ease 2;transform-origin:50% 0}',
+  /* 누를 때 꾹 (34 スカッシュ) */
+  '@keyframes bmSq{30%{transform:scale(1.25,.75)}60%{transform:scale(.88,1.12)}100%{transform:none}}',
+  '.bmx.side .ic.sq{animation:bmSq .35s ease}',
+  /* 서랍 열기 (3 スライドイン) + 목록 하나씩 (4 ポップイン) */
+  '.bmx.side[open] summary{right:min(280px,80vw);transform:none}',
+  '.bmx.side ol{position:fixed;right:0;top:var(--bt);z-index:70;width:min(280px,80vw);max-height:56vh;overflow:auto;box-sizing:border-box;padding:8px 14px;background:#fff;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-3px 3px 0 rgba(199,154,176,.25);animation:bmSide .3s cubic-bezier(.2,.9,.3,1.1)}',
+  '.bmx.side.p-thumb ol{top:auto;bottom:calc(38vh - 40px)}',
+  '.bmx.side.p-thumb[open] summary{top:auto;bottom:calc(38vh - 40px)}',
   '@keyframes bmSide{from{transform:translateX(100%)}}',
+  '@keyframes bmPop{from{opacity:0;transform:scale(.6)}60%{transform:scale(1.06)}to{opacity:1;transform:none}}',
+  '.bmx.side[open] li{animation:bmPop .32s ease both;animation-delay:calc(.12s + var(--n) * 45ms)}',
+  /* 반짝 별 (51 キラキラ · 고르면) */
+  '.bm-spk{position:fixed;z-index:71;pointer-events:none;font:11px Mona12;color:#f0a7c4;animation:bmSpk .7s ease-out forwards}',
+  '@keyframes bmSpk{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}',
+  '@media (prefers-reduced-motion:reduce){.bmx.side *,.bm-spk{animation:none!important;transition:none!important}}',
   /* 도착: 글자가 하나씩 통통 */
   '@keyframes bmHop{0%,100%{transform:none}40%{transform:translateY(-3px)}}',
   '.bmb{display:inline-block;animation:bmHop .42s ease both;animation-delay:var(--d)}',
@@ -70,7 +95,7 @@
   /* 바꿔 보기 바 */
   '.mkb-bar{position:fixed;left:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;width:min(340px,calc(100vw - 16px));box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:9px 10px;background:#fff;border:1px solid #c79ab0;box-shadow:3px 3px 0 rgba(199,154,176,.3);font:11px Mona12;color:#000}',
   '.mkb-bar .r{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
-  '.mkb-bar .r>span{width:48px;color:#8a6a5b}',
+  '.mkb-bar .r>span{width:56px;color:#8a6a5b}',
   '.mkb-bar button{font:11px Mona12;padding:4px 8px;background:#fbeef3;border:1px solid #e3c8d4;color:#000;cursor:pointer}',
   '.mkb-bar button.on{background:#f4c0d1;border-color:#d4537e}',
   '.mkb-bar .x{margin-left:auto;background:#fff}',
@@ -81,8 +106,9 @@
   function label(m){ var t=m.getAttribute('data-bm'); if(t) return t;
     var c=m.cloneNode(true); $$('.hl-popup',c).forEach(function(x){ x.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
   var box=document.createElement('details'); box.className='bmx';
-  box.innerHTML='<summary><b>📑 しおり ('+marks.length+')</b></summary><ol>'+marks.map(function(m,i){
-    return '<li><a href="#" data-i="'+i+'"><span></span></a></li>'; }).join('')+'</ol>'+(demo?'<span class="demo">※ 시안: 아직 「목록에 넣기」 한 곳이 없어서 이 글의 형광펜 전부를 보여 줘요</span>':'');
+  var ICON='https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe';
+  box.innerHTML='<summary><b>📑 しおり ('+marks.length+')</b><span class="ic"><img src="'+ICON+'" alt=""><i>'+marks.length+'</i></span></summary><ol>'+marks.map(function(m,i){
+    return '<li style="--n:'+i+'"><a href="#" data-i="'+i+'"><span></span></a></li>'; }).join('')+'</ol>'+(demo?'<span class="demo">※ 시안: 아직 「목록에 넣기」 한 곳이 없어서 이 글의 형광펜 전부를 보여 줘요</span>':'');
   $$('a span',box).forEach(function(s,i){ s.textContent=label(marks[i]); });
   var log=body.querySelector('.cl-log')||body;
   function place(){   // 드롭다운은 제목 아래 별 점선 밑에, 나머지는 본문 맨 위에
@@ -116,20 +142,47 @@
     m._hop=1; setTimeout(function(){ m.innerHTML=keep; m._hop=0; },i*step+600);
   }
   box.addEventListener('toggle',function(){ if(S.look!=='drop' && S.look!=='side'){ S.open=box.open?1:0; save(); } });
+  /* 서랍 탭: 누르면 꾹 · 반짝 별 */
+  var ic=box.querySelector('.ic');
+  box.querySelector('summary').addEventListener('click',function(){
+    if(S.look!=='side') return;
+    ic.classList.remove('sq'); void ic.offsetWidth; ic.classList.add('sq');
+    if(S.spk==='1' && !box.open){ var r=ic.getBoundingClientRect();
+      for(var k=0;k<6;k++){ var sp=document.createElement('span'); sp.className='bm-spk'; sp.textContent=k%2?'✦':'♡';
+        var a=Math.PI*2*k/6; sp.style.left=(r.left+r.width/2-4)+'px'; sp.style.top=(r.top+r.height/2-6)+'px';
+        sp.style.setProperty('--x',Math.cos(a)*24+'px'); sp.style.setProperty('--y',Math.sin(a)*24+'px');
+        document.body.appendChild(sp); setTimeout(sp.remove.bind(sp),750); } }
+  });
+  /* 서랍 탭: 본문에 들어가면 나타나고 · 내릴 땐 숨고 · 멈추거나 올리면 다시 */
+  var lastY=scrollY, stopT=0, seen=false;
+  function sideTick(){
+    if(S.look!=='side') return;
+    var y=scrollY, start=log.getBoundingClientRect().top+y-innerHeight*0.4, before=y<start;
+    var hide=before || (y-lastY>4 && !box.open);
+    if(y-lastY<-4) hide=before;
+    box.classList.toggle('out',hide); lastY=y;
+    clearTimeout(stopT); if(!before) stopT=setTimeout(function(){ box.classList.remove('out'); first(); },650);
+    if(!hide) first();
+  }
+  function first(){ if(seen) return; seen=true; ic.classList.add('yura'); setTimeout(function(){ ic.classList.remove('yura'); },1500); }
+  window.addEventListener('scroll',sideTick,{passive:true});
   document.addEventListener('click',function(e){ if((S.look==='drop'||S.look==='side') && box.open && !box.contains(e.target)) box.open=false; });
 
   var ROWS=[['look','모양',[['band','가운데 띠'],['memo','분홍 메모지'],['tab','오른쪽 탭'],['drop','제목 밑 드롭다운'],['side','옆 서랍']]],
+            ['pos','서랍 위치',[['top','위쪽'],['now','지금'],['thumb','엄지']]],
+            ['spk','반짝 별',[['1','켜기'],['0','끄기']]],
             ['fx','도착',[['hop','통통'],['glow','반짝'],['line','밑줄 쓱'],['none','없음']]]];
   var bar=document.createElement('div'); bar.className='mkb-bar';
   bar.innerHTML='<div class="r top">📑 형광펜 목록 시안<button class="x" data-min></button></div>'+ROWS.map(function(R){
-    return '<div class="r"><span>'+R[1]+'</span>'+R[2].map(function(o){ return '<button data-k="'+R[0]+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>'; }).join('');
+    return '<div class="r" data-row="'+R[0]+'"><span>'+R[1]+'</span>'+R[2].map(function(o){ return '<button data-k="'+R[0]+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>'; }).join('');
   document.body.appendChild(bar);
   bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     if(b.hasAttribute('data-min')) S.min=S.min?0:1; else S[b.getAttribute('data-k')]=b.getAttribute('data-v');
     save(); apply(); });
   function apply(){
-    box.className='bmx '+S.look; place(); box.open=(S.look==='drop'||S.look==='side')?false:!!S.open;
+    box.className='bmx '+S.look+' p-'+S.pos; place(); if(S.look==='side') sideTick(); box.open=(S.look==='drop'||S.look==='side')?false:!!S.open;
     $$('button[data-k]',bar).forEach(function(b){ b.classList.toggle('on',S[b.getAttribute('data-k')]===b.getAttribute('data-v')); });
+    $$('[data-row=pos],[data-row=spk]',bar).forEach(function(r){ r.hidden=S.look!=='side'; });
     bar.classList.toggle('min',!!S.min); bar.querySelector('[data-min]').textContent=S.min?'펼치기':'접기';
   }
   apply();
