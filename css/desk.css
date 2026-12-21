@@ -424,9 +424,10 @@ body.wb .wb-inbox span { flex: 1; }
 body.wb .wb-inbox b { color: var(--pink); font-weight: normal; }
 body.wb .wb-inbox a.btn { text-decoration: none; color: inherit; }
 
-/* 🫧 12/21 유리 아래 탭 (시안 mock-glass: 뿌연 유리 + 유리 방울) */
-.dk-nav { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(111,159,201,.25); }
+/* 🫧 12/21 유리 아래 탭 (시안 mock-glass: 맑은 유리 + 유리 방울) */
+.dk-nav { background: rgba(255,255,255,.38); -webkit-backdrop-filter: blur(14px) saturate(190%); backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.45), inset 0 0 18px rgba(255,255,255,.35), 0 8px 26px rgba(111,159,201,.28); }
+.dk-nav::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 38%, rgba(255,255,255,0) 70%, rgba(255,255,255,.3)); }
 .dk-ind { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.95); box-sizing: border-box;
   box-shadow: inset 0 1px 1px #fff, inset 0 -2px 4px rgba(143,187,224,.35), inset 0 0 0 .5px rgba(143,187,224,.25), 0 3px 10px rgba(111,159,201,.28); }
 .dk-ind::after { content: ''; position: absolute; left: 12%; right: 12%; top: 3px; height: 38%; border-radius: 12px 12px 40% 40%; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); }
