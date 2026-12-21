@@ -74,7 +74,7 @@ const Modal = (() => {
         if (!b || b.value === null) return null;
         if (b.value !== 'form') return b.value;
         const out = {};
-        box.querySelectorAll('[name]').forEach(el => out[el.name] = el.type === 'radio' ? (el.checked ? el.value : out[el.name]) : el.value);
+        box.querySelectorAll('[name]').forEach(el => out[el.name] = el.type === 'radio' ? (el.checked ? el.value : out[el.name]) : el.type === 'checkbox' ? el.checked : el.value);
         return out;
       };
       ov.addEventListener('mousedown', e => { if (e.target === ov) close(null); });
@@ -94,7 +94,9 @@ const Modal = (() => {
     }).then(v => v === true),
     prompt: (title, fields, { ok = '저장 ♡', msg = '' } = {}) => open({
       title,
-      html: (msg ? `<p class="md-msg">${msg}</p>` : '') + fields.map(f => `
+      html: (msg ? `<p class="md-msg">${msg}</p>` : '') + fields.map(f => f.type === 'checkbox'
+        ? `<label class="md-field" style="display:flex;flex-direction:row;align-items:center;gap:6px;cursor:pointer"><input name="${f.name}" type="checkbox" ${f.value ? 'checked' : ''} style="width:auto;margin:0;accent-color:#e8a0bb"><span style="margin:0">${esc(f.label || '')}</span></label>`
+        : `
         <label class="md-field"><span>${esc(f.label || '')}</span>
           ${f.type === 'textarea'
             ? `<textarea class="tx" name="${f.name}" rows="${f.rows || 4}" placeholder="${esc(f.placeholder || '')}">${esc(f.value || '')}</textarea>`

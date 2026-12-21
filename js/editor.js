@@ -57,6 +57,8 @@ const Steps = (() => {
     .ed-body .hl-comment { padding: 1px 3px; border-radius: 2px; cursor: pointer; position: relative; }
     .ed-body .hl-popup { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--c--palepink); border: 1px solid #cdcdcd; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: var(--c-gray); box-shadow: 2px 2px 0 rgba(0,0,0,.1); display: none; z-index: 100; font-weight: normal; white-space: pre-wrap; word-break: keep-all; width: max-content; min-width: 120px; max-width: 300px; line-height: 1.5; }
     .ed-body .hl-comment:hover .hl-popup { display: block; }
+    .ed-body .cl-bm { box-shadow: inset 0 -2px 0 #e8a0bb; }
+    .ed-body .cl-bm::before { content: '📑'; font-size: 10px; margin-right: 2px; }
     .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px solid #f2c94c; outline-offset: 4px; }
     .ed-body .fav::before { content: '⭐'; position: absolute; left: -22px; top: 0; font-size: 12px; }
     .ed-body[data-mode="fav"] .cl-log > * { cursor: pointer; }
@@ -229,16 +231,24 @@ const Steps = (() => {
       const target = hl && (isHL(hl) ? hl : (hl.classList.contains('hl-popup') ? hl.parentElement : null));
       if (!target) return;
       const old = target.querySelector(':scope > .hl-popup');
-      const r = await Modal.prompt('💬 형광펜 코멘트', [{ name: 'c', label: '누르면 뜨는 말풍선 (비우면 코멘트 없이 형광펜만)', type: 'textarea', rows: 3, value: old ? old.textContent : '' }]);
+      const inBm = target.classList.contains('cl-bm');
+      const r = await Modal.prompt('🖍 형광펜', [
+        { name: 'c', label: '💬 누르면 뜨는 말풍선 (비우면 코멘트 없이 형광펜만)', type: 'textarea', rows: 3, value: old ? old.textContent : '' },
+        { name: 'bm', label: '📑 블로그 글 맨 위 목록에 넣기', type: 'checkbox', value: inBm },
+        { name: 't', label: '목록에 보일 제목 (비우면 칠한 문장 그대로)', value: target.getAttribute('data-bm') || '', placeholder: '예) 편의점 앞 캔커피' }
+      ]);
       if (!r) return;
       if (old) old.remove();
-      const c = r.c.trim();
+      const c = r.c.trim(), t = r.t.trim();
       if (c) {
         target.classList.add('hl-comment');
         const p = document.createElement('span'); p.className = 'hl-popup'; p.textContent = c; target.appendChild(p);
       } else target.classList.remove('hl-comment');
+      // 📑 목록에 넣기 (12/21): class="cl-bm" + data-bm="제목" → 블로그(kyonya.js)가 글 맨 위 목록을 만들어요
+      if (r.bm) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); }
+      else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); }
       if (!target.className) target.removeAttribute('class');
-      save(); toast(c ? '💬 코멘트를 달았어요' : '💬 코멘트를 뺐어요');
+      save(); toast(r.bm && !inBm ? '📑 목록에 넣었어요' : !r.bm && inBm ? '📑 목록에서 뺐어요' : c ? '💬 코멘트를 달았어요' : '🖍 저장했어요');
     }
   });
 
