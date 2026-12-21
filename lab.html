@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>♡ ろぐ こうぼう ♡ 꾸미기 실험실</title>
   <link rel="stylesheet" href="css/site.css?v=1221a">
-  <link rel="stylesheet" href="css/lab.css?v=1221d">
+  <link rel="stylesheet" href="css/glass.css?v=1221a">
+  <link rel="stylesheet" href="css/lab.css?v=1221e">
 <link rel="stylesheet" href="css/desk.css?v=1221l">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -47,7 +48,6 @@
 
   <!-- 미리보기 -->
   <section class="lb-stage lb-card lab-stage" id="stage">
-    <div class="lb-crumb"><span class="lab-target" id="target"></span><div class="lab-crumb" id="crumb"></div></div>
     <!-- 코드 칸 (⋯ → 코드 열기) -->
     <div class="lab-code" id="codeBox" hidden>
       <textarea class="tx" id="codeTa" rows="10" spellcheck="false" placeholder="상태창·관찰일지 html 을 통째로 붙여 넣으세요"></textarea>
@@ -71,6 +71,7 @@
     <div class="lb-grip" id="grip"><svg class="i" data-p="grip"></svg><span>끌어서 옮기기 · 오른쪽 아래 귀퉁이로 크기 조절</span></div>
     <div class="lb-sh">
       <div class="lb-sh-t"><span class="ic" id="shIc"></span><div><span id="shName">고른 것 없음</span><small id="shSub">미리보기에서 눌러 고르세요</small></div></div>
+      <div class="lb-path lab-crumb" id="crumb"></div>
       <div class="lb-sh-a" id="shAct">
         <button class="lb-ib" id="bxDup" data-ic="dup" data-txt="복제" data-tip="Ctrl+D"></button>
         <button class="lb-ib" data-z="1" data-ic="up" data-txt="앞으로" data-tip="겹침 순서 앞으로"></button>
@@ -389,6 +390,30 @@
   </aside>
 
   <!-- 🖱 오른쪽 클릭 메뉴 -->
+  <!-- ⛶ 전체화면: 왼쪽 아래 ● MENU (누르면 위로 메뉴) -->
+  <div class="lb-fsm gl-clear" id="fsMenu">
+    <div class="fm-sec"><div class="fm-row"><button data-go="bUndo"><svg class="i" data-p="undo"></svg>되돌리기</button><button data-go="bRedo"><svg class="i" data-p="redo"></svg>다시</button></div></div>
+    <div class="fm-sec">
+      <div class="fm-lb">MODE</div>
+      <div class="fm-row" id="fmMode"><button data-mode="pick"><svg class="i" data-p="pointer"></svg>상자</button><button data-mode="text"><svg class="i" data-p="type"></svg>글자</button><button data-mode="view"><svg class="i" data-p="eye"></svg>보기</button></div>
+      <div class="fm-row" id="fmW"><button data-w="pc"><svg class="i" data-p="monitor"></svg>PC</button><button data-w="phone"><svg class="i" data-p="phone"></svg>폰</button></div>
+    </div>
+    <div class="fm-sec fm-grid">
+      <button data-go="bCopy"><svg class="i" data-p="copy"></svg>코드 복사</button>
+      <button data-go="bSide"><svg class="i" data-p="panel"></svg><span id="fmSide">도구 숨기기</span></button>
+      <button data-go="bCode"><svg class="i" data-p="code"></svg>코드 열기</button>
+      <button data-go="bUrl"><svg class="i" data-p="link"></svg>주소로 열기</button>
+      <button data-go="bDiff"><svg class="i" data-p="sparkles"></svg>바뀐 것만</button>
+      <button data-go="bSnap"><svg class="i" data-p="camera"></svg>스냅샷 찍기</button>
+      <button data-go="bSnaps"><svg class="i" data-p="layers"></svg>스냅샷 모음</button>
+      <button data-go="bFs" class="red"><svg class="i" data-p="min"></svg>나가기</button>
+    </div>
+  </div>
+  <div class="lb-fab" id="fsFab">
+    <div class="fb-pill gl-clear" id="fsPill"><svg class="i" id="fpIc" data-p="pointer"></svg><b id="fpMode">상자</b><i class="sep"></i><em id="fpSel">고른 것 없음</em></div>
+    <button class="fb-ball gl-drop" id="fsBall" title="메뉴"><span><svg class="i" data-p="menu"></svg>MENU</span></button>
+  </div>
+
   <div class="lb-ctx lb-card" id="ctx" hidden>
     <button data-c="dup"><svg class="i" data-p="dup"></svg>복제<kbd>Ctrl+D</kbd></button>
     <button data-c="copy"><svg class="i" data-p="copy"></svg>코드 복사</button>
@@ -405,7 +430,7 @@
 </main>
 
 <!-- (안 보이는 칸) 🔍 목록 — 메뉴에선 뺐지만 바꾸기 기능이 씀 -->
-<div hidden>
+<div hidden><span id="target"></span>
   <small id="lcN"></small><div id="lColors"></div><small id="liN"></small><div id="lImgs"></div><small id="lfN"></small><div id="lFonts"></div>
   <div class="lab-float" id="float" hidden>
     <select id="flFont"></select><select id="flSize"><option value="">크기</option></select>
@@ -432,7 +457,7 @@
 <script src="js/meta.js"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/lab.js?v=1221d"></script>
+<script src="js/lab.js?v=1221e"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>

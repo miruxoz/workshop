@@ -68,6 +68,7 @@
     eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
     save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
     pixel: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+    menu: '<line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'
   };
   const svg = k => `<svg class="i" viewBox="0 0 24 24">${P[k] || ''}</svg>`;
@@ -211,6 +212,7 @@ body[contenteditable]{outline:none}`;
     const d = doc();
     document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode));
     $('lbApp').dataset.mode = ui.mode;
+    { const M = { pick: ['pointer', '상자'], text: ['type', '글자'], view: ['eye', '보기'] }[ui.mode] || ['pointer', '상자']; $('fpIc').innerHTML = P[M[0]]; $('fpMode').textContent = M[1]; }
     $('txNote').hidden = ui.mode === 'text';
     if (ui.mode !== 'pick') Ctx.close();
     if (!d || !d.body) return;
@@ -316,6 +318,7 @@ body[contenteditable]{outline:none}`;
       const gn = group().length; if (gn > 1) sub += ` · 외 ${gn - 1}개 같이`;
     }
     $('shSub').textContent = sub;
+    $('fpSel').textContent = sel && sel !== d?.body ? label(sel) : '고른 것 없음';
     $('shAct').classList.toggle('off', !sel || sel === d?.body);
   }
   function showBox() {
@@ -327,10 +330,14 @@ body[contenteditable]{outline:none}`;
     goals(); drawHead(); Hd.show();
     if (ui.tab === 'txt') renderFonts();
     if (!has) { $('crumb').innerHTML = ''; return; }
+    // 📍 경로 알약 (도구 칸 이름 밑) · 길면 맨 앞 + … + 끝 3개
     const chain = []; let n = sel; while (n && n.tagName && n.tagName !== 'HTML') { chain.unshift(n); n = n.parentElement; }
-    $('crumb').innerHTML = chain.map((x, i) => `${i ? '<i>›</i>' : ''}<button data-i="${i}" class="${x === sel ? 'on' : ''}">${esc(label(x))}</button>`).join('');
-    $('crumb').onclick = e => { const b = e.target.closest('[data-i]'); if (b) select(chain[+b.dataset.i]); };
-    $('crumb').scrollLeft = 1e6;
+    const short = chain.length > 4 ? [chain[0], null, ...chain.slice(-3)] : chain;
+    $('crumb').innerHTML = short.map((x, i) => (i ? '<i>›</i>' : '') + (x ? `<button data-i="${chain.indexOf(x)}" class="${x === sel ? 'on' : ''}" title="${esc(label(x))}">${esc(label(x))}</button>` : `<button data-more title="중간 상자 보기">…</button>`)).join('');
+    $('crumb').onclick = e => {
+      if (e.target.closest('[data-more]')) { $('crumb').innerHTML = chain.map((x, i) => `${i ? '<i>›</i>' : ''}<button data-i="${i}" class="${x === sel ? 'on' : ''}">${esc(label(x))}</button>`).join(''); return; }
+      const b = e.target.closest('[data-i]'); if (b) select(chain[+b.dataset.i]);
+    };
     const kids = [...sel.children].filter(k => !k.hasAttribute('data-lab') && !/^(STYLE|SCRIPT|BR)$/.test(k.tagName));
     $('kids').innerHTML = kids.slice(0, 30).map((k, i) => `<button data-k="${i}" draggable="true">${esc(label(k))}</button>`).join('');
     $('kids').onclick = e => { const b = e.target.closest('[data-k]'); if (b) select(kids[+b.dataset.k]); };
@@ -2303,11 +2310,39 @@ body[contenteditable]{outline:none}`;
   const escKey = e => {
     if (e.key !== 'Escape') return;
     if (!$('ctx').hidden) { Ctx.close(); return; }
+    if (FM.isOpen()) { FM.close(); return; }
     if (dd.classList.contains('open')) { ddClose(); return; }
     if (ui.fs && !document.querySelector('.md-overlay') && !e.target.closest?.('textarea, input') && !e.target.isContentEditable) FS.set(false);
   };
   document.addEventListener('keydown', escKey);
   frame.addEventListener('load', () => doc()?.addEventListener('keydown', escKey));
+
+  /* ---------------- ● 전체화면 MENU (왼쪽 아래 동그라미 → 위로 메뉴) ---------------- */
+  const FM = (() => {
+    const m = $('fsMenu'), fab = $('fsFab');
+    const isOpen = () => m.classList.contains('open');
+    function close() { m.classList.remove('open'); fab.classList.remove('open'); }
+    function open() {
+      document.querySelectorAll('#fmMode button').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode));
+      document.querySelectorAll('#fmW button').forEach(b => b.classList.toggle('on', b.dataset.w === ui.w));
+      $('fmSide').textContent = $('lbApp').classList.contains('side-off') ? '도구 꺼내기' : '도구 숨기기';
+      m.style.bottom = (innerHeight - fab.getBoundingClientRect().top + 10) + 'px';
+      m.classList.add('open'); fab.classList.add('open');
+    }
+    $('fsBall').onclick = e => { e.stopPropagation(); isOpen() ? close() : open(); };
+    $('fsPill').onclick = () => { if ($('lbApp').classList.contains('side-off')) $('bSide').click(); };
+    m.addEventListener('click', e => {
+      const md = e.target.closest('#fmMode [data-mode]'); if (md) { document.querySelector(`#modeSeg [data-mode="${md.dataset.mode}"]`).click(); open(); return; }
+      const w = e.target.closest('#fmW [data-w]'); if (w) { document.querySelector(`#wSeg [data-w="${w.dataset.w}"]`).click(); open(); return; }
+      const g = e.target.closest('[data-go]'); if (!g) return;
+      const keep = g.dataset.go === 'bUndo' || g.dataset.go === 'bRedo';   // 되돌리기는 여러 번 누를 수 있게 안 닫아요
+      if (!keep) close();
+      $(g.dataset.go).click();
+    });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('#fsMenu, #fsBall')) close(); });
+    frame.addEventListener('load', () => doc()?.addEventListener('pointerdown', close));
+    return { isOpen, close };
+  })();
 
   /* ---------------- ⛶ 전체화면 (도구 칸은 둥실 · 끌어서 옮기고 귀퉁이로 크기) ---------------- */
   const FS = (() => {
@@ -2315,16 +2350,16 @@ body[contenteditable]{outline:none}`;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     function place() {
       const W = innerWidth, H = innerHeight;
-      const p = Object.assign({ w: 340, h: H - 86 }, ui.fsSide || {});
+      const p = Object.assign({ w: 340, h: H - 24 }, ui.fsSide || {});
       const w = clamp(p.w, 280, W - 20), h = clamp(p.h, 260, H - 20);
-      const l = p.l == null ? W - w - 12 : clamp(p.l, 0, W - 80), t = p.t == null ? 72 : clamp(p.t, 0, H - 40);
+      const l = p.l == null ? W - w - 12 : clamp(p.l, 0, W - 80), t = p.t == null ? 12 : clamp(p.t, 0, H - 40);
       Object.assign(side.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
     }
     function label() { setIc($('bFs'), ui.fs ? 'min' : 'max', ui.fs ? '나가기' : '전체화면'); }
     function set(v) {
       ui.fs = !!v; saveUi();
       document.documentElement.classList.toggle('lab-fs', ui.fs);
-      app.classList.remove('side-off');
+      app.classList.remove('side-off'); FM.close();
       if (ui.fs) place(); else side.removeAttribute('style');
       label(); setTimeout(() => { fitFrame(); Hd.show(); }, 60);
     }
