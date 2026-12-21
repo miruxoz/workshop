@@ -383,6 +383,8 @@ const Steps = (() => {
   };
   $('cpXp').onclick = () => Excerpt.open(cur());
 
+  // 🔍 홈 찾기에서 서랍 글을 누르면 그 글 보기 단계로
+  if (location.hash === '#read') setTimeout(() => go(2), 50);
   if (location.hash === '#bookmark') setTimeout(() => { go(2); setTimeout(() => $('edGoBm').click(), 200); }, 50);
 
   return { go, current: cur, setMode };

@@ -95,11 +95,12 @@
 
   function drawHome() {
     $('#hmHome').innerHTML =
-      `<div class="hm-ph">${cont()}${favPh()}<div class="hm-qb">${lst('book', true)}${quick()}</div><div class="hm-lists">${lst('deco')}${lst('etc')}</div></div>` +
-      `<div class="hm-pc"><div class="hm-top">${cont()}${favPc()}</div><div class="hm-2 eq">${lst('book', true)}${quick()}</div><div class="hm-2">${lst('deco')}${lst('etc')}</div></div>`;
+      `<div class="hm-ph">${cont()}${favPh()}<div class="hm-qb">${lst('book', true)}${quick()}</div>${Find.box()}<div class="hm-lists">${lst('deco')}${lst('etc')}</div></div>` +
+      `<div class="hm-pc"><div class="hm-top">${cont()}${favPc()}</div><div class="hm-2 eq">${lst('book', true)}${quick()}</div>${Find.box()}<div class="hm-2">${lst('deco')}${lst('etc')}</div></div>`;
     $$('#hmHome .hm-memo').forEach(m => m.addEventListener('input', () => { store.set('desk.cont', m.value); $$('#hmHome .hm-memo').forEach(o => o !== m && (o.value = m.value)); }));
     todoN();
     if (inboxN == null) inboxCount();
+    Find.paint();
   }
   function drawSubs() {
     ['book', 'deco', 'etc'].forEach(k => {

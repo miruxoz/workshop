@@ -219,6 +219,35 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
   .hm-2.eq .hm-cp4 { flex: none; grid-auto-rows: auto; }
   .hm-2 .hm-cp { min-height: 0; aspect-ratio: auto; height: 118px; }
 }
+/* 🔍 찾기 (책장 아래) */
+.hm-find { margin: 0 0 4px; }
+.hm-fd { padding: 12px 14px; }
+.hm-fd-in { display: flex; align-items: center; gap: 8px; border: 1px solid var(--sky-line); border-radius: 99px; padding: 0 6px 0 13px; background: #fff; }
+.hm-fd-in i { flex: none; display: grid; color: var(--sky-d); }
+.hm-fd-in .lc { width: 16px; height: 16px; }
+.hm-fd-q { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 13px var(--dk-font); color: var(--ink); padding: 10px 0; -webkit-appearance: none; appearance: none; }
+.hm-fd-q::-webkit-search-cancel-button { display: none; }
+.hm-fd-x { flex: none; border: 0; background: none; color: var(--mute); cursor: pointer; font-size: 12px; padding: 4px 8px; }
+.hm-fd-x[hidden] { display: none; }
+.hm-fd-src { display: flex; gap: 5px; flex-wrap: wrap; margin: 9px 0 0; }
+.hm-fd-src button { font: 11px var(--dk-font); padding: 4px 11px; border-radius: 99px; border: 1px solid #e3edf6; background: var(--sky-pale); color: var(--ink); cursor: pointer; }
+.hm-fd-src button.on { background: var(--sky-bg); border-color: #b9d6ef; }
+.hm-fd-res { margin: 10px 0 0; max-height: 460px; overflow-y: auto; }
+.hm-fd-res[hidden] { display: none; }
+.hm-fd-g { margin: 0 0 10px; }
+.hm-fd-gh { display: flex; align-items: center; gap: 6px; font: 12px var(--dk-font); color: var(--ink); padding: 4px 2px 6px; border-bottom: 1px solid #edf3f9; }
+.hm-fd-gh i { display: grid; color: var(--sky-d); } .hm-fd-gh .lc { width: 14px; height: 14px; }
+.hm-fd-gh small { color: var(--sky-d); font-size: 10.5px; }
+.hm-fd-vt { margin-left: auto; font: 10.5px var(--dk-font); padding: 3px 10px; border-radius: 99px; border: 1px solid var(--sky-line); background: #fff; color: var(--ink); cursor: pointer; }
+.hm-fd-it { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f1f6fa; background: none; padding: 9px 4px; cursor: pointer; font: inherit; color: var(--ink); }
+.hm-fd-it:hover { background: var(--sky-pale); }
+.hm-fd-it b { font: 13px var(--dk-font); font-weight: normal; }
+.hm-fd-it span { font-size: 11.5px; line-height: 1.6; color: #555; text-align: justify; word-break: break-word; overflow-wrap: anywhere; }
+.hm-fd-it small { font-size: 10px; color: var(--mute); }
+.hm-fd mark { background: #ffe3f0; color: inherit; border-radius: 3px; padding: 0 1px; }
+.hm-fd-more { width: 100%; border: 0; background: none; color: var(--sky-d); font: 11px var(--dk-font); padding: 7px 0 2px; cursor: pointer; }
+.hm-fd-none { text-align: center; color: var(--mute); font-size: 12px; padding: 14px 0 4px; margin: 0; }
+.hm-pc .hm-find { margin: 14px 0 0; }
 </style>
 </head>
 <body>
@@ -233,12 +262,13 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 </main>
 
 <script src="js/common.js?v=1221a"></script>
-<script src="js/desk-icons.js?v=1221c"></script>
+<script src="js/desk-icons.js?v=1221d"></script>
 <script src="js/desk.js?v=1221d"></script>
 <script src="js/repo.js"></script>
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>
 <script src="js/inbox.js?v=1221a"></script>
+<script src="js/find.js?v=1221a"></script>
 <script src="data/default-commands.js"></script>
 <script src="data/journal-ooc.js?v=1218a"></script>
 <script src="data/exp-ooc.js?v=1130a"></script>
@@ -247,6 +277,6 @@ button.hm-row { width: 100%; font: inherit; text-align: left; border: 0; }
 <script src="data/cal-ooc.js?v=1207a"></script>
 <script src="data/club-ooc.js?v=1203a"></script>
 <script src="js/widget.js?v=1220b"></script>
-<script src="js/desk-home.js?v=1221d"></script>
+<script src="js/desk-home.js?v=1221e"></script>
 </body>
 </html>
