@@ -15,6 +15,7 @@
        CAL_DECO  : 스티커           {'2014-2':[{img|t|w, x:%, y:%, s:크기, r:회전}]}  (작업대 다꾸 → 📋 코드 복사)
    ========================================================= */
 (function () {
+  if (window.KyCal) return;   // 두 번 불려도 한 번만 (12/21)
   window.KyCal = 1;
   var KY = window.KY || {};
   var CAT = KY.CAL_CAT || 'カレンダー';

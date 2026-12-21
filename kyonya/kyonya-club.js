@@ -6,6 +6,7 @@
    · 모임마다 색·마스코트·스티커는 kyonya-data.js 의 CLUB_SET 으로 바꿀 수 있어요 (아래 SET 참고)
    ========================================================= */
 (function () {
+  if (window.KyClub) return;   // 두 번 불려도 한 번만 (12/21)
   window.KyClub = 1;
   var KY = window.KY || {};
   var CAT = KY.CLUB_CAT || '同好会';

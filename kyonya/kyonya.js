@@ -46,59 +46,65 @@
     var me=document.currentScript, base=me&&me.src ? me.src.replace(/[^\/]*$/,'') : '';
     function newsList(){ var n=(KY.CAT&&KY.CAT.news)||'にゃにゃニュース', p=decodeURIComponent(location.pathname), b=document.querySelector('.la-list');
       return b && p.indexOf('/category/')>-1 && p.indexOf(n)>-1 ? b : null; }
+    /* ⚡ 12/21: 예전엔 페이지가 「완전히」 다 읽힐 때(DOMContentLoaded)까지 기다렸다가 화면 파일을 불렀어요
+          → 티스토리의 느린 스크립트들까지 다 끝나야 해서, 그동안 화면이 가려진 채 2~3초씩 멈춰 있었어요
+          이제: 이 파일이 도는 순간 바로 불러요 (필요한 칸이 아직 없으면 그때만 예전처럼 기다려요) */
+    function soon(fn){ var did=false, go=function(){ if(!did && fn()) did=true; };
+      go(); if(!did && document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); }
     function need(){ var nl=newsList(); if(!base || window.Kyn || (!document.querySelector('pre.kyn') && !nl)) return;
       document.documentElement.classList.add('ky-hold'); if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ document.documentElement.classList.remove('ky-hold'); if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
-      var v='?v=1207a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',need); else need();
+      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); return true; }
+    soon(need);
     /* 🧪 연구실(研究室) 목록·글이면 연구실 화면 파일을 불러요 */
     function lab(){ var n=(KY.LAB&&KY.LAB.cat)||'研究室', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
       if(!base || window.KyLab || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       document.documentElement.classList.add('lab-wait'); setTimeout(function(){ document.documentElement.classList.remove('lab-wait'); },3000);
-      var v='?v=1220b', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lab); else lab();
+      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); return true; }
+    soon(lab);
     /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
     function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
-      var v='?v=1219a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
+      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
       // 🎀 작업대에서 저장한 다꾸(kyonya-deco.js)를 먼저 — 깃허브 페이지 주소라 저장하고 1~2분 뒤면 반영돼요
       var go=function(){ var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); };
       var dk=document.createElement('script'); dk.src=(KY.DECO_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-deco.js')+'?t='+Math.floor(Date.now()/60000);
-      dk.onload=dk.onerror=go; document.body.appendChild(dk); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cal); else cal();
+      dk.onload=dk.onerror=go; document.body.appendChild(dk); return true; }
+    soon(cal);
     /* 🎌 同好会 목록이면 동호회 포털 파일을 불러요 */
     function club(){ var n=KY.CLUB_CAT||'同好会', p=decodeURIComponent(location.pathname);
       if(!base || window.KyClub || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('club-wait'); setTimeout(function(){ document.documentElement.classList.remove('club-wait'); },3000);
-      var v='?v=1204a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-club.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-club.js'+v; document.body.appendChild(sc); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',club); else club();
+      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-club.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-club.js'+v; document.body.appendChild(sc); return true; }
+    soon(club);
     /* 📮 メール 목록이면 메일함 화면 · 다른 페이지는 로그인했을 때 홈 메일 팝업 목록용으로 불러요 */
     function mail(){ var n=KY.MAIL_CAT||'メール', p=decodeURIComponent(location.pathname), pg=p.indexOf('/category/'+n)>-1, li=false;
       try{ li=!!localStorage.getItem('ky_login'); }catch(e){}
       if(!base || window.KyMail || !(pg || (li && document.getElementById('mList')))) return;
       if(pg){ document.documentElement.classList.add('mail-wait'); setTimeout(function(){ document.documentElement.classList.remove('mail-wait'); },3000); }
       var v='?v=1219a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mail.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); }
+      var sc=document.createElement('script'); sc.src=base+'kyonya-mail.js'+v; document.body.appendChild(sc); return true; }
     KY.MAIL_LOAD=mail;
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mail); else mail();
+    soon(mail);
     /* 📱 폰 화면 (폭 780px 이하일 때만 바뀌어요 · 작은 창 안에서는 안 불러요) */
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
       var v='?v=1208f', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
-      var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mob); else mob();
+      var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); return true; }
+    soon(mob);
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
     function mock(){ var m=(location.search.match(/[?&]mock=([a-z0-9_-]+)/i)||[])[1]; if(!m || !base) return;
       var sc=document.createElement('script'); sc.src=base+'mock/'+m+'.js?t='+Math.floor(Date.now()/60000); document.body.appendChild(sc); }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(mock,300); }); else setTimeout(mock,300);
     /* 🙈 skin.html 머리의 ky-wait(화면 가리개): 이 파일이 다 돌고 나면 벗겨요.
           연구실·뉴스·2ch처럼 따로 그리는 화면은 위에서 건 자기 가리개(lab-wait / ky-hold / ch-wait)가 대신 가려 줘요 */
-    function unwait(){ document.documentElement.classList.remove('ky-wait'); }
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',unwait); else setTimeout(unwait,0);
+    //    12/21: 이 파일 끝까지 돌면 바로 벗겨요 (예전엔 티스토리 스크립트까지 다 끝날 때까지 기다렸어요)
+    function unwait(){ document.documentElement.classList.remove('ky-wait'); try{ (window.KY_T=window.KY_T||{}).unwait=Math.round(performance.now()); }catch(e){} }
+    setTimeout(unwait,0);
   })();
   var $=function(i){return document.getElementById(i)};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};

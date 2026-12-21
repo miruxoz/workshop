@@ -5,6 +5,7 @@
    · 블로그: 글 안의 <pre class="kyn">…</pre> 를 기사로 바꿔요 (kyonya.js 가 알아서 불러요)
    ========================================================= */
 (function () {
+  if (window.__kynOnce) return; window.__kynOnce = 1;   // 두 번 불려도 한 번만 (12/21)
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var srch = function (t) { return '/search/' + encodeURIComponent(String(t).replace(/^【[^】]*】\s*/, '').trim()); };   // 말머리 빼고 검색
   var CAT = { 'スポーツ': ['스포츠', 'sp'], 'エンター': ['연예', 'en'], '生活': ['생활', 'lf'] };
@@ -120,6 +121,7 @@
    · 분야·신문사·날짜·본문 미리보기는 목록 요약 글자(.sum)에서 뽑아요
    ========================================================= */
 (function () {
+  if (window.__kynOnce2) return; window.__kynOnce2 = 1;   // 두 번 불려도 한 번만 (12/21)
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var CAT = { 'スポーツ': ['스포츠', 'sp'], 'エンター': ['연예', 'en'], '生活': ['생활', 'lf'] };
   var HD = { '속보': '', '비보': ' bi', '낭보': ' na', '速報': '', '悲報': ' bi', '朗報': ' na' };

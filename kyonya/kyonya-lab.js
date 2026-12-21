@@ -11,6 +11,7 @@
    · 세이어 사전은 관찰일지 글 속 「せい語 辞典」 칸(.slab-ent)을 모아서 만들어요
    ========================================================= */
 (function () {
+  if (window.KyLab) return;   // 두 번 불려도 한 번만 (12/21)
   window.KyLab = 1;   // 스킨에서 바로 불렀다는 표시 (kyonya.js 가 또 안 불러요)
   var KY = window.KY || {};
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME ? ME.replace(/[^\/]*$/, '') + '../' : '';   // 작업대(workshop) 맨 위 주소
