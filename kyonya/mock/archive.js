@@ -17,7 +17,7 @@
   var WASH={ lt:['.82','.55'], md:['.66','.36'], dk:['.42','.16'] };   /* 흰 막: 위 → 아래 (예전 블로그 = .8 → .4) */
 
   /* ---------- 기억해 둔 값 ---------- */
-  var KEY='kyMockArchive', S={on:1,pat:'sky',wash:'md',wide:0,list:'card',sum:1,hide:1,fs:13,min:0};
+  var KEY='kyMockArchive', S={on:1,pat:'old',wash:'md',wide:1,list:'line',sum:0,hide:1,fs:13,min:0};
   try{ var sv=JSON.parse(localStorage.getItem(KEY)||'{}'); for(var k in sv) if(k in S) S[k]=sv[k]; }catch(e){}
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 
@@ -36,8 +36,8 @@
   '.mka-bar .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}',
 
   /* ===== ① 헤더: 내리면 쏙 숨고, 올리면 다시 ===== */
-  'body.mka-hide .topbar{transition:transform .28s ease}',
-  'body.mka-hide.mka-up .topbar{transform:translateY(-100%)}',
+  /* 폰(780px 이하)에선 숨기지 않고 ♡ 메뉴 줄까지 늘 보이게 */
+  '@media (min-width:781px){body.mka-hide .topbar{transition:transform .28s ease}body.mka-hide.mka-up .topbar{transform:translateY(-100%)}}',
 
   /* ===== ② 오른쪽 단 숨기고 글 칸 넓게 (고르면) ===== */
   'body.mka-on.mka-wide .cols{grid-template-columns:minmax(0,1fr)}',
@@ -45,9 +45,9 @@
   'body.mka-on.mka-wide .not-home{max-width:760px;margin:0 auto}',
 
   /* ===== ③ 상자 하나 (하늘 별 + 흰 막) ===== */
-  O+'.not-home{--mk-pat:'+PAT.sky+';--mk-w1:.66;--mk-w2:.36;--mk-line:#bcd5ec;--mk-blue:#5b84a8;--mk-deep:#4a7398;--mk-fs:13px}',
+  O+'.not-home{--mk-pat:'+PAT.sky+';--mk-w1:.66;--mk-w2:.36;--mk-line:#bcd5ec;--mk-bd:#bebebe;--mk-blue:#5b84a8;--mk-deep:#4a7398;--mk-fs:13px}',
   O+'.la-list,'+O+'.not-home>.la-post,'+O+'.not-home>.la-lk,'+O+'.not-home>article.la-tw{',
-  '  margin:0 0 16px;padding:34px 40px 40px;box-sizing:border-box;outline:0;border:1px solid var(--mk-line);border-radius:10px;',
+  '  margin:0 0 16px;padding:34px 40px 40px;box-sizing:border-box;outline:0;border:1px solid var(--mk-bd);border-radius:10px;',
   '  background:linear-gradient(rgba(255,255,255,var(--mk-w1)),rgba(255,255,255,var(--mk-w2))),var(--mk-pat),#fff;background-attachment:local}',
   '@media (max-width:780px){'+O+'.la-list,'+O+'.not-home>.la-post,'+O+'.not-home>.la-lk,'+O+'.not-home>article.la-tw{padding:26px 18px 30px;border-radius:8px}}',
   O+'.la-hb,'+O+'.la-tb th,'+O+'.la-nav a,'+O+'.la-cap{text-shadow:none}',
@@ -98,6 +98,10 @@
   O+'.la-list .w{font:10px Mona12;color:#9fb4c8}',
   O+'.la-list .sum{display:none}',
   O+'.la-list li.lock a{color:#888}',
+  /* 🔒 이모지 대신 픽셀 자물쇠 그림 */
+  '.mka-lk{display:none;width:11px;height:13px;margin:0 5px 0 1px;vertical-align:-1px;shape-rendering:crispEdges}',
+  O+'.mka-lk{display:inline-block}',
+  O+'.mka-emo{display:none}',
   /* 쪽 번호 (상자 안으로 옮겨요) */
   O+'.la-list .paging{margin:26px 0 0;gap:4px}',
   O+'.la-list .paging a{min-width:22px;padding:2px 4px;text-align:center;color:var(--mk-deep);border:1px solid transparent;border-radius:6px}',
@@ -113,12 +117,10 @@
   'body.mka-on.mka-card .la-list li{position:relative}',
 
   /* 목록 B: 줄 (상자 위에 바로 · 점선) */
-  'body.mka-on.mka-line .la-list li{display:flex;align-items:baseline;gap:12px;padding:12px 8px;border-bottom:1px dashed var(--mk-line);border-radius:0;transition:background .15s}',
+  'body.mka-on.mka-line .la-list li{display:flex;align-items:baseline;gap:10px;padding:12px 8px;border-bottom:1px dashed var(--mk-line);border-radius:0;transition:background .15s}',
   'body.mka-on.mka-line .la-list li:first-child{border-top:1px dashed var(--mk-line)}',
   'body.mka-on.mka-line .la-list li:hover{background:rgba(255,255,255,.75)}',
-  'body.mka-on.mka-line .la-list li:before{display:inline;content:"☆";color:#9cc6e8;font:11px Mona12}',
-  'body.mka-on.mka-line .la-list li:hover:before{content:"★";color:var(--hot)}',
-  'body.mka-on.mka-line .la-list .d{flex:none;width:92px}',
+  'body.mka-on.mka-line .la-list .d{flex:none;width:auto}',
   'body.mka-on.mka-line .la-list .sum{flex-basis:100%}',
   'body.mka-on.mka-line .la-list li{flex-wrap:wrap}',
   'body.mka-on.mka-line .la-list li a{flex:1}',
@@ -216,6 +218,9 @@
     $$('button[data-k]',bar).forEach(function(b){ b.classList.toggle('on',String(S[b.getAttribute('data-k')])===b.getAttribute('data-v')); });
     bar.classList.toggle('min',!!S.min); $('[data-min]',bar).textContent=S.min?'펼치기':'접기';
   }
+  /* 🔒 → 픽셀 자물쇠 (예전 모양으로 돌리면 이모지 그대로) */
+  var LOCK='<svg class="mka-lk" viewBox="0 0 9 11" aria-hidden="true"><path fill="#a9b4bf" d="M2 0h5v1H2zM1 1h1v4H1zM7 1h1v4H7z"/><path fill="#8fb4d6" d="M0 5h9v6H0z"/><path fill="#cfe3f5" d="M1 6h7v1H1z"/><path fill="#fff" d="M4 7h1v2H4z"/></svg>';
+  $$('.la-list li.lock a').forEach(function(a){ var t=a.firstChild; if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin','<span class="mka-emo">🔒 </span>'+LOCK); } });
   keepMock(); apply();
   setTimeout(keepMock,800);   // 늦게 그려지는 링크도
 })();
