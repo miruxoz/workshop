@@ -69,7 +69,7 @@
    ========================================================= */
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:13px/1.65 ThinMulmaru,Mona12,sans-serif;
-  background:url(https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/pinkcheck.png) 0 0/44px #8f6f5f}
+  background:url(https://raw.githubusercontent.com/miruxoz/workshop/main/pattern/pinkcheck.png) 0 0/44px #fff4f9}   /* 밑에 깔린 색 = 무늬 평균색 (12/21: 갈색이면 아이폰이 넘어갈 때 위아래를 갈색으로 칠해요) */
 a{color:var(--ink)}
 a:hover{color:var(--hot)}
 ::selection{background:#fbdfee;color:var(--ink)}
