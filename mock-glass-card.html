@@ -25,25 +25,45 @@ body{margin:0;background:#fff;color:#222;font:13px Mona12,sans-serif}
 <div class="mp-sw">
   <h1>🫧 유리 카드 · 버튼</h1>
   <div class="mp-g" data-k="page"><b>보는 화면</b><button data-v="index.html" class="on">홈</button><button data-v="index.html#book">책장</button><button data-v="scrap.html">스크랩</button><button data-v="todo.html">할일노트</button></div>
-  <div class="mp-g" data-k="card"><b>카드</b><button data-v="now">지금 (흰색)</button><button data-v="glass" class="on">맑은 유리</button><button data-v="frost">뿌연 유리</button></div>
+  <div class="mp-g" data-k="bar"><b>아래 탭</b><button data-v="now">맑은 유리 (지금)</button><button data-v="safari" class="on">사파리 유리</button></div>
+  <div class="mp-g" data-k="card"><b>카드</b><button data-v="now">지금 (흰색)</button><button data-v="glass">맑은 유리</button><button data-v="frost">뿌연 유리</button><button data-v="safari" class="on">사파리 유리</button></div>
   <div class="mp-g" data-k="fav"><b>즐겨찾기 카드</b><button data-v="now" class="on">무늬 그대로</button><button data-v="glass">유리 덮기</button></div>
-  <div class="mp-g" data-k="btn"><b>버튼</b><button data-v="now">지금</button><button data-v="glass" class="on">유리 방울</button></div>
-  <div class="mp-g" data-k="pop"><b>팝업</b><button data-v="now" class="on">지금</button><button data-v="glass">유리</button></div>
+  <div class="mp-g" data-k="btn"><b>버튼</b><button data-v="now">지금</button><button data-v="glass">유리 방울</button><button data-v="safari" class="on">사파리 유리</button></div>
+  <div class="mp-g" data-k="pop"><b>팝업</b><button data-v="now" class="on">지금</button><button data-v="glass">유리</button><button data-v="safari">사파리 유리</button></div>
 </div>
-<p class="mp-note">💡 안의 화면은 진짜 페이지예요 (아래 탭은 이미 맑은 유리). 카드 뒤 별무늬가 흐리게 비쳐 보이는지 봐 주세요 ♪ 팝업은 🧩 위젯 · ＋ 버튼 같은 걸 눌러서 열어 보세요<br>
+<p class="mp-note">🧭 「사파리 유리」 = 주신 사파리 주소창 느낌 (가운데 맑게 · 안쪽 하얀 빛 테 · 얇은 회색 선 · 가장자리만 더 흐리게)<br>💡 안의 화면은 진짜 페이지예요 (아래 탭은 이미 맑은 유리). 카드 뒤 별무늬가 흐리게 비쳐 보이는지 봐 주세요 ♪ 팝업은 🧩 위젯 · ＋ 버튼 같은 걸 눌러서 열어 보세요<br>
 ※ 유리 효과는 폰이 계산을 많이 해야 해서, 카드가 아주 많은 화면에선 스크롤이 조금 무거워질 수 있어요</p>
 <div class="mp-wrap"><div class="mp-ph"><iframe id="fr" src="index.html"></iframe></div></div>
 
 <script>
-const S = { page: 'index.html', card: 'glass', fav: 'now', btn: 'glass', pop: 'now' };
+const S = { page: 'index.html', bar: 'safari', card: 'safari', fav: 'now', btn: 'safari', pop: 'now' };
 const CARD = 'body.dk .hm-cd:not(.hm-fv), body.dk .hm-row, body.dk .win, body.dk .dk-wgc, body.dk .sc-it, body.dk .hm-fd-in';
 const GL = (bg, bl, sat) => `background-color:rgba(255,255,255,${bg})!important;-webkit-backdrop-filter:blur(${bl}px) saturate(${sat}%);backdrop-filter:blur(${bl}px) saturate(${sat}%);`;
+// 🧭 사파리 유리 (아이폰 사파리 주소창 느낌)
+const SAF = (bg, bl) => `background-color:rgba(255,255,255,${bg})!important;-webkit-backdrop-filter:blur(${bl}px) saturate(180%) brightness(1.04);backdrop-filter:blur(${bl}px) saturate(180%) brightness(1.04);
+  border:.5px solid rgba(60,70,90,.16)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 1.5px 1.5px 2px rgba(255,255,255,.95),inset -1.5px -1.5px 2px rgba(255,255,255,.75),inset 0 0 14px rgba(255,255,255,.55),0 6px 18px rgba(30,40,60,.13),0 1px 3px rgba(30,40,60,.08)!important;`;
+// 가장자리만 더 흐리게 (렌즈처럼 휘어 보이는 느낌 흉내)
+const EDGE = sel => `${sel}{isolation:isolate}
+  ${sel}::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask:linear-gradient(90deg,#000,transparent 14%,transparent 86%,#000),linear-gradient(#000,transparent 22%,transparent 78%,#000);
+  mask:linear-gradient(90deg,#000,transparent 14%,transparent 86%,#000),linear-gradient(#000,transparent 22%,transparent 78%,#000)}`;
 const CSS = {
+  bar: {
+    now: '',
+    safari: `body.dk .dk-nav{${SAF(.5, 5)}} body.dk .dk-nav::before{display:none} ${EDGE('body.dk .dk-nav')}
+      body.dk .dk-ind{background:rgba(255,255,255,.55)!important;border:.5px solid rgba(60,70,90,.12)!important;box-shadow:inset 1.5px 1.5px 2px #fff,inset -1px -1px 2px rgba(255,255,255,.8),0 2px 8px rgba(30,40,60,.12)!important}
+      body.dk .dk-ind::after{display:none}`
+  },
   card: {
     now: '',
     glass: `${CARD}{${GL(.42, 12, 180)}border:1px solid rgba(255,255,255,.85)!important;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 20px rgba(255,255,255,.3),0 6px 20px rgba(111,159,201,.2)!important}
       body.dk .hm-li, body.dk .win-t, body.dk .hm-fd-it, body.dk .sc-body { background-color:transparent!important }
+      body.dk .sc-body{background:rgba(255,255,255,.45)!important;border-color:rgba(255,255,255,.8)!important}`,
+    safari: `${CARD}{${SAF(.55, 6)}}
+      body.dk .hm-li, body.dk .win-t, body.dk .hm-fd-it { background-color:transparent!important }
       body.dk .sc-body{background:rgba(255,255,255,.45)!important;border-color:rgba(255,255,255,.8)!important}`,
     frost: `${CARD}{${GL(.66, 20, 150)}border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(111,159,201,.18)!important}
       body.dk .hm-li, body.dk .win-t, body.dk .hm-fd-it { background-color:transparent!important }`
@@ -55,6 +75,10 @@ const CSS = {
   },
   btn: {
     now: '',
+    safari: `body.dk .btn, body.dk .hm-go3 a, body.dk .dk-mini, body.dk .dk-ic, body.dk .hm-fd-src button, body.dk .sc-cats button, body.dk .sc-ft button, body.dk .hm-oc-b, body.dk .md-choice {
+        ${SAF(.55, 6)}position:relative}
+      body.dk .btn.pink, body.dk .dk-mini.pri, body.dk .sc-ft button.sc-cp, body.dk .hm-fd-src button.on, body.dk .sc-cats button.on {
+        background-color:rgba(221,236,248,.7)!important;color:var(--ink)!important}`,
     glass: `body.dk .btn, body.dk .hm-go3 a, body.dk .dk-mini, body.dk .dk-ic, body.dk .hm-fd-src button, body.dk .sc-cats button, body.dk .sc-ft button, body.dk .hm-oc-b, body.dk .md-choice {
         ${GL(.5, 8, 170)}border:1px solid rgba(255,255,255,.95)!important;
         box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgba(143,187,224,.3),0 2px 8px rgba(111,159,201,.22)!important;position:relative}
@@ -63,6 +87,7 @@ const CSS = {
   },
   pop: {
     now: '',
+    safari: `body.dk .md-box{${SAF(.6, 14)}filter:none!important} body.dk .md-overlay{background:rgba(200,220,238,.25)!important}`,
     glass: `body.dk .md-box{${GL(.55, 18, 180)}border:1px solid rgba(255,255,255,.9)!important;filter:none!important;box-shadow:inset 0 1px 0 #fff,0 12px 34px rgba(111,159,201,.3)!important}
       body.dk .md-overlay{background:rgba(200,220,238,.25)!important}`
   }
@@ -72,7 +97,7 @@ function apply() {
   const d = fr.contentDocument; if (!d || !d.head) return;
   let st = d.getElementById('mkGlass2');
   if (!st) { st = d.createElement('style'); st.id = 'mkGlass2'; d.head.appendChild(st); }
-  st.textContent = ['card', 'fav', 'btn', 'pop'].map(k => CSS[k][S[k]]).join('\n');
+  st.textContent = ['bar', 'card', 'fav', 'btn', 'pop'].map(k => CSS[k][S[k]]).join('\n');
 }
 fr.addEventListener('load', () => { apply(); setTimeout(apply, 400); });
 document.querySelectorAll('.mp-g').forEach(g => g.addEventListener('click', e => {
