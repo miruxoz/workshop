@@ -101,6 +101,11 @@
   .mob-pair .kyd{display:block}
   .duo{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:40px}
   .duo>*{width:100%;max-width:360px}
+  /* 12/21 아이폰: 푸딩+투표 칸 높이가 0으로 계산돼서 고객센터가 위로 겹쳤어요 → 폰에선 내용만큼 */
+  .duo-r{height:auto;min-height:0}
+  .duo-r .vote-area{flex:none}
+  /* これ好き 글 칸: 8줄 정도 보이게 (더 길면 아래가 흐려지고 스크롤) */
+  .mbk.fvk-on .fvk-q{flex:0 0 auto;height:196px;min-height:0}
   /* 3단 → 본문 아래: 고객센터 → LINK → 광고 → 방문자 */
   aside.right{display:flex;flex-direction:column;margin-top:24px}
   aside.right>.box{order:2}
