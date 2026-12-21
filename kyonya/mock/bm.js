@@ -60,9 +60,10 @@
   '@keyframes bmDrop{from{opacity:0;margin-top:-6px}}',
   /* 모양 E: 서랍 인덱스 (화면 오른쪽 아래 · 늘 떠 있는 반쯤 숨은 탭 → 서랍이 탭이랑 같이 스르르) */
   '.bmx.side,.bms[hidden]{display:none!important}',
-  '.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;font:12px/1.5 Mona12,sans-serif;color:#000;position:fixed;right:0;bottom:var(--bb);z-index:70;margin:0;width:280px;max-width:80vw;box-sizing:border-box;--bb:120px;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}',
-  '.bms.p-a{--bb:170px}',
-  '.bms.p-c{--bb:88px}',
+  '.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;font:12px/1.5 Mona12,sans-serif;color:#000;position:fixed;right:0;bottom:var(--bb);z-index:70;margin:0;width:280px;max-width:80vw;box-sizing:border-box;--bb:100px;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}',
+  '.bms.p-a{--bb:114px}',
+  '.bms.p-c{--bb:86px}',
+  '.bms .ic i{display:none!important}',
   '.bms.on{transform:none}',
   '.bms.out:not(.on){transform:translateX(calc(100% + 70px))}',
     '.bms-t{position:absolute;right:100%;bottom:0;display:block;width:auto;white-space:nowrap;font:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;z-index:1;margin-right:-1px;padding:8px 9px 8px 8px;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}',
@@ -194,7 +195,7 @@
     if(S.look==='side' && !side.contains(e.target)) side.classList.remove('on'); });
 
   var ROWS=[['look','모양',[['band','가운데 띠'],['memo','분홍 메모지'],['tab','오른쪽 탭'],['drop','제목 밑 드롭다운'],['side','옆 서랍']]],
-            ['pos','높이',[['a','낮게'],['b','더 낮게'],['c','맨 아래']]],
+            ['pos','높이',[['a','조금 위'],['b','이 자리'],['c','조금 아래']]],
             ['spk','반짝 별',[['1','켜기'],['0','끄기']]],
             ['fx','도착',[['hop','통통'],['glow','반짝'],['line','밑줄 쓱'],['none','없음']]]];
   var bar=document.createElement('div'); bar.className='mkb-bar';
