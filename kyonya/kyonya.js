@@ -1146,6 +1146,80 @@
   },{passive:true});
 })();
 
+/* =========================== 📑 형광펜 목록 서랍 (12/21 · 디자인은 kyonya.css 맨 아래 .bms) ===========================
+   작업대에서 「📑 목록에 넣기」 체크한 형광펜(class="cl-bm")만 모아서 → 화면 오른쪽 아래 탭 → 누르면 그 자리로 + 글자 통통 */
+(function(){
+  var body=document.querySelector('.la-post .la-body'); if(!body) return;
+  var marks=[].slice.call(body.querySelectorAll('.cl-bm')); if(!marks.length) return;
+  var ICON='https://64.media.tumblr.com/522a7d3f427ef173513449b200d030e6/8193cb9e4670990a-ec/s75x75_c1/cd81b48d41c60b0bced7583d8ba1044e18efc6cd.png';
+  var ICON2='https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe';   // 위 그림이 안 불러와지면 대신
+  function label(m){ var t=m.getAttribute('data-bm'); if(t) return t;
+    var c=m.cloneNode(true); [].forEach.call(c.querySelectorAll('.hl-popup'),function(x){ x.parentNode.removeChild(x); });
+    return c.textContent.replace(/\s+/g,' ').trim(); }
+  /* 서랍은 글 속이 아니라 body 바로 밑에 (아이폰에서 자리가 틀어지지 않게) */
+  var side=document.createElement('div'); side.className='bms out';
+  side.innerHTML='<button type="button" class="bms-t" aria-label="형광펜 목록"><span class="ic"><img src="'+ICON+'" alt=""><i>'+marks.length+'</i></span></button><ol>'+
+    marks.map(function(m,i){ return '<li style="--n:'+i+'"><a href="#" data-i="'+i+'"><span></span></a></li>'; }).join('')+'</ol>';
+  [].forEach.call(side.querySelectorAll('a span'),function(s,i){ s.textContent=label(marks[i]); });
+  document.body.appendChild(side);
+  var img=side.querySelector('.ic img'); img.onerror=function(){ img.onerror=null; img.src=ICON2; };
+  var ic=side.querySelector('.ic'), log=body.querySelector('.cl-log')||body;
+
+  /* 탭: 누르면 꾹 (34 スカッシュ) + 서랍 스르르 */
+  side.querySelector('.bms-t').addEventListener('click',function(){
+    side.classList.toggle('on');
+    ic.classList.remove('sq'); void ic.offsetWidth; ic.classList.add('sq');
+  });
+  document.addEventListener('click',function(e){ if(!side.contains(e.target)) side.classList.remove('on'); });
+
+  /* 목록 고르기 → 닫고 그 자리로 */
+  side.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-i]'); if(!a) return; e.preventDefault();
+    side.classList.remove('on'); go(marks[+a.getAttribute('data-i')]);
+  });
+  /* 이동: 아이폰 미끄러짐(관성)을 먼저 멈추고 → 부드럽게 → 도착했나 확인, 못 갔으면 다시 */
+  var goT=0, goN=0;
+  function offTop(){ var tb=document.querySelector('.topbar');
+    return (tb && /sticky|fixed/.test(getComputedStyle(tb).position) ? Math.max(0,tb.getBoundingClientRect().bottom) : 0)+40; }
+  function go(m){
+    var me=++goN; clearTimeout(goT);
+    window.scrollTo(0,window.scrollY);
+    requestAnimationFrame(function(){
+      window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-offTop(),behavior:'smooth'});
+      var tries=0, lastY=-1;
+      (function chk(){ goT=setTimeout(function(){
+        if(me!==goN) return;
+        var d=m.getBoundingClientRect().top-offTop();
+        if(Math.abs(d)<30 || tries>=4){ hop(m); return; }
+        if(window.scrollY===lastY){ tries++; window.scrollTo({top:window.scrollY+d,behavior:'smooth'}); }
+        lastY=window.scrollY; chk();
+      },250); })();
+    });
+  }
+  /* 도착: 글자가 하나씩 통통 (60 テキストウェーブ) → 다 튀면 원래대로 */
+  function hop(m){
+    if(m._hop) return; var n=0, list=[];
+    var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT,{acceptNode:function(t){ return t.parentElement.closest('.hl-popup')?2:1; }});
+    while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(function(t){ n+=t.nodeValue.replace(/\s/g,'').length; });
+    var step=Math.min(45,900/Math.max(n,1)), i=0;
+    list.forEach(function(t){ var f=document.createDocumentFragment();
+      Array.from(t.nodeValue).forEach(function(ch){
+        if(/\s/.test(ch)){ f.appendChild(document.createTextNode(ch)); return; }
+        var b=document.createElement('span'); b.className='bmb'; b.textContent=ch; b.style.setProperty('--d',(i++*step)+'ms'); f.appendChild(b); });
+      var wr=document.createElement('span'); wr.className='bmw'; wr.appendChild(f); wr._t=t; t.parentNode.replaceChild(wr,t); });
+    m._hop=1; setTimeout(function(){ [].forEach.call(m.querySelectorAll('.bmw'),function(wr){ wr.parentNode.replaceChild(wr._t,wr); }); m._hop=0; },i*step+600);
+  }
+  /* 본문에 들어가면 나타나서 계속 떠 있어요 (제목 근처에선 숨음) · 처음 한 번 살랑 (11 ゆらゆら) */
+  var seen=false;
+  function tick(){
+    var y=window.scrollY, before=y < log.getBoundingClientRect().top+y-innerHeight*0.4;
+    side.classList.toggle('out',before);
+    if(!before && !seen){ seen=true; setTimeout(function(){ ic.classList.add('yura'); setTimeout(function(){ ic.classList.remove('yura'); },1500); },450); }
+  }
+  window.addEventListener('scroll',tick,{passive:true}); tick();
+})();
+
 /* =========================== ☎ 고객센터 (방명록 페이지 + 3단 작은 창) =========================== */
 (function(){
   var B=document.body;

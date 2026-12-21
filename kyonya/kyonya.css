@@ -1467,3 +1467,30 @@ body.ky-arc .la-empty{padding:30px 0 10px;color:var(--ar-blue)}
 body.ky-arc .la-list .paging{margin:26px 0 0;gap:4px}
 body.ky-arc .la-list .paging a{min-width:22px;padding:2px 4px;text-align:center;color:var(--ar-deep);border:1px solid transparent;border-radius:6px}
 body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{color:#000;text-decoration:none;background:#fff;border-color:var(--ar-line)}
+
+/* ==================== 📑 형광펜 목록 서랍 (12/21 · kyonya.js 「형광펜 목록 서랍」) ==================== */
+.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;right:0;bottom:86px;z-index:70;margin:0;width:280px;max-width:80vw;box-sizing:border-box;font:12px/1.5 Mona12,sans-serif;color:#000;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bms.on{transform:none}
+.bms.out:not(.on){transform:translateX(calc(100% + 70px))}
+.bms-t{position:absolute;right:100%;bottom:0;z-index:1;display:block;width:auto;margin:0 -1px 0 0;padding:8px 9px 8px 8px;white-space:nowrap;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}
+.bms .ic{display:block;position:relative;width:26px;height:26px;line-height:0}
+.bms .ic img{display:block;width:26px;height:26px;object-fit:contain;margin:0}
+.bms .ic i{position:absolute;right:-6px;bottom:-5px;min-width:13px;padding:0 3px;box-sizing:border-box;font:9px/13px Mona12;font-style:normal;text-align:center;color:#fff;background:#e8a0bb;border-radius:7px;opacity:0;transform:scale(.3);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bms.on .ic i{opacity:1;transform:none;transition-delay:.25s}
+@keyframes bmYura{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}}
+.bms .ic.yura{animation:bmYura .7s ease 2;transform-origin:50% 0}
+@keyframes bmSq{30%{transform:scale(1.25,.75)}60%{transform:scale(.88,1.12)}100%{transform:none}}
+.bms .ic.sq{animation:bmSq .35s ease}
+.bms ol{display:block;width:100%;min-height:44px;max-height:min(56vh,calc(100vh - 196px));overflow:auto;box-sizing:border-box;margin:0;padding:8px 14px;list-style:none;counter-reset:bm;background:#fff;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 0;box-shadow:-3px 3px 0 rgba(199,154,176,.25);opacity:.4;transition:opacity .4s ease}
+.bms.on ol{opacity:1}
+.bms li{counter-increment:bm;margin:0;padding:0}
+.bms li a{display:flex;gap:8px;align-items:baseline;padding:7px 4px;color:#573e33;text-decoration:none;border-bottom:1px dashed #e6d6dc}
+.bms li:last-child a{border-bottom:0}
+.bms li a:before{content:counter(bm,decimal-leading-zero);flex:none;font:10px Mona12;color:#c79ab0}
+.bms li a span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bms li a:hover{color:#e07fa3}
+@keyframes bmPop{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.bms.on li{animation:bmPop .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--n) * 40ms)}
+@keyframes bmHop{0%,100%{transform:none}40%{transform:translateY(-3px)}}
+.bmb{display:inline-block;animation:bmHop .42s ease both;animation-delay:var(--d)}
+@media (prefers-reduced-motion:reduce){.bms,.bms *,.bmb{animation:none!important;transition:none!important}}
