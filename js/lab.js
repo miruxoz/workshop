@@ -1447,7 +1447,7 @@ body[contenteditable]{outline:none}`;
     switch (mode) {
       case 'stretch': return { 'background-image': `url('${url}')`, 'background-repeat': 'no-repeat', 'background-size': '100% 100%', 'background-position': 'center' };
       case 'cover': return { 'background-image': `url('${url}')`, 'background-repeat': 'no-repeat', 'background-size': 'cover', 'background-position': 'center' };
-      case 'one': return { 'background-image': `url('${url}')`, 'background-repeat': 'no-repeat', 'background-size': size ? size + 'px auto' : 'auto', 'background-position': 'center' };
+      case 'one': return { 'background-image': `url('${url}')`, 'background-repeat': 'no-repeat', 'background-size': 'auto', 'background-position': 'center' };   // 크기 지정은 타일일 때만
       default: return { 'background-image': `url('${url}')`, 'background-repeat': 'repeat', 'background-size': size ? size + 'px auto' : 'auto', 'background-position': '0 0' };
     }
   }
@@ -1479,7 +1479,7 @@ body[contenteditable]{outline:none}`;
   $('gal').addEventListener('mouseover', e => { const it = e.target.closest('.g-th'); if (!it) return; const x = Gal.get(it.parentElement.dataset.id); if (x) { peekOff(); peekOn({ ...x, mode: x.mode || ui.gMode }); } });
   $('gal').addEventListener('mouseleave', peekOff);
   $('gal').addEventListener('mouseout', e => { if (!e.relatedTarget || !e.relatedTarget.closest?.('.g-th')) peekOff(); });
-  function drawGMode() { document.querySelectorAll('#gMode button, #qkMode button').forEach(b => b.classList.toggle('on', b.dataset.m === ui.gMode)); }
+  function drawGMode() { document.querySelectorAll('#gMode button, #qkMode button').forEach(b => b.classList.toggle('on', b.dataset.m === ui.gMode)); const r = $('gSize').closest('label'); if (r) r.hidden = ui.gMode !== 'tile'; }
   $('gMode').onclick = e => {
     const b = e.target.closest('[data-m]'); if (!b) return; ui.gMode = b.dataset.m; saveUi(); drawGMode();
     if (sel) { const bi = sel.style.getPropertyValue('background-image'); const u = (bi.match(/url\(["']?([^"')]+)/) || [])[1]; if (u) { Object.entries(bgStyles(u, ui.gMode)).forEach(([k, v]) => sel.style.setProperty(k, v)); commit(); } }
@@ -1487,7 +1487,7 @@ body[contenteditable]{outline:none}`;
   const drawSize = () => { $('gSize').value = ui.gSize; $('gSizeV').textContent = +ui.gSize ? ui.gSize + 'px' : '원래대로'; };
   $('gSize').oninput = () => {
     ui.gSize = +$('gSize').value; saveUi(); drawSize();
-    if (sel && /url\(/.test(sel.style.getPropertyValue('background-image')) && (ui.gMode === 'tile' || ui.gMode === 'one')) { sel.style.setProperty('background-size', ui.gSize ? ui.gSize + 'px auto' : 'auto'); commitSoon(); }
+    if (sel && /url\(/.test(sel.style.getPropertyValue('background-image')) && ui.gMode === 'tile') { sel.style.setProperty('background-size', ui.gSize ? ui.gSize + 'px auto' : 'auto'); commitSoon(); }
   };
   $('gTags').onclick = e => {
     if (e.target.closest('[data-gt-new]')) { Gal.newTag(); return; }

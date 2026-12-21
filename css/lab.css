@@ -107,6 +107,7 @@
 .ft-it .st.on { color: #f0a500; }
 
 /* 🖼 갤러리 */
+.lab-range[hidden] { display: none; }
 .lab-range { display: flex; align-items: center; gap: 6px; font-family: var(--title-font); font-size: 11px; }
 .lab-range input { flex: 1; accent-color: var(--pink); }
 .lab-range b { font-weight: 400; min-width: 54px; text-align: right; color: var(--pink); }
