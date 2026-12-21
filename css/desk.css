@@ -55,7 +55,10 @@ body.dk-sub .dk-nav { transform: translateY(110px); }     /* 폰: 안쪽 페이�
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; margin: 7px 0; border-radius: 16px; transition: background .25s; }
 .dk-tb i { font-style: normal; font-size: 19px; display: grid; }
 .dk-tb .lc { width: 20px; height: 20px; stroke: currentColor; }
-.dk-tb.on { color: var(--ink); background: var(--sky-bg); }
+.dk-tb.on { color: var(--ink); }
+.dk-ind { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 16px; background: var(--sky-bg); pointer-events: none; opacity: 0;
+  transition: transform .42s cubic-bezier(.3,1.35,.5,1), width .3s, height .3s, opacity .2s; }
+.dk-tb { z-index: 1; }
 .dk-tb.on .lc { stroke: var(--sky-d); }
 .dk-tb.on i { animation: dkPop .35s var(--spring); }
 

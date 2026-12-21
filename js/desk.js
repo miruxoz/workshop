@@ -73,6 +73,25 @@ const Desk = (() => {
   const curTab = home ? (location.hash.slice(1) || 'home') : (page ? page[3] : '');
   nav.innerHTML = TABS.map(([k, e, n]) => `<a class="dk-tb${k === curTab ? ' on' : ''}" href="index.html${k === 'home' ? '' : '#' + k}" data-go="${k}"><i>${I(e)}</i>${n}</a>`).join('');
   body.appendChild(nav);
+  // 🫧 고른 탭 뒤 하늘색 박스 — 탭을 바꾸면 스르르 옮겨가요 (다른 페이지로 갔다 와도 전에 있던 자리에서 출발)
+  const ind = document.createElement('span'); ind.className = 'dk-ind'; nav.prepend(ind);
+  function moveInd(anim = true) {
+    const on = nav.querySelector('.dk-tb.on');
+    if (!on) { ind.style.opacity = 0; return; }
+    if (!anim) ind.style.transition = 'none';
+    ind.style.opacity = 1;
+    ind.style.width = on.offsetWidth + 'px'; ind.style.height = on.offsetHeight + 'px';
+    ind.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+    try { sessionStorage.setItem('dk.ind', on.dataset.go); } catch (e) {}
+    if (!anim) { ind.offsetWidth; ind.style.transition = ''; }
+  }
+  (() => {   // 처음: 전에 있던 탭 자리에 두고 → 지금 탭으로 미끄러지기
+    let prev = ''; try { prev = sessionStorage.getItem('dk.ind') || ''; } catch (e) {}
+    const now = nav.querySelector('.dk-tb.on'), from = prev && nav.querySelector(`.dk-tb[data-go="${prev}"]`);
+    if (from && now && from !== now) { now.classList.remove('on'); from.classList.add('on'); moveInd(false); from.classList.remove('on'); now.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => moveInd())); }
+    else moveInd(false);
+  })();
+  addEventListener('resize', () => moveInd(false));
 
   /* ---------- 🧩 위젯 ---------- */
   const dim = document.createElement('div'); dim.className = 'dk-wg-dim'; body.appendChild(dim);
@@ -156,7 +175,7 @@ const Desk = (() => {
   return {
     home, page, PAGES, TABS, icon: I,
     setTitle(t, en) { top.querySelector('#dkTtl').textContent = t; top.querySelector('#dkEn').textContent = en || ''; },
-    setTab(k) { nav.querySelectorAll('.dk-tb').forEach(a => a.classList.toggle('on', a.dataset.go === k)); },
+    setTab(k) { nav.querySelectorAll('.dk-tb').forEach(a => a.classList.toggle('on', a.dataset.go === k)); moveInd(); },
     toggleWg, drawTodo, drawSg
   };
 })();
