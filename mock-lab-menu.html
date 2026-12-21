@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 · 실험실 전체화면 MENU 버튼</title>
+<link rel="stylesheet" href="css/glass.css?v=1221a">
+<style>
+@font-face { font-family: "Mona12"; src: url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2") format("woff2"); font-display: block; }
+:root { --sky: #8fbbe0; --sky-d: #6f9fc9; --sky-bg: #e7f1fa; --sky-pale: #f4f9fd; --line: #d3e4f3; --mute: #8a96a3; --ink: #222; --f: 'Mona12', sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 12px var(--f); }
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+svg.i { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- 시안 스위치 ---------- */
+.mk-sw { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.mk-sw h1 { font: 15px var(--f); margin: 0 10px 0 0; }
+.mk-g { display: flex; align-items: center; gap: 6px; }
+.mk-g > span { color: var(--mute); }
+.mk-g button { font: 11.5px var(--f); padding: 5px 11px; border: 1px solid var(--line); background: #fff; border-radius: 99px; cursor: pointer; color: var(--ink); }
+.mk-g button.on { background: var(--sky-bg); border-color: #b9d6ef; }
+.mk-note { width: 100%; color: var(--mute); font-size: 11px; margin: 0; }
+
+/* ---------- 전체화면 흉내 ---------- */
+.mk-scr { position: relative; margin: 18px auto 30px; width: min(1500px, calc(100vw - 40px)); height: min(820px, calc(100vh - 150px)); min-height: 560px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.mk-scr iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* 고른 상자 테두리 + (이름표 시안) */
+.mk-hd { position: absolute; z-index: 5; border: 1.5px solid #6f9fc9; pointer-events: none; display: none; }
+.mk-hd i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1.5px solid #6f9fc9; }
+.mk-hd i:nth-child(1) { left: -5px; top: -5px; } .mk-hd i:nth-child(2) { right: -5px; top: -5px; } .mk-hd i:nth-child(3) { left: -5px; bottom: -5px; } .mk-hd i:nth-child(4) { right: -5px; bottom: -5px; }
+.mk-tag { position: absolute; left: -1px; bottom: calc(100% + 6px); display: none; white-space: nowrap; font: 11px var(--f); color: #fff; background: #6f9fc9; padding: 3px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(111,159,201,.35); }
+.mk-tag.under { bottom: auto; top: calc(100% + 6px); }
+.mk-scr[data-crumb="tag"] .mk-tag, .mk-scr[data-crumb="both"] .mk-tag { display: block; }
+
+/* ---------- ● MENU 동그라미 ---------- */
+.mk-fab { position: absolute; left: 18px; bottom: 18px; z-index: 20; display: flex; align-items: center; gap: 8px; }
+.mk-ball { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 9.5px var(--f); letter-spacing: 1px; color: #4d7ea8; padding: 0; transition: scale .3s cubic-bezier(.34,1.56,.64,1); }
+.mk-ball:hover { scale: 1.06; } .mk-ball:active { scale: .94; }
+.mk-ball span { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.mk-ball svg.i { width: 16px; height: 16px; transition: rotate .3s; }
+.mk-fab.open .mk-ball svg.i { rotate: 90deg; }
+/* 동그라미 옆 작은 표시: 지금 모드 · 고른 것 */
+.mk-pill { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 9px; border-radius: 99px; font: 11px var(--f); color: #3d5368; max-width: 320px; }
+.mk-pill svg.i { width: 14px; height: 14px; color: var(--sky-d); position: relative; z-index: 1; }
+.mk-pill b, .mk-pill em { position: relative; z-index: 1; font-weight: normal; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-pill em { color: var(--sky-d); }
+.mk-pill .sep { width: 1px; height: 12px; background: rgba(111,159,201,.35); position: relative; z-index: 1; }
+.mk-scr[data-pill="off"] .mk-pill { display: none; }
+.mk-scr:not([data-side="off"]) .mk-pill em, .mk-scr:not([data-side="off"]) .mk-pill .sep { display: none; }
+
+/* 위로 뜨는 메뉴 */
+.mk-menu.gl-clear { background: rgba(255,255,255,.66); }
+.mk-menu { position: absolute; left: 18px; bottom: 80px; z-index: 21; width: 236px; padding: 8px; border-radius: 22px; transform-origin: left bottom;
+  opacity: 0; scale: .85; translate: 0 10px; pointer-events: none; transition: opacity .2s, scale .35s cubic-bezier(.34,1.56,.64,1), translate .35s cubic-bezier(.34,1.56,.64,1); }
+.mk-menu.open { opacity: 1; scale: 1; translate: 0 0; pointer-events: auto; }
+.mk-menu > * { position: relative; z-index: 1; }
+.mk-sec { display: flex; flex-direction: column; gap: 2px; }
+.mk-sec + .mk-sec { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(111,159,201,.2); }
+.mk-it { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 8px 10px; border-radius: 13px; cursor: pointer; font: 12px var(--f); color: var(--ink); text-align: left; }
+.mk-it:hover { background: rgba(255,255,255,.7); }
+.mk-it svg.i { color: #5b87ad; }
+.mk-it kbd { margin-left: auto; font: 10px var(--f); color: var(--mute); }
+.mk-it.red, .mk-it.red svg.i { color: #c94f7c; }
+/* 한 줄에 버튼 여러 개 (되돌리기 · 모드 · 너비) */
+.mk-row { display: flex; gap: 3px; padding: 2px; border-radius: 14px; background: rgba(255,255,255,.45); }
+.mk-row button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: none; padding: 7px 0 6px; border-radius: 11px; cursor: pointer; font: 10px var(--f); color: #4b5866; }
+.mk-row button:hover { background: rgba(255,255,255,.7); }
+.mk-row button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(111,159,201,.3); }
+.mk-row button.on svg.i { color: var(--sky-d); }
+.mk-lb { font: 9.5px var(--f); color: var(--mute); letter-spacing: 1px; padding: 2px 10px 1px; }
+
+/* 아이콘 격자 모양 */
+.mk-menu.grid { width: 268px; }
+.mk-menu.grid .mk-sec.list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.mk-menu.grid .mk-sec.list .mk-it { flex-direction: column; gap: 4px; padding: 9px 2px 8px; font-size: 10px; text-align: center; justify-content: center; }
+.mk-menu.grid .mk-sec.list .mk-it kbd { display: none; }
+
+/* ---------- 오른쪽 도구 칸 ---------- */
+.mk-side { position: absolute; right: 18px; top: 18px; bottom: 18px; width: 340px; z-index: 15; border-radius: 22px; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(111,159,201,.3); display: flex; flex-direction: column; overflow: hidden;
+  transition: translate .35s cubic-bezier(.2,.8,.3,1), opacity .25s; }
+.mk-scr[data-side="off"] .mk-side { translate: calc(100% + 40px) 0; opacity: 0; pointer-events: none; }
+.mk-grip { display: flex; align-items: center; gap: 6px; padding: 10px 14px 8px; color: var(--mute); font-size: 10.5px; border-bottom: 1px solid #edf3f9; cursor: move; }
+.mk-sh { padding: 12px 14px 10px; display: flex; gap: 10px; align-items: flex-start; }
+.mk-sh > i { width: 34px; height: 34px; border-radius: 11px; background: var(--sky-pale); border: 1px solid #e3edf6; display: grid; place-items: center; color: var(--sky-d); flex: none; }
+.mk-sh > div { min-width: 0; flex: 1; }
+.mk-sh b { display: block; font: 13.5px var(--f); font-weight: normal; }
+.mk-sh small { display: block; color: var(--mute); font-size: 10.5px; margin-top: 2px; }
+/* 경로 알약 (추천 자리) */
+.mk-path { display: none; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 7px; }
+.mk-scr[data-crumb="side"] .mk-path, .mk-scr[data-crumb="both"] .mk-path { display: flex; }
+.mk-path button { font: 10.5px var(--f); border: 1px solid #e3edf6; background: #fff; color: #4b5866; border-radius: 99px; padding: 2px 8px; cursor: pointer; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-path button:hover { background: var(--sky-pale); }
+.mk-path button.on { background: var(--sky-bg); border-color: #b9d6ef; color: var(--ink); }
+.mk-path .gt { color: #b9cde0; font-size: 10px; }
+.mk-act { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 0 14px 12px; }
+.mk-act button { display: flex; align-items: center; justify-content: center; gap: 5px; font: 11px var(--f); border: 1px solid #e3edf6; background: #fff; border-radius: 99px; padding: 6px 0; color: #4b5866; }
+.mk-act button svg.i { width: 14px; height: 14px; }
+.mk-act button.red { color: #c94f7c; }
+.mk-tabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 10px 0; border-bottom: 1px solid #edf3f9; }
+.mk-tabs span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 8px; font-size: 10.5px; color: var(--mute); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.mk-tabs span.on { color: var(--ink); border-bottom-color: var(--sky); }
+.mk-tabs span.on svg.i { color: var(--sky-d); }
+.mk-body { flex: 1; padding: 18px; color: var(--mute); line-height: 1.8; font-size: 11.5px; }
+.mk-body b { color: var(--ink); font-weight: normal; }
+</style>
+</head>
+<body>
+
+<div class="mk-sw">
+  <h1>🎨 실험실 전체화면 · MENU 동그라미 시안</h1>
+  <div class="mk-g" data-k="crumb"><span>고른 것 경로</span><button data-v="side" class="on">도구 칸 안 (추천)</button><button data-v="tag">상자 위 이름표</button><button data-v="both">둘 다</button></div>
+  <div class="mk-g" data-k="menu"><span>메뉴 모양</span><button data-v="list" class="on">세로 목록</button><button data-v="grid">아이콘 격자</button></div>
+  <div class="mk-g" data-k="pill"><span>동그라미 옆 표시</span><button data-v="on" class="on">켜기</button><button data-v="off">끄기</button></div>
+  <div class="mk-g" data-k="side"><span>도구 칸</span><button data-v="on" class="on">보임</button><button data-v="off">숨김</button></div>
+  <p class="mk-note">미리보기 안을 눌러서 상자를 골라 보세요 · 왼쪽 아래 동그라미를 누르면 메뉴가 위로 올라와요 · 도구 칸을 숨기면 동그라미 옆에 고른 것 이름이 같이 떠요 · Esc = 메뉴 닫기</p>
+</div>
+
+<div class="mk-scr" id="scr" data-crumb="side" data-pill="on" data-side="on">
+  <iframe id="fr" src="kyonya/preview.html"></iframe>
+  <div class="mk-hd" id="hd"><i></i><i></i><i></i><i></i><span class="mk-tag" id="tag"></span></div>
+
+  <!-- 오른쪽 도구 칸 -->
+  <aside class="mk-side">
+    <div class="mk-grip"><svg class="i" data-p="grip"></svg>끌어서 옮기기 · 오른쪽 아래 귀퉁이로 크기 조절</div>
+    <div class="mk-sh">
+      <i><svg class="i" data-p="frame"></svg></i>
+      <div>
+        <b id="shName">고른 것 없음</b>
+        <small id="shSub">미리보기에서 눌러 고르세요</small>
+        <div class="mk-path" id="path"></div>
+      </div>
+    </div>
+    <div class="mk-act"><button><svg class="i" data-p="dup"></svg>복제</button><button><svg class="i" data-p="up"></svg>앞으로</button><button><svg class="i" data-p="down"></svg>뒤로</button><button class="red"><svg class="i" data-p="trash"></svg>지우기</button></div>
+    <div class="mk-tabs"><span class="on"><svg class="i" data-p="move"></svg>배치</span><span><svg class="i" data-p="palette"></svg>꾸밈</span><span><svg class="i" data-p="type"></svg>글자</span><span><svg class="i" data-p="plus"></svg>넣기</span><span><svg class="i" data-p="code"></svg>CSS</span></div>
+    <div class="mk-body">(시안이라 탭 안은 비워 뒀어요)<br>경로 알약을 누르면 <b>그 상자로 옮겨 가요</b> → 지금 미리보기 위에 있는 「고른 것」 띠가 하던 일을 여기서 해요.</div>
+  </aside>
+
+  <!-- ● MENU -->
+  <div class="mk-menu gl-clear" id="menu">
+    <div class="mk-sec">
+      <div class="mk-row"><button data-a="undo"><svg class="i" data-p="undo"></svg>되돌리기</button><button data-a="redo"><svg class="i" data-p="redo"></svg>다시</button></div>
+    </div>
+    <div class="mk-sec">
+      <div class="mk-lb">MODE</div>
+      <div class="mk-row" id="modeRow"><button data-mode="pick" class="on"><svg class="i" data-p="pointer"></svg>상자</button><button data-mode="text"><svg class="i" data-p="type"></svg>글자</button><button data-mode="view"><svg class="i" data-p="eye"></svg>보기</button></div>
+      <div class="mk-row" id="wRow"><button data-w="pc" class="on"><svg class="i" data-p="monitor"></svg>PC</button><button data-w="phone"><svg class="i" data-p="phone"></svg>폰</button></div>
+    </div>
+    <div class="mk-sec list">
+      <button class="mk-it" data-a="copy"><svg class="i" data-p="copy"></svg>코드 복사</button>
+      <button class="mk-it" data-a="side"><svg class="i" data-p="panel"></svg><span id="sideTxt">도구 칸 숨기기</span></button>
+      <button class="mk-it"><svg class="i" data-p="code"></svg>코드 열기</button>
+      <button class="mk-it"><svg class="i" data-p="link"></svg>주소로 열기</button>
+      <button class="mk-it"><svg class="i" data-p="sparkles"></svg>바뀐 것만 보기</button>
+      <button class="mk-it"><svg class="i" data-p="camera"></svg>스냅샷 찍기</button>
+      <button class="mk-it red" data-a="exit"><svg class="i" data-p="min"></svg>전체화면 나가기<kbd>Esc</kbd></button>
+    </div>
+  </div>
+  <div class="mk-fab" id="fab">
+    <button class="mk-ball gl-drop" id="ball" title="메뉴"><span><svg class="i" data-p="menu"></svg>MENU</span></button>
+    <div class="mk-pill gl-clear" id="pill"><svg class="i" id="pillIc" data-p="pointer"></svg><b id="pillMode">상자</b><i class="sep"></i><em id="pillSel">고른 것 없음</em></div>
+  </div>
+</div>
+
+<script>
+const P = {
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',
+  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',
+  pointer: '<path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/>',
+  type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  dup: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  panel: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4"/><path d="M17 17h4"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  min: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+  menu: '<line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>',
+  grip: '<circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>',
+  frame: '<rect width="18" height="18" x="3" y="3" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/>',
+  up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2"/>',
+  move: '<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>'
+};
+document.querySelectorAll('svg[data-p]').forEach(s => { s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = P[s.dataset.p] || ''; });
+const $ = id => document.getElementById(id), scr = $('scr');
+
+/* 시안 스위치 */
+document.querySelectorAll('.mk-g').forEach(g => g.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const k = g.dataset.k, v = b.dataset.v;
+  if (k === 'menu') $('menu').classList.toggle('grid', v === 'grid');
+  else { scr.dataset[k] = v; if (k === 'side') $('sideTxt').textContent = v === 'off' ? '도구 칸 꺼내기' : '도구 칸 숨기기'; }
+});
+
+/* ● MENU 열고 닫기 */
+const setOpen = v => { $('menu').classList.toggle('open', v); $('fab').classList.toggle('open', v); };
+$('ball').onclick = e => { e.stopPropagation(); setOpen(!$('menu').classList.contains('open')); };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#menu, #ball')) setOpen(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+const MODE = { pick: ['pointer', '상자'], text: ['type', '글자'], view: ['eye', '보기'] };
+$('menu').onclick = e => {
+  const m = e.target.closest('[data-mode]');
+  if (m) { $('modeRow').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === m)); const [ic, t] = MODE[m.dataset.mode]; $('pillIc').innerHTML = P[ic]; $('pillMode').textContent = t; if (m.dataset.mode !== 'pick') show(null); return; }
+  const w = e.target.closest('[data-w]'); if (w) { $('wRow').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === w)); return; }
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  if (a.dataset.a === 'side') { const off = scr.dataset.side !== 'off'; document.querySelector(`.mk-g[data-k=side] [data-v=${off ? 'off' : 'on'}]`).click(); }
+  setOpen(false);
+};
+
+/* 미리보기에서 상자 고르기 (시안용 간단 버전) */
+let sel = null;
+const label = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
+function show(el) {
+  sel = el;
+  if (!el) { $('hd').style.display = 'none'; $('shName').textContent = '고른 것 없음'; $('shSub').textContent = '미리보기에서 눌러 고르세요'; $('path').innerHTML = ''; $('pillSel').textContent = '고른 것 없음'; return; }
+  const chain = []; for (let n = el; n && n.tagName !== 'HTML'; n = n.parentElement) chain.unshift(n);
+  const short = chain.length > 4 ? [chain[0], null, ...chain.slice(-3)] : chain;
+  $('path').innerHTML = short.map((n, i) => (i ? '<span class="gt">›</span>' : '') + (n ? `<button class="${n === el ? 'on' : ''}" data-i="${chain.indexOf(n)}">${label(n)}</button>` : '<span class="gt">…</span>')).join('');
+  $('path').onclick = e => { const b = e.target.closest('[data-i]'); if (b) show(chain[+b.dataset.i]); };
+  const r = el.getBoundingClientRect();
+  $('shName').textContent = '상자 · ' + label(el); $('shSub').textContent = Math.round(r.width) + ' × ' + Math.round(r.height) + 'px';
+  $('tag').textContent = label(el) + '  ' + Math.round(r.width) + '×' + Math.round(r.height);
+  $('pillSel').textContent = label(el);
+  place();
+}
+function place() {
+  if (!sel) return;
+  const r = sel.getBoundingClientRect(), hd = $('hd');
+  hd.style.display = 'block'; hd.style.left = r.left + 'px'; hd.style.top = r.top + 'px'; hd.style.width = r.width + 'px'; hd.style.height = r.height + 'px';
+  $('tag').classList.toggle('under', r.top < 30);   // 화면 위 끝이면 이름표를 아래로
+}
+$('fr').addEventListener('load', () => {
+  const d = $('fr').contentDocument; if (!d) return;
+  d.addEventListener('click', e => {
+    if (!$('modeRow').querySelector('[data-mode=pick]').classList.contains('on')) return;
+    e.preventDefault(); e.stopPropagation();
+    const t = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+    show(t === d.body || t === d.documentElement ? null : t);
+  }, true);
+  d.addEventListener('pointerdown', () => setOpen(false));
+  d.addEventListener('scroll', place, true); $('fr').contentWindow.addEventListener('resize', place);
+});
+</script>
+</body>
+</html>
