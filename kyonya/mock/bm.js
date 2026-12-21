@@ -22,13 +22,13 @@
   '.bmx{margin:0 0 34px;font:12px Mona12,sans-serif;color:#000}',
   '.bmx summary{list-style:none;cursor:pointer;user-select:none}',
   '.bmx summary::-webkit-details-marker{display:none}',
-  '.bmx ol{margin:0;padding:0;list-style:none;counter-reset:bm}',
-  '.bmx li{counter-increment:bm}',
-  '.bmx li a{display:flex;gap:8px;align-items:baseline;padding:7px 4px;color:#573e33;text-decoration:none;border-bottom:1px dashed #e6d6dc}',
-  '.bmx li:last-child a{border-bottom:0}',
-  '.bmx li a:before{content:counter(bm,decimal-leading-zero);flex:none;font:10px Mona12;color:#c79ab0}',
-  '.bmx li a span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-  '.bmx li a:hover{color:#e07fa3}',
+  '.bmx ol,.bms ol{margin:0;padding:0;list-style:none;counter-reset:bm}',
+  '.bmx li,.bms li{counter-increment:bm}',
+  '.bmx li a,.bms li a{display:flex;gap:8px;align-items:baseline;padding:7px 4px;color:#573e33;text-decoration:none;border-bottom:1px dashed #e6d6dc}',
+  '.bmx li:last-child a,.bms li:last-child a{border-bottom:0}',
+  '.bmx li a:before,.bms li a:before{content:counter(bm,decimal-leading-zero);flex:none;font:10px Mona12;color:#c79ab0}',
+  '.bmx li a span,.bms li a span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.bmx li a:hover,.bms li a:hover{color:#e07fa3}',
   '.bmx .demo{display:block;margin-top:6px;font-size:10px;color:#aaa}',
   /* 모양 A: 띠 (가운데 작은 띠 → 펼치면 흰 카드) */
   '.bmx.band summary{display:flex;justify-content:center}',
@@ -59,33 +59,32 @@
   '.bmx.drop ol{position:absolute;left:50%;top:calc(100% + 6px);width:min(320px,86vw);transform:translateX(-50%);text-align:left;padding:6px 14px;background:#fff;border:1px solid #e3c8d4;border-radius:8px;box-shadow:2px 3px 0 rgba(199,154,176,.25);animation:bmDrop .18s ease}',
   '@keyframes bmDrop{from{opacity:0;margin-top:-6px}}',
   /* 모양 E: 서랍 인덱스 (화면 오른쪽 아래 · 늘 떠 있는 반쯤 숨은 탭 → 서랍이 탭이랑 같이 스르르) */
-  '.bmx .ic{display:none}',
-  '.bmx.side{position:fixed;right:0;bottom:var(--bb);z-index:70;margin:0;width:min(280px,80vw);--bb:120px;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}',
-  '.bmx.side.p-a{--bb:170px}',
-  '.bmx.side.p-c{--bb:88px}',
-  '.bmx.side.on{transform:none}',
-  '.bmx.side.out:not(.on){transform:translateX(calc(100% + 70px))}',
-  '.bmx.side summary b,.bmx.side .demo{display:none}',
-  '.bmx.side summary{position:absolute;right:100%;bottom:0;cursor:pointer;z-index:1;margin-right:-1px;padding:8px 9px 8px 8px;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}',
-  '.bmx.side .ic{display:block;position:relative;line-height:0}',
-  '.bmx.side .ic img{display:block;width:26px;height:26px;object-fit:contain}',
-  '.bmx.side .ic i{position:absolute;right:-6px;bottom:-5px;min-width:13px;padding:0 3px;box-sizing:border-box;font:9px/13px Mona12;font-style:normal;text-align:center;color:#fff;background:#e8a0bb;border-radius:7px}',
+  '.bmx.side,.bms[hidden]{display:none!important}',
+  '.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;font:12px/1.5 Mona12,sans-serif;color:#000;position:fixed;right:0;bottom:var(--bb);z-index:70;margin:0;width:280px;max-width:80vw;box-sizing:border-box;--bb:120px;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}',
+  '.bms.p-a{--bb:170px}',
+  '.bms.p-c{--bb:88px}',
+  '.bms.on{transform:none}',
+  '.bms.out:not(.on){transform:translateX(calc(100% + 70px))}',
+    '.bms-t{position:absolute;right:100%;bottom:0;display:block;width:auto;white-space:nowrap;font:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;z-index:1;margin-right:-1px;padding:8px 9px 8px 8px;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}',
+  '.bms .ic{display:block;position:relative;width:26px;height:26px;line-height:0}',
+  '.bms .ic img{display:block;width:26px;height:26px;object-fit:contain}',
+  '.bms .ic i{position:absolute;right:-6px;bottom:-5px;min-width:13px;padding:0 3px;box-sizing:border-box;font:9px/13px Mona12;font-style:normal;text-align:center;color:#fff;background:#e8a0bb;border-radius:7px}',
   /* 처음 나타날 때 한 번 살랑 (11 ゆらゆら) */
   '@keyframes bmYura{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}}',
-  '.bmx.side .ic.yura{animation:bmYura .7s ease 2;transform-origin:50% 0}',
+  '.bms .ic.yura{animation:bmYura .7s ease 2;transform-origin:50% 0}',
   /* 누를 때 꾹 (34 スカッシュ) */
   '@keyframes bmSq{30%{transform:scale(1.25,.75)}60%{transform:scale(.88,1.12)}100%{transform:none}}',
-  '.bmx.side .ic.sq{animation:bmSq .35s ease}',
+  '.bms .ic.sq{animation:bmSq .35s ease}',
   /* 서랍 본체: 탭 바닥선이랑 맞춰 붙어요 · 열면 위로 길어짐 */
-  '.bmx.side ol{display:block;min-height:44px;max-height:min(56vh,calc(100vh - var(--bb) - 110px));overflow:auto;box-sizing:border-box;padding:8px 14px;background:#fff;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 0;box-shadow:-3px 3px 0 rgba(199,154,176,.25);opacity:.4;transition:opacity .4s ease}',
-  '.bmx.side.on ol{opacity:1}',
+  '.bms ol{display:block;width:100%;min-height:44px;max-height:min(56vh,calc(100vh - var(--bb) - 110px));overflow:auto;box-sizing:border-box;padding:8px 14px;background:#fff;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 0;box-shadow:-3px 3px 0 rgba(199,154,176,.25);opacity:.4;transition:opacity .4s ease}',
+  '.bms.on ol{opacity:1}',
   /* 목록 하나씩 (4 ポップイン) */
   '@keyframes bmPop{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}',
-  '.bmx.side.on li{animation:bmPop .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--n) * 40ms)}',
+  '.bms.on li{animation:bmPop .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--n) * 40ms)}',
   /* 반짝 별 (51 キラキラ · 고르면) */
   '.bm-spk{position:fixed;z-index:71;pointer-events:none;font:11px Mona12;color:#f0a7c4;animation:bmSpk .7s ease-out forwards}',
   '@keyframes bmSpk{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}',
-  '@media (prefers-reduced-motion:reduce){.bmx.side,.bmx.side *,.bm-spk{animation:none!important;transition:none!important}}',
+  '@media (prefers-reduced-motion:reduce){.bms,.bms *,.bm-spk{animation:none!important;transition:none!important}}',
   /* 도착: 글자가 하나씩 통통 */
   '@keyframes bmHop{0%,100%{transform:none}40%{transform:translateY(-3px)}}',
   '.bmb{display:inline-block;animation:bmHop .42s ease both;animation-delay:var(--d)}',
@@ -105,10 +104,16 @@
   function label(m){ var t=m.getAttribute('data-bm'); if(t) return t;
     var c=m.cloneNode(true); $$('.hl-popup',c).forEach(function(x){ x.remove(); }); return c.textContent.replace(/\s+/g,' ').trim(); }
   var box=document.createElement('details'); box.className='bmx';
+  var ICON2='https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe';
   var ICON='https://64.media.tumblr.com/522a7d3f427ef173513449b200d030e6/8193cb9e4670990a-ec/s75x75_c1/cd81b48d41c60b0bced7583d8ba1044e18efc6cd.png';
   box.innerHTML='<summary><b>📑 しおり ('+marks.length+')</b><span class="ic"><img src="'+ICON+'" alt=""><i>'+marks.length+'</i></span></summary><ol>'+marks.map(function(m,i){
     return '<li style="--n:'+i+'"><a href="#" data-i="'+i+'"><span></span></a></li>'; }).join('')+'</ol>'+(demo?'<span class="demo">※ 시안: 아직 「목록에 넣기」 한 곳이 없어서 이 글의 형광펜 전부를 보여 줘요</span>':'');
   $$('a span',box).forEach(function(s,i){ s.textContent=label(marks[i]); });
+  /* 옆 서랍은 글 속이 아니라 body 바로 밑에 따로 (부모 꾸밈 때문에 자리가 틀어지지 않게) */
+  var side=document.createElement('div'); side.className='bms';
+  side.innerHTML='<button type="button" class="bms-t" aria-label="형광펜 목록"><span class="ic"><img src="'+ICON+'" alt=""><i>'+marks.length+'</i></span></button>'+box.querySelector('ol').outerHTML;
+  document.body.appendChild(side);
+  var icImg=side.querySelector('.ic img'); icImg.onerror=function(){ icImg.onerror=null; icImg.src=ICON2; };
   var log=body.querySelector('.cl-log')||body;
   function place(){   // 드롭다운은 제목 아래 별 점선 밑에, 나머지는 본문 맨 위에
     var rule=document.querySelector('.la-post .ar-rule');
@@ -116,14 +121,15 @@
     else log.parentNode.insertBefore(box,log);
   }
 
-  box.addEventListener('click',function(e){
+  function pick(e){
     var a=e.target.closest('a[data-i]'); if(!a) return; e.preventDefault();
     var m=marks[+a.getAttribute('data-i')];
     m.classList.remove('bm-here','glow','line'); void m.offsetWidth;
     if(S.look==='drop') box.open=false;   // 떠 있는 목록은 고르면 닫아요
-    if(S.look==='side') box.classList.remove('on');
+    if(S.look==='side') side.classList.remove('on');
     go(m);
-  });
+  }
+  box.addEventListener('click',pick); side.addEventListener('click',pick);
   /* 이동: 아이폰 미끄러짐(관성)을 먼저 멈추고 → 부드럽게 → 도착했나 확인, 못 갔으면 다시 */
   var goT=0, goN=0;
   function offTop(){ var tb=document.querySelector('.topbar');
@@ -163,10 +169,9 @@
   }
   box.addEventListener('toggle',function(){ if(S.look!=='drop' && S.look!=='side'){ S.open=box.open?1:0; save(); } });
   /* 서랍 탭: 누르면 꾹 · 반짝 별 */
-  var ic=box.querySelector('.ic');
-  box.querySelector('summary').addEventListener('click',function(e){
-    if(S.look!=='side') return;
-    e.preventDefault(); var opening=!box.classList.contains('on'); box.classList.toggle('on',opening);
+  var ic=side.querySelector('.ic');
+  side.querySelector('.bms-t').addEventListener('click',function(e){
+    var opening=!side.classList.contains('on'); side.classList.toggle('on',opening);
     ic.classList.remove('sq'); void ic.offsetWidth; ic.classList.add('sq');
     if(S.spk==='1' && opening){ var r=ic.getBoundingClientRect();
       for(var k=0;k<6;k++){ var sp=document.createElement('span'); sp.className='bm-spk'; sp.textContent=k%2?'✦':'♡';
@@ -179,14 +184,14 @@
   function sideTick(){
     if(S.look!=='side') return;
     var y=scrollY, before=y < log.getBoundingClientRect().top+y-innerHeight*0.4;
-    box.classList.toggle('out',before);
+    side.classList.toggle('out',before);
     if(!before) first();
   }
   function first(){ if(seen) return; seen=true; setTimeout(function(){ ic.classList.add('yura'); setTimeout(function(){ ic.classList.remove('yura'); },1500); },450); }
   window.addEventListener('scroll',sideTick,{passive:true});
-  document.addEventListener('click',function(e){ if(box.contains(e.target)) return;
-    if(S.look==='drop' && box.open) box.open=false;
-    if(S.look==='side') box.classList.remove('on'); });
+  document.addEventListener('click',function(e){
+    if(S.look==='drop' && box.open && !box.contains(e.target)) box.open=false;
+    if(S.look==='side' && !side.contains(e.target)) side.classList.remove('on'); });
 
   var ROWS=[['look','모양',[['band','가운데 띠'],['memo','분홍 메모지'],['tab','오른쪽 탭'],['drop','제목 밑 드롭다운'],['side','옆 서랍']]],
             ['pos','높이',[['a','낮게'],['b','더 낮게'],['c','맨 아래']]],
@@ -200,7 +205,8 @@
     if(b.hasAttribute('data-min')) S.min=S.min?0:1; else S[b.getAttribute('data-k')]=b.getAttribute('data-v');
     save(); apply(); });
   function apply(){
-    box.className='bmx '+S.look+' p-'+S.pos; place(); box.open=S.look==='side'?true:S.look==='drop'?false:!!S.open; if(S.look==='side') sideTick();
+    box.className='bmx '+S.look; place(); box.open=S.look==='drop'||S.look==='side'?false:!!S.open;
+    side.className='bms p-'+S.pos; side.hidden=S.look!=='side'; if(S.look==='side') sideTick();
     $$('button[data-k]',bar).forEach(function(b){ b.classList.toggle('on',S[b.getAttribute('data-k')]===b.getAttribute('data-v')); });
     $$('[data-row=pos],[data-row=spk]',bar).forEach(function(r){ r.hidden=S.look!=='side'; });
     bar.classList.toggle('min',!!S.min); bar.querySelector('[data-min]').textContent=S.min?'펼치기':'접기';
