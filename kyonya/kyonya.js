@@ -1134,21 +1134,8 @@
   var LOCK='<svg class="ar-lk" viewBox="0 0 9 11" aria-hidden="true"><path fill="#a9b4bf" d="M2 0h5v1H2zM1 1h1v4H1zM7 1h1v4H7z"/><path fill="#8fb4d6" d="M0 5h9v6H0z"/><path fill="#cfe3f5" d="M1 6h7v1H1z"/><path fill="#fff" d="M4 7h1v2H4z"/></svg>';
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
-  /* PC: 내리면 헤더 숨기기 · 올리면 다시 (폰은 CSS 에서 안 숨겨요) */
-  /* 방향이 바뀐 뒤 아래로 50px 넘게 내려가야 숨고, 위로 24px 올리면 나와요 (조금씩 움직일 땐 그대로 → 덜 버벅) */
-  var TB=document.querySelector('.topbar'), lastY=window.scrollY, turnY=lastY, dir=0, busy=false;
-  window.addEventListener('scroll',function(){
-    if(busy) return; busy=true;
-    requestAnimationFrame(function(){ busy=false;
-      var y=window.scrollY, d=y-lastY; lastY=y;
-      if(!d) return;
-      var nd=d>0?1:-1; if(nd!==dir){ dir=nd; turnY=y; }
-      if(!TB) return;   // body 말고 머리 부분에만 표시 → 페이지 전체를 다시 계산하지 않아서 덜 버벅
-      if(y<80) TB.classList.remove('ar-hide');
-      else if(dir>0 && y-turnY>50) TB.classList.add('ar-hide');
-      else if(dir<0 && turnY-y>24) TB.classList.remove('ar-hide');
-    });
-  },{passive:true});
+  /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
+  if(document.querySelector('.not-home>.la-post, .not-home>.la-lk')) B.classList.add('ar-post');
 })();
 
 /* =========================== 📑 형광펜 목록 서랍 (12/21 · 디자인은 kyonya.css 맨 아래 .bms) ===========================

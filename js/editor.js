@@ -292,6 +292,7 @@ const Steps = (() => {
     save(true);
   };
 
+  $('edTop') && ($('edTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' }));   // ▲ TOP (PC만 보여요)
   $('edGoBm').onclick = () => {
     const b = body.querySelector('.bm');
     if (!b) return toast('🔖 꽂힌 책갈피가 없어요');

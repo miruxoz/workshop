@@ -1405,8 +1405,9 @@ body:not(.in-frame) .gb-page .tt-area-write{margin-top:0;padding-top:0;border-to
    색·무늬·흰 막 세기는 아래 첫 줄 변수만 바꾸면 돼요 (시안: ?mock=archive) */
 body.ky-arc .not-home{--ar-pat:url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto;--ar-w1:.66;--ar-w2:.36;
   --ar-bd:#bebebe;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--ar-fs:13px}
-/* 헤더: PC 에서만 내리면 쏙 숨고 올리면 다시 (폰은 ♡ 메뉴 줄 늘 보이게) */
-@media (min-width:781px){body.ky-arc .topbar{transition:transform .4s cubic-bezier(.22,1,.36,1);will-change:transform}body.ky-arc .topbar.ar-hide{transform:translate3d(0,-100%,0)}
+/* 헤더는 그대로 고정 · 로그 글 볼 때만 NEWS 줄 숨기기 (12/22) */
+body.ky-arc.ar-post .tick{display:none}
+@media (min-width:781px){
   body.ky-arc .cols{grid-template-columns:minmax(0,1fr)}
   body.ky-arc aside.right{display:none}
   body.ky-arc .not-home{max-width:760px;margin:0 auto;width:100%}}
@@ -1447,7 +1448,7 @@ body.ky-arc .la-lk .la-lkin{padding:0;border:0;background:none;color:#555}
 body.ky-arc .la-lk .la-lkin input{border:1px solid var(--ar-line);border-radius:6px;padding:4px 8px}
 body.ky-arc .la-lk .la-lkin button{border:1px solid var(--ar-line);border-radius:6px;padding:4px 12px;background:#fff}
 /* 글 목록 (줄 모양) */
-body.ky-arc .la-hb{margin:0 0 24px;padding:0;border:0;text-align:center;font:15px entergal,Mona12,sans-serif;color:#000}
+body.ky-arc .la-hb{display:none;margin:0 0 24px;padding:0;border:0;text-align:center;font:15px entergal,Mona12,sans-serif;color:#000}
 body.ky-arc .la-hb small{display:block;margin-top:4px;font:11px Mona12;color:var(--ar-blue)}
 body.ky-arc .la-list ul{margin:0;padding:0}
 body.ky-arc .la-list li{display:flex;align-items:baseline;gap:10px;padding:12px 8px;border-bottom:1px dashed var(--ar-line);transition:background .15s}
@@ -1494,3 +1495,4 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 @keyframes bmHop{0%,100%{transform:none}40%{transform:translateY(-3px)}}
 .bmb{display:inline-block;animation:bmHop .42s ease both;animation-delay:var(--d)}
 @media (prefers-reduced-motion:reduce){.bms,.bms *,.bmb{animation:none!important;transition:none!important}}
+body.ky-arc .not-home>.la-post,body.ky-arc .not-home>.la-lk,body.ky-arc .not-home>article.la-tw{border-radius:0}   /* 로그 글 상자는 각지게 (12/22) */

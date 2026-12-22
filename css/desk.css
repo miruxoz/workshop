@@ -444,3 +444,7 @@ body.wb .wb-inbox a.btn { text-decoration: none; color: inherit; }
 @media (max-width: 1099px) and (prefers-color-scheme: dark) {
   .dk-wg { background: url(../pattern/4.jpg) 0 0 / 300px auto #fff; }
 }
+
+/* ▲ TOP — 편집 도구 상자 오른쪽 아래 (PC만 · 12/22) */
+body.wb .ed-tools .ed-top { position: absolute; right: 14px; bottom: 12px; }
+@media (max-width: 780px) { body.wb .ed-tools .ed-top { display: none; } }
