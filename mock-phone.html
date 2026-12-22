@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시안 · 쿄헤이 폰 (LINE)</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
+@font-face{font-family:Umdot12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
+button{font-family:inherit}
+/* ---------- 바꿔 보기 바 ---------- */
+.mp-sw{position:sticky;top:0;z-index:500;background:rgba(255,255,255,.96);border-bottom:1px solid #e6eef6;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mp-sw h1{font:15px Mona12,sans-serif;margin:0 8px 0 0}
+.mp-g{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.mp-g>b{font-weight:normal;color:#8a96a3;font-size:11px;margin-right:2px}
+.mp-g button{font:12px Mona12,sans-serif;padding:5px 11px;border-radius:99px;border:1px solid #d3e4f3;background:#fff;color:#000;cursor:pointer}
+.mp-g button.on{background:#ddecf8;border-color:#b9d6ef}
+.mp-note{max-width:820px;margin:14px auto 0;padding:0 16px;color:#8a96a3;font-size:11.5px;line-height:1.8}
+
+/* ---------- PC: 가짜 로그 글 + 버튼 ---------- */
+.kp-page{max-width:720px;margin:26px auto 80px;padding:30px 40px;border:1px solid #e3e3e3;background:#fff}
+.kp-page h2{font:16px Mona12;text-align:center;margin:0 0 6px}
+.kp-page .kp-meta{text-align:center;color:#8e8e8e;font-size:11px;margin-bottom:22px}
+.kp-page p{line-height:2;color:#444;font-size:12.5px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.kp-open{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;padding:6px 14px 6px 10px;border:1px solid #cfe3f5;border-radius:99px;background:#f4f9fe;font:12px Mona12;color:#000;cursor:pointer;transition:transform .15s}
+.kp-open:hover{transform:translateY(-1px);background:#e9f3fc}
+.kp-open i{font-style:normal;font-size:10px;color:#8aa3b8}
+.kp-row{text-align:right;margin-top:-4px}
+
+/* ---------- 팝업 (PC) ---------- */
+.kp-ov{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;background:rgba(40,55,70,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+.kp-ov.on{opacity:1;pointer-events:auto}
+.kp-ov .kp-dev{transform:translateY(30px) scale(.96);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.kp-ov.on .kp-dev{transform:none}
+.kp-dev{position:relative;width:340px;height:min(680px,calc(100vh - 60px));padding:12px;border-radius:40px;background:#f7f7f9;border:1px solid #d6d6dc;box-shadow:0 18px 50px rgba(30,40,60,.25),inset 0 0 0 4px #fff}
+.kp-dev:before{content:"";position:absolute;top:22px;left:50%;width:56px;height:5px;margin-left:-28px;border-radius:9px;background:#d4d4da;z-index:5}
+.kp-dev .kp-scr{border-radius:30px}
+.kp-x{position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;border:1px solid #d6d6dc;background:#fff;font-size:12px;cursor:pointer;z-index:6}
+
+/* ---------- 폰 전체 화면 시안 ---------- */
+.kp-full{display:none;justify-content:center;padding:24px 12px 60px}
+.kp-full .kp-box{width:390px;max-width:100%;height:760px;border:1px solid #d3e4f3;border-radius:34px;overflow:hidden}
+.kp-full .kp-scr{border-radius:0}
+body.v-phone .kp-page{display:none}
+body.v-phone .kp-full{display:flex}
+
+/* ---------- 화면 공통 ---------- */
+.kp-scr{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.kp-st{flex:none;display:flex;justify-content:space-between;align-items:center;height:30px;padding:8px 22px 0;font:11px Mona12;color:#000}
+.kp-st b{font-weight:normal}
+.kp-st span{display:flex;gap:5px;align-items:center}
+.kp-bat{display:inline-block;width:20px;height:9px;border:1px solid #000;border-radius:2px;position:relative}
+.kp-bat:after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:60%;background:#000}
+.kp-view{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:#fff;transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.kp-view.off{transform:translateX(100%)}
+.kp-view.back{transform:translateX(-25%)}
+
+/* 홈 */
+.kp-home{padding:30px 26px;background:linear-gradient(#eaf4fd,#fff 70%)}
+.kp-clock{text-align:center;font:34px Umdot12,Mona12;margin:14px 0 4px}
+.kp-date{text-align:center;font-size:11px;color:#555;margin-bottom:34px}
+.kp-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.kp-app{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:10.5px Mona12;color:#000;padding:0}
+.kp-app i{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;font:bold 12px/1 sans-serif;font-style:normal;color:#fff;background:#06c755;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.kp-app i em{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff5b7f;color:#fff;font:10px/18px Mona12;font-style:normal}
+.kp-app.soon i{background:#e6e6e6;color:#aaa}
+.kp-app.soon{color:#aaa}
+
+/* 머리 줄 */
+.kp-hd{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-bottom:1px solid #eee;background:#fff}
+.kp-hd h3{flex:1;margin:0;font:13.5px Mona12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-hd h3 small{color:#8e8e8e;font-size:11px;margin-left:3px}
+.kp-bk{border:0;background:none;font:16px Mona12;cursor:pointer;padding:4px 6px}
+
+/* 방 목록 */
+.kp-tabs{flex:none;display:flex;border-bottom:1px solid #eee}
+.kp-tabs b{flex:1;text-align:center;padding:9px 0;font-weight:normal;font-size:11.5px;color:#999}
+.kp-tabs b.on{color:#000;box-shadow:inset 0 -2px 0 #000}
+.kp-rooms{flex:1;overflow:auto}
+.kp-room{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #f4f4f4;background:#fff;text-align:left;cursor:pointer;font:12px Mona12;color:#000}
+.kp-room:hover{background:#f7fbff}
+.kp-gav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:44px;height:44px;border-radius:15px;overflow:hidden}
+.kp-gav i{display:flex;align-items:center;justify-content:center;font:10px Mona12;font-style:normal}
+.kp-room .kp-rt{flex:1;min-width:0}
+.kp-room .kp-rt b{display:block;font-weight:normal;font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-room .kp-rt span{display:block;color:#8e8e8e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-room .kp-rm{flex:none;text-align:right;font-size:10px;color:#aaa}
+.kp-room .kp-rm em{display:inline-block;margin-top:5px;min-width:18px;padding:2px 5px;border-radius:9px;background:#06c755;color:#fff;font-style:normal;text-align:center}
+
+/* 대화 */
+.kp-chat{flex:1;overflow:auto;padding:10px 10px 18px;background:var(--kp-bg,#bccfe0)}
+body.bg-white .kp-chat{--kp-bg:#fff}
+body.bg-dot .kp-chat{--kp-bg:#fff;background-image:radial-gradient(#dbe9f6 1.2px,transparent 1.4px);background-size:14px 14px}
+.kp-day{display:table;margin:10px auto 12px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.18);color:#fff;font-size:10.5px}
+body.bg-white .kp-day,body.bg-dot .kp-day{background:#eef2f6;color:#555}
+.kp-sys{margin:10px auto;max-width:86%;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.14);color:#fff;font-size:10.5px;text-align:center;line-height:1.6}
+body.bg-white .kp-sys,body.bg-dot .kp-sys{background:#f3f3f3;color:#666}
+.kp-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
+.kp-m.first{margin-top:11px}
+.kp-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:11px Mona12;border:1px solid rgba(0,0,0,.06)}
+.kp-col{display:flex;flex-direction:column;align-items:flex-start;max-width:72%;min-width:0}
+.kp-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
+body.bg-blue .kp-nm{color:#2b3b4a}
+.kp-b{position:relative;padding:8px 11px;border-radius:16px;background:var(--c);font-size:12.5px;line-height:1.55;text-align:left;word-break:break-word;overflow-wrap:anywhere;border:1px solid rgba(0,0,0,.05)}
+.kp-m.first .kp-b{border-top-left-radius:4px}
+.kp-jp{display:block}
+.kp-ko{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.18);font-size:11.5px;color:#000}
+body.tr-tap .kp-ko{display:none}
+body.tr-tap .kp-b.open .kp-ko{display:block}
+body.tr-tap .kp-b{cursor:pointer}
+body.tr-off .kp-ko{display:none}
+.kp-meta2{flex:none;display:flex;flex-direction:column;font-size:9.5px;color:#4d5b68;line-height:1.3;padding-bottom:1px}
+body.bg-white .kp-meta2,body.bg-dot .kp-meta2{color:#999}
+.kp-meta2 em{font-style:normal}
+/* 내(쿄헤이) 말풍선 = 오른쪽 */
+.kp-m.me{padding-left:0;flex-direction:row-reverse}
+.kp-m.me .kp-col{align-items:flex-end}
+.kp-m.me .kp-av,.kp-m.me .kp-nm{display:none}
+.kp-m.me.first .kp-b{border-top-left-radius:16px;border-top-right-radius:4px}
+.kp-m.me .kp-meta2{text-align:right}
+body.me-left .kp-m.me{padding-left:44px;flex-direction:row}
+body.me-left .kp-m.me .kp-col{align-items:flex-start}
+body.me-left .kp-m.me .kp-av,body.me-left .kp-m.me .kp-nm{display:flex}
+body.me-left .kp-m.me .kp-nm{display:block}
+body.me-left .kp-m.me.first .kp-b{border-top-left-radius:4px;border-top-right-radius:16px}
+/* 사진 · 스티커 */
+.kp-ph{width:170px;padding:0;overflow:hidden;background:#fff}
+.kp-ph .kp-pi{display:flex;align-items:center;justify-content:center;height:110px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px);font-size:26px}
+.kp-ph .kp-pc{display:block;padding:7px 9px;font-size:11px;line-height:1.5;color:#333}
+.kp-stk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;min-height:100px;padding:8px;border:1px dashed rgba(0,0,0,.2);border-radius:16px;background:rgba(255,255,255,.6);font-size:10.5px;line-height:1.5;text-align:center;color:#333}
+.kp-stk b{font-size:30px;font-weight:normal;margin-bottom:4px}
+/* 입력 줄 (꾸밈) */
+.kp-in{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 14px;border-top:1px solid #eee;background:#fff;color:#bbb;font-size:11px}
+.kp-in span{flex:1;padding:7px 12px;border-radius:99px;background:#f3f3f3}
+/* 글꼴 바꾸기 */
+body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
+/* 폰에서 이 시안 페이지를 열면 전체 화면 그대로 */
+@media (max-width:600px){
+  .kp-full{padding:0}
+  .kp-full .kp-box{width:100%;height:calc(100svh - 120px);border:0;border-radius:0}
+  .kp-dev{width:calc(100vw - 24px)}
+}
+</style>
+</head>
+<body class="v-pc bg-blue tr-on">
+<div class="mp-sw">
+  <h1>📱 쿄헤이 폰 · LINE</h1>
+  <div class="mp-g" data-k="v"><b>보기</b><button data-v="pc" class="on">PC 팝업</button><button data-v="phone">폰 전체 화면</button></div>
+  <div class="mp-g" data-k="bg"><b>대화 배경</b><button data-v="blue" class="on">LINE 하늘</button><button data-v="white">흰색</button><button data-v="dot">땡땡이</button></div>
+  <div class="mp-g" data-k="tr"><b>번역</b><button data-v="on" class="on">항상 보이기</button><button data-v="tap">눌러서 펼치기</button><button data-v="off">숨기기</button></div>
+  <div class="mp-g" data-k="me"><b>쿄헤이 말풍선</b><button data-v="right" class="on">오른쪽 (내 폰)</button><button data-v="left">왼쪽</button></div>
+  <div class="mp-g" data-k="f"><b>글꼴</b><button data-v="mona" class="on">Mona12</button><button data-v="thin">ThinMulmaru</button></div>
+</div>
+<p class="mp-note">
+  · 쿄헤이 폰 시안이에요. 홈 화면 → LINE → 방 목록 → 대화 순서로 눌러서 들어가요.<br>
+  · <b>PC 팝업</b>: 로그 글 아래 「📱 이 날의 단톡」 버튼을 누르면 폰이 떠요 (글 제목 날짜에 단톡이 있을 때만 버튼이 생겨요).<br>
+  · <b>폰 전체 화면</b>: 폰에서는 화면을 꽉 채워서 진짜 폰을 들여다보는 느낌으로 열려요.<br>
+  · 대화 내용은 <code>data/samples/bw-chat-0128.txt</code> 를 그대로 읽어요. 프사는 지금은 이름 첫 글자 (나중에 📱 폰 설정에서 그림으로).
+</p>
+
+<!-- PC: 가짜 로그 글 -->
+<div class="kp-page">
+  <h2>스프링 캠프 0 : 출발 이틀 전</h2>
+  <div class="kp-meta">2014.1.28 (火) · お嬢様、餌付け中です</div>
+  <p>(로그 본문이 여기 들어가요) 하얀 입김이 흩어졌다. 숙소로 돌아가는 길, 휴대폰이 몇 번이고 짧게 울렸다 …</p>
+  <div class="kp-row"><button class="kp-open" id="kpOpen">📱 이 날의 단톡 <i>1/28</i></button></div>
+</div>
+<div class="kp-ov" id="kpOv"><div class="kp-dev"><button class="kp-x" id="kpX">✕</button><div class="kp-scr" id="kpScrPop"></div></div></div>
+
+<!-- 폰 전체 화면 -->
+<div class="kp-full"><div class="kp-box"><div class="kp-scr" id="kpScrFull"></div></div></div>
+
+<script>
+(function(){
+  /* 사람별 말풍선 색 · 프사 글자 */
+  var PPL={
+    '쿄헤이':{c:'#d6ecfb',a:'恭'}, '레이':{c:'#ece6f8',a:'怜'}, '이쿠토':{c:'#ececec',a:'幾'},
+    '타케루':{c:'#fbf3d4',a:'猛'}, '료':{c:'#ecdfcf',a:'遼'}, '키타가와':{c:'#e2f3e4',a:'北'}
+  };
+  var ME='쿄헤이', ROOM='ブルーウィングス', YK='日月火水木金土';
+  var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  /* ---- 단톡 글 읽기 ---- */
+  function parse(txt){
+    var L=txt.replace(/\r/g,'').split('\n'), out={date:null,msgs:[]}, t='', cur=null;
+    L.forEach(function(l){ var s=l.trim(), m;
+      if(!s || s==='---' || s==='블루윙스 단톡') return;
+      if(m=s.match(/^날짜:\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})/)){ out.date=[+m[1],+m[2],+m[3]]; return; }
+      if(m=s.match(/^──\s*(\d{1,2}:\d{2})\s*──$/)){ t=m[1]; return; }
+      if(/^※/.test(s)){ out.msgs.push({k:'sys',x:s.replace(/^※\s*/,''),t:t}); cur=null; return; }
+      if(m=s.match(/^(?:\[(\d{1,2}:\d{2})\]\s*)?([^|｜]+?)\s*[|｜]\s*(.+)$/)){
+        if(m[1]) t=m[1]; var who=m[2].trim(), body=m[3].trim(), k='t', x=body, mm;
+        if(mm=body.match(/^\((사진|스티커)\s*[:：]\s*(.+)\)$/)){ k=mm[1]==='사진'?'ph':'stk'; x=mm[2]; }
+        else x=body.replace(/^「([\s\S]*)」$/,'$1');
+        cur={k:k,who:who,x:x,t:t}; out.msgs.push(cur); return; }
+      if(cur && cur.k==='t' && /^\(.*\)$/.test(s) && !cur.ko){ cur.ko=s.slice(1,-1); return; }
+    });
+    return out;
+  }
+
+  /* ---- 화면 그리기 ---- */
+  function avHtml(who){ var p=PPL[who]||{c:'#eee',a:who.charAt(0)}; return '<span class="kp-av" style="background:'+p.c+'">'+esc(p.a)+'</span>'; }
+  function chatHtml(d){
+    var h='<div class="kp-day">'+d.date[1]+'/'+d.date[2]+' ('+YK.charAt(new Date(d.date[0],d.date[1]-1,d.date[2]).getDay())+')</div>', prev=null, ms=d.msgs;
+    ms.forEach(function(m,i){
+      if(m.k==='sys'){ h+='<div class="kp-sys">'+esc(m.x)+'</div>'; prev=null; return; }
+      var first=!prev || prev.who!==m.who, nx=ms[i+1], lastOfMin=!nx || nx.k==='sys' || nx.who!==m.who || nx.t!==m.t;
+      var c=(PPL[m.who]||{c:'#fff'}).c, me=m.who===ME, body;
+      if(m.k==='ph') body='<div class="kp-b kp-ph"><span class="kp-pi">📷</span><span class="kp-pc">'+esc(m.x)+'</span></div>';
+      else if(m.k==='stk') body='<div class="kp-stk"><b>🧸</b>'+esc(m.x)+'</div>';
+      else body='<div class="kp-b" style="--c:'+c+'"><span class="kp-jp">'+esc(m.x)+'</span>'+(m.ko?'<span class="kp-ko">'+esc(m.ko)+'</span>':'')+'</div>';
+      var meta=lastOfMin?'<span class="kp-meta2">'+(me?'<em>既読 5</em>':'')+'<em>'+esc(m.t)+'</em></span>':'';
+      h+='<div class="kp-m'+(first?' first':'')+(me?' me':'')+'">'+(first?avHtml(m.who):'')+'<div class="kp-col">'+(first?'<span class="kp-nm">'+esc(m.who)+'</span>':'')+body+'</div>'+meta+'</div>';
+      prev=m;
+    });
+    return h;
+  }
+  function roomName(d){ var n=ROOM; d.msgs.forEach(function(m){ var x; if(m.k==='sys' && (x=m.x.match(/방 이름을\s*「(.+)」/))) n=x[1]; }); return n; }
+
+  function build(scr,d,start){
+    var now=new Date(), hh=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+    var last=d.msgs.filter(function(m){ return m.k!=='sys'; }).pop()||{};
+    var gav=['쿄헤이','레이','이쿠토','료'].map(function(w){ return '<i style="background:'+PPL[w].c+'">'+PPL[w].a+'</i>'; }).join('');
+    scr.innerHTML=
+      '<div class="kp-st"><b>21:58</b><span>SoftBank 3G <i class="kp-bat"></i></span></div>'+
+      '<div class="kp-view kp-home" data-v="home"><div class="kp-clock">21:58</div><div class="kp-date">2014年1月28日 (火)</div>'+
+        '<div class="kp-apps"><button class="kp-app" data-go="list"><i>LINE<em>'+d.msgs.length+'</em></i>LINE</button>'+
+        '<button class="kp-app soon"><i>📷</i>写真</button><button class="kp-app soon"><i>✉</i>メール</button><button class="kp-app soon"><i>📝</i>メモ</button></div></div>'+
+      '<div class="kp-view off" data-v="list"><div class="kp-hd"><button class="kp-bk" data-go="home">‹</button><h3>トーク</h3></div>'+
+        '<div class="kp-tabs"><b>友だち</b><b class="on">トーク</b><b>タイムライン</b></div>'+
+        '<div class="kp-rooms"><button class="kp-room" data-go="chat"><span class="kp-gav">'+gav+'</span><span class="kp-rt"><b>'+esc(roomName(d))+' (6)</b><span>'+esc(last.k==='t'?last.x:last.k==='ph'?'写真を送信しました':'スタンプを送信しました')+'</span></span><span class="kp-rm">'+esc(last.t||'')+'<br><em>'+d.msgs.length+'</em></span></button></div></div>'+
+      '<div class="kp-view off" data-v="chat"><div class="kp-hd"><button class="kp-bk" data-go="list">‹</button><h3>'+esc(roomName(d))+'<small>(6)</small></h3></div>'+
+        '<div class="kp-chat">'+chatHtml(d)+'</div><div class="kp-in">＋ <span>メッセージを入力</span> ☺</div></div>';
+    var go=function(v){ var order=['home','list','chat'], k=order.indexOf(v);
+      [].forEach.call(scr.querySelectorAll('.kp-view'),function(el){ var j=order.indexOf(el.dataset.v); el.classList.toggle('off',j>k); el.classList.toggle('back',j<k); });
+      if(v==='chat'){ var c=scr.querySelector('.kp-chat'); c.scrollTop=0; } };
+    scr.onclick=function(e){ var g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
+      var b=e.target.closest('.kp-b'); if(b && document.body.classList.contains('tr-tap')) b.classList.toggle('open'); };
+    go(start||'home');
+    return go;
+  }
+
+  /* ---- 바꿔 보기 ---- */
+  var S={v:'pc',bg:'blue',tr:'on',me:'right',f:'mona'};
+  function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
+    [].forEach.call(document.querySelectorAll('.mp-g'),function(g){ [].forEach.call(g.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); }
+  document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; S[b.closest('.mp-g').dataset.k]=b.dataset.v; apply(); };
+  apply();
+
+  fetch('data/samples/bw-chat-0128.txt').then(function(r){ return r.text(); }).then(function(txt){
+    var d=parse(txt), goPop=build(document.getElementById('kpScrPop'),d,'chat');
+    build(document.getElementById('kpScrFull'),d,'home');
+    var ov=document.getElementById('kpOv');
+    document.getElementById('kpOpen').onclick=function(){ goPop('chat'); ov.classList.add('on'); };
+    document.getElementById('kpX').onclick=function(){ ov.classList.remove('on'); };
+    ov.onclick=function(e){ if(e.target===ov) ov.classList.remove('on'); };
+  });
+})();
+</script>
+</body>
+</html>
