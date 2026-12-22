@@ -1136,6 +1136,11 @@
   /* 쪽 번호를 목록 상자 안으로 */
   var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
   if(pg && list) list.appendChild(pg);
+  /* ◀ ▶ 쪽 넘김 화살표 → gif (채도는 CSS 에서 살짝 낮춰요 · 12/22) */
+  if(pg){ var ARW={p:'https://64.media.tumblr.com/49a27ccbdb2fba32b8e1fcbc5a8e4e6e/tumblr_inline_p7gi2rqvvt1qfc9y0_75sq.gifv',n:'https://64.media.tumblr.com/d71293871fba9bb268bfca303c09bf77/tumblr_inline_p7gi2r22fL1qfc9y0_75sq.gifv'};
+    var as=pg.querySelectorAll('a'), fa=as[0], la=as[as.length-1];
+    [[fa,'p'],[la,'n']].forEach(function(x){ var a=x[0]; if(!a || /\d/.test(a.textContent)) return;
+      a.classList.add('ar-arw'); a.innerHTML='<img src="'+ARW[x[1]]+'" alt="'+(x[1]==='p'?'이전':'다음')+'">'; }); }
   /* 🎪 차양(상자 맨 위) · 밑변 줄무늬(상자 맨 아래) — 글 목록 · 로그 글 (12/22) */
   [list,document.querySelector('.not-home>.la-post')].forEach(function(box){ if(!box) return;
     var a=document.createElement('div'); a.className='ar-awn'; box.insertBefore(a,box.firstChild);

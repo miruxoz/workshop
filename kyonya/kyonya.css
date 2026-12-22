@@ -1522,3 +1522,7 @@ body.ky-arc .la-list li .w{display:none}
 /* 목록 날짜도 회색 (12/22) */
 body.ky-arc .la-list .d{color:var(--ar-gray,#8e8e8e)}
 body.ky-arc .la-list .d.no{color:#bdbdbd}
+/* 쪽 넘김 화살표 gif (채도 낮춤) */
+.paging a.ar-arw{display:inline-flex;align-items:center;padding:0 4px!important;border:0!important;background:none!important}
+.paging a.ar-arw img{display:block;width:auto;height:18px;filter:saturate(.45);transition:filter .2s,transform .2s}
+.paging a.ar-arw:hover img{filter:saturate(.8);transform:scale(1.1)}
