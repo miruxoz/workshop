@@ -1152,11 +1152,11 @@
     var z=document.createElement('div'); z.className='ar-btm'; box.appendChild(z); });
   /* 🔒 → 픽셀 자물쇠 그림 */
   var LOCK='<span class="ar-lk" aria-hidden="true">t</span>';   // 🔒 대신 EmojiFont 글자 (12/22)
-  /* 글 앞머리 하트 gif (자물쇠 글은 자물쇠만) */
-  [].forEach.call(document.querySelectorAll('.la-list ul>li:not(.lock)>a'),function(a){
-    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">E</span>'); });
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
+  /* 글머리 EmojiFont E (곰 E → 자물쇠 t → 제목 = 자는 곰) */
+  [].forEach.call(document.querySelectorAll('.la-list ul>li>a'),function(a){
+    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">E</span>'); });
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
   if(document.querySelector('.not-home>.la-post, .not-home>.la-lk')) B.classList.add('ar-post');
 })();
