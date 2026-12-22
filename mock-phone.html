@@ -117,11 +117,11 @@ body.bg-white .kp-day,body.bg-dot .kp-day,body.bg-white .kp-sys,body.bg-dot .kp-
 .kp-sys{margin:10px auto;max-width:86%;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.14);color:#fff;font-size:10.5px;text-align:center;line-height:1.6}
 body.bg-white .kp-sys,body.bg-dot .kp-sys{background:#f3f3f3;color:#666}
 .kp-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
-.kp-m.first{margin-top:11px}
+.kp-m.first{margin-top:20px}
 .kp-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:11px Mona12;border:1px solid rgba(0,0,0,.06)}
 .kp-col{display:flex;flex-direction:column;align-items:flex-start;max-width:72%;min-width:0}
 .kp-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
-body.bc-me .kp-nm,body.bc-white .kp-nm{color:#000;text-decoration:underline;text-decoration-color:var(--nc);text-decoration-thickness:2px;text-underline-offset:3px}
+
 
 .kp-b{--c:var(--pc,#fff);position:relative;padding:8px 11px;border-radius:16px;background:var(--c);font-size:12.5px;line-height:1.55;text-align:left;word-break:break-word;overflow-wrap:anywhere;border:1px solid rgba(0,0,0,.05)}
 .kp-m.first .kp-b{border-top-left-radius:4px}
@@ -130,7 +130,7 @@ body{--mine:#cfe6fa}
 body.mc-green{--mine:#c9efb4}
 body.bc-me .kp-b:not(.kp-ph),body.bc-white .kp-b:not(.kp-ph){--c:#fff}
 body.bc-me .kp-m.me .kp-b:not(.kp-ph),body.bc-each .kp-m.me .kp-b:not(.kp-ph){--c:var(--mine)}
-body.bc-me .kp-av,body.bc-white .kp-av{background:#fff!important;box-shadow:0 0 0 2px var(--nc)}
+body.bc-me .kp-av,body.bc-white .kp-av{background:#fff!important;border-color:#e3e8ee}
 .kp-jp{display:block}
 .kp-ko{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.1);font-size:11.5px;color:#000}
 /* 번역 끄기 = 한국어만 */
@@ -170,7 +170,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
 }
 </style>
 </head>
-<body class="v-pc bg-blue bc-me mc-sky">
+<body class="v-pc bg-pale bc-me mc-sky">
 <div class="mp-sw">
   <h1>📱 쿄헤이 폰 · LINE</h1>
   <div class="mp-g" data-k="v"><b>보기</b><button data-v="pc" class="on">PC 팝업</button><button data-v="phone">폰 전체 화면</button></div>
@@ -286,7 +286,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
   }
 
   /* ---- 바꿔 보기 ---- */
-  var S={v:'pc',bg:'blue',bc:'me',mc:'sky',me:'right',f:'mona'};
+  var S={v:'pc',bg:'pale',bc:'me',mc:'sky',me:'right',f:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
     [].forEach.call(document.querySelectorAll('.mp-g'),function(g){ [].forEach.call(g.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); }
   document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; S[b.closest('.mp-g').dataset.k]=b.dataset.v; apply(); };
