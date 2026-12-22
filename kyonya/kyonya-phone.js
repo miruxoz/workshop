@@ -38,6 +38,24 @@
   var dkey=function(d){ return d[0]+'-'+p2(d[1])+'-'+p2(d[2]); };
   var koOnly=function(){ try{ return localStorage.getItem(KO_KEY)==='1'; }catch(e){ return false; } };
 
+  /* ---------- 이모지·카오모지 앞 띄어쓰기 (안녕😊 → 안녕 😊 · 이모지끼리/카오모지+이모지는 그대로) ---------- */
+  var EMO='(?:\\p{Extended_Pictographic}|\\p{Regional_Indicator})(?:\\uFE0F|\\u200D(?:\\p{Extended_Pictographic})\\uFE0F?|\\p{Emoji_Modifier})*';
+  var KAO='[＼\\\\ヽ٩σ✌o]?[(（][^()（）\\n]{1,16}?[)）](?:[／/ノﾉ۶oovｖ☆★♪✌]\\uFE0E?)*(?:\\uFE0F)?';
+  var SP_RE=null; try{ SP_RE=new RegExp('('+EMO+')|('+KAO+')','gu'); }catch(e){}
+  var isKao=function(k){ var in_=k.replace(/^[^(（]*[(（]|[)）][^)）]*$/g,''); return !/[\uAC00-\uD7A3\u3040-\u309F\u4E00-\u9FFF0-9a-zA-Z]{2,}/.test(in_) && /[・∀ω▽゜ﾟ^´｀`＾_;；◕≧≦°□＿><▼◡ᴗ∇￣Д益ε∪ꈍ×◉•●;´・ノ゚Ｏ∩︶ᐛ]/.test(in_); };
+  function spc(str){
+    if(!SP_RE || !str) return str;
+    var out='', last=0, prevEnd=-1;
+    str.replace(SP_RE,function(m,e,k,i){
+      if(k && !isKao(k)) return m;
+      out+=str.slice(last,i);
+      var ch=str.charAt(i-1);
+      if(i>0 && i!==prevEnd && !/[\s(（「『【"'“]/.test(ch)) out+=' ';
+      out+=m; last=i+m.length; prevEnd=last; return m; });
+    return out+str.slice(last);
+  }
+  window.KyPhoneSpc=spc;
+
   /* ---------- 단톡 출력 글 읽기 ---------- */
   function parse(txt){
     var out={date:null,msgs:[]}, t='', cur=null;
@@ -54,6 +72,7 @@
       if(cur && cur.k==='t' && !cur.ko && /^[(（][\s\S]*[)）]$/.test(s)){ cur.ko=s.slice(1,-1); return; }
       if(cur && cur.k==='t'){ if(cur.ko) cur.ko+='\n'+s; else cur.x+='\n'+s; }   // 줄바꿈된 대사
     });
+    out.msgs.forEach(function(m){ if(m.k==='t'){ m.x=spc(m.x); if(m.ko) m.ko=spc(m.ko); } });
     return out;
   }
   /* KY.LINE → 방별로 · 날짜순 */

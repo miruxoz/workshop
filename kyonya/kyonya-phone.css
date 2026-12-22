@@ -117,7 +117,7 @@
 .kp-chat::-webkit-scrollbar,.kp-rooms::-webkit-scrollbar{display:none}
 .kp-day,.kp-sys{background:rgba(70,100,130,.16);color:#3d5368}
 .kp-day{display:table;margin:14px auto 6px;padding:3px 12px;border-radius:99px;font-size:10.5px}
-.kp-sys{margin:12px auto;max-width:86%;padding:4px 12px;border-radius:99px;font-size:10.5px;text-align:center;line-height:1.6}
+.kp-sys{margin:26px auto;max-width:86%;padding:4px 12px;border-radius:99px;font-size:10.5px;text-align:center;line-height:1.6}
 .kp-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
 .kp-m.first{margin-top:20px}
 .kp-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:11px Mona12,sans-serif;background:#fff;border:1px solid #e3e8ee;overflow:hidden}

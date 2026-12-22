@@ -1556,7 +1556,7 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 .cl-ln .ln-m.me .ln-b{background:#cfe6fa}
 .cl-ln .ln-m.me.first{margin-top:30px}
 .cl-ln .ln-m.me.first .ln-b{border-top-left-radius:16px;border-top-right-radius:4px}
-.cl-ln .ln-sys{margin:12px auto;max-width:86%;padding:4px 12px;border-radius:99px;background:rgba(70,100,130,.16);color:#3d5368;font-size:10.5px;text-align:center}
+.cl-ln .ln-sys{margin:24px auto;max-width:86%;padding:4px 12px;border-radius:99px;background:rgba(70,100,130,.16);color:#3d5368;font-size:10.5px;text-align:center}
 .cl-ln .ln-ph{width:200px;padding:0;overflow:hidden}
 .cl-ln .ln-ph .ln-pi{display:block;height:90px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px)}
 .cl-ln .ln-ph .ln-pc{display:block;padding:7px 9px;font-size:11px}
