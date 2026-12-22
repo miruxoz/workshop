@@ -50,8 +50,8 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
 /* 글 */
 .bb-dbar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--a2);font-size:11.5px}
 .bb-dbar i{font-style:normal;color:var(--a)}
-.bb-et{margin:14px 0 6px;font:16px var(--bf,Mona12);font-weight:normal;padding-left:10px;border-left:3px solid var(--a)}
-.bb-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 18px;padding-left:13px;font-size:11px;color:#777}
+.bb-et{margin:14px 0 6px;font:16px var(--bf,Mona12);font-weight:normal;}
+.bb-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 18px;font-size:11px;color:#777}
 .bb-meta span{display:flex;align-items:center;gap:4px}
 .bb-meta .wx{color:#e0a020}
 .bb-body p{margin:0 0 1.5em;line-height:2;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
@@ -118,7 +118,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
 （여기는 세이 글이 들어갈 자리예요. 직접 쓰신 글이 그대로 들어가요.）
 
 （두 번째 문단 자리 · ~~취소선도 똑같이~~ 쓸 수 있어요.）`;
-  var BLOG={kyo:{t:'まいにち、だらだら。',d:'鍵かけたから誰も見ない。…はず。',nm:'恭平',pf:'（프로필 자리）',av:'恭',cnt:'000003'},
+  var BLOG={kyo:{t:'kyo41のブログ',d:'',nm:'恭平',pf:'（프로필 자리）',av:'恭',cnt:'000003'},
             sei:{t:'せいの日記',d:'（세이 블로그 소개 자리）',nm:'せい',pf:'（프로필 자리）',av:'セ',cnt:'000001'}};
   var IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
     cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
@@ -157,8 +157,8 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
   }
   function draw(who){
     var B=BLOG[who], o=parse(who==='sei'?SEI:KYO), d=o.date, wd=new Date(d[0],d[1]-1,d[2]).getDay();
-    document.getElementById('bb').innerHTML='<div class="bb"><div class="bb-fc"><b>FC2ブログ</b>新着記事 | ブログランキング<span><a href="#">管理画面</a><a href="#">ログアウト</a></span></div>'+
-      '<div class="bb-hd"><span class="bb-lock">'+sv('lock')+'非公開</span><h2>'+esc(B.t)+'</h2><br><p>'+esc(B.d)+'</p></div>'+
+    document.getElementById('bb').innerHTML='<div class="bb"><div class="bb-fc"><b>ブログ</b>新着記事 | ブログランキング<span><a href="#">管理画面</a><a href="#">ログアウト</a></span></div>'+
+      '<div class="bb-hd"><span class="bb-lock">'+sv('lock')+'非公開</span><h2>'+esc(B.t)+'</h2>'+(B.d?'<br><p>'+esc(B.d)+'</p>':'')+'</div>'+
       '<div class="bb-nav"><a class="on" href="#">TOP</a><a href="#">プロフィール</a><a href="#">アーカイブ</a></div>'+
       '<div class="bb-wrap"><div class="bb-main">'+
         '<div class="bb-dbar">'+d[0]+'年'+d[1]+'月'+d[2]+'日 <i>('+YJ.charAt(wd)+')</i></div>'+
@@ -174,7 +174,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
         '<div class="bb-box"><h4>カテゴリ</h4><ul><li><a href="#">'+(who==='sei'?'日記':'ひとりごと')+'</a><small>(2)</small></li><li><a href="#">百問百答</a><small>(0)</small></li><li><a href="#">未分類</a><small>(0)</small></li></ul></div>'+
         '<div class="bb-box bb-cnt"><h4>アクセス</h4>今まで来た人<br><b>'+B.cnt+'</b></div>'+
         '<div class="bb-box"><h4>検索フォーム</h4><div class="bb-srch"><i></i><u>検索</u></div></div>'+
-      '</aside></div><div class="bb-ft">Copyright © '+esc(B.t)+' All Rights Reserved.<br>Powered by <a href="#">FC2ブログ</a></div></div>';
+      '</aside></div><div class="bb-ft">Copyright © '+esc(B.t)+' All Rights Reserved.</div></div>';
   }
   var S={who:'kyo',sk:'plain',ly:'right',bf:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
