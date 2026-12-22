@@ -1406,7 +1406,7 @@ body:not(.in-frame) .gb-page .tt-area-write{margin-top:0;padding-top:0;border-to
 body.ky-arc .not-home{--ar-pat:url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto;--ar-w1:.66;--ar-w2:.36;
   --ar-bd:#bebebe;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--ar-fs:13px}
 /* 헤더: PC 에서만 내리면 쏙 숨고 올리면 다시 (폰은 ♡ 메뉴 줄 늘 보이게) */
-@media (min-width:781px){body.ky-arc .topbar{transition:transform .28s ease}body.ky-arc.ky-up .topbar{transform:translateY(-100%)}
+@media (min-width:781px){body.ky-arc .topbar{transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden}body.ky-arc.ky-up .topbar{transform:translateY(-100%)}
   body.ky-arc .cols{grid-template-columns:minmax(0,1fr)}
   body.ky-arc aside.right{display:none}
   body.ky-arc .not-home{max-width:760px;margin:0 auto;width:100%}}
@@ -1469,7 +1469,7 @@ body.ky-arc .la-list .paging a{min-width:22px;padding:2px 4px;text-align:center;
 body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{color:#000;text-decoration:none;background:#fff;border-color:var(--ar-line)}
 
 /* ==================== 📑 형광펜 목록 서랍 (12/21 · kyonya.js 「형광펜 목록 서랍」) ==================== */
-.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;right:0;bottom:86px;z-index:70;margin:0;width:280px;max-width:80vw;box-sizing:border-box;font:12px/1.5 Mona12,sans-serif;color:#000;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bms{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;right:0;bottom:86px;z-index:85;margin:0;width:280px;max-width:80vw;box-sizing:border-box;font:12px/1.5 Mona12,sans-serif;color:#000;transform:translateX(calc(100% + 6px));transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .bms.on{transform:none}
 .bms.out:not(.on){transform:translateX(calc(100% + 70px))}
 .bms-t{position:absolute;right:100%;bottom:0;z-index:1;display:block;width:auto;margin:0 -1px 0 0;padding:8px 9px 8px 8px;white-space:nowrap;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff6fe;border:1px solid #e3c8d4;border-right:0;border-radius:10px 0 0 10px;box-shadow:-2px 2px 0 rgba(199,154,176,.25)}

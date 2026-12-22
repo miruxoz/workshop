@@ -1135,13 +1135,17 @@
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* PC: 내리면 헤더 숨기기 · 올리면 다시 (폰은 CSS 에서 안 숨겨요) */
-  var lastY=window.scrollY, busy=false;
+  /* 방향이 바뀐 뒤 아래로 50px 넘게 내려가야 숨고, 위로 24px 올리면 나와요 (조금씩 움직일 땐 그대로 → 덜 버벅) */
+  var lastY=window.scrollY, turnY=lastY, dir=0, busy=false;
   window.addEventListener('scroll',function(){
     if(busy) return; busy=true;
     requestAnimationFrame(function(){ busy=false;
-      var y=window.scrollY, d=y-lastY;
-      if(y<80) B.classList.remove('ky-up'); else if(d>6) B.classList.add('ky-up'); else if(d<-6) B.classList.remove('ky-up');
-      if(Math.abs(d)>6 || y<80) lastY=y;
+      var y=window.scrollY, d=y-lastY; lastY=y;
+      if(!d) return;
+      var nd=d>0?1:-1; if(nd!==dir){ dir=nd; turnY=y; }
+      if(y<80) B.classList.remove('ky-up');
+      else if(dir>0 && y-turnY>50) B.classList.add('ky-up');
+      else if(dir<0 && turnY-y>24) B.classList.remove('ky-up');
     });
   },{passive:true});
 })();
@@ -1179,17 +1183,17 @@
   });
   /* 이동: 아이폰 미끄러짐(관성)을 먼저 멈추고 → 부드럽게 → 도착했나 확인, 못 갔으면 다시 */
   var goT=0, goN=0;
-  function offTop(){ var tb=document.querySelector('.topbar');
-    return (tb && /sticky|fixed/.test(getComputedStyle(tb).position) ? Math.max(0,tb.getBoundingClientRect().bottom) : 0)+40; }
+  function offTop(m){   // 문장이 화면 가운데쯤 (살짝 위) 오게
+    var r=m.getBoundingClientRect(); return Math.max(60,innerHeight*0.42-Math.min(r.height,innerHeight*0.3)/2); }
   function go(m){
     var me=++goN; clearTimeout(goT);
     window.scrollTo(0,window.scrollY);
     requestAnimationFrame(function(){
-      window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-offTop(),behavior:'smooth'});
+      window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-offTop(m),behavior:'smooth'});
       var tries=0, lastY=-1;
       (function chk(){ goT=setTimeout(function(){
         if(me!==goN) return;
-        var d=m.getBoundingClientRect().top-offTop();
+        var d=m.getBoundingClientRect().top-offTop(m);
         if(Math.abs(d)<30 || tries>=4){ hop(m); return; }
         if(window.scrollY===lastY){ tries++; window.scrollTo({top:window.scrollY+d,behavior:'smooth'}); }
         lastY=window.scrollY; chk();
