@@ -81,6 +81,19 @@
   '.a2-tt.d .st.sun i{color:#e0437f}.a2-tt.d .st.sat i{color:#3f9ad6}.a2-tt.d .st i{font-style:normal}',
   'body.a2t-d .ar-rule{margin-top:22px!important}',
   '@media (max-width:780px){.a2-tt.c .n{font-size:32px}body.a2t-d .la-tw .la-tb tbody{padding-left:66px}.a2-tt.d .st{width:50px}.a2-tt.d{gap:12px!important}}',
+  /* ───── 차양 · 줄무늬 띠 (12/22 · 보내 준 그림 옆으로 이어 붙이기) ───── */
+  '.a2-awn,.a2-stp{display:none}',
+  'body.a2h-e .la-list>.a2-awn,body.a2t-e .la-post>.a2-awn{display:block;height:44px;margin:-34px -40px 22px;background:url(https://miruxoz.github.io/workshop/pattern/awning-p.png) 0 0/290px 44px repeat-x}',
+  'body.a2h-e .la-list,body.a2t-e .not-home>.la-post{overflow:hidden}',
+  'body.a2h-f .la-hb{display:block!important;margin:0 -40px 26px!important;padding:14px 0!important;background:url(https://miruxoz.github.io/workshop/pattern/stripe-p.png) 0 0/auto 100% repeat-x!important}',
+  'body.a2h-f .la-hb>*{position:relative}',
+  'body.a2h-f .la-hb{text-align:center}',
+  'body.a2h-f .la-hb .a2-lb{display:inline-block;padding:4px 20px;background:#fff;border:1px solid #efc6d9}',
+  'body.a2h-f .la-hb small{display:inline!important;margin-left:6px!important}',
+  'body.a2t-f .la-tw .la-tb td.tt{display:none!important}',
+  'body.a2t-f .a2-tt.f{display:block;margin:0 -40px 12px;padding:16px 0;text-align:center;background:url(https://miruxoz.github.io/workshop/pattern/stripe-p.png) 0 0/auto 100% repeat-x}',
+  'body.a2t-f .a2-tt.f span{display:inline-block;max-width:calc(100% - 60px);padding:6px 22px;background:#fff;border:1px solid #efc6d9;font:16px/1.5 entergal,Mona12,sans-serif;color:#000}',
+  '@media (max-width:780px){body.a2h-e .la-list>.a2-awn,body.a2t-e .la-post>.a2-awn{margin:-26px -18px 18px;height:36px;background-size:237px 36px}body.a2h-f .la-hb,body.a2t-f .a2-tt.f{margin-left:-18px!important;margin-right:-18px!important}}',
   /* 바꿔 보기 바 */
   '.mka2{position:fixed;left:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;width:min(360px,calc(100vw - 16px));box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:9px 10px;background:#fff;border:1px solid #9cc6e8;box-shadow:3px 3px 0 rgba(156,198,232,.35);font:11px Mona12;color:#000}',
   '.mka2 .r{display:flex;align-items:center;gap:4px;flex-wrap:wrap}',
@@ -118,9 +131,15 @@
     }
   }
 
+  /* 차양 · 줄무늬 띠 조각 */
+  [$('.la-list'),$('.not-home>.la-post')].forEach(function(box){ if(!box) return; var a=document.createElement('div'); a.className='a2-awn'; box.insertBefore(a,box.firstChild); });
+  var hb=$('.la-list .la-hb');
+  if(hb && !$('.a2-lb',hb)){ var lb=document.createElement('span'); lb.className='a2-lb';
+    [].slice.call(hb.childNodes).forEach(function(n){ if(!(n.nodeType===1 && n.tagName==='SMALL')) lb.appendChild(n); }); hb.insertBefore(lb,hb.firstChild); }
+  var head2=$('.a2-head'); if(head2){ var f=document.createElement('div'); f.className='a2-tt f'; f.innerHTML='<span></span>'; f.firstChild.textContent=$('.la-post .la-tb td.tt').textContent.trim(); head2.appendChild(f); }
   var ROWS=[];
-  if(isList) ROWS.push(['h','머리글',[['a','지금'],['b','리본'],['c','폴더 탭']]],['l','목록',[['a','지금 (줄)'],['b','날짜별'],['c','목차 점선'],['d','카드 도장']]]);
-  if(isPost) ROWS.push(['t','글 제목',[['a','지금'],['b','리본 띠'],['c','큰 번호'],['d','날짜 도장']]]);
+  if(isList) ROWS.push(['h','머리글',[['a','지금'],['b','리본'],['c','폴더 탭'],['e','차양'],['f','줄무늬 띠']]],['l','목록',[['a','지금 (줄)'],['b','날짜별'],['c','목차 점선'],['d','카드 도장']]]);
+  if(isPost) ROWS.push(['t','글 제목',[['a','지금'],['b','리본 띠'],['c','큰 번호'],['d','날짜 도장'],['e','차양'],['f','줄무늬 띠']]]);
   var bar=document.createElement('div'); bar.className='mka2';
   bar.innerHTML='<div class="r top">🗂 '+(isList?'글 목록':'글 제목')+' 시안<button class="x" data-min></button></div>'+ROWS.map(function(R){
     return '<div class="r"><span>'+R[1]+'</span>'+R[2].map(function(o){ return '<button data-k="'+R[0]+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('')+'</div>'; }).join('');
@@ -129,7 +148,7 @@
     if(b.hasAttribute('data-min')) S.min=S.min?0:1; else S[b.getAttribute('data-k')]=b.getAttribute('data-v');
     save(); apply(); });
   function apply(){
-    ['l','h','t'].forEach(function(k){ ['a','b','c','d'].forEach(function(v){ B.classList.toggle('a2'+k+'-'+v,S[k]===v); }); });
+    ['l','h','t'].forEach(function(k){ ['a','b','c','d','e','f'].forEach(function(v){ B.classList.toggle('a2'+k+'-'+v,S[k]===v); }); });
     $$('button[data-k]',bar).forEach(function(b){ b.classList.toggle('on',S[b.getAttribute('data-k')]===b.getAttribute('data-v')); });
     bar.classList.toggle('min',!!S.min); bar.querySelector('[data-min]').textContent=S.min?'펼치기':'접기';
   }
