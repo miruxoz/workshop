@@ -154,7 +154,11 @@
       [].forEach.call(chat.querySelectorAll('.kp-day.hit'),function(x){ x.classList.remove('hit'); });
       chat.scrollTo({top:chat.scrollTop+pill.getBoundingClientRect().top-chat.getBoundingClientRect().top-8,behavior:'smooth'}); void pill.offsetWidth; pill.classList.add('hit'); }
     var topB=$('.kp-top');
-    chat.addEventListener('scroll',function(){ topB.classList.toggle('on',chat.scrollTop>300); },{passive:true});
+    // ▲ 는 위로 올릴 때만 잠깐 (내려 읽는 중엔 숨김 · 멈추고 1.8초 뒤 숨김)
+    var lastY=0, hideT=0;
+    chat.addEventListener('scroll',function(){ var y=chat.scrollTop, up=y<lastY-2; lastY=y;
+      if(y<300 || !up){ topB.classList.remove('on'); return; }
+      topB.classList.add('on'); clearTimeout(hideT); hideT=setTimeout(function(){ topB.classList.remove('on'); },1800); },{passive:true});
     $('.kp-trc').onchange=function(){ var on=this.checked; try{ localStorage.setItem(KO_KEY,on?'':'1'); }catch(e){} scr.classList.toggle('ko-only',!on); };
     scr.onclick=function(e){ var t=e.target;
       if(t.closest('.kp-hm')){ var o=!menu.classList.contains('on'); menu.classList.toggle('on',o); scr.classList.toggle('kp-mopen',o); return; }
