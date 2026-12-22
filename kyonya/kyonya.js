@@ -1136,16 +1136,17 @@
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* PC: 내리면 헤더 숨기기 · 올리면 다시 (폰은 CSS 에서 안 숨겨요) */
   /* 방향이 바뀐 뒤 아래로 50px 넘게 내려가야 숨고, 위로 24px 올리면 나와요 (조금씩 움직일 땐 그대로 → 덜 버벅) */
-  var lastY=window.scrollY, turnY=lastY, dir=0, busy=false;
+  var TB=document.querySelector('.topbar'), lastY=window.scrollY, turnY=lastY, dir=0, busy=false;
   window.addEventListener('scroll',function(){
     if(busy) return; busy=true;
     requestAnimationFrame(function(){ busy=false;
       var y=window.scrollY, d=y-lastY; lastY=y;
       if(!d) return;
       var nd=d>0?1:-1; if(nd!==dir){ dir=nd; turnY=y; }
-      if(y<80) B.classList.remove('ky-up');
-      else if(dir>0 && y-turnY>50) B.classList.add('ky-up');
-      else if(dir<0 && turnY-y>24) B.classList.remove('ky-up');
+      if(!TB) return;   // body 말고 머리 부분에만 표시 → 페이지 전체를 다시 계산하지 않아서 덜 버벅
+      if(y<80) TB.classList.remove('ar-hide');
+      else if(dir>0 && y-turnY>50) TB.classList.add('ar-hide');
+      else if(dir<0 && turnY-y>24) TB.classList.remove('ar-hide');
     });
   },{passive:true});
 })();
