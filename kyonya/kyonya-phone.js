@@ -28,6 +28,8 @@
     mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     note:'<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
     x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    up:'<path d="m18 15-6-6-6 6"/>',
+    cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
     phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>'
   };
   var ic=function(n){ return '<svg class="kp-i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'; };
@@ -109,23 +111,34 @@
         '<div class="kp-tabs"><b>友だち</b><b class="on">トーク</b><b>タイムライン</b></div>'+
         '<div class="kp-rooms">'+(ids.length?ids.map(roomRow).join(''):'<div class="kp-empty">아직 대화가 없어요<br>작업대 「📱 쿄헤이 폰」에서 단톡을 저장해 주세요</div>')+'</div>'+(opt.inline?'':'<button class="kp-hbar" data-close title="닫기"><i></i></button>')+'</div>'+
       '<div class="kp-view off" data-v="chat"><div class="kp-hd"><button class="kp-bk" data-go="list" title="뒤로">'+ic('back')+'</button><h3 class="kp-rn"></h3><button class="kp-hm" title="메뉴">'+ic('menu')+'</button></div>'+
-        '<div class="kp-menu"><label>'+ic('lang')+'<span>번역 보기</span><input type="checkbox" class="kp-trc"'+(koOnly()?'':' checked')+'><i class="kp-tg"></i></label></div>'+
-        '<div class="kp-chat"></div><div class="kp-in">'+ic('plus')+'<span>メッセージを入力</span>'+ic('smile')+'</div></div></div>';
+        '<div class="kp-mbg"></div><div class="kp-menu"><div class="kp-mh"><b>メニュー</b><button class="kp-mx" title="닫기">'+ic('x')+'</button></div>'+
+          '<label>'+ic('lang')+'<span>번역 보기</span><input type="checkbox" class="kp-trc"'+(koOnly()?'':' checked')+'><i class="kp-tg"></i></label>'+
+          '<div class="kp-ms">'+ic('cal')+'<span>날짜별 목록</span></div><div class="kp-dl"></div></div>'+
+        '<button class="kp-top" title="맨 위로">'+ic('up')+'</button><div class="kp-chat"></div><div class="kp-in">'+ic('plus')+'<span>メッセージを入力</span>'+ic('smile')+'</div></div></div>';
     var $=function(q){ return scr.querySelector(q); }, menu=$('.kp-menu'), chat=$('.kp-chat');
     function openRoom(r,day){
       cur=r; var cs=rooms[r]||[], n=members(r).length;
       $('.kp-rn').innerHTML=esc(roomName(r,cs))+(n?'<small>('+n+')</small>':'');
       chat.innerHTML=chatHtml(cs);
+      $('.kp-dl').innerHTML=cs.map(function(c){ var d=c.date, n=c.msgs.filter(function(m){ return m.k!=='sys'; }).length;
+        return '<button class="kp-dd" data-jump="'+c.day+'"><b>'+d[0]+'.'+d[1]+'.'+d[2]+' <i>('+YK.charAt(new Date(d[0],d[1]-1,d[2]).getDay())+')</i></b><small>'+n+'</small></button>'; }).reverse().join('')||'<div class="kp-dn">아직 없어요</div>';
       var pill=day && chat.querySelector('.kp-day[data-day="'+day+'"]');
-      setTimeout(function(){ if(pill){ chat.scrollTop=pill.offsetTop-8; pill.classList.add('hit'); } else chat.scrollTop=chat.scrollHeight; },30);
+      setTimeout(function(){ if(pill){ chat.scrollTop+=pill.getBoundingClientRect().top-chat.getBoundingClientRect().top-8; pill.classList.add('hit'); } else chat.scrollTop=chat.scrollHeight; },30);
     }
     function go(v){ var order=['home','list','chat'], k=order.indexOf(v);
       [].forEach.call(scr.querySelectorAll('.kp-view'),function(el){ var j=order.indexOf(el.dataset.v); el.classList.toggle('off',j>k); el.classList.toggle('back',j<k); });
-      menu.classList.remove('on'); }
+      menu.classList.remove('on'); scr.classList.remove('kp-mopen'); }
+    function jump(day){ var pill=chat.querySelector('.kp-day[data-day="'+day+'"]'); if(!pill) return;
+      [].forEach.call(chat.querySelectorAll('.kp-day.hit'),function(x){ x.classList.remove('hit'); });
+      chat.scrollTo({top:chat.scrollTop+pill.getBoundingClientRect().top-chat.getBoundingClientRect().top-8,behavior:'smooth'}); void pill.offsetWidth; pill.classList.add('hit'); }
+    var topB=$('.kp-top');
+    chat.addEventListener('scroll',function(){ topB.classList.toggle('on',chat.scrollTop>300); },{passive:true});
     $('.kp-trc').onchange=function(){ var on=this.checked; try{ localStorage.setItem(KO_KEY,on?'':'1'); }catch(e){} scr.classList.toggle('ko-only',!on); };
     scr.onclick=function(e){ var t=e.target;
-      if(t.closest('.kp-hm')){ menu.classList.toggle('on'); return; }
-      if(!t.closest('.kp-menu')) menu.classList.remove('on');
+      if(t.closest('.kp-hm')){ var o=!menu.classList.contains('on'); menu.classList.toggle('on',o); scr.classList.toggle('kp-mopen',o); return; }
+      if(t.closest('.kp-top')){ chat.scrollTo({top:0,behavior:'smooth'}); return; }
+      var jd=t.closest('[data-jump]'); if(jd){ menu.classList.remove('on'); scr.classList.remove('kp-mopen'); jump(jd.dataset.jump); return; }
+      if(t.closest('.kp-mx')||!t.closest('.kp-menu')){ menu.classList.remove('on'); scr.classList.remove('kp-mopen'); if(t.closest('.kp-mx')||t.closest('.kp-mbg')) return; }
       if(t.closest('[data-close]')){ if(opt.onClose) opt.onClose(); return; }
       var rm=t.closest('[data-room]'); if(rm){ openRoom(rm.dataset.room); go('chat'); return; }
       var g=t.closest('[data-go]'); if(g){ go(g.dataset.go); } };
