@@ -8,6 +8,7 @@
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
 @font-face{font-family:ThinMulmaru;src:url(https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161321@thinmulmaru/thinmulmaru/ThinMulmaru.woff2) format("woff2")}
 @font-face{font-family:Umdot12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/umdot-font@main/woff2/Umdot12.woff2) format("woff2")}
+@font-face{font-family:KpEmoji;src:local("Apple Color Emoji"),local("Segoe UI Emoji"),local("Noto Color Emoji"),local("Segoe UI Symbol");unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-2199,U+21A9-21AA,U+231A-231B,U+2328,U+23CF,U+23E9-23F3,U+23F8-23FA,U+24C2,U+25AA-25AB,U+25B6,U+25C0,U+25FB-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B07,U+2B1B-2B1C,U+2B50,U+2B55,U+3030,U+303D,U+3297,U+3299,U+FE0F,U+200D,U+1F000-1FAFF}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
@@ -119,7 +120,7 @@ body.bg-white .kp-sys,body.bg-dot .kp-sys{background:#f3f3f3;color:#666}
 .kp-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
 .kp-m.first{margin-top:20px}
 .kp-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:11px Mona12;border:1px solid rgba(0,0,0,.06)}
-.kp-col{display:flex;flex-direction:column;align-items:flex-start;max-width:72%;min-width:0}
+.kp-col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
 .kp-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
 
 
@@ -139,6 +140,7 @@ body.bc-me .kp-av,body.bc-white .kp-av{background:#fff!important;border-color:#e
 .kp-meta2{flex:none;display:flex;flex-direction:column;font-size:9.5px;color:#4d5b68;line-height:1.3;padding-bottom:1px}
 body.bg-white .kp-meta2,body.bg-dot .kp-meta2{color:#999}
 .kp-meta2 em{font-style:normal}
+body.ks-off .kp-meta2 .kp-ks{display:none}
 /* 내(쿄헤이) 말풍선 = 오른쪽 */
 .kp-m.me{padding-left:0;flex-direction:row-reverse}
 .kp-m.me .kp-col{align-items:flex-end}
@@ -151,15 +153,20 @@ body.me-left .kp-m.me .kp-av,body.me-left .kp-m.me .kp-nm{display:flex}
 body.me-left .kp-m.me .kp-nm{display:block}
 body.me-left .kp-m.me.first .kp-b{border-top-left-radius:4px;border-top-right-radius:16px}
 /* 사진 · 스티커 */
-.kp-ph{width:170px;padding:0;overflow:hidden;background:#fff}
-.kp-ph .kp-pi{display:flex;align-items:center;justify-content:center;height:110px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px);font-size:26px}
+.kp-ph{width:200px;padding:0;overflow:hidden;background:#fff}
+.kp-ph .kp-pi{display:flex;align-items:center;justify-content:center;height:120px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px);color:#9fb2c4}
+.kp-ph .kp-pi .kp-i,.kp-stk .kp-i{width:30px;height:30px;stroke-width:1.5}
+.kp-stk .kp-i{color:#9fb2c4;margin-bottom:6px}
 .kp-ph .kp-pc{display:block;padding:7px 9px;font-size:11px;line-height:1.5;color:#333}
 .kp-stk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;min-height:100px;padding:8px;border:1px dashed rgba(0,0,0,.2);border-radius:16px;background:rgba(255,255,255,.6);font-size:10.5px;line-height:1.5;text-align:center;color:#333}
-.kp-stk b{font-size:30px;font-weight:normal;margin-bottom:4px}
+
 /* 입력 줄 (꾸밈) */
 .kp-in{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 14px;border-top:1px solid #eee;background:#fff;color:#9aa5b1;font-size:11px}
 .kp-in .kp-i{width:21px;height:21px;flex:none}
 .kp-in span{flex:1;padding:7px 12px;border-radius:99px;background:#f3f3f3}
+/* 이모지: 기본(휴대폰) 이모지로 */
+body.em-os .kp-chat{font-family:KpEmoji,Mona12,sans-serif}
+body.em-os.f-thin .kp-b,body.em-os.f-thin .kp-sys{font-family:KpEmoji,ThinMulmaru,Mona12,sans-serif}
 /* 글꼴 바꾸기 */
 body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
 /* 폰에서 이 시안 페이지를 열면 전체 화면 그대로 */
@@ -170,7 +177,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
 }
 </style>
 </head>
-<body class="v-pc bg-pale bc-me mc-sky">
+<body class="v-pc bg-pale bc-me mc-sky em-os ks-on">
 <div class="mp-sw">
   <h1>📱 쿄헤이 폰 · LINE</h1>
   <div class="mp-g" data-k="v"><b>보기</b><button data-v="pc" class="on">PC 팝업</button><button data-v="phone">폰 전체 화면</button></div>
@@ -178,6 +185,8 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
   <div class="mp-g" data-k="bc"><b>말풍선 색</b><button data-v="me" class="on">쿄헤이만 색 (LINE식)</button><button data-v="each">사람별</button><button data-v="white">전부 흰색</button></div>
   <div class="mp-g" data-k="mc"><b>쿄헤이 색</b><button data-v="sky" class="on">하늘</button><button data-v="green">LINE 연두</button></div>
   <div class="mp-g" data-k="me"><b>쿄헤이 말풍선</b><button data-v="right" class="on">오른쪽 (내 폰)</button><button data-v="left">왼쪽</button></div>
+  <div class="mp-g" data-k="em"><b>이모지</b><button data-v="mona">Mona12</button><button data-v="os" class="on">기본 이모지</button></div>
+  <div class="mp-g" data-k="ks"><b>既読</b><button data-v="on" class="on">보이기</button><button data-v="off">숨기기</button></div>
   <div class="mp-g" data-k="f"><b>글꼴</b><button data-v="mona" class="on">Mona12</button><button data-v="thin">ThinMulmaru</button></div>
 </div>
 <p class="mp-note">
@@ -213,6 +222,8 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
     menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
     plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
     smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
+    cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    stk:'<path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M14 3v4a2 2 0 0 0 2 2h4"/><path d="M8 13h.01"/><path d="M16 13h.01"/><path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1"/>',
     lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'
   };
   var ic=function(n){ return '<svg class="kp-i" viewBox="0 0 24 24">'+IC[n]+'</svg>'; };   // 선 아이콘 (Lucide)
@@ -246,10 +257,10 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
       if(m.k==='sys'){ h+='<div class="kp-sys">'+esc(m.x)+'</div>'; prev=null; return; }
       var first=!prev || prev.who!==m.who, nx=ms[i+1], lastOfMin=!nx || nx.k==='sys' || nx.who!==m.who || nx.t!==m.t;
       var c=(PPL[m.who]||{c:'#fff'}).c, me=m.who===ME, body;
-      if(m.k==='ph') body='<div class="kp-b kp-ph"><span class="kp-pi">📷</span><span class="kp-pc">'+esc(m.x)+'</span></div>';
-      else if(m.k==='stk') body='<div class="kp-stk"><b>🧸</b>'+esc(m.x)+'</div>';
+      if(m.k==='ph') body='<div class="kp-b kp-ph"><span class="kp-pi">'+ic('cam')+'</span><span class="kp-pc">'+esc(m.x)+'</span></div>';
+      else if(m.k==='stk') body='<div class="kp-stk">'+ic('stk')+''+esc(m.x)+'</div>';
       else body='<div class="kp-b" style="--pc:'+c+'"><span class="kp-jp">'+esc(m.x)+'</span>'+(m.ko?'<span class="kp-ko">'+esc(m.ko)+'</span>':'')+'</div>';
-      var meta=lastOfMin?'<span class="kp-meta2">'+(me?'<em>既読 5</em>':'')+'<em>'+esc(m.t)+'</em></span>':'';
+      var meta=lastOfMin?'<span class="kp-meta2">'+(me?'<em class="kp-ks">既読 5</em>':'')+'<em>'+esc(m.t)+'</em></span>':'';
       h+='<div class="kp-m'+(first?' first':'')+(me?' me':'')+'" style="--nc:'+(NC[m.who]||'#bbb')+'">'+(first?avHtml(m.who):'')+'<div class="kp-col">'+(first?'<span class="kp-nm">'+esc(m.who)+'</span>':'')+body+'</div>'+meta+'</div>';
       prev=m;
     });
@@ -286,7 +297,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
   }
 
   /* ---- 바꿔 보기 ---- */
-  var S={v:'pc',bg:'pale',bc:'me',mc:'sky',me:'right',f:'mona'};
+  var S={v:'pc',bg:'pale',bc:'me',mc:'sky',me:'right',em:'os',ks:'on',f:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
     [].forEach.call(document.querySelectorAll('.mp-g'),function(g){ [].forEach.call(g.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); }
   document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; S[b.closest('.mp-g').dataset.k]=b.dataset.v; apply(); };
