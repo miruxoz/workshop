@@ -1123,7 +1123,7 @@
    · 단톡 내용 = kyonya-line.js (작업대 「📱 쿄헤이 폰」이 저장 · 1~2분 뒤 반영) */
 (function(){
   var me=document.currentScript, base=(me&&me.src?me.src.replace(/[^\/]*$/,''):'')||'https://miruxoz.github.io/workshop/kyonya/';
-  var V='?v=1222e', got=0, wait=[];
+  var V='?v=1222f', got=0, wait=[];
   function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=s.onerror=cb; document.body.appendChild(s); }
   function data(cb){ if(window.KY && KY.LINE) return cb(); js(base+'kyonya-line.js?t='+Math.floor(Date.now()/60000),cb); }
   function ready(cb){ if(window.KyPhone) return data(cb); wait.push(cb); if(got) return; got=1;

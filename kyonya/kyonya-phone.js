@@ -88,7 +88,7 @@
 
   /* ---------- 말풍선 ---------- */
   // 프사 값: 그림 주소 / 'user' (👤 기본 프사 · Lucide user-round) / 글자
-  var DAV='<span class="kp-dav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>';
+  var DAV='<span class="kp-dav"><svg overflow="visible" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0v6h16z"/></svg></span>';
   function avMark(a){ return /^https?:|^data:/.test(a)?'<img src="'+esc(a)+'" alt="">':(a==='user'||a==='👤')?DAV:esc(a); }
   function avIn(who){ return avMark(AV[who]||who.charAt(0)); }
   function avHtml(who){ return '<span class="kp-av">'+avIn(who)+'</span>'; }

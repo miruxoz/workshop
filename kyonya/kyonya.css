@@ -1543,7 +1543,7 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 .cl-ln .ln-m.first{margin-top:18px}
 .cl-ln .ln-hd+.ln-m{margin-top:0}
 .cl-ln .ln-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#fff;border:1px solid #e3e8ee;overflow:hidden}
-.cl-ln .kp-dav{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;background:#c9d3dd}
+.cl-ln .kp-dav{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;background:#c9d3dd;overflow:hidden}
 .cl-ln .kp-dav svg{width:78%;height:78%;margin-bottom:-6%;fill:#fff;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
 .cl-ln .ln-av img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
 .cl-ln .ln-col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
