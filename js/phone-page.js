@@ -7,7 +7,7 @@
   const $ = id => document.getElementById(id);
   const FILE = 'kyonya/kyonya-line.js';
   const HEAD = '/* 📱 쿄헤이 폰 단톡 — 작업대 「📱 쿄헤이 폰」이 자동으로 새로 써요 (직접 안 고쳐도 돼요) */\nwindow.KY = window.KY || {};\nKY.LINE = ';
-  const OOC = `[OOC] 블루윙스 단톡 출력
+  const OOC_T = `[OOC] 블루윙스 단톡 출력
 지금까지의 로그 이후 시점, 블루윙스 LINE 단체방 대화를 아래 형식 그대로 출력.
 
 형식 (첫 줄은 반드시 「블루윙스 단톡」):
@@ -42,7 +42,12 @@
 - HTML·마크다운 서식 없이 일반 텍스트로, 전체를 코드블록 하나에 넣어 출력
 - 다음 표현 사용 금지: 4차원, 순한 4차원, 궤적 계산, 필드 디렉터, 빙썅`;
 
-  let LIST = [], SHA = '', cur = null;
+  /* 방에 맞춰 OOC 채우기 (첫 줄 이름 · 멤버 줄) */
+  const ooc = r => { const R = rooms()[r] || {}, t = R.title || '블루윙스 단톡';
+    return OOC_T.replace(/블루윙스 단톡/g, t).replace(/블루윙스 LINE 단체방/, t.replace(/\s*단톡$/, '') + ' LINE 단체방').replace(/- 멤버: .*/, '- 멤버: ' + (R.who || '')); };
+
+  let LIST = [], SET = { av: {}, rooms: {} }, SHA = '', cur = null;
+  const rooms = () => (SET.rooms && Object.keys(SET.rooms).length ? SET.rooms : KyPhone.defaults.rooms);
   const p2 = n => String(n).padStart(2, '0');
   const dk = d => `${d[0]}-${p2(d[1])}-${p2(d[2])}`;
   const YK = '日月火水木金土';
@@ -60,22 +65,27 @@
     if (tok) h.Authorization = `Bearer ${tok}`;
     return fetch(`https://api.github.com/repos/${r.owner}/${r.repo}/contents/${FILE}` + (opts.method ? '' : `?t=${Date.now()}`), { ...opts, headers: h, cache: 'no-store' });
   }
-  const fromText = t => { const m = String(t).match(/KY\.LINE\s*=\s*(\[[\s\S]*\])\s*;?\s*$/); return m ? JSON.parse(m[1]) : []; };
+  const fromText = t => { const out = { list: [], set: { av: {}, rooms: {} } };
+    String(t).split('\n').forEach(l => { let m;
+      if ((m = l.match(/^KY\.LINE\s*=\s*(\[.*\]);?\s*$/))) out.list = JSON.parse(m[1]);
+      else if ((m = l.match(/^KY\.LINE_SET\s*=\s*(\{.*\});?\s*$/))) out.set = Object.assign(out.set, JSON.parse(m[1])); });
+    return out; };
+  const take = o => { LIST = o.list; SET = o.set; window.KY = window.KY || {}; KY.LINE_SET = SET; return LIST; };
   async function pull() {
     try {
       const res = await api();
-      if (res.ok) { const j = await res.json(); SHA = j.sha; return fromText(dec(j.content)); }
-      if (res.status === 404) { SHA = ''; return []; }
+      if (res.ok) { const j = await res.json(); SHA = j.sha; return take(fromText(dec(j.content))); }
+      if (res.status === 404) { SHA = ''; return take({ list: [], set: { av: {}, rooms: {} } }); }
     } catch (e) {}
     const r2 = await fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' });   // 깃허브 API가 안 되면 사이트 파일로
     SHA = '';
-    return r2.ok ? fromText(await r2.text()) : [];
+    return take(r2.ok ? fromText(await r2.text()) : { list: [], set: { av: {}, rooms: {} } });
   }
-  async function push(list, msg) {
+  async function push(list, msg, set = SET) {
     const { tok } = tgt();
     if (!tok) throw new Error('🗂 보관함에서 깃허브 토큰을 먼저 설정해 주세요');
     const fresh = await api(); if (fresh.ok) SHA = (await fresh.json()).sha;
-    const body = HEAD + JSON.stringify(list.map(({ id, room, d, txt }) => ({ id, room, d, txt }))) + ';\n';
+    const body = HEAD + JSON.stringify(list.map(({ id, room, d, txt }) => ({ id, room, d, txt }))) + ';\nKY.LINE_SET = ' + JSON.stringify(set) + ';\n';
     const put = await api({ method: 'PUT', body: JSON.stringify({ message: msg, content: enc(body), ...(SHA ? { sha: SHA } : {}) }) });
     if (!put.ok) throw new Error(`저장 실패 (${put.status})`);
     SHA = (await put.json()).content.sha;
@@ -85,7 +95,7 @@
   const prevScr = $('phScr');
   function preview(day) {
     const list = cur ? LIST.filter(x => x.id !== cur.id).concat([cur]) : LIST;
-    window.KY = window.KY || {};
+    window.KY = window.KY || {}; KY.LINE_SET = SET;
     KyPhone.mount(prevScr, list.map(x => ({ ...x })), day ? { day, inline: true } : { start: 'home', inline: true });
   }
   function check() {
@@ -94,11 +104,15 @@
     const p = KyPhone.parse(t);
     if (!p.date) { cur = null; sum.className = 'ph-sum bad'; sum.innerHTML = '⚠ <b>날짜: 2014년 ○월 ○일</b> 줄을 못 찾았어요'; preview(); return; }
     const d = dk(p.date), who = [...new Set(p.msgs.filter(m => m.who).map(m => m.who))];
+    const first = (t.split('\n').find(l => l.trim()) || '').trim(), R = rooms();
+    const byTitle = Object.keys(R).find(k => R[k].title && R[k].title === first);   // 첫 줄 이름으로 방 찾기
+    if (byTitle && $('phRoom').value !== byTitle) $('phRoom').value = byTitle;
+    const room = $('phRoom').value || 'bw';
     const n = k => p.msgs.filter(m => m.k === k).length;
-    cur = { id: 'bw-' + d.replace(/-/g, ''), room: 'bw', d, txt: t };
+    cur = { id: room + '-' + d.replace(/-/g, ''), room, d, txt: t };
     const dup = LIST.some(x => x.id === cur.id);
     sum.className = 'ph-sum' + (p.msgs.length ? '' : ' bad');
-    sum.innerHTML = `📅 <b>${nice(d)}</b> · 💬 메시지 ${n('t')}개${n('ph') ? ` · 📷 사진 ${n('ph')}` : ''}${n('stk') ? ` · 🧸 스티커 ${n('stk')}` : ''}${n('sys') ? ` · ※ ${n('sys')}` : ''}<br>👥 ${who.map(esc).join(', ') || '(아무도 없음)'}${dup ? '<br>🔁 이 날짜 단톡이 이미 있어요 — 저장하면 바꿔요' : ''}`;
+    sum.innerHTML = `💬 <b>${esc((R[room] || {}).name || room)}</b> · 📅 <b>${nice(d)}</b> · 💬 메시지 ${n('t')}개${n('ph') ? ` · 📷 사진 ${n('ph')}` : ''}${n('stk') ? ` · 🧸 스티커 ${n('stk')}` : ''}${n('sys') ? ` · ※ ${n('sys')}` : ''}<br>👥 ${who.map(esc).join(', ') || '(아무도 없음)'}${dup ? '<br>🔁 이 방에 이 날짜 단톡이 이미 있어요 — 저장하면 바꿔요' : ''}`;
     preview(d);
   }
   let tm; $('phIn').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(check, 250); });
@@ -108,7 +122,7 @@
     const L = [...LIST].sort((a, b) => a.d < b.d ? 1 : -1);
     $('phList').innerHTML = L.length ? L.map(x => {
       const p = KyPhone.parse(x.txt), last = p.msgs.filter(m => m.k === 't').pop();
-      return `<div class="ph-it" data-id="${esc(x.id)}"><span class="d">${nice(x.d)}</span><span class="s">💬 ${p.msgs.length} · ${esc(last ? last.x : '')}</span>
+      return `<div class="ph-it" data-id="${esc(x.id)}"><span class="d">${nice(x.d)}</span><span class="d" style="font-size:10.5px;color:var(--ink-soft)">${esc((rooms()[x.room] || {}).name || x.room)}</span><span class="s">💬 ${p.msgs.length} · ${esc(last ? last.x : '')}</span>
         <button class="btn white mini" data-act="see">👀 보기</button><button class="btn white mini" data-act="edit">✏ 고치기</button><button class="btn white mini" data-act="del">🗑</button></div>`;
     }).join('') : '<div class="ph-empty">아직 저장된 단톡이 없어요</div>';
   }
@@ -142,13 +156,50 @@
     finally { btn.disabled = false; }
   };
   $('phClear').onclick = () => { $('phIn').value = ''; check(); state('phState', ''); };
-  $('phOoc').onclick = async () => { await copyText(OOC); toast('📋 단톡 OOC 복사했어요'); };
+  $('phOoc').onclick = async () => { await copyText(ooc($('phOocRoom').value)); toast('📋 단톡 OOC 복사했어요'); };
+  $('phRoom').onchange = check;
+
+  /* ---------- ⚙ 폰 설정 (프사 · 방) ---------- */
+  const avOf = n => (SET.av || {})[n] || '';
+  const people = () => { const s = new Set(Object.keys(KyPhone.defaults.av)); Object.keys(SET.av || {}).forEach(n => s.add(n));
+    Object.keys(rooms()).forEach(r => String(rooms()[r].who || '').replace(/[(（][^)）]*[)）]/g, '').split(/[,，、]/).map(x => x.trim()).filter(Boolean).forEach(n => s.add(n))); return [...s]; };
+  const pv = n => { const u = avOf(n); return /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); };
+  function drawSet() {
+    $('phAvs').innerHTML = people().map(n => `<div class="ph-av" data-n="${esc(n)}"><span class="pv">${pv(n)}</span><b title="${esc(n)}">${esc(n)}</b><input class="tx" value="${esc(avOf(n))}" placeholder="그림 주소 (https://…)"></div>`).join('');
+    const R = rooms();
+    $('phRooms').innerHTML = Object.keys(R).map(k => `<div class="ph-rm" data-r="${esc(k)}">
+      <span>LINE 방 이름</span><input class="tx" data-f="name" value="${esc(R[k].name || '')}" placeholder="예: ブルーウィングス">
+      <span>OOC 첫 줄</span><input class="tx" data-f="title" value="${esc(R[k].title || '')}" placeholder="예: 블루윙스 단톡">
+      <span>멤버</span><textarea class="tx" data-f="who" placeholder="쉼표로 · 괄호 안은 성격 설명 (OOC에 그대로)">${esc(R[k].who || '')}</textarea>
+      <div class="rf"><span>방 코드: ${esc(k)}${LIST.some(x => x.room === k) ? ` · 단톡 ${LIST.filter(x => x.room === k).length}개` : ''}</span>${k === 'bw' ? '' : '<button class="btn white mini" data-del>🗑 방 지우기</button>'}</div></div>`).join('');
+    const opts = Object.keys(R).map(k => `<option value="${esc(k)}">${esc(R[k].title || R[k].name || k)}</option>`).join('');
+    ['phOocRoom', 'phRoom'].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (v && R[v]) $(id).value = v; });
+  }
+  function readSet() {
+    const av = {}; document.querySelectorAll('#phAvs .ph-av').forEach(el => { const u = el.querySelector('input').value.trim(); if (u) av[el.dataset.n] = u; });
+    const rs = {}; document.querySelectorAll('#phRooms .ph-rm').forEach(el => { const o = {}; el.querySelectorAll('[data-f]').forEach(i => o[i.dataset.f] = i.value.trim()); rs[el.dataset.r] = o; });
+    return { av, rooms: rs };
+  }
+  $('phAvs').addEventListener('input', e => { const it = e.target.closest('.ph-av'); if (!it) return; const u = e.target.value.trim(), n = it.dataset.n;
+    it.querySelector('.pv').innerHTML = /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); });
+  $('phAvAdd').onclick = () => { const n = $('phAvNew').value.trim(); if (!n) return; SET = readSet(); if (!(n in SET.av)) SET.av[n] = ''; $('phAvNew').value = '';
+    drawSet(); const row = [...document.querySelectorAll('#phAvs .ph-av')].find(x => x.dataset.n === n); if (row) row.querySelector('input').focus(); };
+  $('phRoomAdd').onclick = () => { SET = readSet(); let k = 'r' + Date.now().toString(36).slice(-4); SET.rooms[k] = { name: '', title: '', who: '' }; drawSet(); };
+  $('phRooms').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return; const k = b.closest('[data-r]').dataset.r;
+    if (LIST.some(x => x.room === k) && !confirm('이 방에 저장된 단톡이 있어요. 방을 지우면 블로그에서 그 단톡이 방 코드 이름으로 보여요. 지울까요?')) return;
+    SET = readSet(); delete SET.rooms[k]; drawSet(); };
+  $('phSetSave').onclick = async () => {
+    const mine = readSet(), btn = $('phSetSave'); btn.disabled = true;
+    try { state('phSetState', '저장하는 중…'); await pull(); SET = mine; KY.LINE_SET = SET; await push(LIST, '📱 쿄헤이 폰: 설정 저장', SET);
+      drawSet(); render(); check(); state('phSetState', '💾 저장했어요 · 1~2분 뒤 블로그 반영'); toast('⚙ 폰 설정을 저장했어요'); }
+    catch (er) { state('phSetState', '⚠ ' + er.message, true); } finally { btn.disabled = false; } };
 
   /* ---------- 시작 ---------- */
   (async () => {
     preview();
     try { state('phListState', '불러오는 중…'); LIST = await pull(); state('phListState', SHA ? '☁ 깃허브와 같아요' : '📄 사이트 파일에서 읽음'); }
     catch (e) { state('phListState', '⚠ ' + e.message, true); }
-    render(); check();
+    if (!Object.keys(SET.rooms || {}).length) SET.rooms = JSON.parse(JSON.stringify(KyPhone.defaults.rooms));
+    drawSet(); render(); check();
   })();
 })();

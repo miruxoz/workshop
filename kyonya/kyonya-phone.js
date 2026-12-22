@@ -9,8 +9,13 @@
   var KY=window.KY=window.KY||{};
   var ME='쿄헤이', YK='日月火水木金土';
   /* 방 · 사람 (프사 그림은 나중에 📱 폰 설정에서 · 지금은 한자 한 글자) */
-  var ROOMS=KY.LINE_ROOMS||{ bw:{ name:'ブルーウィングス', n:6, who:['쿄헤이','레이','이쿠토','료'] } };
-  var AV=KY.LINE_AV||{ '쿄헤이':'恭','레이':'怜','이쿠토':'幾','타케루':'猛','료':'遼','키타가와':'北' };
+  /* 기본값 · 작업대 「⚙ 폰 설정」에서 바꾸면 KY.LINE_SET 이 이걸 덮어요 */
+  var DEF_ROOMS={ bw:{ name:'ブルーウィングス', title:'블루윙스 단톡', who:'쿄헤이, 레이, 이쿠토, 타케루, 료, 키타가와(매니저 · 소심하고 소시민적, 쿄헤이한테 자주 놀림받음)' } };
+  var DEF_AV={ '쿄헤이':'恭','레이':'怜','이쿠토':'幾','타케루':'猛','료':'遼','키타가와':'北' };
+  var ROOMS=DEF_ROOMS, AV=DEF_AV;
+  function cfg(){ var S=KY.LINE_SET||{}; ROOMS=S.rooms&&Object.keys(S.rooms).length?S.rooms:DEF_ROOMS; AV={}; var k; for(k in DEF_AV) AV[k]=DEF_AV[k]; for(k in (S.av||{})) if(S.av[k]) AV[k]=S.av[k]; }
+  /* 방 멤버 이름만 (괄호 설명 빼고) */
+  function members(r){ var R=ROOMS[r]||{}; return String(R.who||'').replace(/[(（][^)）]*[)）]/g,'').split(/[,，、]/).map(function(x){ return x.trim(); }).filter(Boolean); }
   var KO_KEY='kpKoOnly';
   var IC={
     back:'<path d="m15 18-6-6 6-6"/>',
@@ -57,11 +62,12 @@
     Object.keys(rooms).forEach(function(r){ rooms[r].sort(function(a,b){ return a.day<b.day?-1:a.day>b.day?1:0; }); });
     return rooms;
   }
-  function roomName(r,chats){ var n=(ROOMS[r]||{}).name||r; chats.forEach(function(c){ c.msgs.forEach(function(m){ var x; if(m.k==='sys' && (x=m.x.match(/방\s*이름을\s*「(.+)」/))) n=x[1]; }); }); return n; }
+  function roomName(r,chats){ var n=(ROOMS[r]||{}).name||r; if(!chats.length) return n; chats.forEach(function(c){ c.msgs.forEach(function(m){ var x; if(m.k==='sys' && (x=m.x.match(/방\s*이름을\s*「(.+)」/))) n=x[1]; }); }); return n; }
   function lastMsg(chats){ for(var i=chats.length-1;i>=0;i--){ var ms=chats[i].msgs; for(var j=ms.length-1;j>=0;j--) if(ms[j].k!=='sys') return ms[j]; } return {}; }
 
   /* ---------- 말풍선 ---------- */
-  function avHtml(who){ var a=AV[who]||who.charAt(0); return '<span class="kp-av">'+(/^https?:/.test(a)?'<img src="'+esc(a)+'" alt="">':esc(a))+'</span>'; }
+  function avIn(who){ var a=AV[who]||who.charAt(0); return /^https?:/.test(a)?'<img src="'+esc(a)+'" alt="">':esc(a); }
+  function avHtml(who){ return '<span class="kp-av">'+avIn(who)+'</span>'; }
   function chatHtml(chats){
     var h='';
     chats.forEach(function(c){
@@ -82,14 +88,15 @@
 
   /* ---------- 화면 만들기 ---------- */
   function mount(scr,list,opt){
-    opt=opt||{};
+    opt=opt||{}; cfg();
     var rooms=load(list||KY.LINE), ids=Object.keys(rooms), all=[];
     ids.forEach(function(r){ all=all.concat(rooms[r]); }); all.sort(function(a,b){ return a.day<b.day?-1:1; });
     var lastC=all[all.length-1], lastM=lastC?lastMsg([lastC]):{}, clock=lastM.t||'21:00', today=lastC?lastC.date:[2014,1,1];
     var unread=lastC?lastC.msgs.length:0, cur=opt.room||ids[0];
-    var roomRow=function(r){ var cs=rooms[r], lm=lastMsg(cs), R=ROOMS[r]||{}, who=R.who||Object.keys(AV).slice(0,4);
-      return '<button class="kp-room" data-room="'+esc(r)+'"><span class="kp-gav">'+who.slice(0,4).map(function(w){ return '<i>'+esc(AV[w]||w.charAt(0))+'</i>'; }).join('')+'</span>'+
-        '<span class="kp-rt"><b>'+esc(roomName(r,cs))+(R.n?' ('+R.n+')':'')+'</b><span>'+esc(lm.k==='t'?lm.x:lm.k==='ph'?'写真を送信しました':lm.k==='stk'?'スタンプを送信しました':'')+'</span></span>'+
+    var roomRow=function(r){ var cs=rooms[r], lm=lastMsg(cs), who=members(r), n=who.length;
+      if(!who.length) who=Object.keys(AV);
+      return '<button class="kp-room" data-room="'+esc(r)+'"><span class="kp-gav">'+who.slice(0,4).map(function(w){ return '<i>'+avIn(w)+'</i>'; }).join('')+'</span>'+
+        '<span class="kp-rt"><b>'+esc(roomName(r,cs))+(n?' ('+n+')':'')+'</b><span>'+esc(lm.k==='t'?lm.x:lm.k==='ph'?'写真を送信しました':lm.k==='stk'?'スタンプを送信しました':'')+'</span></span>'+
         '<span class="kp-rm">'+(cs.length?cs[cs.length-1].date[1]+'/'+cs[cs.length-1].date[2]:'')+'<br>'+esc(lm.t||'')+'</span></button>'; };
     scr.className='kp-scr'+(koOnly()?' ko-only':'');
     scr.innerHTML=
@@ -106,8 +113,8 @@
         '<div class="kp-chat"></div><div class="kp-in">'+ic('plus')+'<span>メッセージを入力</span>'+ic('smile')+'</div></div></div>';
     var $=function(q){ return scr.querySelector(q); }, menu=$('.kp-menu'), chat=$('.kp-chat');
     function openRoom(r,day){
-      cur=r; var cs=rooms[r]||[], R=ROOMS[r]||{};
-      $('.kp-rn').innerHTML=esc(roomName(r,cs))+(R.n?'<small>('+R.n+')</small>':'');
+      cur=r; var cs=rooms[r]||[], n=members(r).length;
+      $('.kp-rn').innerHTML=esc(roomName(r,cs))+(n?'<small>('+n+')</small>':'');
       chat.innerHTML=chatHtml(cs);
       var pill=day && chat.querySelector('.kp-day[data-day="'+day+'"]');
       setTimeout(function(){ if(pill){ chat.scrollTop=pill.offsetTop-8; pill.classList.add('hit'); } else chat.scrollTop=chat.scrollHeight; },30);
@@ -153,5 +160,5 @@
   /* 이 날 단톡이 있는지 */
   function has(day){ var r=load(KY.LINE), y=false; Object.keys(r).forEach(function(k){ if(r[k].some(function(c){ return c.day===day; })) y=true; }); return y; }
 
-  window.KyPhone={ parse:parse, mount:mount, open:open, close:close, has:has, icon:ic, dkey:dkey };
+  window.KyPhone={ members:function(r){ cfg(); return members(r); }, rooms:function(){ cfg(); return ROOMS; }, defaults:{rooms:DEF_ROOMS,av:DEF_AV}, parse:parse, mount:mount, open:open, close:close, has:has, icon:ic, dkey:dkey };
 })();

@@ -83,7 +83,8 @@
 .kp-room{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #f4f4f4;border-radius:0;background:#fff;text-align:left;cursor:pointer;font:12px Mona12,sans-serif}
 .kp-room:hover{background:#f7fbff}
 .kp-gav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:44px;height:44px;border-radius:15px;overflow:hidden;background:#eef2f6}
-.kp-gav i{display:flex;align-items:center;justify-content:center;font:10px Mona12,sans-serif;font-style:normal;background:#fff}
+.kp-gav i{display:flex;align-items:center;justify-content:center;font:10px Mona12,sans-serif;font-style:normal;background:#fff;overflow:hidden}
+.kp-gav i img{width:100%;height:100%;object-fit:cover;display:block}
 .kp-rt{flex:1;min-width:0}
 .kp-rt b{display:block;font-weight:normal;font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kp-rt span{display:block;color:#8e8e8e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -112,6 +113,7 @@
 .kp-tm{flex:none;font-size:9.5px;color:#7d8c99;line-height:1.3;padding-bottom:1px}
 /* 내(쿄헤이) 말풍선 = 오른쪽 · 하늘 */
 .kp-m.me{padding-left:0;flex-direction:row-reverse}
+.kp-m.me.first{margin-top:34px}   /* 쿄헤이는 이름 줄이 없어서 → 다른 사람 사이(이름 줄 + 20px)와 같은 간격으로 */
 .kp-m.me .kp-col{align-items:flex-end}
 .kp-m.me .kp-b{background:#cfe6fa}
 .kp-m.me.first .kp-b{border-top-left-radius:16px;border-top-right-radius:4px}
