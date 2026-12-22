@@ -1127,6 +1127,9 @@
   /* 제목 아래 별 점선 */
   var tb=document.querySelector('.not-home>.la-post .la-tb');
   if(tb){ var r=document.createElement('div'); r.className='ar-rule'; r.textContent='☆'; tb.parentNode.insertBefore(r,tb.nextSibling); }
+  /* 목록 머리글: 「の記事一覧」 글자만 빼기 */
+  var hb=document.querySelector('.la-list .la-hb');
+  if(hb) [].forEach.call(hb.childNodes,function(t){ if(t.nodeType===3) t.nodeValue=t.nodeValue.replace(/\s*の記事一覧\s*/,' '); });
   /* 쪽 번호를 목록 상자 안으로 */
   var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
   if(pg && list) list.appendChild(pg);
