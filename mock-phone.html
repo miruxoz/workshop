@@ -177,7 +177,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
 }
 </style>
 </head>
-<body class="v-pc bg-pale bc-me mc-sky em-os ks-on">
+<body class="v-pc bg-pale bc-me mc-sky em-os ks-off">
 <div class="mp-sw">
   <h1>📱 쿄헤이 폰 · LINE</h1>
   <div class="mp-g" data-k="v"><b>보기</b><button data-v="pc" class="on">PC 팝업</button><button data-v="phone">폰 전체 화면</button></div>
@@ -186,7 +186,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
   <div class="mp-g" data-k="mc"><b>쿄헤이 색</b><button data-v="sky" class="on">하늘</button><button data-v="green">LINE 연두</button></div>
   <div class="mp-g" data-k="me"><b>쿄헤이 말풍선</b><button data-v="right" class="on">오른쪽 (내 폰)</button><button data-v="left">왼쪽</button></div>
   <div class="mp-g" data-k="em"><b>이모지</b><button data-v="mona">Mona12</button><button data-v="os" class="on">기본 이모지</button></div>
-  <div class="mp-g" data-k="ks"><b>既読</b><button data-v="on" class="on">보이기</button><button data-v="off">숨기기</button></div>
+  <div class="mp-g" data-k="ks"><b>既読</b><button data-v="on">보이기</button><button data-v="off" class="on">숨기기</button></div>
   <div class="mp-g" data-k="f"><b>글꼴</b><button data-v="mona" class="on">Mona12</button><button data-v="thin">ThinMulmaru</button></div>
 </div>
 <p class="mp-note">
@@ -297,7 +297,7 @@ body.f-thin .kp-b,body.f-thin .kp-sys{font-family:ThinMulmaru,Mona12,sans-serif}
   }
 
   /* ---- 바꿔 보기 ---- */
-  var S={v:'pc',bg:'pale',bc:'me',mc:'sky',me:'right',em:'os',ks:'on',f:'mona'};
+  var S={v:'pc',bg:'pale',bc:'me',mc:'sky',me:'right',em:'os',ks:'off',f:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
     [].forEach.call(document.querySelectorAll('.mp-g'),function(g){ [].forEach.call(g.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); }
   document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; S[b.closest('.mp-g').dataset.k]=b.dataset.v; apply(); };
