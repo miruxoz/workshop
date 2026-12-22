@@ -33,12 +33,12 @@ body.who-sei .bb{--a:#d0699a;--a2:#fbe3ee;--a3:#fff7fb;--ln:#f0cddd}
 .bb-hd{position:relative;padding:26px 26px 22px;border-bottom:1px solid var(--ln);background:var(--a3)}
 body.sk-check .bb-hd{background:repeating-conic-gradient(var(--a2) 0 25%,#fff 0 50%) 0 0/16px 16px}
 body.sk-dot .bb-hd{background:radial-gradient(var(--a2) 2px,transparent 2.5px) 0 0/14px 14px,#fff}
-.bb-hd h2{display:inline-block;margin:0;padding:4px 10px;background:#fff;font:20px var(--bf,Mona12);letter-spacing:.05em;font-weight:normal}
+.bb-hd h2{display:inline-block;margin:0;padding:0;font:20px var(--bf,Mona12);letter-spacing:.05em;font-weight:normal}
 .bb-hd p{margin:10px 0 0;font-size:11px;color:#666}
 body.sk-check .bb-hd p,body.sk-dot .bb-hd p{display:inline-block;background:#fff;padding:2px 8px}
 .bb-lock{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--ln);border-radius:99px;background:#fff;font-size:10.5px;color:var(--a)}
 .bb-lock svg,.bb-ic{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.bb-nav{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--ln);font-size:11px}
+.bb-nav{display:flex;align-items:center;gap:2px;padding:0 18px;border-bottom:1px solid var(--ln);font-size:11px}
 .bb-nav a{padding:7px 10px;color:#555;text-decoration:none}
 .bb-nav a.on{color:var(--a);box-shadow:inset 0 -2px 0 var(--a)}
 /* 몸 */
@@ -46,6 +46,20 @@ body.sk-check .bb-hd p,body.sk-dot .bb-hd p{display:inline-block;background:#fff
 body.ly-left .bb-wrap{flex-direction:row-reverse}
 .bb-main{flex:1;min-width:0}
 .bb-side{flex:none;width:190px;display:flex;flex-direction:column;gap:18px;font-size:11px}
+/* 📱 폰: 옆 칸 → 오른쪽 서랍 */
+.bb-hm,.bb-sx,.bb-mbg{display:none}
+.bb-prof .bb-pt{color:#999}
+@media(max-width:700px){
+  .bb-hm{display:flex;align-items:center;justify-content:center;margin-left:auto;width:32px;height:30px;padding:0;border:0;background:none;color:#555;cursor:pointer}
+  .bb-hm svg{width:20px;height:20px}
+  .bb-mbg{display:block;position:fixed;inset:0;z-index:90;background:rgba(30,40,55,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+  .bb.open .bb-mbg{opacity:1;pointer-events:auto}
+  .bb-side{position:fixed;top:0;right:0;bottom:0;z-index:91;width:78%!important;max-width:290px;padding:0 16px 24px;background:#fff;border-left:1px solid var(--ln);box-shadow:-8px 0 24px rgba(0,0,0,.1);overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.3,.9,.3,1),visibility .3s}
+  .bb.open .bb-side{transform:none;visibility:visible}
+  .bb-sx{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;margin:0 -16px;padding:10px 12px 10px 16px;background:#fff;border-bottom:1px solid var(--ln);font-size:12px;z-index:1}
+  .bb-sx button{display:flex;padding:4px;border:0;background:none;cursor:pointer;color:#555}
+  .bb-sx svg{width:18px;height:18px}
+}
 @media(max-width:700px){.bb-wrap,body.ly-left .bb-wrap{flex-direction:column;padding:18px 14px 24px}.bb-side{width:auto}.bb-hd{padding:22px 16px 18px}.bb-hd h2{font-size:17px}}
 /* 글 */
 .bb-dbar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--a2);font-size:11.5px}
@@ -55,7 +69,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
 .bb-meta span{display:flex;align-items:center;gap:4px}
 .bb-meta .wx{color:#e0a020}
 .bb-body p{margin:0 0 1.5em;line-height:2;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-.bb-body s{text-decoration:line-through;text-decoration-color:var(--a);text-decoration-thickness:1px;color:#777}
+.bb-body s{text-decoration:line-through;text-decoration-color:currentColor;text-decoration-thickness:1px;color:#777}
 .bb-add{margin:22px 0 0;padding:12px 14px;border:1px dashed var(--ln);background:var(--a3);line-height:1.9}
 .bb-add b{display:block;font-weight:normal;color:var(--a);font-size:11px;margin-bottom:2px}
 .bb-ef{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end;margin-top:20px;padding-top:8px;border-top:1px dotted var(--ln);font-size:10.5px;color:#999}
@@ -118,12 +132,13 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
 （여기는 세이 글이 들어갈 자리예요. 직접 쓰신 글이 그대로 들어가요.）
 
 （두 번째 문단 자리 · ~~취소선도 똑같이~~ 쓸 수 있어요.）`;
-  var BLOG={kyo:{t:'kyo41のブログ',d:'',nm:'恭平',pf:'（프로필 자리）',av:'恭',cnt:'000003'},
+  var BLOG={kyo:{t:'kyo41のブログ',d:'',nm:'恭平',pf:'<span class="bb-pt">プロフィールを入力してください</span>',av:'恭',cnt:'000003'},
             sei:{t:'せいの日記',d:'（세이 블로그 소개 자리）',nm:'せい',pf:'（프로필 자리）',av:'セ',cnt:'000001'}};
   var IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
     cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
     umb:'<path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
     snow:'<path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
+    menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>'};
   var sv=function(n){ return '<svg class="bb-ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'; };
@@ -159,7 +174,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
     var B=BLOG[who], o=parse(who==='sei'?SEI:KYO), d=o.date, wd=new Date(d[0],d[1]-1,d[2]).getDay();
     document.getElementById('bb').innerHTML='<div class="bb"><div class="bb-fc"><b>ブログ</b>新着記事 | ブログランキング<span><a href="#">管理画面</a><a href="#">ログアウト</a></span></div>'+
       '<div class="bb-hd"><span class="bb-lock">'+sv('lock')+'非公開</span><h2>'+esc(B.t)+'</h2>'+(B.d?'<br><p>'+esc(B.d)+'</p>':'')+'</div>'+
-      '<div class="bb-nav"><a class="on" href="#">TOP</a><a href="#">プロフィール</a><a href="#">アーカイブ</a></div>'+
+      '<div class="bb-nav"><a class="on" href="#">TOP</a><a href="#">プロフィール</a><a href="#">アーカイブ</a><button class="bb-hm" title="メニュー">'+sv('menu')+'</button></div><div class="bb-mbg"></div>'+
       '<div class="bb-wrap"><div class="bb-main">'+
         '<div class="bb-dbar">'+d[0]+'年'+d[1]+'月'+d[2]+'日 <i>('+YJ.charAt(wd)+')</i></div>'+
         '<h3 class="bb-et">'+esc(o.title)+'</h3>'+
@@ -167,7 +182,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
         '<div class="bb-body">'+o.paras.map(function(p){ return '<p>'+inl(p)+'</p>'; }).join('')+'</div>'+
         (o.add?'<div class="bb-add"><b>追記</b>'+inl(o.add)+'</div>':'')+
         '<div class="bb-ef"><span>23:48</span><span>カテゴリ：<a href="#">'+(who==='sei'?'日記':'ひとりごと')+'</a></span><span>'+sv('lock').replace('bb-ic','bb-ic" style="vertical-align:-2px')+' 自分だけ</span><a href="#">コメント(0)</a><a href="#">トラックバック(0)</a><a href="#">編集</a></div>'+
-      '</div><aside class="bb-side">'+
+      '</div><aside class="bb-side"><div class="bb-sx">MENU<button title="닫기">'+sv('x')+'</button></div>'+
         '<div class="bb-box"><h4>プロフィール</h4><div class="bb-prof"><span class="bb-pav">'+B.av+'</span><span>'+esc(B.nm)+'<br>'+B.pf+'</span></div></div>'+
         '<div class="bb-box"><h4>カレンダー</h4>'+cal(d[0],d[1],[1,23])+'</div>'+
         '<div class="bb-box"><h4>最近の記事</h4><ul><li><a href="#">'+esc(o.title)+'</a><small>4/23</small></li><li><a href="#">（예전 글）</a><small>2/1</small></li></ul></div>'+
@@ -176,6 +191,9 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
         '<div class="bb-box"><h4>検索フォーム</h4><div class="bb-srch"><i></i><u>検索</u></div></div>'+
       '</aside></div><div class="bb-ft">Copyright © '+esc(B.t)+' All Rights Reserved.</div></div>';
   }
+  document.getElementById('bb').onclick=function(e){ var bb=this.querySelector('.bb'); if(!bb) return;
+    if(e.target.closest('.bb-hm')){ bb.classList.add('open'); return; }
+    if(e.target.closest('.bb-sx button')||e.target.closest('.bb-mbg')) bb.classList.remove('open'); };
   var S={who:'kyo',sk:'plain',ly:'right',bf:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
     document.body.style.setProperty('--bf',S.bf==='thin'?'ThinMulmaru':'Mona12');
