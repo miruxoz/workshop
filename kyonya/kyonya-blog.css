@@ -1,5 +1,12 @@
 /* 📓 블로그 속 블로그 (ブログ / 恭平の日記 · せいの日記) — kyonya-blog.js 가 만들어요 · 12/22 */
 .bb-hide{display:none!important}
+/* 📺 화면 전체 (body.bb-mode · 401채널처럼) */
+body.bb-mode{margin:0!important;padding:0!important;min-width:0!important;background:#eef2f6!important;overflow-x:hidden}
+body.bb-mode.ky-blog-sei{background:#f8eef3!important}
+body.bb-mode>:not(#bbScreen):not(script):not(style):not(link){display:none!important}
+#bbScreen{min-height:100vh;padding:0 0 30px}
+#bbScreen .bb{max-width:920px;margin:0 auto;border-top:0}
+@media(max-width:700px){#bbScreen{padding:0}#bbScreen .bb{border:0}}
 .ky-blog .not-home{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .bb,.bb *{box-sizing:border-box}
 .bb a{color:inherit}

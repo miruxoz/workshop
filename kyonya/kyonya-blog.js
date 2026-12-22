@@ -129,6 +129,9 @@
   }
 
   var B=B0(who);
+  // 📺 401채널처럼 화면 전체를 블로그로 (원래 사이트는 숨겨요 · 「ログアウト」 = 쿄냐통신 홈)
+  var SCR=document.createElement('div'); SCR.id='bbScreen';
+  var mount=function(w){ SCR.innerHTML=''; SCR.appendChild(w); if(!SCR.parentNode){ document.body.appendChild(SCR); document.body.classList.add('bb-mode'); scrollTo(0,0); } };
   document.body.classList.add('ky-blog','ky-blog-'+who);
   window.KyBlog={ parse:parse };
 
@@ -142,7 +145,7 @@
     var nav=post.querySelector('.la-nav'), pv=nav&&nav.querySelector('.p a'), nx=nav&&nav.querySelector('.n a');
     var pn='<div class="bb-pn">'+(pv?'<a href="'+esc(pv.getAttribute('href'))+'">« 前の記事</a>':'<span></span>')+'<a href="'+esc(catUrl(B))+'">TOP</a>'+(nx?'<a href="'+esc(nx.getAttribute('href'))+'">次の記事 »</a>':'<span></span>')+'</div>';
     var w=frame(B,entryHtml(o,'',tm,B)+pn,[{o:o,url:location.pathname}]);
-    post.parentNode.insertBefore(w,post); post.classList.add('bb-hide');
+    mount(w);
     // 최근 글은 목록에서 따로 불러와서 채워요
     fetch(catUrl(B),{credentials:'same-origin'}).then(function(r){ return r.text(); }).then(function(h){
       var d=new DOMParser().parseFromString(h,'text/html'), items=[].map.call(d.querySelectorAll('.la-list ul>li>a'),function(a){ var t=tDate(a.textContent); return {o:{title:t.rest.trim(),date:t.d},url:a.getAttribute('href')}; });
@@ -160,7 +163,7 @@
   var pg=document.querySelector('.not-home>.paging')||list.querySelector('.paging');
   var ents=links.map(function(x){ return {o:{title:x.title,date:x.date},url:x.url}; });
   var w=frame(B,'<div class="bb-load">読み込み中…</div>',ents);
-  list.parentNode.insertBefore(w,list); list.classList.add('bb-hide'); if(pg) pg.classList.add('bb-hide');
+  mount(w);
   done();
   if(!links.length){ w.querySelector('.bb-main').innerHTML='<div class="bb-load">まだ記事がありません。</div>'; return; }
   var show=links.slice(0,5);
