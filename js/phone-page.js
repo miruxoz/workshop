@@ -164,9 +164,9 @@
   const people = () => { const s = new Set(Object.keys(KyPhone.defaults.av)); Object.keys(SET.av || {}).forEach(n => s.add(n));
     Object.keys(rooms()).forEach(r => String(rooms()[r].who || '').replace(/[(（][^)）]*[)）]/g, '').split(/[,，、]/).map(x => x.trim()).filter(Boolean).forEach(n => s.add(n))); return [...s]; };
   const LOCAL = {};   // 방금 올린 사진 (깃허브 페이지에 뜨기 전까지 미리보기용)
-  const pv = n => { if (LOCAL[n]) return `<img src="${LOCAL[n]}" alt="">`; const u = avOf(n); return /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); };
+  const pv = n => { if (LOCAL[n]) return `<img src="${LOCAL[n]}" alt="">`; return KyPhone.avMark(avOf(n) || KyPhone.defaults.av[n] || n.charAt(0)); };
   function drawSet() {
-    $('phAvs').innerHTML = people().map(n => `<div class="ph-av" data-n="${esc(n)}"><span class="pv">${pv(n)}</span><b title="${esc(n)}">${esc(n)}</b><button class="btn white mini" data-pick title="갤러리에서 고르고 자르기">🖼 사진</button><input class="tx" value="${esc(avOf(n))}" placeholder="또는 그림 주소"></div>`).join('');
+    $('phAvs').innerHTML = people().map(n => `<div class="ph-av" data-n="${esc(n)}"><span class="pv">${pv(n)}</span><b title="${esc(n)}">${esc(n)}</b><button class="btn white mini" data-pick title="갤러리에서 고르고 자르기">🖼 사진</button><button class="btn white mini" data-duser title="기본 프사 (👤)">👤</button><input class="tx" value="${esc(avOf(n))}" placeholder="또는 그림 주소"></div>`).join('');
     const R = rooms();
     $('phRooms').innerHTML = Object.keys(R).map(k => `<div class="ph-rm" data-r="${esc(k)}">
       <span>LINE 방 이름</span><input class="tx" data-f="name" value="${esc(R[k].name || '')}" placeholder="예: ブルーウィングス">
@@ -182,10 +182,11 @@
     return { av, rooms: rs };
   }
   $('phAvs').addEventListener('input', e => { const it = e.target.closest('.ph-av'); if (!it) return; const u = e.target.value.trim(), n = it.dataset.n; delete LOCAL[n];
-    it.querySelector('.pv').innerHTML = /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); });
+    it.querySelector('.pv').innerHTML = KyPhone.avMark(/^https?:/.test(u) || u === 'user' ? u : (KyPhone.defaults.av[n] || n.charAt(0))); });
   /* ---------- 🖼 갤러리에서 고르기 → ✂ 자르기 → 저장소 kyonya/av/ 에 올리기 ---------- */
   const fileIn = document.createElement('input'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.hidden = true; document.body.appendChild(fileIn);
   let pickFor = '';
+  $('phAvs').addEventListener('click', e => { const du = e.target.closest('[data-duser]'); if (du) { const row = du.closest('.ph-av'), n = row.dataset.n; delete LOCAL[n]; row.querySelector('input').value = 'user'; row.querySelector('.pv').innerHTML = KyPhone.avMark('user'); toast('👤 기본 프사로 바꿨어요 · 💾 설정 저장을 눌러 주세요'); return; } });
   $('phAvs').addEventListener('click', e => { const b = e.target.closest('[data-pick], .pv'); if (!b) return; pickFor = b.closest('.ph-av').dataset.n; fileIn.value = ''; fileIn.click(); });
   fileIn.onchange = () => { const f = fileIn.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => crop(rd.result, pickFor); rd.readAsDataURL(f); };
   function crop(src, who) {

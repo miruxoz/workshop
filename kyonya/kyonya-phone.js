@@ -87,7 +87,10 @@
   function lastMsg(chats){ for(var i=chats.length-1;i>=0;i--){ var ms=chats[i].msgs; for(var j=ms.length-1;j>=0;j--) if(ms[j].k!=='sys') return ms[j]; } return {}; }
 
   /* ---------- 말풍선 ---------- */
-  function avIn(who){ var a=AV[who]||who.charAt(0); return /^https?:/.test(a)?'<img src="'+esc(a)+'" alt="">':esc(a); }
+  // 프사 값: 그림 주소 / 'user' (👤 기본 프사 · Lucide user-round) / 글자
+  var DAV='<span class="kp-dav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>';
+  function avMark(a){ return /^https?:|^data:/.test(a)?'<img src="'+esc(a)+'" alt="">':(a==='user'||a==='👤')?DAV:esc(a); }
+  function avIn(who){ return avMark(AV[who]||who.charAt(0)); }
   function avHtml(who){ return '<span class="kp-av">'+avIn(who)+'</span>'; }
   function chatHtml(chats){
     var h='';
@@ -192,5 +195,5 @@
   /* 이 날 단톡이 있는지 */
   function has(day){ var r=load(KY.LINE), y=false; Object.keys(r).forEach(function(k){ if(r[k].some(function(c){ return c.day===day; })) y=true; }); return y; }
 
-  window.KyPhone={ members:function(r){ cfg(); return members(r); }, rooms:function(){ cfg(); return ROOMS; }, defaults:{rooms:DEF_ROOMS,av:DEF_AV}, parse:parse, mount:mount, open:open, close:close, has:has, icon:ic, dkey:dkey };
+  window.KyPhone={ members:function(r){ cfg(); return members(r); }, rooms:function(){ cfg(); return ROOMS; }, defaults:{rooms:DEF_ROOMS,av:DEF_AV}, parse:parse, avMark:avMark, mount:mount, open:open, close:close, has:has, icon:ic, dkey:dkey };
 })();

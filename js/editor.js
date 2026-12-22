@@ -71,6 +71,8 @@ const Steps = (() => {
     .cl-ln .ln-m.first{margin-top:18px}
     .cl-ln .ln-hd+.ln-m{margin-top:0}
     .cl-ln .ln-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#fff;border:1px solid #e3e8ee;overflow:hidden}
+    .cl-ln .kp-dav{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;background:#c9d3dd}
+    .cl-ln .kp-dav svg{width:78%;height:78%;margin-bottom:-6%;fill:#fff;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
     .cl-ln .ln-av img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
     .cl-ln .ln-col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
     .cl-ln .ln-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
@@ -301,7 +303,7 @@ const Steps = (() => {
   const linesOf = el => el.innerHTML.split(/<br\s*\/?>/i).map(h => { const d = document.createElement('div'); d.innerHTML = h; return [h, d.textContent.replace(/\u00a0/g, ' ')]; });
   function lnHtml(p, set) {
     const AV = Object.assign({ '쿄헤이': '恭', '레이': '怜', '이쿠토': '幾', '타케루': '猛', '료': '遼', '키타가와': '北', '세이': 'セ' }, (set && set.av) || {});
-    const av = w => { const a = AV[w] || w.charAt(0); return /^https?:/.test(a) ? `<img src="${esc(a)}" alt="">` : esc(a); };
+    const av = w => KyPhone.avMark(AV[w] || w.charAt(0));
     let h = '<div class="ln-hd">LINE</div>', prev = null;
     p.msgs.forEach((m, i) => {
       if (m.k === 'sys') { h += `<div class="ln-sys">${esc(m.x)}</div>`; prev = null; return; }
