@@ -1137,7 +1137,7 @@
   var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
   if(pg && list) list.appendChild(pg);
   /* ◀ ▶ 쪽 넘김 화살표 → gif (채도는 CSS 에서 살짝 낮춰요 · 12/22) */
-  if(pg){ var ARW={p:'https://64.media.tumblr.com/49a27ccbdb2fba32b8e1fcbc5a8e4e6e/tumblr_inline_p7gi2rqvvt1qfc9y0_75sq.gifv',n:'https://64.media.tumblr.com/d71293871fba9bb268bfca303c09bf77/tumblr_inline_p7gi2r22fL1qfc9y0_75sq.gifv'};
+  if(pg){ var ARW={p:'https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_682c474089c32488d7702edef6082a7e_94716759_75.png',n:'https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_91bef3fd33fedf0208e3d785f947b60c_7e91aa9f_75.png'};
     var as=pg.querySelectorAll('a'), fa=as[0], la=as[as.length-1];
     [[fa,'p'],[la,'n']].forEach(function(x){ var a=x[0]; if(!a || /\d/.test(a.textContent)) return;
       a.classList.add('ar-arw'); a.innerHTML='<img src="'+ARW[x[1]]+'" alt="'+(x[1]==='p'?'이전':'다음')+'">'; }); }
@@ -1146,10 +1146,10 @@
     var a=document.createElement('div'); a.className='ar-awn'; box.insertBefore(a,box.firstChild);
     var z=document.createElement('div'); z.className='ar-btm'; box.appendChild(z); });
   /* 🔒 → 픽셀 자물쇠 그림 */
-  var LOCK='<img class="text-emoji ar-lk" src="http://i122.photobucket.com/albums/o260/mhilka/minigifs/52834.gif" alt="">';   // 🔒 대신 자물쇠 gif (12/22)
+  var LOCK='<span class="ar-lk" aria-hidden="true">w</span>';   // 🔒 대신 EmojiFont 글자 (12/22)
   /* 글 앞머리 하트 gif (자물쇠 글은 자물쇠만) */
   [].forEach.call(document.querySelectorAll('.la-list ul>li:not(.lock)>a'),function(a){
-    a.insertAdjacentHTML('afterbegin','<img class="text-emoji ar-hd" src="http://i122.photobucket.com/albums/o260/mhilka/iconesagenda/Coracao.gif" alt="">'); });
+    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">w</span>'); });
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
