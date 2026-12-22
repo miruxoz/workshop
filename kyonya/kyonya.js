@@ -1155,8 +1155,14 @@
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* 글머리 EmojiFont E (곰 E → 자물쇠 t → 제목 = 자는 곰) */
+  /* 제목에 {*…} 를 쓰면 글머리가 H 로 · {*…} 글자는 안 보이게 (12/22) */
+  var STAR=/\{\*[^}]*\}\s*/;
+  function starOut(el){ var hit=false; [].forEach.call(el.childNodes,function(t){ if(t.nodeType===3 && STAR.test(t.nodeValue)){ t.nodeValue=t.nodeValue.replace(STAR,''); hit=true; } }); return hit; }
   [].forEach.call(document.querySelectorAll('.la-list ul>li>a'),function(a){
-    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">E</span>'); });
+    var h=starOut(a)?'H':'E';
+    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">'+h+'</span>'); });
+  [].forEach.call(document.querySelectorAll('.la-post td.tt, .la-nav a, .la-lk td.tt'),starOut);
+  if(STAR.test(document.title)) document.title=document.title.replace(STAR,'');
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
   if(document.querySelector('.not-home>.la-post, .not-home>.la-lk')) B.classList.add('ar-post');
 })();
