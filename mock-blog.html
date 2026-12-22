@@ -21,6 +21,14 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 /* ============ 📓 블로그 속 블로그 (.bb-) ============ */
 .bb{--a:#5b86b0;--a2:#dbe8f4;--a3:#f3f8fc;--ln:#c9d9e8;max-width:860px;margin:22px auto 90px;border:1px solid var(--ln);background:#fff;font-family:var(--bf,Mona12),sans-serif}
 body.who-sei .bb{--a:#d0699a;--a2:#fbe3ee;--a3:#fff7fb;--ln:#f0cddd}
+/* FC2 맨 위 띠 */
+.bb-fc{display:flex;align-items:center;gap:12px;padding:4px 12px;background:linear-gradient(#fafafa,#e9e9e9);border-bottom:1px solid #cfcfcf;font:10.5px Mona12,sans-serif;color:#555}
+.bb-fc b{font-weight:normal;color:#e86a1a;letter-spacing:.02em}
+.bb-fc span{margin-left:auto;display:flex;gap:10px}
+.bb-fc a{color:#3b6ea8}
+.bb-ft{padding:12px;border-top:1px solid var(--ln);text-align:center;font-size:10px;color:#999;line-height:1.8}
+.bb-ft a{color:#999}
+.bb-srch{display:flex;gap:4px}.bb-srch i{flex:1;height:20px;border:1px solid #ccc;background:#fff}.bb-srch u{text-decoration:none;padding:0 6px;line-height:18px;border:1px solid #bbb;background:linear-gradient(#fff,#e8e8e8);font-size:10px}
 /* 머리 */
 .bb-hd{position:relative;padding:26px 26px 22px;border-bottom:1px solid var(--ln);background:var(--a3)}
 body.sk-check .bb-hd{background:repeating-conic-gradient(var(--a2) 0 25%,#fff 0 50%) 0 0/16px 16px}
@@ -149,7 +157,7 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
   }
   function draw(who){
     var B=BLOG[who], o=parse(who==='sei'?SEI:KYO), d=o.date, wd=new Date(d[0],d[1]-1,d[2]).getDay();
-    document.getElementById('bb').innerHTML='<div class="bb">'+
+    document.getElementById('bb').innerHTML='<div class="bb"><div class="bb-fc"><b>FC2ブログ</b>新着記事 | ブログランキング<span><a href="#">管理画面</a><a href="#">ログアウト</a></span></div>'+
       '<div class="bb-hd"><span class="bb-lock">'+sv('lock')+'非公開</span><h2>'+esc(B.t)+'</h2><br><p>'+esc(B.d)+'</p></div>'+
       '<div class="bb-nav"><a class="on" href="#">TOP</a><a href="#">プロフィール</a><a href="#">アーカイブ</a></div>'+
       '<div class="bb-wrap"><div class="bb-main">'+
@@ -158,13 +166,15 @@ body.ly-left .bb-wrap{flex-direction:row-reverse}
         '<div class="bb-meta"><span class="wx">'+sv(o.wi)+'<b style="font-weight:normal;color:#777">'+WXN[o.wi]+'</b></span>'+(o.mood?'<span>'+sv('smile')+'今の気分：'+esc(o.mood)+'</span>':'')+'</div>'+
         '<div class="bb-body">'+o.paras.map(function(p){ return '<p>'+inl(p)+'</p>'; }).join('')+'</div>'+
         (o.add?'<div class="bb-add"><b>追記</b>'+inl(o.add)+'</div>':'')+
-        '<div class="bb-ef"><span>23:48</span><span>'+sv('lock').replace('bb-ic','bb-ic" style="vertical-align:-2px')+' 自分だけ</span><a href="#">コメント(0)</a><a href="#">トラックバック(0)</a></div>'+
+        '<div class="bb-ef"><span>23:48</span><span>カテゴリ：<a href="#">'+(who==='sei'?'日記':'ひとりごと')+'</a></span><span>'+sv('lock').replace('bb-ic','bb-ic" style="vertical-align:-2px')+' 自分だけ</span><a href="#">コメント(0)</a><a href="#">トラックバック(0)</a><a href="#">編集</a></div>'+
       '</div><aside class="bb-side">'+
         '<div class="bb-box"><h4>プロフィール</h4><div class="bb-prof"><span class="bb-pav">'+B.av+'</span><span>'+esc(B.nm)+'<br>'+B.pf+'</span></div></div>'+
         '<div class="bb-box"><h4>カレンダー</h4>'+cal(d[0],d[1],[1,23])+'</div>'+
         '<div class="bb-box"><h4>最近の記事</h4><ul><li><a href="#">'+esc(o.title)+'</a><small>4/23</small></li><li><a href="#">（예전 글）</a><small>2/1</small></li></ul></div>'+
+        '<div class="bb-box"><h4>カテゴリ</h4><ul><li><a href="#">'+(who==='sei'?'日記':'ひとりごと')+'</a><small>(2)</small></li><li><a href="#">百問百答</a><small>(0)</small></li><li><a href="#">未分類</a><small>(0)</small></li></ul></div>'+
         '<div class="bb-box bb-cnt"><h4>アクセス</h4>今まで来た人<br><b>'+B.cnt+'</b></div>'+
-      '</aside></div></div>';
+        '<div class="bb-box"><h4>検索フォーム</h4><div class="bb-srch"><i></i><u>検索</u></div></div>'+
+      '</aside></div><div class="bb-ft">Copyright © '+esc(B.t)+' All Rights Reserved.<br>Powered by <a href="#">FC2ブログ</a></div></div>';
   }
   var S={who:'kyo',sk:'plain',ly:'right',bf:'mona'};
   function apply(){ document.body.className=Object.keys(S).map(function(k){ return k+'-'+S[k]; }).join(' ');
