@@ -1406,7 +1406,7 @@ body:not(.in-frame) .gb-page .tt-area-write{margin-top:0;padding-top:0;border-to
 body.ky-arc .not-home{--ar-pat:url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto;--ar-w1:.66;--ar-w2:.36;
   --ar-bd:#bebebe;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--ar-fs:13px}
 /* 헤더: PC 에서만 내리면 쏙 숨고 올리면 다시 (폰은 ♡ 메뉴 줄 늘 보이게) */
-@media (min-width:781px){body.ky-arc .topbar{transition:transform .4s cubic-bezier(.22,1,.36,1);will-change:transform;contain:layout paint}body.ky-arc .topbar.ar-hide{transform:translate3d(0,-100%,0)}
+@media (min-width:781px){body.ky-arc .topbar{transition:transform .4s cubic-bezier(.22,1,.36,1);will-change:transform}body.ky-arc .topbar.ar-hide{transform:translate3d(0,-100%,0)}
   body.ky-arc .cols{grid-template-columns:minmax(0,1fr)}
   body.ky-arc aside.right{display:none}
   body.ky-arc .not-home{max-width:760px;margin:0 auto;width:100%}}
