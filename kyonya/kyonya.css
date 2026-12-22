@@ -1526,3 +1526,6 @@ body.ky-arc .la-list .d.no{color:#bdbdbd}
 .paging a.ar-arw{display:inline-flex;align-items:center;padding:0 4px!important;border:0!important;background:none!important}
 .paging a.ar-arw img{display:block;width:auto;height:18px;filter:saturate(.45);transition:filter .2s,transform .2s}
 .paging a.ar-arw:hover img{filter:saturate(.8);transform:scale(1.1)}
+/* 카테고리 이름 (글 수) 한 줄로 · 폴더 gif (12/22) */
+body.ky-arc .la-list .la-hb small{display:inline;margin:0 0 0 6px}
+body.ky-arc .la-list .la-hb .ar-fd{margin:0 6px 0 0}

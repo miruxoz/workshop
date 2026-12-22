@@ -1130,6 +1130,11 @@
   /* 목록 머리글: 「の記事一覧」 글자만 빼기 */
   var hb=document.querySelector('.la-list .la-hb');
   if(hb) [].forEach.call(hb.childNodes,function(t){ if(t.nodeType===3) t.nodeValue=t.nodeValue.replace(/\s*の記事一覧\s*/,' '); });
+  /* 폴더 그림 → gif (📂·📁 글자나 원래 그림을 바꿔요) */
+  if(hb){ var had=false;
+    [].forEach.call(hb.childNodes,function(t){ if(t.nodeType===3 && /📂|📁/.test(t.nodeValue)){ t.nodeValue=t.nodeValue.replace(/(📂|📁)\uFE0F?\s*/g,''); had=true; } });
+    [].forEach.call(hb.querySelectorAll('img'),function(im){ im.parentNode.removeChild(im); had=true; });
+    hb.insertAdjacentHTML('afterbegin','<img class="text-emoji ar-fd" src="https://64.media.tumblr.com/dcb8c1b66015a3dac1c8450d574d34f1/1d7dff280dffe7e9-07/s75x75_c1/cb0948a18e86b2a56e10f6c56a5ce0ba328d9e45.gifv" alt="">'); }
   /* 카테고리 이름 앞 「アーカイブ/」 빼기 (목록 머리글 · 글 정보 줄) */
   [].forEach.call(document.querySelectorAll('.la-list .la-hb, .la-post .la-cat'),function(el){
     [].forEach.call(el.childNodes,function(t){ if(t.nodeType===3) t.nodeValue=t.nodeValue.replace(/アーカイブ\s*\/\s*/,''); }); });
@@ -1146,10 +1151,10 @@
     var a=document.createElement('div'); a.className='ar-awn'; box.insertBefore(a,box.firstChild);
     var z=document.createElement('div'); z.className='ar-btm'; box.appendChild(z); });
   /* 🔒 → 픽셀 자물쇠 그림 */
-  var LOCK='<span class="ar-lk" aria-hidden="true">w</span>';   // 🔒 대신 EmojiFont 글자 (12/22)
+  var LOCK='<span class="ar-lk" aria-hidden="true">t</span>';   // 🔒 대신 EmojiFont 글자 (12/22)
   /* 글 앞머리 하트 gif (자물쇠 글은 자물쇠만) */
   [].forEach.call(document.querySelectorAll('.la-list ul>li:not(.lock)>a'),function(a){
-    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">w</span>'); });
+    a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">E</span>'); });
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
