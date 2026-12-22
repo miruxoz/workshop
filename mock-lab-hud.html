@@ -86,7 +86,9 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 .hu-blk b{font:normal 17px VT323,monospace}
 /* 중앙 하트 */
 .hu-heart{position:relative;text-align:center}
-#huEcg{position:absolute!important;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#huEcg,#huWire{position:absolute!important;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#huWire{z-index:2}
+.hu-hud .ang{display:block;font-size:12px;color:var(--mu)}
 .hu-heart pre{z-index:1;margin:34px auto 26px;font-family:'Share Tech Mono',ui-monospace,monospace;color:var(--a);text-shadow:var(--glow);white-space:pre;overflow:hidden;user-select:none}
 .th-light .hu-heart pre{font-weight:bold}
 .hu-hud{position:absolute!important;inset:0;pointer-events:none;font:14px VT323,monospace;letter-spacing:.06em;color:var(--a)}
@@ -158,6 +160,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
   <div class="mp-g" data-k="tab"><b>탭</b><button data-v="obs">관찰일지</button><button data-v="kim">기밀문서</button></div>
   <div class="mp-g" data-k="th"><b>화면</b><button data-v="dark">어두운</button><button data-v="light">밝은</button></div>
   <div class="mp-g" data-k="col"><b>색</b><button data-v="auto">탭 따라</button><button data-v="green">초록</button><button data-v="pink">분홍</button></div>
+  <div class="mp-g" data-k="shape"><b>하트 모양</b><button data-v="text">글자</button><button data-v="wire">격자</button></div>
   <div class="mp-g" data-k="ch"><b>하트 글자</b><button data-v="ascii">기호</button><button data-v="bin">0 1</button><button data-v="blk">블록</button><button data-v="kana">カナ</button></div>
   <div class="mp-g" data-k="spin"><b>하트</b><button data-v="spin">빙글</button><button data-v="sway">살랑</button><button data-v="stop">멈춤</button></div>
   <div class="mp-g" data-k="ecg"><b>심전도</b><button data-v="on">뒤에</button><button data-v="off">없음</button></div>
@@ -187,7 +190,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     ['2014-03-15',{설렘:58,애착:60,보호욕:78,자제력:50,질투:30,독점욕:34,불안:40},['웃는 얼굴 봄','','','버티는 중','','',''],['유머','반동형성'],'불안형',[['세이 생각',48],['세이랑 밥',13],['야구',27],['기타',12]],[['00:14','고양이 영상 추천'],['00:40','오키나와 과자 선물']],['고양이 카페 데려가기','따뜻한 밥'],['고양이 인형']]
   ];
   var OK=['HP','기분','경계심','포만도','귀여움'], KK=['설렘','애착','보호욕','자제력','질투','독점욕','불안'], ATT=['안정형','불안형','회피형','혼란형'];
-  var S={tab:'obs',th:'dark',col:'auto',ch:'ascii',spin:'spin',ecg:'on',crt:'on',an:'on'};
+  var S={shape:'text',tab:'obs',th:'dark',col:'auto',ch:'ascii',spin:'spin',ecg:'on',crt:'on',an:'on'};
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var md=function(d){ var p=d.split('-'); return +p[1]+'/'+(+p[2]); };
   var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -203,7 +206,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     return '<div class="hu-sp"><span>'+k+'</span><svg viewBox="0 0 '+w+' '+h+'"><line class="bl" x1="0" x2="'+w+'" y1="'+Y(50)+'" y2="'+Y(50)+'"/><polyline class="ln" points="'+pts+'"/>'+
       J.map(function(r,j){ return '<rect class="pt'+(j===n-1?' last':'')+'" x="'+(X(j)-1.5)+'" y="'+(Y(r[1][k])-1.5)+'" width="3" height="3"/>'; }).join('')+hit+'</svg><b class="cnt" data-n="'+last+'">'+last+'</b><em>'+(df>0?'▲':df<0?'▼':'-')+Math.abs(df)+'</em></div>';
   }
-  var heartBox=function(tl,tr,bl,br){ return '<section class="hu-w hu-heart'+A()+'"><header><span>AFFECTION_SCAN.exe</span><i>_□×</i></header><div class="hu-b" style="position:relative;padding:6px"><canvas id="huEcg"></canvas><div class="hu-ret"></div><pre id="huHeart"></pre><div class="hu-hud"><div class="tl">'+tl+'</div><div class="tr">'+tr+'</div><div class="bl">'+bl+'</div><div class="br">'+br+'</div></div></div></section>'; };
+  var heartBox=function(tl,tr,bl,br){ return '<section class="hu-w hu-heart'+A()+'"><header><span>AFFECTION_SCAN.exe</span><i>_□×</i></header><div class="hu-b" style="position:relative;padding:6px"><canvas id="huEcg"></canvas><canvas id="huWire"></canvas><div class="hu-ret"></div><pre id="huHeart"></pre><div class="hu-hud"><div class="tl">'+tl+'</div><div class="tr">'+tr+'</div><div class="bl">'+bl+'</div><div class="br">'+br+'</div></div></div></section>'; };
   var top=function(J,title){ var d=J[J.length-1][0].split('-');
     return '<div class="hu-top"><span class="rec"><i></i>'+title+'</span><div class="hu-tabs"><button data-tab="obs" class="'+(S.tab==='obs'?'on':'')+'">OBSERVE</button><button data-tab="kim" class="'+(S.tab==='kim'?'on':'')+'">CLASSIFIED</button></div><span><span id="huClock">--:--:--</span> | '+MON[+d[1]-1]+' '+d[2]+' '+d[0]+'</span></div>'; };
   var tick=function(items){ var s=items.map(function(x,i){ return '<i class="'+(i%3==2?'o':'')+'"></i>'+x; }).join(''); return '<div class="hu-tick"><div>'+s+s+'</div></div>'; };
@@ -218,7 +221,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     return boot+top(J,'REC // SUBJECT_SEI.log')+'<div class="hu-grid">'+
       '<div class="hu-col">'+win('SUMMARY','<div class="hu-kpi"><div><small>관찰 횟수</small><b class="cnt" data-n="'+J.length+'">'+J.length+'</b></div><div><small>작전 ○ 성공</small><b><span class="cnt" data-n="'+Math.round(win2/ops.length*100)+'">'+Math.round(win2/ops.length*100)+'</span><u>%</u></b></div><div class="wide"><small>최근 관찰자 증상</small><b class="g">'+esc(last[5])+'</b></div></div>')+
         win('STATUS_TREND','<div class="hu-sub">'+md(J[0][0])+' — '+md(last[0])+' · 0-100</div>'+OK.map(function(k,i){ return spark(J,k,i); }).join(''))+'</div>'+
-      '<div class="hu-col hu-mid">'+heartBox('SUBJECT: SEI<br>REC #'+String(J.length).padStart(3,'0'),'OBSERVER BPM<br><span class="bpm" id="huBpm">'+bpm+'</span>','> SCANNING_','CUTE '+last[1]['귀여움']+'%')+
+      '<div class="hu-col hu-mid">'+heartBox('SUBJECT: SEI<br>REC #'+String(J.length).padStart(3,'0'),'OBSERVER BPM<br><span class="bpm" id="huBpm">'+bpm+'</span>','> SCANNING_<span class="ang" id="huRot"></span>','CUTE '+last[1]['귀여움']+'%')+
         win('CURRENT_STATUS // '+md(last[0]),'<div class="hu-blk">'+OK.map(function(k){ return '<span>'+k+'</span><code>'+blocks(last[1][k],22)+'</code><b class="cnt" data-n="'+last[1][k]+'">'+last[1][k]+'</b>'; }).join('')+'</div>')+'</div>'+
       '<div class="hu-col">'+win('LIKES_DISLIKES','<div class="hu-two"><div><h5>[+] LIKE</h5>'+li(acc(6),'+')+'</div><div><h5>[-] DISLIKE</h5>'+li(acc(7),'-')+'</div></div>')+
         win('NEW_FINDINGS ('+nw.length+')','<ul class="hu-li">'+nw.join('')+'</ul>')+'</div>'+
@@ -241,7 +244,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     return boot+top(J,'CLASSIFIED // SAKURABA_K.dat')+'<div class="hu-grid">'+
       '<div class="hu-col">'+win('EMOTION_INDEX','<div class="hu-sub">'+md(J[0][0])+' — '+md(last[0])+' · 0-100</div>'+KK.map(function(k,i){ return spark(J,k,i); }).join(''))+
         win('DEFENSE_MECHANISM','<div class="hu-blk">'+dk.map(function(k){ return '<span>'+esc(k)+'</span><code>'+blocks(dc[k]/mx*100,14)+'</code><b>'+dc[k]+'</b>'; }).join('')+'</div>')+'</div>'+
-      '<div class="hu-col hu-mid">'+heartBox('TARGET: SAKURABA_K<br>FILE #'+String(n).padStart(3,'0'),'HEART RATE<br><span class="bpm" id="huBpm">'+bpm+'</span>','> ANALYZING_','설렘 '+last[1]['설렘']+' / 애착 '+last[1]['애착'])+
+      '<div class="hu-col hu-mid">'+heartBox('TARGET: SAKURABA_K<br>FILE #'+String(n).padStart(3,'0'),'HEART RATE<br><span class="bpm" id="huBpm">'+bpm+'</span>','> ANALYZING_<span class="ang" id="huRot"></span>','설렘 '+last[1]['설렘']+' / 애착 '+last[1]['애착'])+
         win('MIND_SHARE // '+md(last[0]),occ)+win('ATTACHMENT_TRACE',at)+'</div>'+
       '<div class="hu-col">'+win('SEARCH_LOG','<div class="hu-tm" id="huTm"></div>')+
         win('WISHLIST','<div class="hu-two" style="grid-template-columns:1fr"><div><h5>// 해 주고 싶은 것</h5>'+wl(7)+'</div><div><h5>// 사 주고 싶은 것</h5>'+wl(8)+'</div></div>')+'</div>'+
@@ -272,6 +275,9 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     var beatT=(t/1000)*(bpm/60)%1, beat=Math.exp(-Math.pow((beatT-.23)/.05,2))+.5*Math.exp(-Math.pow((beatT-.45)/.06,2)), s=1+(S.an==='on'?.07*beat:0);
     var c=Math.cos(rot), sn=Math.sin(rot), tl=.22, ct=Math.cos(tl), st=Math.sin(tl);
     var kx=COLS*1.3, ky=kx/1.8, lx=-.45, ly=-.75, lz=.5, ll=Math.hypot(lx,ly,lz); lx/=ll; ly/=ll; lz/=ll;
+    var ro=document.getElementById('huRot'); if(ro){ var dg=((rot*180/Math.PI)%360+360)%360; ro.textContent='ROT '+(dg>=180?'-'+(360-dg).toFixed(1):'+'+dg.toFixed(1))+'°  TILT +12.6°'; }
+    if(S.shape==='wire'){ pre.style.visibility='hidden'; if(!pre.textContent) pre.textContent=(' '.repeat(COLS)+'\n').repeat(ROWS); wire(pre,s,c,sn,ct,st,kx); ecg(t,dt); return; }
+    pre.style.visibility=''; var wc=document.getElementById('huWire'); if(wc) wc.getContext('2d').clearRect(0,0,wc.width,wc.height);
     for(var p=0;p<PTS.length;p+=6){
       var x=PTS[p]*s, y=PTS[p+1]*s, z=PTS[p+2]*s-.12, nx=PTS[p+3], ny=PTS[p+4], nz=PTS[p+5];
       var xr=x*c-y*sn, yr=x*sn+y*c, nxr=nx*c-ny*sn, nyr=nx*sn+ny*c;
@@ -287,6 +293,40 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     ecg(t,dt);
   }
 
+
+
+  /* ---------- 🕸 격자 하트 (위도 고리 + 경도 줄) ---------- */
+  var WIRE=(function(){
+    function f(x,y,z){ var a=x*x+2.25*y*y+z*z-1; return a*a*a-x*x*z*z*z-.1125*y*y*z*z*z; }
+    function pt(th,ph){ var dx=Math.sin(th)*Math.cos(ph), dy=Math.sin(th)*Math.sin(ph), dz=Math.cos(th), lo=0, hi=1.7;
+      for(var k=0;k<24;k++){ var m=(lo+hi)/2; if(f(dx*m,dy*m,dz*m)<0) lo=m; else hi=m; }
+      var x=dx*lo, y=dy*lo, z=dz*lo, a=x*x+2.25*y*y+z*z-1, a2=3*a*a, nx=a2*2*x-2*x*z*z*z, ny=a2*4.5*y-.225*y*z*z*z, nz=a2*2*z-3*x*x*z*z-.3375*y*y*z*z, L=Math.hypot(nx,ny,nz)||1;
+      return [x,y,z,nx/L,ny/L,nz/L]; }
+    var lines=[], NL=17, NM=28;
+    for(var i=1;i<NL;i++){ var th=Math.PI*i/NL, ln=[]; for(var j=0;j<=96;j++) ln.push(pt(th,2*Math.PI*j/96)); lines.push({p:ln,hi:i===Math.round(NL*.45)}); }
+    for(var j2=0;j2<NM;j2++){ var ph=2*Math.PI*j2/NM, ln2=[]; for(var i2=1;i2<=60;i2++) ln2.push(pt(Math.PI*i2/61,ph)); lines.push({p:ln2,hi:false}); }
+    return lines;
+  })();
+  function wire(pre,s,c,sn,ct,st,kx){
+    var cv=document.getElementById('huWire'); if(!cv) return; var box=cv.parentNode, W=box.clientWidth, H=box.clientHeight, dpr=devicePixelRatio||1;
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+    var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var cw=pre.offsetWidth/COLS, ox=pre.offsetLeft+pre.offsetWidth/2, oy=pre.offsetTop+pre.offsetHeight/2, K=kx*cw;
+    var hu=getComputedStyle(document.getElementById('hu')), col=hu.getPropertyValue('--a').trim(), dark=S.th==='dark', hiC=dark?'#7fe6ff':'#1f7fb3';
+    function P(q){ var x=q[0]*s, y=q[1]*s, z=q[2]*s-.12, xr=x*c-y*sn, yr=x*sn+y*c, y2=yr*ct-z*st, z2=yr*st+z*ct, ooz=1/(y2+4);
+      var nyr=q[3]*sn+q[4]*c, ny2=nyr*ct-q[5]*st; return [ox+K*ooz*xr, oy-K*ooz*z2, ny2<0.02]; }
+    ['back','front'].forEach(function(pass){
+      WIRE.forEach(function(L){
+        var pr=L.p.map(P); ctx.beginPath(); var on=false;
+        for(var i=0;i<pr.length;i++){ var vis=pass==='front'?pr[i][2]:!pr[i][2]; if(vis){ if(!on){ ctx.moveTo(pr[i][0],pr[i][1]); on=true; } else ctx.lineTo(pr[i][0],pr[i][1]); } else on=false; }
+        ctx.strokeStyle=L.hi?hiC:col; ctx.lineWidth=L.hi?2:1;
+        if(pass==='back'){ ctx.setLineDash([2,3]); ctx.globalAlpha=L.hi?.35:.22; ctx.shadowBlur=0; }
+        else { ctx.setLineDash([]); ctx.globalAlpha=L.hi?1:.85; ctx.shadowColor=L.hi?hiC:col; ctx.shadowBlur=dark?5:0; }
+        ctx.stroke();
+      });
+    });
+    ctx.setLineDash([]); ctx.globalAlpha=1; ctx.shadowBlur=0;
+  }
 
   /* ---------- 📈 심전도 (하트 뒤) ---------- */
   var EG={ys:null,head:0,w:0,h:0,col:'#5dff7a'};
@@ -348,7 +388,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
   document.getElementById('hu').addEventListener('click',function(e){ var b=e.target.closest('[data-tab]'); if(b){ S.tab=b.dataset.tab; apply(); } });
   function apply(){ document.body.className='th-'+S.th+' crt-'+S.crt+' an-'+S.an;
     document.querySelectorAll('.mp-g').forEach(function(g){ g.querySelectorAll('button[data-v]').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); draw(); }
-  document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; if(b.dataset.x){ draw(); return; } var k=b.closest('.mp-g').dataset.k; S[k]=b.dataset.v; if(k==='ch'||k==='spin'||k==='ecg'){ document.querySelectorAll('.mp-g[data-k=ch] button').forEach(function(x){ x.classList.toggle('on',x===b); }); return; } apply(); };
+  document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; if(b.dataset.x){ draw(); return; } var k=b.closest('.mp-g').dataset.k; S[k]=b.dataset.v; if(k==='ch'||k==='spin'||k==='ecg'||k==='shape'){ document.querySelectorAll('.mp-g[data-k=ch] button').forEach(function(x){ x.classList.toggle('on',x===b); }); return; } apply(); };
   apply(); raf=requestAnimationFrame(frame);
 })();
 </script>
