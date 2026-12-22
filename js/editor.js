@@ -62,7 +62,32 @@ const Steps = (() => {
     .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px solid #f2c94c; outline-offset: 4px; }
     .ed-body .fav::before { content: '⭐'; position: absolute; left: -22px; top: 0; font-size: 12px; }
     .ed-body[data-mode="fav"] .cl-log > * { cursor: pointer; }
-    .ed-body[data-mode="fav"] .cl-log > *:hover { outline: 1px solid #f2c94c; outline-offset: 3px; }`;
+    .ed-body[data-mode="fav"] .cl-log > *:hover { outline: 1px solid #f2c94c; outline-offset: 3px; }
+    @font-face{font-family:KpEmoji;src:local("Apple Color Emoji"),local("Segoe UI Emoji"),local("Noto Color Emoji");unicode-range:U+2600-27BF,U+FE0F,U+200D,U+1F000-1FAFF}
+    .cl-ln{max-width:440px;margin:26px auto;padding:0 14px 18px;border:1px solid #dbe5ee;border-radius:18px;background:#e8f0f8;font-family:KpEmoji,Mona12,sans-serif;font-size:12.5px;line-height:1.55;text-align:left;color:#000;overflow:hidden}
+    .cl-ln .ln-hd{display:flex;align-items:center;gap:6px;margin:0 -14px 14px;padding:9px 14px;border-bottom:1px solid #dbe5ee;background:#fff;font-size:11.5px}
+    .cl-ln .ln-hd:before{content:"";width:15px;height:15px;background:#6d8399;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E") center/contain no-repeat}
+    .cl-ln .ln-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
+    .cl-ln .ln-m.first{margin-top:18px}
+    .cl-ln .ln-hd+.ln-m{margin-top:0}
+    .cl-ln .ln-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#fff;border:1px solid #e3e8ee;overflow:hidden}
+    .cl-ln .ln-av img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
+    .cl-ln .ln-col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
+    .cl-ln .ln-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
+    .cl-ln .ln-b{padding:8px 11px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.05);word-break:break-word;overflow-wrap:anywhere}
+    .cl-ln .ln-m.first .ln-b{border-top-left-radius:4px}
+    .cl-ln .ln-jp{display:block}
+    .cl-ln .ln-ko{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.1);font-size:11.5px}
+    .cl-ln .ln-tm{flex:none;font-size:9.5px;color:#7d8c99;line-height:1.3}
+    .cl-ln .ln-m.me{padding-left:0;flex-direction:row-reverse}
+    .cl-ln .ln-m.me .ln-col{align-items:flex-end}
+    .cl-ln .ln-m.me .ln-b{background:#cfe6fa}
+    .cl-ln .ln-m.me.first{margin-top:30px}
+    .cl-ln .ln-m.me.first .ln-b{border-top-left-radius:16px;border-top-right-radius:4px}
+    .cl-ln .ln-sys{margin:12px auto;max-width:86%;padding:4px 12px;border-radius:99px;background:rgba(70,100,130,.16);color:#3d5368;font-size:10.5px;text-align:center}
+    .cl-ln .ln-ph{width:200px;padding:0;overflow:hidden}
+    .cl-ln .ln-ph .ln-pi{display:block;height:90px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px)}
+    .cl-ln .ln-ph .ln-pc{display:block;padding:7px 9px;font-size:11px}`;
 
   function loadEditor() {
     const it = cur();
@@ -267,6 +292,78 @@ const Steps = (() => {
     const s = window.getSelection();
     if (s.rangeCount && body.contains(s.anchorNode)) lastCaretBlock = blockOf(s.anchorNode);
   });
+
+  /* ---------- 💬 단톡으로: 드래그한 「이름 | 「대사」 / (번역)」 줄 → 본문 LINE 상자 · 쿄헤이 폰 저장 ---------- */
+  const LN_RE = /^\s*(?:\[\d{1,2}:\d{2}\]\s*)?[^|｜「(（\s][^|｜「(（]{0,11}?\s*[|｜]/;
+  let lnRange = null;
+  document.addEventListener('selectionchange', () => { const r = selRange(); if (r) lnRange = r.cloneRange(); });
+  // 덩어리 하나 → 줄마다 [html, 글자]
+  const linesOf = el => el.innerHTML.split(/<br\s*\/?>/i).map(h => { const d = document.createElement('div'); d.innerHTML = h; return [h, d.textContent.replace(/\u00a0/g, ' ')]; });
+  function lnHtml(p, set) {
+    const AV = Object.assign({ '쿄헤이': '恭', '레이': '怜', '이쿠토': '幾', '타케루': '猛', '료': '遼', '키타가와': '北', '세이': 'セ' }, (set && set.av) || {});
+    const av = w => { const a = AV[w] || w.charAt(0); return /^https?:/.test(a) ? `<img src="${esc(a)}" alt="">` : esc(a); };
+    let h = '<div class="ln-hd">LINE</div>', prev = null;
+    p.msgs.forEach((m, i) => {
+      if (m.k === 'sys') { h += `<div class="ln-sys">${esc(m.x)}</div>`; prev = null; return; }
+      const first = !prev || prev.who !== m.who, nx = p.msgs[i + 1], end = !nx || nx.k === 'sys' || nx.who !== m.who || nx.t !== m.t, me = m.who === '쿄헤이';
+      const b = m.k === 'ph' ? `<div class="ln-b ln-ph"><span class="ln-pi"></span><span class="ln-pc">📷 ${esc(m.x)}</span></div>`
+        : m.k === 'stk' ? `<div class="ln-b">🧸 ${esc(m.x)}</div>`
+        : `<div class="ln-b"><span class="ln-jp">${esc(m.x).replace(/\n/g, '<br>')}</span>${m.ko ? `<span class="ln-ko">${esc(m.ko).replace(/\n/g, '<br>')}</span>` : ''}</div>`;
+      h += `<div class="ln-m${first ? ' first' : ''}${me ? ' me' : ''}">${first && !me ? `<span class="ln-av">${av(m.who)}</span>` : ''}<div class="ln-col">${first && !me ? `<span class="ln-nm">${esc(m.who)}</span>` : ''}${b}</div>${end && m.t ? `<span class="ln-tm">${esc(m.t)}</span>` : ''}</div>`;
+      prev = m;
+    });
+    return h;
+  }
+  const titleDay = it => { const t = Drawer.fullTitle(it) || '', m = t.match(/[【{｛]\s*\*?\s*(?:(\d{4})\D)?(\d{1,2})\D(\d{1,2})/); if (!m) return ''; const y = m[1] || 2014; return `${y}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`; };
+  if ($('edLine')) $('edLine').onclick = async () => {
+    const it = cur(); if (!it) return;
+    const r = selRange() || (lnRange && body.contains(lnRange.commonAncestorContainer) ? lnRange : null);
+    if (!r) { toast('💬 채팅 줄들을 먼저 드래그해 주세요'); return; }
+    const all = blockList(), a = all.indexOf(blockOf(r.startContainer)), z = all.indexOf(blockOf(r.endContainer));
+    if (a < 0 || z < 0) { toast('본문 안에서 드래그해 주세요'); return; }
+    const blocks = all.slice(a, z + 1), rows = [];
+    blocks.forEach((bl, bi) => { if (bl.classList.contains('cl-ln')) return; linesOf(bl).forEach(x => rows.push({ h: x[0], t: x[1], bl: bi })); });
+    const f = rows.findIndex(x => LN_RE.test(x.t)); let l = -1; rows.forEach((x, i) => { if (LN_RE.test(x.t) || (i > f && f >= 0 && /^\s*[(（][\s\S]*[)）]\s*$/.test(x.t))) l = i; });
+    if (f < 0) { toast('「이름 | 「대사」」 모양 줄을 못 찾았어요'); return; }
+    const chatTxt = rows.slice(f, l + 1).map(x => x.t.trim()).filter(Boolean).join('\n');
+    const p = KyPhone.parse(chatTxt);
+    if (!p.msgs.length) { toast('채팅 줄을 못 읽었어요'); return; }
+    const day = titleDay(it), seiIn = p.msgs.some(m => m.who === '세이');
+    const res = await Modal.open({ title: '💬 단톡으로', html: `<p class="md-msg">메시지 <b>${p.msgs.length}</b>개를 찾았어요 (${[...new Set(p.msgs.filter(m => m.who).map(m => m.who))].map(esc).join(', ')})</p>
+      <label class="md-field" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" name="body" checked style="width:auto"> 본문에서 LINE 상자로 바꾸기</label>
+      <label class="md-field" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" name="phone" style="width:auto"> 📱 쿄헤이 폰에도 저장</label>
+      <label class="md-field"><span>폰에 넣을 방</span><select name="room" class="tx"><option value="${seiIn ? 'sei' : 'bw'}">${seiIn ? 'セイ (세이와 1:1)' : 'ブルーウィングス'}</option><option value="${seiIn ? 'bw' : 'sei'}">${seiIn ? 'ブルーウィングス' : 'セイ (세이와 1:1)'}</option></select></label>
+      <label class="md-field"><span>날짜 (제목에서 가져왔어요)</span><input type="date" name="day" class="tx" value="${day}"></label>`,
+      buttons: [{ label: '그만두기', value: null, cls: 'white' }, { label: '바꾸기 ♡', value: 'form', cls: 'pink', primary: true }] });
+    if (!res || (!res.body && !res.phone)) return;
+    let set = null, data = null;
+    if (res.phone) {
+      if (!res.day) { toast('📅 날짜를 넣어 주세요'); return; }
+      try {
+        data = await LineStore.pull(); set = data.set;
+        set.rooms = set.rooms && Object.keys(set.rooms).length ? set.rooms : JSON.parse(JSON.stringify(KyPhone.defaults.rooms));
+        if (!set.rooms[res.room]) set.rooms[res.room] = res.room === 'sei' ? { name: 'セイ', title: '세이 톡', who: '세이' } : { name: res.room, title: '', who: '' };
+        const [y, mo, dd] = res.day.split('-').map(Number), id = res.room + '-' + res.day.replace(/-/g, '');
+        const ex = data.list.find(x => x.id === id);
+        if (ex) { if (!ex.txt.includes(chatTxt)) ex.txt += '\n\n' + chatTxt; }
+        else data.list.push({ id, room: res.room, d: res.day, txt: `날짜: ${y}년 ${mo}월 ${dd}일\n---\n${chatTxt}` });
+        await LineStore.push(data, `📱 쿄헤이 폰: ${res.day} ${set.rooms[res.room].name} (로그에서)`);
+        toast('📱 쿄헤이 폰에 저장했어요 · 1~2분 뒤 블로그 반영');
+      } catch (er) { toast('⚠ ' + er.message); if (!res.body) return; }
+    }
+    if (res.body) {
+      if (!set) { try { set = (await LineStore.pull()).set; } catch (e) {} }
+      const box = document.createElement('div'); box.className = 'cl-ln'; box.innerHTML = lnHtml(p, set);
+      const cls = blocks.find(b => !b.classList.contains('cl-ln'))?.className || 'cl-text';
+      const mk = rs => { if (!rs.length || !rs.some(x => x.t.trim())) return null; const d = document.createElement('div'); d.className = cls; d.innerHTML = rs.map(x => x.h).join('<br>'); return d; };
+      const before = mk(rows.slice(0, f)), after = mk(rows.slice(l + 1));
+      const at = blocks[0]; at.before(...[before, box, after].filter(Boolean));
+      blocks.forEach(b => { if (!b.classList.contains('cl-ln')) b.remove(); });
+      window.getSelection().removeAllRanges(); lnRange = null;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      save(true); toast('💬 LINE 상자로 바꿨어요 (되돌리려면 ↺ 원래대로)');
+    }
+  };
 
   $('edMemo').onclick = async () => {
     if (!cur()) return;

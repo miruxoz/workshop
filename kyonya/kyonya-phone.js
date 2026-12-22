@@ -11,7 +11,7 @@
   /* 방 · 사람 (프사 그림은 나중에 📱 폰 설정에서 · 지금은 한자 한 글자) */
   /* 기본값 · 작업대 「⚙ 폰 설정」에서 바꾸면 KY.LINE_SET 이 이걸 덮어요 */
   var DEF_ROOMS={ bw:{ name:'ブルーウィングス', title:'블루윙스 단톡', who:'쿄헤이, 레이, 이쿠토, 타케루, 료, 키타가와(매니저 · 소심하고 소시민적, 쿄헤이한테 자주 놀림받음)' } };
-  var DEF_AV={ '쿄헤이':'恭','레이':'怜','이쿠토':'幾','타케루':'猛','료':'遼','키타가와':'北' };
+  var DEF_AV={ '쿄헤이':'恭','레이':'怜','이쿠토':'幾','타케루':'猛','료':'遼','키타가와':'北','세이':'セ' };
   var ROOMS=DEF_ROOMS, AV=DEF_AV;
   function cfg(){ var S=KY.LINE_SET||{}; ROOMS=S.rooms&&Object.keys(S.rooms).length?S.rooms:DEF_ROOMS; AV={}; var k; for(k in DEF_AV) AV[k]=DEF_AV[k]; for(k in (S.av||{})) if(S.av[k]) AV[k]=S.av[k]; }
   /* 방 멤버 이름만 (괄호 설명 빼고) */
