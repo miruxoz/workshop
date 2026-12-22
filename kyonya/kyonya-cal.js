@@ -34,7 +34,7 @@
   var YB = '日月火水木金土'.split('');
   var EN = ['', 'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
   var DAYS_OF = function(mm,y0){ var y=+(mm[1]||y0), a=new Date(y,+mm[2]-1,+mm[3]), b=a; if(mm[6]){ b=new Date(+(mm[4]||y),+mm[5]-1,+mm[6]); if(!mm[4] && b<a) b.setFullYear(y+1); } var o=[]; for(var x=new Date(a); x<=b && o.length<400; x.setDate(x.getDate()+1)) o.push([x.getFullYear(),x.getMonth()+1,x.getDate()]); return o; };   // 제목 날짜 → 그 기간의 [년,월,일] 목록
-  var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
+  var RE = /^\s*[【{｛]\s*\*?\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
   var EPC = KY.CAL_EP_COLORS || ['#fdeef4', '#edf7e8', '#eaf3fb', '#f3eefa', '#fff8dc', '#fff0e6'];   // 🎞 에피소드 띠 색 (차례대로 돌아가며)
   /* 🎨 기본 테마 — 달마다 바꾸려면 kyonya-data.js 에 CAL_THEME:{'2014-3':{on:'#dff1d8', …}} (안 적은 칸은 기본 그대로) */
   var THEME0 = { bg: 'https://i.postimg.cc/L8D7TG8s/bglovecats.gif', bgc: '#f6f6f6', on: '#fce6f2', onb: '#fcd4ea', hov: '#fef4f9', wd: '#ededed', tx: '#444444', su: '#e0566f', tm: '#222222' };   // tx 날짜·글씨 · su 일요일 · tm 제목의 「2月」

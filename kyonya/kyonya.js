@@ -60,14 +60,14 @@
     function lab(){ var n=(KY.LAB&&KY.LAB.cat)||'研究室', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
       if(!base || window.KyLab || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       document.documentElement.classList.add('lab-wait'); setTimeout(function(){ document.documentElement.classList.remove('lab-wait'); },3000);
-      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
+      var v='?v=1222a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); return true; }
     soon(lab);
     /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
     function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
       document.documentElement.classList.add('cal-wait'); setTimeout(function(){ document.documentElement.classList.remove('cal-wait'); },3000);
-      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
+      var v='?v=1222a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-cal.css'+v; document.head.appendChild(l);
       // 🎀 작업대에서 저장한 다꾸(kyonya-deco.js)를 먼저 — 깃허브 페이지 주소라 저장하고 1~2분 뒤면 반영돼요
       var go=function(){ var sc=document.createElement('script'); sc.src=base+'kyonya-cal.js'+v; document.body.appendChild(sc); };
       var dk=document.createElement('script'); dk.src=(KY.DECO_URL||'https://miruxoz.github.io/workshop/kyonya/kyonya-deco.js')+'?t='+Math.floor(Date.now()/60000);
@@ -407,7 +407,7 @@
   /* 📅 작품 속 오늘 — 글 제목 맨 앞 【2/14】·{02/14} 중 제일 늦은 날 · 기억해 뒀다가 모든 페이지 상태 줄에 표시
        (글이 없을 땐 kyonya-data.js 의 STORY_START:'2014-02-01') */
   KY.DAYS_OF=function(mm,y0){ var y=+(mm[1]||y0), a=new Date(y,+mm[2]-1,+mm[3]), b=a; if(mm[6]){ b=new Date(+(mm[4]||y),+mm[5]-1,+mm[6]); if(!mm[4] && b<a) b.setFullYear(y+1); } var o=[]; for(var x=new Date(a); x<=b && o.length<400; x.setDate(x.getDate()+1)) o.push([x.getFullYear(),x.getMonth()+1,x.getDate()]); return o; };   // 📅 제목 날짜 {01/01} · {01/01-01/05} → 그 기간의 [년,월,일] 목록
-  var SRE=/^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
+  var SRE=/^\s*[【{｛]\s*\*?\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
   KY.STORY=(function(){ var m=String(store.get('ky_story')||KY.STORY_START||'').match(/(\d+)-(\d+)-(\d+)/);
     return m?new Date(+m[1],+m[2]-1,+m[3]):null; })();
   function storyPaint(){ var d=KY.STORY; if(!d) return;
@@ -502,7 +502,7 @@
   KY.TICK_BUILD=function(all){
     var el=$('tickTx'); if(!el) return;
     var C=KY.CAT||{}, NEWS=C.news||'にゃにゃニュース', MICRO=C.micro||'ひとりごと', CLUB=KY.CLUB_CAT||'同好会', CAL=KY.CAL_CAT||'カレンダー';
-    var strip=function(t){ return String(t).replace(/^\s*[【{｛]\s*(?:\d{4}\s*[\/.\-]\s*)?\d{1,2}\s*[\/.\-]\s*\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\s*[\/.\-]\s*)?\d{1,2}\s*[\/.\-]\s*\d{1,2})?\s*[】}｝]\s*/,''); };
+    var strip=function(t){ return String(t).replace(/^\s*[【{｛]\s*\*?\s*(?:\d{4}\s*[\/.\-]\s*)?\d{1,2}\s*[\/.\-]\s*\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\s*[\/.\-]\s*)?\d{1,2}\s*[\/.\-]\s*\d{1,2})?\s*[】}｝]\s*/,''); };
     var build=function(){
       var it=[], s=KY.STORY, WD='日月火水木金土';
       if(s && KY.CAL_DAY){ var y=s.getFullYear(), m=s.getMonth()+1, d=s.getDate(), ev=KY.CAL_DAY(y,m,d).slice(0,2).map(function(x){return esc(x[0])});
@@ -641,7 +641,7 @@
         /* ---- 🗓 달력 (2014 이야기 달력) — 제목 맨 앞 【2/14】 를 읽어서 스티커 ---- */
     (function(){
       var el=$('kCal'), wk=$('kWeek'); if(!el&&!wk) return;
-      var RE=/^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
+      var RE=/^\s*[【{｛]\s*\*?\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
       var F=KY.CAL_FROM||[2014,2], T=KY.CAL_TO||[2014,12], STK=KY.CAL_STK||{}, DAYS=KY.CAL_DAYS||{}, EV={}, cur=F.slice(), CH={}, WEV={};
       /* ⚾ 2014 시즌 일정 (실제 NPB 2014 + 블루윙스 행사) · KY.CAL_SEASON 이 있으면 그걸 써요
            하루짜리: {d:'2014-03-28', e:'⚾', t:'개막전'} · 기간: {from:'…', to:'…', t:'교류전', c:'색'} (날짜 밑에 색 띠) */
@@ -1078,7 +1078,7 @@
 /* =========================== 🗂 로그 아카이브: 제목의 {날짜} → 日付 · 비밀글 🔒 =========================== */
 (function(){
   var KY=window.KY||{}, Y0=(KY.CAL_FROM||[2014])[0], YK='日月火水木金土';
-  var RE=/^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;   // {2/14} 또는 {2014/2/14} (【】도 그대로 돼요)
+  var RE=/^\s*[【{｛]\s*\*?\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;   // {2/14} 또는 {2014/2/14} (【】도 그대로 돼요)
   var p2=function(n){ return ('0'+n).slice(-2); };
   function sd(y,mo,d){ return y+'.'+mo+'.'+d+' ('+YK.charAt(new Date(y,mo-1,d).getDay())+')'; }
   function story(m){ var s=sd(+(m[1]||Y0),+m[2],+m[3]); if(!m[6] || !KY.DAYS_OF) return s;
@@ -1095,6 +1095,7 @@
   /* 글 목록 */
   document.querySelectorAll('.la-list li').forEach(function(li){
     var a=li.querySelector('a'), m=cut(a), d=li.querySelector('.d'), w=li.querySelector('.w'), s=li.querySelector('.sum');
+    if(m && m[0].indexOf('*')>=0) li.classList.add('ar-star');   // {*날짜} → 글머리 H
     if(d){ if(m) d.textContent=story(m); else { d.textContent='―'; d.classList.add('no'); } }
     if(w){ var r=real(w.textContent); w.textContent=p2(r[1])+'.'+p2(r[2]); }
     if(s && /보호되어 있는 글|보호된 글|protected/i.test(s.textContent)){ li.classList.add('lock'); a.insertAdjacentText('afterbegin','🔒 '); }
@@ -1112,7 +1113,7 @@
   /* 비번 화면 · 이전/다음 · 탭 제목 */
   cut(document.querySelector('.la-lkt'));
   document.querySelectorAll('.la-nav .t').forEach(cut);
-  document.title=document.title.replace(/^\s*[【{｛]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2})?\s*[】}｝]\s*/,'');
+  document.title=document.title.replace(/^\s*[【{｛]\s*\*?\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2})?\s*[】}｝]\s*/,'');
 })();
 
 /* =========================== 🗂 로그 아카이브 새 모양 (12/21 · 디자인은 kyonya.css 맨 아래 .ky-arc) =========================== */
@@ -1155,14 +1156,10 @@
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* 글머리 EmojiFont E (곰 E → 자물쇠 t → 제목 = 자는 곰) */
-  /* 제목에 {*…} 를 쓰면 글머리가 H 로 · {*…} 글자는 안 보이게 (12/22) */
-  var STAR=/\{\*[^}]*\}\s*/;
-  function starOut(el){ var hit=false; [].forEach.call(el.childNodes,function(t){ if(t.nodeType===3 && STAR.test(t.nodeValue)){ t.nodeValue=t.nodeValue.replace(STAR,''); hit=true; } }); return hit; }
+  /* 제목이 {*날짜} 로 시작하면 글머리 H (날짜는 그대로 읽어요 · 12/22) */
   [].forEach.call(document.querySelectorAll('.la-list ul>li>a'),function(a){
-    var h=starOut(a)?'H':'E';
+    var h=a.parentNode.classList.contains('ar-star')?'H':'E';
     a.insertAdjacentHTML('afterbegin','<span class="ar-hd" aria-hidden="true">'+h+'</span>'); });
-  [].forEach.call(document.querySelectorAll('.la-post td.tt, .la-nav a, .la-lk td.tt'),starOut);
-  if(STAR.test(document.title)) document.title=document.title.replace(STAR,'');
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */
   if(document.querySelector('.not-home>.la-post, .not-home>.la-lk')) B.classList.add('ar-post');
 })();

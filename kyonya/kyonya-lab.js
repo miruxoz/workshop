@@ -23,7 +23,7 @@
   var FROM = KY.CAL_FROM || [2014, 2], TO = KY.CAL_TO || [2014, 12];
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  var RE = /^\s*[【{｛]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
+  var RE = /^\s*[【{｛]\s*\*?\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[~\-–〜～]\s*(?:(\d{4})\s*[\/.\-]\s*)?(\d{1,2})\s*[\/.\-]\s*(\d{1,2}))?\s*[】}｝]\s*/;
   var YK = '日月火水木金土';
   var catURL = function (sub) { return '/category/' + encodeURIComponent(L.cat) + (sub ? '/' + encodeURIComponent(sub) : ''); };
   var NAME = {}; NAME[L.obs] = '관찰일지'; NAME[L.dic] = '세이어 사전'; NAME[L.exp] = '실험 보고서'; NAME[L.pap] = '학회 논문'; NAME[L.kim] = '기밀 문서';
