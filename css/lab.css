@@ -860,3 +860,17 @@ body.dk.lbx .lb-fsm .fm-row button.on { background: #fff; color: var(--ink); box
 .fm-row button.on svg.i { color: var(--sky-d); }
 .fm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 body.dk.lbx .lb-fsm button.red, .lb-fsm button.red svg.i { color: #c94f7c; }
+
+/* ✕ 팝업 닫기 (이모지 창 등 · 12/22) */
+.tb-pop .tp-x { position: absolute; top: 6px; right: 6px; z-index: 3; flex: none; width: 24px; height: 24px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #888; font-size: 11px; line-height: 22px; cursor: pointer; }
+.tb-pop .tp-x:hover { color: var(--pink); border-color: var(--pink); }
+/* 전체화면 알약: 상자 · 글자 · 보기 바로 바꾸기 (12/22) */
+.fb-pill { max-width: none; padding-left: 5px; }
+.fb-pill .fp-seg { display: flex; gap: 2px; position: relative; z-index: 1; flex: none; }
+.fb-pill .fp-seg button { display: flex; align-items: center; gap: 3px; height: 22px; padding: 0 8px; border: 0; border-radius: 99px; background: none; font: 11px var(--dk-font); color: #6d8399; cursor: pointer; }
+.fb-pill .fp-seg button svg.i { width: 12px; height: 12px; }
+.fb-pill .fp-seg button.on { background: rgba(255,255,255,.9); color: #3d5368; box-shadow: 0 0 0 1px rgba(111,159,201,.35); }
+.fb-pill .fp-seg button:hover:not(.on) { background: rgba(255,255,255,.5); }
+@media (max-width: 600px) { .fb-pill .fp-seg button { padding: 0 6px; } .fb-pill .fp-seg button svg.i { display: none; } }
+#fpIc, #fpMode { display: none !important; }
+.tb-pop .tp-t { padding-right: 28px; }

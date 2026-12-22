@@ -1463,7 +1463,7 @@ body.ky-arc .la-list .w{font:10px Mona12;color:#9fb4c8}
 body.ky-arc .la-list li.lock a{color:#888}
 body.ky-arc .la-empty{padding:30px 0 10px;color:var(--ar-blue)}
 /* 🔒 대신 픽셀 자물쇠 그림 */
-.ar-lk{display:inline-block;width:11px;height:13px;margin:0 5px 0 1px;vertical-align:-1px;shape-rendering:crispEdges}
+.text-emoji.ar-lk,.text-emoji.ar-hd{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 5px 0 0}
 /* 쪽 번호 (kyonya.js 가 목록 상자 안으로 옮겨요) */
 body.ky-arc .la-list .paging{margin:26px 0 0;gap:4px}
 body.ky-arc .la-list .paging a{min-width:22px;padding:2px 4px;text-align:center;color:var(--ar-deep);border:1px solid transparent;border-radius:6px}
@@ -1519,3 +1519,6 @@ body.ky-arc .la-list li a{flex:0 1 auto;min-width:0;order:1}
 body.ky-arc .la-list li:after{content:"";order:2;flex:1 1 30px;min-width:30px;align-self:center;height:2px;background:radial-gradient(circle,#c2c2c2 .9px,transparent 1.2px) 0 50%/6px 2px repeat-x}
 body.ky-arc .la-list li .d{order:3}
 body.ky-arc .la-list li .w{display:none}
+/* 목록 날짜도 회색 (12/22) */
+body.ky-arc .la-list .d{color:var(--ar-gray,#8e8e8e)}
+body.ky-arc .la-list .d.no{color:#bdbdbd}

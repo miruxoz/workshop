@@ -1141,7 +1141,10 @@
     var a=document.createElement('div'); a.className='ar-awn'; box.insertBefore(a,box.firstChild);
     var z=document.createElement('div'); z.className='ar-btm'; box.appendChild(z); });
   /* 🔒 → 픽셀 자물쇠 그림 */
-  var LOCK='<svg class="ar-lk" viewBox="0 0 9 11" aria-hidden="true"><path fill="#a9b4bf" d="M2 0h5v1H2zM1 1h1v4H1zM7 1h1v4H7z"/><path fill="#8fb4d6" d="M0 5h9v6H0z"/><path fill="#cfe3f5" d="M1 6h7v1H1z"/><path fill="#fff" d="M4 7h1v2H4z"/></svg>';
+  var LOCK='<img class="text-emoji ar-lk" src="http://i122.photobucket.com/albums/o260/mhilka/minigifs/52834.gif" alt="">';   // 🔒 대신 자물쇠 gif (12/22)
+  /* 글 앞머리 하트 gif (자물쇠 글은 자물쇠만) */
+  [].forEach.call(document.querySelectorAll('.la-list ul>li:not(.lock)>a'),function(a){
+    a.insertAdjacentHTML('afterbegin','<img class="text-emoji ar-hd" src="http://i122.photobucket.com/albums/o260/mhilka/iconesagenda/Coracao.gif" alt="">'); });
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
     if(t && t.nodeType===3 && t.nodeValue.indexOf('🔒')===0){ t.nodeValue=t.nodeValue.replace(/^🔒\s*/,''); a.insertAdjacentHTML('afterbegin',LOCK); } });
   /* 로그 글 보기 → NEWS 줄 숨김용 표시 (헤더는 고정) */

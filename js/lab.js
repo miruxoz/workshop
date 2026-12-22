@@ -212,7 +212,7 @@ body[contenteditable]{outline:none}`;
     const d = doc();
     document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode));
     $('lbApp').dataset.mode = ui.mode;
-    { const M = { pick: ['pointer', '상자'], text: ['type', '글자'], view: ['eye', '보기'] }[ui.mode] || ['pointer', '상자']; $('fpIc').innerHTML = P[M[0]]; $('fpMode').textContent = M[1]; }
+    { const M = { pick: ['pointer', '상자'], text: ['type', '글자'], view: ['eye', '보기'] }[ui.mode] || ['pointer', '상자']; $('fpIc').innerHTML = P[M[0]]; $('fpMode').textContent = M[1]; document.querySelectorAll('#fpSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === ui.mode)); }
     $('txNote').hidden = ui.mode === 'text';
     if (ui.mode !== 'pick') Ctx.close();
     if (!d || !d.body) return;
@@ -1430,7 +1430,7 @@ body[contenteditable]{outline:none}`;
     // 팝업
     function openPop(btn, html, onPick, wide) {
       if (!pop.hidden && pop.dataset.for === btn.dataset.tb) { pop.hidden = true; return; }
-      pop.innerHTML = html; pop.dataset.for = btn.dataset.tb; pop.hidden = false;
+      pop.innerHTML = '<button class="tp-x" title="닫기">✕</button>' + html; pop.dataset.for = btn.dataset.tb; pop.hidden = false;
       pop.classList.toggle('wide', !!wide); pop.style.width = '';
       if (wide) {
         // 🖼 이모지처럼 큰 건 미리보기 위쪽에 가로로 길게
@@ -1442,10 +1442,11 @@ body[contenteditable]{outline:none}`;
         let top = r.bottom + 4; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 4);
         pop.style.top = top + 'px'; pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
       }
-      pop.onclick = e => onPick(e);
+      pop.onclick = e => { if (e.target.closest('.tp-x')) { pop.hidden = true; return; } onPick(e); };
       wireSq();
     }
     document.addEventListener('mousedown', e => { if (!e.target.closest('#tbPop, #tbar')) pop.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) pop.hidden = true; });   // Esc 로도 닫기
     const swRow = (cols, attr = 'data-c') => cols.map(c => `<button class="sw" ${attr}="${c}" style="background:${c}" title="${c}"></button>`).join('');
     // 🎨 네모 색상환 (채도·밝기 네모 + 색상 막대)
     const hsv2hex = (h, s, v) => { const f = n => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); }; return '#' + [f(5), f(3), f(1)].map(x => x.toString(16).padStart(2, '0')).join(''); };
@@ -2330,6 +2331,8 @@ body[contenteditable]{outline:none}`;
       m.classList.add('open'); fab.classList.add('open');
     }
     $('fsBall').onclick = e => { e.stopPropagation(); isOpen() ? close() : open(); };
+    // 전체화면 알약: 상자 · 글자 · 보기 바로 바꾸기
+    $('fpSeg').onclick = e => { e.stopPropagation(); const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); };
     $('fsPill').onclick = () => { if ($('lbApp').classList.contains('side-off')) $('bSide').click(); };
     m.addEventListener('click', e => {
       const md = e.target.closest('#fmMode [data-mode]'); if (md) { document.querySelector(`#modeSeg [data-mode="${md.dataset.mode}"]`).click(); open(); return; }
