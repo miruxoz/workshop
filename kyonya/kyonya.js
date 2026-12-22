@@ -1103,6 +1103,7 @@
   /* 글 보기 */
   var m=cut(document.querySelector('.la-post .tt')), dt=document.querySelector('.la-post .la-date');
   if(dt){ if(m) dt.textContent=story(m); else { var r=real(dt.textContent); dt.textContent=sd(r[0],r[1],r[2]); } }
+  if(m && KY.DAYS_OF) (window.KY=window.KY||{}).POST_DAYS=KY.DAYS_OF(m,Y0);   // 📱 이 글의 이야기 날짜 (쿄헤이 폰 「이 날의 단톡」용)
   /* 目次 = 이 글의 카테고리 목록으로 */
   var toc=document.querySelector('.la-nav .toc'), ca=document.querySelector('.la-post .la-cat');
   if(toc && ca){
@@ -1115,6 +1116,38 @@
   document.querySelectorAll('.la-nav .t').forEach(cut);
   document.title=document.title.replace(/^\s*[【{｛]\s*\*?\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2}(?:\s*[~\-–〜～]\s*(?:\d{4}\D)?\d{1,2}\D\d{1,2})?\s*[】}｝]\s*/,'');
 })();
+
+/* =========================== 📱 쿄헤이 폰 (LINE) ===========================
+   · 메뉴 주소가 #kyophone 인 곳을 누르면 폰이 열려요 (kyonya-data.js 의 LINKS.phone)
+   · 로그 글: 제목 날짜에 저장된 단톡이 있으면 본문 끝에 「이 날의 단톡」 버튼
+   · 단톡 내용 = kyonya-line.js (작업대 「📱 쿄헤이 폰」이 저장 · 1~2분 뒤 반영) */
+(function(){
+  var me=document.currentScript, base=(me&&me.src?me.src.replace(/[^\/]*$/,''):'')||'https://miruxoz.github.io/workshop/kyonya/';
+  var V='?v=1222a', got=0, wait=[];
+  function js(u,cb){ var s=document.createElement('script'); s.src=u; s.onload=s.onerror=cb; document.body.appendChild(s); }
+  function data(cb){ if(window.KY && KY.LINE) return cb(); js(base+'kyonya-line.js?t='+Math.floor(Date.now()/60000),cb); }
+  function ready(cb){ if(window.KyPhone) return data(cb); wait.push(cb); if(got) return; got=1;
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-phone.css'+V; document.head.appendChild(l);
+    data(function(){ js(base+'kyonya-phone.js'+V,function(){ var w=wait; wait=[]; w.forEach(function(f){ f(); }); }); }); }
+  function open(day){ ready(function(){ window.KyPhone && KyPhone.open({day:day}); }); }
+  window.KyPhoneOpen=open;
+  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href$="#kyophone"]'); if(!a) return; e.preventDefault(); open(); },true);
+  if(location.hash==='#kyophone') open();
+  /* 로그 글 → 이 날 단톡 버튼 */
+  var days=(window.KY||{}).POST_DAYS, body=document.querySelector('.not-home>.la-post .la-body');
+  if(!days || !days.length || !body) return;
+  var p2=function(n){ return ('0'+n).slice(-2); }, keys=days.map(function(d){ return d[0]+'-'+p2(d[1])+'-'+p2(d[2]); });
+  data(function(){ var L=(window.KY||{}).LINE||[], hit=null;
+    L.some(function(c){ var k=c.d||''; if(keys.indexOf(k)>-1){ hit=k; return true; } });
+    if(!hit) return;
+    var lk=document.createElement('link'); lk.rel='stylesheet'; lk.href=base+'kyonya-phone.css'+V; if(!got) document.head.appendChild(lk);
+    var w=document.createElement('div'); w.className='kp-open';
+    var md=hit.split('-');
+    w.innerHTML='<button type="button"><svg class="kp-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>이 날의 단톡 <em>'+(+md[1])+'/'+(+md[2])+'</em></button>';
+    w.firstChild.onclick=function(){ open(hit); };
+    body.appendChild(w); });
+})();
+
 
 /* =========================== 🗂 로그 아카이브 새 모양 (12/21 · 디자인은 kyonya.css 맨 아래 .ky-arc) =========================== */
 (function(){

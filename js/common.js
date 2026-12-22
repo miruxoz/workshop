@@ -131,7 +131,7 @@ function pagerHtml(page, pages) {
    · [주소, 이름, 같이 켜질 주소들] · ['-', '이름'] = 칸 나누는 작은 제목
    ========================================================= */
 const SITE_MENU = [
-  { name: '작업대', icon: '🧺', items: [['workbench.html', '🧺 작업대'], ['workbench.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['fav.html', '⭐ 즐겨찾기'], ['chat-seal.html', '💌 대사 봉인함'], ['mail-desk.html', '📮 메일 책상'], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
+  { name: '작업대', icon: '🧺', items: [['workbench.html', '🧺 작업대'], ['workbench.html#excerpt', '📸 발췌하기'], ['vault.html', '🗂 보관함', ['view.html']], ['fav.html', '⭐ 즐겨찾기'], ['chat-seal.html', '💌 대사 봉인함'], ['phone.html', '📱 쿄헤이 폰'], ['mail-desk.html', '📮 메일 책상'], ['-', '특별 로그 편집실'], ['journal.html', '📔 일지'], ['news.html', '📰 뉴스'], ['2ch.html', '📺 2ch']] },
   { name: '실험실', icon: '🎨', items: [['lab.html', '🎨 실험실'], ['emoji.html', '🖼 이모지'], ['fonts.html', '🔤 폰트'], ['todo.html', '📝 할일노트', ['sketch.html']], ['cal-deco.html', '🎀 캘린더 다꾸'], ['kim-tpl.html', '🎀 기밀문서 틀']] },
   { name: 'ETC', icon: '🎀', items: [['commands.html', '⌨ 명령어'], ['links.html', '🔗 링크']] },
 ];

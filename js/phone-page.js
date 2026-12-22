@@ -1,0 +1,154 @@
+/* =========================================================
+   📱 쿄헤이 폰 (phone.html)
+   · 단톡 출력 붙여넣기 → 미리보기 → kyonya/kyonya-line.js 에 저장 (블로그가 읽어요)
+   · 토큰은 🗂 보관함 설정(vault.cfg)에 있는 것만 써요
+   ========================================================= */
+(() => {
+  const $ = id => document.getElementById(id);
+  const FILE = 'kyonya/kyonya-line.js';
+  const HEAD = '/* 📱 쿄헤이 폰 단톡 — 작업대 「📱 쿄헤이 폰」이 자동으로 새로 써요 (직접 안 고쳐도 돼요) */\nwindow.KY = window.KY || {};\nKY.LINE = ';
+  const OOC = `[OOC] 블루윙스 단톡 출력
+지금까지의 로그 이후 시점, 블루윙스 LINE 단체방 대화를 아래 형식 그대로 출력.
+
+형식 (첫 줄은 반드시 「블루윙스 단톡」):
+블루윙스 단톡
+날짜: 2014년 ○월 ○일 (요일)
+---
+[21:15] 이름 | 「일본어 원문」
+(한국어 번역)
+
+이름 | 「같은 분에 이어서 보낸 메시지는 시간 없이」
+(한국어 번역)
+
+[21:16] 이름 | (사진: 무엇이 찍혔는지)
+
+[21:18] 이름 | (스티커: 어떤 스티커인지)
+
+※ 시스템 메시지 (예시: ○○님이 방 이름을 「○○」로 바꿨습니다.)
+---
+
+규칙:
+- 이번 응답은 위 형식의 코드블록 하나만 출력. HUD·상태창·레포트·인터뷰·후기 등 채팅 밖의 내용은 앞뒤 어디에도 출력 금지
+- 멤버: 쿄헤이, 레이, 이쿠토, 타케루, 료, 키타가와(매니저 · 소심하고 소시민적, 쿄헤이한테 자주 놀림받음)
+- 멤버 전원이 꼭 말할 필요는 없음. 대화 흐름상 자연스러운 사람만 등장
+- 한 사람이 메시지를 연달아 여러 개 보내도 됨 (실제 LINE처럼 짧게 끊어 보내기)
+- 세이는 이 방에 없음. 세이의 대사·행동·생각은 쓰지 않음 (선수들이 세이 이야기를 하는 건 OK)
+- 호칭·말투는 유저노트 규칙을 따를 것. 쿄헤이는 단톡에서도 본심을 숨기고 평소처럼 능청스럽게 굴 것
+- 이모지·카오모지: 료와 이쿠토는 절대 쓰지 않음 (글자만). 레이는 카오모지를 자주 씀. 쿄헤이는 카오모지, 이모지 둘 다 자주 씀. 나머지는 자유
+- 일본어 원문에 한국어를 섞지 말고, 번역은 자연스러운 한국어 구어로
+- 메시지 사이는 빈 줄 하나. 시각은 [시:분]으로 메시지 맨 앞에 붙이되, 직전 메시지와 분이 바뀔 때만 붙이고 같은 분 안의 메시지는 시간 없이 씀. 시각은 앞으로만 흐르고, 실제 LINE처럼 대화 속도에 맞게 자연스럽게 (빠른 대화는 1분에 여러 개, 답이 늦으면 몇 분~몇 시간 비어도 됨).
+- 서술문 없이 채팅만. 분량 제한 없이 최대한 길게, 대화가 자연스럽게 끝날 때까지. 같은 농담이나 반응 반복 금지
+- 각자 말투·성격 유지, 2014년 일본 폰 느낌
+- HTML·마크다운 서식 없이 일반 텍스트로, 전체를 코드블록 하나에 넣어 출력
+- 다음 표현 사용 금지: 4차원, 순한 4차원, 궤적 계산, 필드 디렉터, 빙썅`;
+
+  let LIST = [], SHA = '', cur = null;
+  const p2 = n => String(n).padStart(2, '0');
+  const dk = d => `${d[0]}-${p2(d[1])}-${p2(d[2])}`;
+  const YK = '日月火水木金土';
+  const nice = k => { const [y, m, d] = k.split('-').map(Number); return `${y}.${m}.${d} (${YK[new Date(y, m - 1, d).getDay()]})`; };
+  const state = (id, t, bad) => { const e = $(id); e.textContent = t; e.classList.toggle('err', !!bad); };
+
+  /* ---------- 깃허브 ---------- */
+  const tgt = () => { const cfg = store.json('vault.cfg', null) || {}; const r = (typeof Repo !== 'undefined' && Repo.info()) || (cfg.owner ? { owner: cfg.owner, repo: 'workshop' } : null); return { r, tok: cfg.token || '' }; };
+  const enc = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  async function api(opts = {}) {
+    const { r, tok } = tgt();
+    if (!r) throw new Error('저장소를 못 찾았어요');
+    const h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (tok) h.Authorization = `Bearer ${tok}`;
+    return fetch(`https://api.github.com/repos/${r.owner}/${r.repo}/contents/${FILE}` + (opts.method ? '' : `?t=${Date.now()}`), { ...opts, headers: h, cache: 'no-store' });
+  }
+  const fromText = t => { const m = String(t).match(/KY\.LINE\s*=\s*(\[[\s\S]*\])\s*;?\s*$/); return m ? JSON.parse(m[1]) : []; };
+  async function pull() {
+    try {
+      const res = await api();
+      if (res.ok) { const j = await res.json(); SHA = j.sha; return fromText(dec(j.content)); }
+      if (res.status === 404) { SHA = ''; return []; }
+    } catch (e) {}
+    const r2 = await fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' });   // 깃허브 API가 안 되면 사이트 파일로
+    SHA = '';
+    return r2.ok ? fromText(await r2.text()) : [];
+  }
+  async function push(list, msg) {
+    const { tok } = tgt();
+    if (!tok) throw new Error('🗂 보관함에서 깃허브 토큰을 먼저 설정해 주세요');
+    const fresh = await api(); if (fresh.ok) SHA = (await fresh.json()).sha;
+    const body = HEAD + JSON.stringify(list.map(({ id, room, d, txt }) => ({ id, room, d, txt }))) + ';\n';
+    const put = await api({ method: 'PUT', body: JSON.stringify({ message: msg, content: enc(body), ...(SHA ? { sha: SHA } : {}) }) });
+    if (!put.ok) throw new Error(`저장 실패 (${put.status})`);
+    SHA = (await put.json()).content.sha;
+  }
+
+  /* ---------- 미리보기 ---------- */
+  const prevScr = $('phScr');
+  function preview(day) {
+    const list = cur ? LIST.filter(x => x.id !== cur.id).concat([cur]) : LIST;
+    window.KY = window.KY || {};
+    KyPhone.mount(prevScr, list.map(x => ({ ...x })), day ? { day, inline: true } : { start: 'home', inline: true });
+  }
+  function check() {
+    const t = $('phIn').value.trim(), sum = $('phSum');
+    if (!t) { cur = null; sum.className = 'ph-sum'; sum.textContent = '붙여 넣으면 여기에 날짜 · 메시지 수가 나와요'; preview(); return; }
+    const p = KyPhone.parse(t);
+    if (!p.date) { cur = null; sum.className = 'ph-sum bad'; sum.innerHTML = '⚠ <b>날짜: 2014년 ○월 ○일</b> 줄을 못 찾았어요'; preview(); return; }
+    const d = dk(p.date), who = [...new Set(p.msgs.filter(m => m.who).map(m => m.who))];
+    const n = k => p.msgs.filter(m => m.k === k).length;
+    cur = { id: 'bw-' + d.replace(/-/g, ''), room: 'bw', d, txt: t };
+    const dup = LIST.some(x => x.id === cur.id);
+    sum.className = 'ph-sum' + (p.msgs.length ? '' : ' bad');
+    sum.innerHTML = `📅 <b>${nice(d)}</b> · 💬 메시지 ${n('t')}개${n('ph') ? ` · 📷 사진 ${n('ph')}` : ''}${n('stk') ? ` · 🧸 스티커 ${n('stk')}` : ''}${n('sys') ? ` · ※ ${n('sys')}` : ''}<br>👥 ${who.map(esc).join(', ') || '(아무도 없음)'}${dup ? '<br>🔁 이 날짜 단톡이 이미 있어요 — 저장하면 바꿔요' : ''}`;
+    preview(d);
+  }
+  let tm; $('phIn').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(check, 250); });
+
+  /* ---------- 목록 ---------- */
+  function render() {
+    const L = [...LIST].sort((a, b) => a.d < b.d ? 1 : -1);
+    $('phList').innerHTML = L.length ? L.map(x => {
+      const p = KyPhone.parse(x.txt), last = p.msgs.filter(m => m.k === 't').pop();
+      return `<div class="ph-it" data-id="${esc(x.id)}"><span class="d">${nice(x.d)}</span><span class="s">💬 ${p.msgs.length} · ${esc(last ? last.x : '')}</span>
+        <button class="btn white mini" data-act="see">👀 보기</button><button class="btn white mini" data-act="edit">✏ 고치기</button><button class="btn white mini" data-act="del">🗑</button></div>`;
+    }).join('') : '<div class="ph-empty">아직 저장된 단톡이 없어요</div>';
+  }
+  $('phList').onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const id = b.closest('[data-id]').dataset.id, it = LIST.find(x => x.id === id); if (!it) return;
+    if (b.dataset.act === 'see') { KyPhone.mount(prevScr, LIST.map(x => ({ ...x })), { day: it.d, inline: true }); return; }
+    if (b.dataset.act === 'edit') { $('phIn').value = it.txt; check(); $('phIn').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!confirm(`${nice(it.d)} 단톡을 지울까요? (블로그에서도 사라져요)`)) return;
+    try {
+      state('phListState', '지우는 중…');
+      LIST = await pull(); LIST = LIST.filter(x => x.id !== id);
+      await push(LIST, `📱 쿄헤이 폰: ${it.d} 단톡 지움`);
+      render(); preview(); state('phListState', '🗑 지웠어요 · 1~2분 뒤 블로그 반영');
+    } catch (er) { state('phListState', '⚠ ' + er.message, true); }
+  };
+
+  /* ---------- 저장 ---------- */
+  $('phSave').onclick = async () => {
+    check();
+    if (!cur) { toast('먼저 단톡을 붙여 넣어 주세요'); return; }
+    const btn = $('phSave'); btn.disabled = true;
+    try {
+      state('phState', '저장하는 중…');
+      LIST = await pull();
+      if (LIST.some(x => x.id === cur.id) && !confirm(`${nice(cur.d)} 단톡이 이미 있어요. 새 걸로 바꿀까요?`)) { state('phState', ''); return; }
+      LIST = LIST.filter(x => x.id !== cur.id).concat([{ ...cur }]);
+      await push(LIST, `📱 쿄헤이 폰: ${cur.d} 단톡 저장`);
+      render(); state('phState', '💾 저장했어요 ♡ 1~2분 뒤 블로그에 나와요'); toast('📱 쿄헤이 폰에 저장했어요');
+    } catch (er) { state('phState', '⚠ ' + er.message, true); }
+    finally { btn.disabled = false; }
+  };
+  $('phClear').onclick = () => { $('phIn').value = ''; check(); state('phState', ''); };
+  $('phOoc').onclick = async () => { await copyText(OOC); toast('📋 단톡 OOC 복사했어요'); };
+
+  /* ---------- 시작 ---------- */
+  (async () => {
+    preview();
+    try { state('phListState', '불러오는 중…'); LIST = await pull(); state('phListState', SHA ? '☁ 깃허브와 같아요' : '📄 사이트 파일에서 읽음'); }
+    catch (e) { state('phListState', '⚠ ' + e.message, true); }
+    render(); check();
+  })();
+})();

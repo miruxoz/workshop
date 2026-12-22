@@ -1,0 +1,138 @@
+/* =========================================================
+   📱 쿄헤이 폰 (LINE) — kyonya-phone.css
+   · 블로그 메뉴 「쿄헤이 폰」 · 로그 글 「이 날의 단톡」 · 작업대 미리보기 공용
+   · PC = 가운데 폰 모양 팝업 / 폰(780px 이하) = 화면 전체
+   ========================================================= */
+@font-face{font-family:KpEmoji;src:local("Apple Color Emoji"),local("Segoe UI Emoji"),local("Noto Color Emoji"),local("Segoe UI Symbol");unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-2199,U+21A9-21AA,U+231A-231B,U+2328,U+23CF,U+23E9-23F3,U+23F8-23FA,U+24C2,U+25AA-25AB,U+25B6,U+25C0,U+25FB-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B07,U+2B1B-2B1C,U+2B50,U+2B55,U+3030,U+303D,U+3297,U+3299,U+FE0F,U+200D,U+1F000-1FAFF}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+
+/* ---------- 덮개 · 폰 몸통 ---------- */
+.kp-ov{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;background:rgba(40,55,70,.28);opacity:0;pointer-events:none;transition:opacity .25s;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.kp-ov.on{opacity:1;pointer-events:auto}
+.kp-ov .kp-dev{transform:translateY(30px) scale(.96);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.kp-ov.on .kp-dev{transform:none}
+.kp-dev{position:relative;width:340px;height:min(680px,calc(100vh - 60px));padding:12px;border-radius:40px;background:#f7f7f9;border:1px solid #d6d6dc;box-shadow:0 18px 50px rgba(30,40,60,.25),inset 0 0 0 4px #fff}
+.kp-dev:before{content:"";position:absolute;top:22px;left:50%;width:56px;height:5px;margin-left:-28px;border-radius:9px;background:#d4d4da;z-index:5}
+.kp-dev .kp-scr{border-radius:30px}
+.kp-x{position:absolute;top:-12px;right:-12px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #d6d6dc;background:#fff;color:#000;cursor:pointer;z-index:6}
+.kp-x .kp-i{width:15px;height:15px}
+@media (max-width:780px){
+  .kp-ov{background:#fff;align-items:stretch;justify-content:stretch}
+  .kp-ov .kp-dev,.kp-ov.on .kp-dev{transform:none}
+  .kp-ov .kp-dev{width:100%;height:100%;height:100dvh;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;transform:translateY(100%)!important;transition:transform .38s cubic-bezier(.25,1,.35,1)}
+  .kp-ov.on .kp-dev{transform:none!important}
+  .kp-dev:before,.kp-x{display:none}
+  .kp-dev .kp-scr{border-radius:0}
+  .kp-scr .kp-st{padding-top:calc(8px + env(safe-area-inset-top))}
+}
+
+/* ---------- 화면 공통 ---------- */
+.kp-scr,.kp-scr *{box-sizing:border-box}
+.kp-scr{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;display:flex;flex-direction:column;font:13px KpEmoji,Mona12,sans-serif;color:#000;text-align:left;letter-spacing:0}
+.kp-scr button{font:inherit;color:inherit;margin:0;box-shadow:none;text-transform:none;min-width:0;min-height:0;line-height:normal}
+.kp-scr img{max-width:none}
+.kp-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.kp-st{flex:none;display:flex;justify-content:space-between;align-items:center;height:30px;padding:8px 22px 0;font:11px Mona12,sans-serif}
+.kp-st b{font-weight:normal}
+.kp-st span{display:flex;gap:5px;align-items:center}
+.kp-bat{display:inline-block;width:20px;height:9px;border:1px solid #000;border-radius:2px;position:relative}
+.kp-bat:after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:60%;background:#000}
+.kp-views{position:relative;flex:1;min-height:0}
+.kp-view{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.kp-view.off{transform:translateX(100%)}
+.kp-view.back{transform:translateX(-25%)}
+.kp-hbar{flex:none;display:flex;justify-content:center;padding:6px 0 calc(8px + env(safe-area-inset-bottom));background:transparent;border:0;cursor:pointer;width:100%}
+.kp-hbar i{display:block;width:110px;height:5px;border-radius:9px;background:#222}
+
+/* 홈 */
+.kp-home{padding:30px 26px 0;background:linear-gradient(#eaf4fd,#fff 70%)}
+.kp-clock{text-align:center;font:34px Umdot12,Mona12,sans-serif;margin:14px 0 4px}
+.kp-date{text-align:center;font-size:11px;color:#555;margin-bottom:34px}
+.kp-apps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;align-content:start}
+.kp-app{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:10.5px Mona12,sans-serif;padding:0}
+.kp-app>i{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;font:bold 12px/1 sans-serif;font-style:normal;color:#fff;background:#06c755;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.kp-app>i em{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff5b7f;color:#fff;font:10px/18px Mona12,sans-serif;font-style:normal}
+.kp-app.soon{color:#aaa;cursor:default}
+.kp-app.soon>i{background:#ececec;color:#aaa}
+.kp-app.soon>i .kp-i{width:24px;height:24px}
+
+/* 머리 줄 */
+.kp-hd{flex:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 8px;border-bottom:1px solid #eee;background:#fff}
+.kp-hd h3{flex:1;margin:0;padding:0;border:0;background:none;font:13.5px Mona12,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-hd h3:before,.kp-hd h3:after{display:none}
+.kp-hd h3 small{color:#8e8e8e;font-size:11px;margin-left:3px}
+.kp-bk,.kp-hm{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;background:none;cursor:pointer;padding:0;border-radius:8px}
+.kp-hm:hover,.kp-bk:hover{background:#f2f5f8}
+.kp-menu{position:absolute;top:44px;right:10px;z-index:10;width:190px;padding:6px;border:1px solid #e3e8ee;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(30,50,70,.14);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:.18s}
+.kp-menu.on{opacity:1;transform:none;pointer-events:auto}
+.kp-menu label{display:flex;align-items:center;gap:8px;margin:0;padding:9px 10px;border-radius:9px;font:12px Mona12,sans-serif;cursor:pointer}
+.kp-menu label:hover{background:#f4f8fc}
+.kp-menu label .kp-i{width:16px;height:16px;color:#6d8399}
+.kp-menu label span{flex:1}
+.kp-tg{position:relative;width:34px;height:20px;border-radius:99px;background:#dde3ea;transition:.2s;flex:none}
+.kp-tg:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.2s}
+.kp-menu input{display:none}
+.kp-menu input:checked+.kp-tg{background:#7fb6e6}
+.kp-menu input:checked+.kp-tg:after{left:16px}
+
+/* 방 목록 */
+.kp-tabs{flex:none;display:flex;border-bottom:1px solid #eee}
+.kp-tabs b{flex:1;text-align:center;padding:9px 0;font-weight:normal;font-size:11.5px;color:#999}
+.kp-tabs b.on{color:#000;box-shadow:inset 0 -2px 0 #000}
+.kp-rooms{flex:1;overflow:auto}
+.kp-room{display:flex;align-items:center;gap:11px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #f4f4f4;border-radius:0;background:#fff;text-align:left;cursor:pointer;font:12px Mona12,sans-serif}
+.kp-room:hover{background:#f7fbff}
+.kp-gav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:44px;height:44px;border-radius:15px;overflow:hidden;background:#eef2f6}
+.kp-gav i{display:flex;align-items:center;justify-content:center;font:10px Mona12,sans-serif;font-style:normal;background:#fff}
+.kp-rt{flex:1;min-width:0}
+.kp-rt b{display:block;font-weight:normal;font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-rt span{display:block;color:#8e8e8e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-rm{flex:none;text-align:right;font-size:10px;color:#aaa}
+.kp-empty{padding:40px 20px;text-align:center;color:#999;font-size:11.5px;line-height:1.8}
+
+/* 대화 */
+.kp-chat{flex:1;overflow:auto;padding:10px 10px 18px;background:#e8f0f8;-webkit-overflow-scrolling:touch}
+.kp-chat,.kp-rooms{scrollbar-width:none}
+.kp-chat::-webkit-scrollbar,.kp-rooms::-webkit-scrollbar{display:none}
+.kp-day,.kp-sys{background:rgba(70,100,130,.16);color:#3d5368}
+.kp-day{display:table;margin:14px auto 6px;padding:3px 12px;border-radius:99px;font-size:10.5px}
+.kp-sys{margin:12px auto;max-width:86%;padding:4px 12px;border-radius:99px;font-size:10.5px;text-align:center;line-height:1.6}
+.kp-m{display:flex;align-items:flex-end;gap:5px;margin-top:3px;padding-left:44px;position:relative}
+.kp-m.first{margin-top:20px}
+.kp-av{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:11px Mona12,sans-serif;background:#fff;border:1px solid #e3e8ee;overflow:hidden}
+.kp-av img{width:100%;height:100%;object-fit:cover;display:block}
+.kp-col{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;min-width:0}
+.kp-nm{font-size:10.5px;color:#333;margin:0 0 3px 2px}
+.kp-b{position:relative;padding:8px 11px;border-radius:16px;background:#fff;font-size:12.5px;line-height:1.55;text-align:left;word-break:break-word;overflow-wrap:anywhere;border:1px solid rgba(0,0,0,.05)}
+.kp-m.first .kp-b{border-top-left-radius:4px}
+.kp-jp{display:block}
+.kp-ko{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.1);font-size:11.5px}
+.kp-scr.ko-only .kp-jp{display:none}
+.kp-scr.ko-only .kp-ko{margin:0;padding:0;border:0;font-size:12.5px}
+.kp-tm{flex:none;font-size:9.5px;color:#7d8c99;line-height:1.3;padding-bottom:1px}
+/* 내(쿄헤이) 말풍선 = 오른쪽 · 하늘 */
+.kp-m.me{padding-left:0;flex-direction:row-reverse}
+.kp-m.me .kp-col{align-items:flex-end}
+.kp-m.me .kp-b{background:#cfe6fa}
+.kp-m.me.first .kp-b{border-top-left-radius:16px;border-top-right-radius:4px}
+/* 사진 · 스티커 */
+.kp-m .kp-ph{width:200px;padding:0;overflow:hidden;background:#fff}
+.kp-pi{display:flex;align-items:center;justify-content:center;height:120px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px);color:#9fb2c4}
+.kp-pc{display:block;padding:7px 9px;font-size:11px;line-height:1.5;color:#333}
+.kp-pi .kp-i,.kp-stk .kp-i{width:30px;height:30px;stroke-width:1.5}
+.kp-stk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;min-height:100px;padding:8px;border:1px dashed rgba(0,0,0,.2);border-radius:16px;background:rgba(255,255,255,.6);font-size:10.5px;line-height:1.5;text-align:center;color:#333}
+.kp-stk .kp-i{color:#9fb2c4;margin-bottom:6px}
+.kp-day.hit{animation:kpHit 1.6s ease 2}
+@keyframes kpHit{50%{background:#7fb6e6;color:#fff}}
+/* 입력 줄 (꾸밈) */
+.kp-in{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-top:1px solid #eee;background:#fff;color:#9aa5b1;font-size:11px}
+.kp-in span{flex:1;padding:7px 12px;border-radius:99px;background:#f3f3f3}
+.kp-in .kp-i{width:21px;height:21px}
+
+/* ---------- 로그 글 「이 날의 단톡」 버튼 ---------- */
+.kp-open{display:flex;justify-content:flex-end;margin:26px 0 0}
+.kp-open button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 11px;border:1px solid #d6d6d6;border-radius:99px;background:#fff;font:11.5px Mona12,sans-serif;color:#000;cursor:pointer;transition:transform .15s,background .15s}
+.kp-open button:hover{transform:translateY(-1px);background:#f6f9fc}
+.kp-open .kp-i{width:15px;height:15px;color:#6d8399}
+.kp-open em{font-style:normal;font-size:10px;color:#8e8e8e}
+@media (prefers-reduced-motion:reduce){.kp-ov,.kp-dev,.kp-view{transition:none!important}.kp-day.hit{animation:none}}

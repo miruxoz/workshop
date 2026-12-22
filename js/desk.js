@@ -31,6 +31,7 @@ const Desk = (() => {
     '2ch.html': ['💬', '401ch', '401ch', 'ooc'],
     'mail-desk.html': ['✉️', '메일', 'mail', 'ooc'],
     'chat-seal.html': ['🔒', '대사 봉인함', 'seal', 'ooc'],
+    'phone.html': ['📱', '쿄헤이 폰', 'phone', 'ooc'],
     'lab.html': ['🎨', '실험실', 'lab', 'deco'],
     'emoji.html': ['🖼', '이모지', 'emoji', 'deco'],
     'fonts.html': ['🔤', '폰트', 'fonts', 'deco'],
