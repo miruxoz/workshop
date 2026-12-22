@@ -1136,6 +1136,10 @@
   /* 쪽 번호를 목록 상자 안으로 */
   var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
   if(pg && list) list.appendChild(pg);
+  /* 🎪 차양(상자 맨 위) · 밑변 줄무늬(상자 맨 아래) — 글 목록 · 로그 글 (12/22) */
+  [list,document.querySelector('.not-home>.la-post')].forEach(function(box){ if(!box) return;
+    var a=document.createElement('div'); a.className='ar-awn'; box.insertBefore(a,box.firstChild);
+    var z=document.createElement('div'); z.className='ar-btm'; box.appendChild(z); });
   /* 🔒 → 픽셀 자물쇠 그림 */
   var LOCK='<svg class="ar-lk" viewBox="0 0 9 11" aria-hidden="true"><path fill="#a9b4bf" d="M2 0h5v1H2zM1 1h1v4H1zM7 1h1v4H7z"/><path fill="#8fb4d6" d="M0 5h9v6H0z"/><path fill="#cfe3f5" d="M1 6h7v1H1z"/><path fill="#fff" d="M4 7h1v2H4z"/></svg>';
   [].forEach.call(document.querySelectorAll('.la-list li.lock a'),function(a){ var t=a.firstChild;
