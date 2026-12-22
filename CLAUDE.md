@@ -35,6 +35,7 @@
 - CSS에 꼭 넣기: `.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}`
 - 「양쪽 정렬」 = `text-align:justify;word-break:break-word;overflow-wrap:anywhere`
 - 🫧 유리 스타일(맑은·뿌연·유리 방울·하늘·사파리 유리)은 `css/glass.css` 에 모아 둠 (`.gl-clear` 등). 시안 = `mock-glass.html`, `mock-glass-card.html`. 지금은 아래 탭만 맑은 유리.
+- 🖼 아이콘은 **Lucide** (lucide.dev · 선 아이콘) 에서 골라 쓰기. 작업대는 이미 `js/desk-icons.js` 에 Lucide 모양을 모아 둠 — 새 아이콘도 여기서 같은 모양으로 (이모지 대신)
 - 🎞 움직임을 고를 땐 `ANIMATIONS.md` (사용자가 보낸 「움직임 100가지」 번호·이름 목록) 에서 골라 말하기
 - 클래스 이름은 사이트 것과 겹치지 않게 접두어 붙이기 (예전에 `.hd` 가 머리 부분이랑 겹쳐서 깨졌음).
 
