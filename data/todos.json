@@ -57,7 +57,7 @@
 {"id":"eq08m0dx7iwn3ycpbiaw","text":"이벤트용 페이지?","why":"블루윙스 팬감사제 같은 일회성 이벤트 소개하는 페이지 (근데 굳이 필요없을 것 같기도... 뭔가 더 활용할만한 여지가 있으려나)","sec":"blog","pri":3,"ord":321,"code":false,"done":false,"at":1795928436416},
 {"id":"ndomh6mz3my6b07e2nbm","text":"파비콘, 배너 등 만들기","why":"","sec":"blog","pri":3,"ord":348,"code":false,"done":false,"at":1795938478923},
 {"id":"next07","text":"홈에 이것저것 스티커 추가","why":"홈이 다 완성된 뒤 마지막 장식으로","sec":"blog","pri":3,"ord":316,"code":false,"done":false,"at":1},
-{"id":"next10","text":"푸딩 칸 분류 알약 배너(뉴스/한마디) 덜 칙칙하게","why":"일단 보류","sec":"blog","pri":3,"ord":314,"code":false,"done":false,"at":1},
+{"id":"next10","text":"푸딩 칸 분류 알약 배너(뉴스/한마디) 덜 칙칙하게","why":"일단 보류","sec":"blog","pri":3,"ord":314,"code":false,"done":true,"at":1,"doneAt":1797957027222,"up":1797957027222},
 {"id":"next15","text":"타케루의 이치고짱 SNS 위젯 (랜덤 디저트 추천 or 진짜 SNS처럼)","why":"","sec":"blog","pri":3,"ord":312,"code":false,"done":false,"at":1},
 {"id":"next17","text":"401채널 광고들 꾸미기","why":"","sec":"blog","pri":3,"ord":310,"code":false,"done":false,"at":1},
 {"id":"vxsa3sznnenk34mn7737","text":"쿄헤이 별명 바꾸기","why":"","sec":"blog","pri":3,"ord":353,"code":false,"done":false,"at":1795963840483},
