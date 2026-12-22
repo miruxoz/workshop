@@ -34,6 +34,18 @@
     .ph-av b { flex: none; width: 52px; font-weight: normal; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ph-av input { flex: 1; min-width: 0; font-size: 11px !important; padding: 4px 6px !important; }
     .ph-av button { flex: none; border: 0; background: none; cursor: pointer; color: var(--ink-soft); padding: 0 2px; }
+    .ph-av .pv { cursor: pointer; }
+    .ph-av [data-pick] { padding: 1px 6px; }
+    .ph-crop { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(40,55,70,.35); }
+    .ph-cbox { width: 300px; padding: 16px 20px 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 40px rgba(30,40,60,.25); display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .ph-ct { align-self: stretch; font-family: var(--title-font); font-size: 13px; }
+    .ph-ct small { display: block; font-family: var(--body-font); font-size: 10.5px; color: var(--ink-soft); margin-top: 3px; }
+    .ph-cv { position: relative; width: 260px; height: 260px; border-radius: 12px; overflow: hidden; background: #f3f5f8; touch-action: none; }
+    .ph-cv canvas { width: 260px; height: 260px; display: block; cursor: grab; }
+    .ph-cv canvas:active { cursor: grabbing; }
+    .ph-cm { position: absolute; inset: 0; pointer-events: none; border-radius: 38%; box-shadow: 0 0 0 200px rgba(255,255,255,.55); outline: 1px dashed rgba(0,0,0,.25); }
+    .ph-cz { width: 100%; accent-color: #e0437f; }
+    .ph-cf { align-self: stretch; display: flex; gap: 8px; }
     .ph-rooms { display: flex; flex-direction: column; gap: 8px; }
     .ph-rm { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font-size: 11.5px; }
     .ph-rm textarea { min-height: 52px; font-size: 11px; }
@@ -122,6 +134,6 @@
 <script src="js/desk.js?v=1222p"></script>
 <script src="js/repo.js"></script>
 <script src="kyonya/kyonya-phone.js?v=1222b"></script>
-<script src="js/phone-page.js?v=1222b"></script>
+<script src="js/phone-page.js?v=1222c"></script>
 </body>
 </html>

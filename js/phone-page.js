@@ -163,9 +163,10 @@
   const avOf = n => (SET.av || {})[n] || '';
   const people = () => { const s = new Set(Object.keys(KyPhone.defaults.av)); Object.keys(SET.av || {}).forEach(n => s.add(n));
     Object.keys(rooms()).forEach(r => String(rooms()[r].who || '').replace(/[(（][^)）]*[)）]/g, '').split(/[,，、]/).map(x => x.trim()).filter(Boolean).forEach(n => s.add(n))); return [...s]; };
-  const pv = n => { const u = avOf(n); return /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); };
+  const LOCAL = {};   // 방금 올린 사진 (깃허브 페이지에 뜨기 전까지 미리보기용)
+  const pv = n => { if (LOCAL[n]) return `<img src="${LOCAL[n]}" alt="">`; const u = avOf(n); return /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); };
   function drawSet() {
-    $('phAvs').innerHTML = people().map(n => `<div class="ph-av" data-n="${esc(n)}"><span class="pv">${pv(n)}</span><b title="${esc(n)}">${esc(n)}</b><input class="tx" value="${esc(avOf(n))}" placeholder="그림 주소 (https://…)"></div>`).join('');
+    $('phAvs').innerHTML = people().map(n => `<div class="ph-av" data-n="${esc(n)}"><span class="pv">${pv(n)}</span><b title="${esc(n)}">${esc(n)}</b><button class="btn white mini" data-pick title="갤러리에서 고르고 자르기">🖼 사진</button><input class="tx" value="${esc(avOf(n))}" placeholder="또는 그림 주소"></div>`).join('');
     const R = rooms();
     $('phRooms').innerHTML = Object.keys(R).map(k => `<div class="ph-rm" data-r="${esc(k)}">
       <span>LINE 방 이름</span><input class="tx" data-f="name" value="${esc(R[k].name || '')}" placeholder="예: ブルーウィングス">
@@ -180,8 +181,67 @@
     const rs = {}; document.querySelectorAll('#phRooms .ph-rm').forEach(el => { const o = {}; el.querySelectorAll('[data-f]').forEach(i => o[i.dataset.f] = i.value.trim()); rs[el.dataset.r] = o; });
     return { av, rooms: rs };
   }
-  $('phAvs').addEventListener('input', e => { const it = e.target.closest('.ph-av'); if (!it) return; const u = e.target.value.trim(), n = it.dataset.n;
+  $('phAvs').addEventListener('input', e => { const it = e.target.closest('.ph-av'); if (!it) return; const u = e.target.value.trim(), n = it.dataset.n; delete LOCAL[n];
     it.querySelector('.pv').innerHTML = /^https?:/.test(u) ? `<img src="${esc(u)}" alt="">` : esc(KyPhone.defaults.av[n] || n.charAt(0)); });
+  /* ---------- 🖼 갤러리에서 고르기 → ✂ 자르기 → 저장소 kyonya/av/ 에 올리기 ---------- */
+  const fileIn = document.createElement('input'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.hidden = true; document.body.appendChild(fileIn);
+  let pickFor = '';
+  $('phAvs').addEventListener('click', e => { const b = e.target.closest('[data-pick], .pv'); if (!b) return; pickFor = b.closest('.ph-av').dataset.n; fileIn.value = ''; fileIn.click(); });
+  fileIn.onchange = () => { const f = fileIn.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => crop(rd.result, pickFor); rd.readAsDataURL(f); };
+  function crop(src, who) {
+    const img = new Image();
+    img.onload = () => {
+      const V = 260, ov = document.createElement('div'); ov.className = 'ph-crop';
+      ov.innerHTML = `<div class="ph-cbox"><div class="ph-ct">✂ ${esc(who)} 프사 자르기 <small>끌어서 옮기고 · 막대로 확대</small></div>
+        <div class="ph-cv"><canvas width="${V * 2}" height="${V * 2}"></canvas><i class="ph-cm"></i></div>
+        <input type="range" class="ph-cz" min="1" max="4" step="0.01" value="1">
+        <div class="ph-cf"><button class="btn white" data-x>그만두기</button><button class="btn pink" data-ok>✔ 이걸로</button></div></div>`;
+      document.body.appendChild(ov);
+      const cv = ov.querySelector('canvas'), g = cv.getContext('2d'), z = ov.querySelector('.ph-cz');
+      const base = Math.max(V / img.width, V / img.height);   // 짧은 쪽이 꽉 차게
+      let sc = base, x = (V - img.width * sc) / 2, y = (V - img.height * sc) / 2;
+      const clamp = () => { x = Math.min(0, Math.max(V - img.width * sc, x)); y = Math.min(0, Math.max(V - img.height * sc, y)); };
+      const draw = () => { clamp(); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, V, V); g.drawImage(img, x, y, img.width * sc, img.height * sc); };
+      draw();
+      z.oninput = () => { const ns = base * +z.value, cx = V / 2; x = cx - (cx - x) * ns / sc; y = cx - (cx - y) * ns / sc; sc = ns; draw(); };
+      let drag = null;
+      cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, x, y]; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', e => { if (!drag) return; x = drag[2] + e.clientX - drag[0]; y = drag[3] + e.clientY - drag[1]; draw(); });
+      cv.addEventListener('pointerup', () => drag = null);
+      cv.addEventListener('wheel', e => { e.preventDefault(); z.value = Math.min(4, Math.max(1, +z.value - e.deltaY * 0.002)); z.oninput(); }, { passive: false });
+      const done = () => ov.remove();
+      ov.querySelector('[data-x]').onclick = done;
+      ov.addEventListener('mousedown', e => { if (e.target === ov) done(); });
+      ov.querySelector('[data-ok]').onclick = async () => {
+        const out = document.createElement('canvas'), O = 200; out.width = out.height = O;
+        const k = O / V, og = out.getContext('2d'); og.fillStyle = '#fff'; og.fillRect(0, 0, O, O);
+        og.imageSmoothingQuality = 'high'; og.drawImage(img, x * k, y * k, img.width * sc * k, img.height * sc * k);
+        const data = out.toDataURL('image/jpeg', 0.9); done();
+        LOCAL[who] = data;
+        const row = [...document.querySelectorAll('#phAvs .ph-av')].find(r => r.dataset.n === who);
+        if (row) row.querySelector('.pv').innerHTML = `<img src="${data}" alt="">`;
+        await upload(who, data);
+      };
+    };
+    img.onerror = () => toast('⚠ 사진을 못 열었어요');
+    img.src = src;
+  }
+  async function upload(who, data) {
+    const { r, tok } = tgt();
+    if (!tok || !r) { toast('🗂 보관함에서 깃허브 토큰을 먼저 설정해 주세요'); return; }
+    const path = `kyonya/av/${Date.now().toString(36)}.jpg`;
+    try {
+      state('phSetState', '🖼 사진 올리는 중…');
+      const res = await fetch(`https://api.github.com/repos/${r.owner}/${r.repo}/contents/${path}`, { method: 'PUT', cache: 'no-store',
+        headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ message: `📱 쿄헤이 폰: ${who} 프사`, content: data.split(',')[1] }) });
+      if (!res.ok) throw new Error(`사진 올리기 실패 (${res.status})`);
+      const url = `https://${r.owner}.github.io/${r.repo}/${path}`;
+      const row = [...document.querySelectorAll('#phAvs .ph-av')].find(x => x.dataset.n === who);
+      if (row) row.querySelector('input').value = url;
+      $('phSetSave').click();   // 설정도 바로 저장
+    } catch (er) { state('phSetState', '⚠ ' + er.message, true); }
+  }
   $('phAvAdd').onclick = () => { const n = $('phAvNew').value.trim(); if (!n) return; SET = readSet(); if (!(n in SET.av)) SET.av[n] = ''; $('phAvNew').value = '';
     drawSet(); const row = [...document.querySelectorAll('#phAvs .ph-av')].find(x => x.dataset.n === n); if (row) row.querySelector('input').focus(); };
   $('phRoomAdd').onclick = () => { SET = readSet(); let k = 'r' + Date.now().toString(36).slice(-4); SET.rooms[k] = { name: '', title: '', who: '' }; drawSet(); };
