@@ -53,8 +53,10 @@ var KY = {
 
   /* 갱신내역 (위가 최신) — new:true 면 NEW 딱지 */
   UPDATES: [
-    { d:'12/08', t:'[UPDATE] 메일, CHAT', new:true },
-    { d:'12/07', t:'[UPDATE] 홈 위젯, 캘린더', new:true },
+    { d:'12/22', t:'[OPEN] 쿄헤이 폰', new:true },
+    { d:'12/21', t:'[UPDATE] 로그 아카이브 본문 기능 추가 · 최적화', new:true },
+    { d:'12/08', t:'[UPDATE] 메일, CHAT' },
+    { d:'12/07', t:'[UPDATE] 홈 위젯, 캘린더' },
     { d:'12/04', t:'[OPEN] 동호회'},
     { d:'12/01', t:'[OPEN] 캘린더'},
     { d:'11/30', t:'[UPDATE] 연구실 기밀 문서 · 성향글 등'},
