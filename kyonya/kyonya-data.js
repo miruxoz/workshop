@@ -127,6 +127,13 @@ var KY = {
     ]
   },
 
+  /* 📓 블로그 속 블로그 (ブログ 카테고리) — 이름·프로필 (prof 비우면 「プロフィールを入力してください」) · av = 글자 또는 그림 주소 */
+  BLOG:{
+    parent:'ブログ',
+    kyo:{ cat:'恭平の日記', title:'kyo41のブログ', desc:'', name:'恭平', prof:'', av:'恭', cnt:'000003', cate:'ひとりごと' },
+    sei:{ cat:'せいの日記', title:'せいの日記', desc:'', name:'せい', prof:'', av:'セ', cnt:'000001', cate:'日記' }
+  },
+
   /* 🔗 메뉴 주소 모음 (NAV · MENU 의 link:'이름표' 가 여기서 주소를 찾아가요 · 빈칸 = 준비 중) */
   LINKS:{
     players:'/category/選手名鑑', archive:'/category/アーカイブ', fav:'/category/お気に入り',

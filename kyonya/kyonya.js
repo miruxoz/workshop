@@ -63,6 +63,14 @@
       var v='?v=1222a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); return true; }
     soon(lab);
+    /* 📓 블로그 속 블로그 (ブログ / 恭平の日記 · せいの日記) 목록·글이면 블로그 화면 파일을 불러요 */
+    function blog(){ var n=(KY.BLOG&&KY.BLOG.parent)||'ブログ', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
+      if(!base || window.KyBlog || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
+      if(!document.querySelector('.la-list, .not-home>.la-post')) return;
+      document.documentElement.classList.add('blog-wait'); setTimeout(function(){ document.documentElement.classList.remove('blog-wait'); },3000);
+      var v='?v=1222a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-blog.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-blog.js'+v; document.body.appendChild(sc); return true; }
+    soon(blog);
     /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
     function cal(){ var n=KY.CAL_CAT||'カレンダー', p=decodeURIComponent(location.pathname);
       if(!base || window.KyCal || p.indexOf('/category/'+n)<0) return;
@@ -1154,7 +1162,7 @@
   var B=document.body, nh=document.querySelector('.not-home');
   if(!nh || B.id==='tt-body-index' || B.id==='tt-body-guestbook') return;
   var K=window.KY||{}, p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat'), ct=c?c.textContent.trim():'';
-  var skip=[(K.CAT&&K.CAT.news)||'にゃにゃニュース',(K.LAB&&K.LAB.cat)||'研究室',K.CAL_CAT||'カレンダー','401채널'];   // 자기 화면이 따로 있는 곳은 빼요
+  var skip=[(K.CAT&&K.CAT.news)||'にゃにゃニュース',(K.LAB&&K.LAB.cat)||'研究室',K.CAL_CAT||'カレンダー','401채널',(K.BLOG&&K.BLOG.parent)||'ブログ'];   // 자기 화면이 따로 있는 곳은 빼요
   if(skip.some(function(n){ return p.indexOf('/category/'+n)>-1 || (ct && ct.indexOf(n)===0); })) return;
   if(!document.querySelector('.la-list, .not-home>.la-post, .not-home>.la-lk, .not-home>article.la-tw')) return;
   B.classList.add('ky-arc');
