@@ -1130,6 +1130,9 @@
   /* 목록 머리글: 「の記事一覧」 글자만 빼기 */
   var hb=document.querySelector('.la-list .la-hb');
   if(hb) [].forEach.call(hb.childNodes,function(t){ if(t.nodeType===3) t.nodeValue=t.nodeValue.replace(/\s*の記事一覧\s*/,' '); });
+  /* 카테고리 이름 앞 「アーカイブ/」 빼기 (목록 머리글 · 글 정보 줄) */
+  [].forEach.call(document.querySelectorAll('.la-list .la-hb, .la-post .la-cat'),function(el){
+    [].forEach.call(el.childNodes,function(t){ if(t.nodeType===3) t.nodeValue=t.nodeValue.replace(/アーカイブ\s*\/\s*/,''); }); });
   /* 쪽 번호를 목록 상자 안으로 */
   var pg=document.querySelector('.not-home>.paging'), list=document.querySelector('.la-list');
   if(pg && list) list.appendChild(pg);

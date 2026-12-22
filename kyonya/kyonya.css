@@ -1423,7 +1423,7 @@ body.ky-arc .la-tw .la-tb tbody{display:flex;flex-wrap:wrap;justify-content:cent
 body.ky-arc .la-tw .la-tb tr{display:contents}
 body.ky-arc .la-tw .la-tb th{display:none}
 body.ky-arc .la-tw .la-tb td{display:block;padding:0;border:0;background:none;font:11px Mona12;color:var(--ar-blue)}
-body.ky-arc .la-tw .la-tb td.tt{flex:0 0 100%;margin-bottom:8px;text-align:center;font:16px/1.5 entergal,Mona12,sans-serif;color:#000}
+body.ky-arc .la-tw .la-tb td.tt{flex:0 0 100%;margin-bottom:0;text-align:center;font:16px/1.5 entergal,Mona12,sans-serif;color:#000}
 body.ky-arc .la-post .la-tb tr:nth-child(3) td:before{content:"·";margin:0 7px;color:var(--ar-line)}
 body.ky-arc .la-post .la-tb td a{color:var(--ar-blue)}
 body.ky-arc .la-post .la-tb td a:hover{color:var(--hot)}
@@ -1495,4 +1495,4 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 @keyframes bmHop{0%,100%{transform:none}40%{transform:translateY(-3px)}}
 .bmb{display:inline-block;animation:bmHop .42s ease both;animation-delay:var(--d)}
 @media (prefers-reduced-motion:reduce){.bms,.bms *,.bmb{animation:none!important;transition:none!important}}
-body.ky-arc .not-home>.la-post,body.ky-arc .not-home>.la-lk,body.ky-arc .not-home>article.la-tw{border-radius:0}   /* 로그 글 상자는 각지게 (12/22) */
+body.ky-arc .la-list,body.ky-arc .not-home>.la-post,body.ky-arc .not-home>.la-lk,body.ky-arc .not-home>article.la-tw{border-radius:0}   /* 글 상자 · 목록 상자 각지게 (12/22) */
