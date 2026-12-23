@@ -130,7 +130,7 @@ a:hover{color:var(--hot)}
 
 /* 상태 줄 */
 .stbar{display:flex;align-items:center;height:22px;padding:0 12px;font:11px Mona12;color:var(--choco);
-  background:#ffebf3;border-top:1px solid var(--choco);border-bottom:1px dashed var(--cocoa)}
+  background:#ffebf3;border-top:1px solid var(--choco);border-bottom:1px solid var(--cocoa)}
 .stbar>span{padding:0 9px;border-left:1px dotted var(--cocoa);white-space:nowrap}.stbar>span:first-child{border:0;padding-left:0}
 .stbar .ver{color:#b48ba0}
 .stbar b{color:var(--hot);font-weight:normal}

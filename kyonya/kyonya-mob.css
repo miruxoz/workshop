@@ -37,6 +37,8 @@
   .stbar>span.mob-date{display:inline;border:0;padding-left:0}
   .stbar>span .text-emoji{height:1em;margin:0 1px}
   .stbar .onlist{left:auto;right:-60px}
+  .stbar>.mob-tab{border-left:1px solid var(--choco)}
+  .stbar{border-bottom-style:solid}
   .mob-tab{display:flex;align-items:center;gap:4px;margin-left:auto;align-self:stretch;padding:0 12px 0 11px;
     font:12px Mona12;color:#e0437f;background:#fff;border-left:1px solid var(--choco);cursor:pointer;user-select:none;white-space:nowrap}
   .mob-tab i{font-style:normal;font-size:9px;transition:transform .25s}
