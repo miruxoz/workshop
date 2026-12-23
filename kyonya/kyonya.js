@@ -101,7 +101,7 @@
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
-      var v='?v=1223c', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var v='?v=1223d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); return true; }
     soon(mob);
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
@@ -1277,6 +1277,22 @@
     if(!before && !seen){ seen=true; setTimeout(function(){ ic.classList.add('yura'); setTimeout(function(){ ic.classList.remove('yura'); },1500); },450); }
   }
   window.addEventListener('scroll',tick,{passive:true}); tick();
+})();
+
+/* =========================== 🔐 비밀글 화면 · 로그 본문: 폰에서 아래 3단 위젯 숨기기 + 🔒 → EmojiFont 자물쇠 (12/23) =========================== */
+(function(){
+  var B=document.body, nh=document.querySelector('.not-home');
+  if(!nh || B.id==='tt-body-index' || B.id==='tt-body-guestbook') return;
+  var pw=[].filter.call(nh.querySelectorAll('input[type=password]'),function(i){ return !i.closest('.cmt,.tt-comment-cont,form[name=commentForm]'); })[0];
+  if(pw){ B.classList.add('ky-solo','ky-prot');
+    var w=document.createTreeWalker(nh,NodeFilter.SHOW_TEXT,null,false), hits=[], t;
+    while((t=w.nextNode())){ if(t.nodeValue.indexOf('🔒')>-1 && !(t.parentNode.closest&&t.parentNode.closest('.cmt,.la-list'))) hits.push(t); }
+    hits.forEach(function(t){ var parts=t.nodeValue.split(/🔒\uFE0F?\s*/), f=document.createDocumentFragment();
+      parts.forEach(function(x,i){ if(i){ var sp=document.createElement('span'); sp.className='ar-lk'; sp.setAttribute('aria-hidden','true'); sp.textContent='t'; f.appendChild(sp); } if(x) f.appendChild(document.createTextNode(x)); });
+      t.parentNode.replaceChild(f,t); });
+    [].forEach.call(nh.querySelectorAll('img'),function(im){ if(/🔒/.test(im.alt||'') && !im.closest('.cmt')){ var sp=document.createElement('span'); sp.className='ar-lk'; sp.textContent='t'; im.parentNode.replaceChild(sp,im); } });
+  }
+  if(B.classList.contains('ky-arc') && document.querySelector('.not-home>.la-post')) B.classList.add('ky-solo');
 })();
 
 /* =========================== ☎ 고객센터 (방명록 페이지 + 3단 작은 창) =========================== */
