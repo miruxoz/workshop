@@ -120,4 +120,7 @@
 
   /* ④ 창 */
   .win.kw{width:94vw!important;left:3vw!important;right:auto!important;top:76px!important;max-height:calc(100dvh - 96px);overflow:auto}
+
+  /* ⑤ 비밀번호 칸: 아이폰은 글씨가 16px보다 작으면 누를 때 화면을 확대해요 → 16px로 */
+  input[type=password]{font-size:16px!important}
 }
