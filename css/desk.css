@@ -448,3 +448,8 @@ body.wb .wb-inbox a.btn { text-decoration: none; color: inherit; }
 /* ▲ TOP — 편집 도구 상자 오른쪽 아래 (PC만 · 12/22) */
 body.wb .ed-tools .ed-top { position: absolute; right: 14px; bottom: 12px; }
 @media (max-width: 780px) { body.wb .ed-tools .ed-top { display: none; } }
+
+/* 🖼 위젯 사진 칸 (폰·태블릿만 · 제목 없이 사진 한 장) */
+.dk-wgc.dk-gal { padding: 0; overflow: hidden; line-height: 0; }
+.dk-gal img { display: block; width: 100%; height: auto; }
+@media (min-width: 1100px) { .dk-wgc.dk-gal { display: none; } }

@@ -110,6 +110,7 @@ const Desk = (() => {
   wg.className = 'dk-wg dk-ui';
   wg.innerHTML = `<button class="dk-wg-x" id="dkWgX"><span class="dk-wg-tt"><img class="text-emoji" src="https://64.media.tumblr.com/0bd47ace6c57abceffd201629ec13718/9857ce15954efd5f-63/s75x75_c1/13761fdef1d24e4ffb7c4bd05553a2ea61f9ffb8.gif" alt="">위젯</span> <span>닫기 ›</span></button>
     <div class="dk-wgc"><h4><a href="todo.html"><i>${I('✅')}</i>TO DO</a><em>할 일</em></h4><div id="dkTodo"><small style="color:var(--mute)">불러오는 중…</small></div></div>
+    <div class="dk-wgc dk-gal"><img src="gallery/1.jpg" alt="" loading="lazy"></div>
     <div class="dk-wgc"><h4><span><i>${I('📌')}</i>로그 현황</span><em>STATUS</em></h4><div id="dkStatus"><small style="color:var(--mute)">불러오는 중…</small></div></div>
     <div class="dk-wgc"><h4><span><i>${I('✍')}</i>메모 <small id="dkMemoState" style="color:var(--mute);font-size:10px"></small></span><em>MEMO</em></h4><textarea class="dk-memo" id="dkMemo" placeholder="아무거나 적어 두세요 ♪"></textarea></div>
     <div class="dk-wgc"><h4><span><i>${I('💽')}</i>저장 공간</span><em>STORAGE</em></h4><div id="dkSg"></div></div>`;
