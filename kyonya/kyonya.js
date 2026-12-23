@@ -1284,15 +1284,22 @@
   var B=document.body, nh=document.querySelector('.not-home');
   if(!nh || B.id==='tt-body-index' || B.id==='tt-body-guestbook') return;
   var pw=[].filter.call(nh.querySelectorAll('input[type=password]'),function(i){ return !i.closest('.cmt,.tt-comment-cont,form[name=commentForm]'); })[0];
+  var LK=function(){ var sp=document.createElement('span'); sp.className='ar-pl'; sp.setAttribute('aria-hidden','true'); sp.innerHTML='<span class="ar-hd">E</span><span class="ar-lk">t</span>'; return sp; };   // 목록 비밀글 제목처럼 곰 E + zZ t
   if(pw){ B.classList.add('ky-solo','ky-prot');
     var w=document.createTreeWalker(nh,NodeFilter.SHOW_TEXT,null,false), hits=[], t;
     while((t=w.nextNode())){ if(t.nodeValue.indexOf('🔒')>-1 && !(t.parentNode.closest&&t.parentNode.closest('.cmt,.la-list'))) hits.push(t); }
     hits.forEach(function(t){ var parts=t.nodeValue.split(/🔒\uFE0F?\s*/), f=document.createDocumentFragment();
-      parts.forEach(function(x,i){ if(i){ var sp=document.createElement('span'); sp.className='ar-lk'; sp.setAttribute('aria-hidden','true'); sp.textContent='t'; f.appendChild(sp); } if(x) f.appendChild(document.createTextNode(x)); });
+      parts.forEach(function(x,i){ if(i){ f.appendChild(LK()); } if(x) f.appendChild(document.createTextNode(x)); });
       t.parentNode.replaceChild(f,t); });
-    [].forEach.call(nh.querySelectorAll('img'),function(im){ if(/🔒/.test(im.alt||'') && !im.closest('.cmt')){ var sp=document.createElement('span'); sp.className='ar-lk'; sp.textContent='t'; im.parentNode.replaceChild(sp,im); } });
+    [].forEach.call(nh.querySelectorAll('img'),function(im){ if(/🔒/.test(im.alt||'') && !im.closest('.cmt')){ im.parentNode.replaceChild(LK(),im); } });
   }
   if(B.classList.contains('ky-arc') && document.querySelector('.not-home>.la-post')) B.classList.add('ky-solo');
+  /* 폰: 내용이 짧으면 푸터가 화면 맨 아래에 붙게 */
+  if(B.classList.contains('ky-solo')){
+    var fit=function(){ var ft=document.querySelector('.ft'); nh.style.minHeight=''; if(!ft || innerWidth>780) return;
+      var gap=innerHeight-(ft.getBoundingClientRect().bottom+scrollY); if(gap>0) nh.style.minHeight=(nh.offsetHeight+gap)+'px'; };
+    fit(); addEventListener('load',fit); addEventListener('resize',fit); setTimeout(fit,1200);
+  }
 })();
 
 /* =========================== ☎ 고객센터 (방명록 페이지 + 3단 작은 창) =========================== */
