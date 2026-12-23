@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시안 · 데이터실 인터페이스</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&family=Share+Tech+Mono&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400;600&family=Share+Tech+Mono&family=VT323&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Space+Mono&family=Chakra+Petch:wght@300&display=swap">
 <style id="huFontFace">@font-face{font-family:HuEn;src:url(fonts/BestTen-CRT-en.woff2) format("woff2")}</style>
 <style>
 @font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
@@ -37,7 +37,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 /* 머리 */
 .hu-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .hu-ttl{display:flex;align-items:center;gap:12px}
-.hu-ttl h2{margin:0;font:400 24px/1 HuEn,Mona12,monospace;letter-spacing:.06em}
+.hu-ttl h2{margin:0;font:var(--bw) 24px/1 var(--bf);letter-spacing:.06em}
 .hu-ttl h2 small{display:block;margin-top:5px;font:12px HuEn,Mona12,monospace;letter-spacing:.2em;color:var(--mu)}
 .hu-ring{width:22px;height:22px;flex:none;border:1px solid var(--tx);border-radius:50%;display:grid;place-items:center}
 .hu-ring:after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--tx)}
@@ -67,7 +67,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 .hu-kv b.a{color:var(--a);text-shadow:var(--glow)}
 .hu-big{display:flex;gap:16px;margin-bottom:8px}
 .hu-big div small{display:block;font:12px HuEn,Mona12,monospace;letter-spacing:.1em;color:var(--mu)}
-.hu-big div b{font:400 36px/1.1 HuEn,Mona12,monospace;color:var(--a);text-shadow:var(--glow)}
+.hu-big div b{font:var(--bw) 36px/1.1 var(--bf);color:var(--a);text-shadow:var(--glow)}
 .hu-big div b u{text-decoration:none;font-size:14px;color:var(--mu);margin-left:2px}
 /* 목록 */
 .hu-li{list-style:none;margin:0;padding:0;font-size:11.5px}
@@ -96,14 +96,14 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 .hu-hud>*{position:absolute}
 .hu-hud .tl{left:12px;top:10px}.hu-hud .tr{right:12px;top:10px;text-align:right}.hu-hud .bl{left:12px;bottom:10px}.hu-hud .br{right:12px;bottom:10px;text-align:right}
 .hu-hud small{color:var(--mu)}
-.hu-hud .bpm{display:block;font:400 36px/1 HuEn,Mona12,monospace;color:var(--a);text-shadow:var(--glow)}
+.hu-hud .bpm{display:block;font:var(--bw) 36px/1 var(--bf);color:var(--a);text-shadow:var(--glow)}
 
 /* 큰 그래프 (한 개씩 넘기기) */
 .hu-ch{border:1px solid var(--ln);padding:12px 14px 8px}
 .hu-chh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hu-chh .nm{font:400 12px HuEn,Mona12,monospace;letter-spacing:.06em;color:var(--mu)}
 .hu-chh .nm b{display:block;font:400 15px Mona12;letter-spacing:0;color:var(--tx)}
-.hu-chh .vl{font:400 36px/1 HuEn,Mona12,monospace;color:var(--a);text-shadow:var(--glow)}
+.hu-chh .vl{font:var(--bw) 36px/1 var(--bf);color:var(--a);text-shadow:var(--glow)}
 .hu-chh .vl em{font:12px HuEn,Mona12,monospace;font-style:normal;color:var(--tx);margin-left:8px}
 .hu-chh .vl em.dn{color:var(--mu)}
 .hu-pick{display:flex;align-items:center;gap:4px;margin:10px 0 6px;flex-wrap:wrap}
@@ -128,7 +128,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 .hu-dn svg{width:120px;height:120px;flex:none;overflow:visible}
 .hu-dn .r0{fill:none;stroke:var(--ln2)}
 .hu-dn .r1{fill:none;stroke:var(--ln);stroke-dasharray:1 3}
-.hu-dn .c1{font:400 24px HuEn,Mona12,monospace;fill:var(--a)}
+.hu-dn .c1{font:var(--bw) 24px var(--bf);fill:var(--a)}
 .hu-dn .c2{font:12px HuEn,Mona12,monospace;fill:var(--mu);letter-spacing:.2em}
 /* 애착 */
 .hu-at svg{display:block;width:100%;height:auto;overflow:visible}
@@ -177,6 +177,20 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 @keyframes huFlick{0%,100%{opacity:1}30%{opacity:.3}60%{opacity:.9}}
 @media(max-width:900px){.hu-grid{grid-template-columns:1fr}.hu-mid{order:-1}}
 
+
+/* 큰 글씨 · 작은 글씨 글꼴 */
+.hu{--bf:HuEn,Mona12,monospace;--bw:400}
+.bf-m1 .hu{--bf:'Martian Mono',Mona12,monospace;--bw:100}
+.bf-m2 .hu{--bf:'Martian Mono',Mona12,monospace;--bw:250}
+.bf-m3 .hu{--bf:'Martian Mono',Mona12,monospace;--bw:400}
+.bf-st .hu{--bf:'Share Tech Mono',Mona12,monospace;--bw:400}
+.bf-ox .hu{--bf:Oxanium,Mona12,sans-serif;--bw:200}
+.bf-cp .hu{--bf:'Chakra Petch',Mona12,sans-serif;--bw:300}
+.bf-sp .hu{--bf:'Space Mono',Mona12,monospace;--bw:400}
+.bf-m1 .hu-ttl h2,.bf-m2 .hu-ttl h2,.bf-m3 .hu-ttl h2{font-stretch:87.5%;letter-spacing:.1em}
+.sm-mm .hu,.sm-mm .hu *:not(.hu-ttl h2):not(.hu-big b):not(.bpm):not(.vl):not(.c1):not(pre):not(.hu-boot):not(.hu-boot *){font-family:'Martian Mono',Mona12,monospace!important;font-weight:300;font-stretch:87.5%}
+.sm-mm .hu .hu-li .t,.sm-mm .hu .hu-kv span,.sm-mm .hu .hu-bar span{letter-spacing:0}
+.gw-off .hu{--glow:none}
 @media (prefers-reduced-motion:reduce){.hu *{animation:none!important}.hu-boot{display:none}.hu-anim{opacity:1!important}}
 </style>
 </head>
@@ -184,6 +198,10 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
 <div class="mp-sw">
   <h1>🛰 데이터실 · 인터페이스</h1>
   <div class="mp-g" data-k="tab"><b>탭</b><button data-v="obs">관찰일지</button><button data-v="kim">기밀문서</button></div>
+  <div class="mp-g" data-k="bf"><b>큰 글씨</b><button data-v="bt">ベストテン</button><button data-v="m1">Martian 아주 얇게</button><button data-v="m2">Martian 얇게</button><button data-v="m3">Martian 보통</button><button data-v="st">Share Tech</button><button data-v="ox">Oxanium 얇게</button><button data-v="cp">Chakra Petch</button><button data-v="sp">Space Mono</button></div>
+  <div class="mp-g" data-k="sm"><b>작은 글씨</b><button data-v="bt">ベストテン</button><button data-v="mm">Martian Mono</button></div>
+  <div class="mp-g" data-k="gw"><b>빛 번짐</b><button data-v="on">켜기</button><button data-v="off">끄기</button></div>
+  <div class="mp-g" data-k="hs"><b>하트 크기</b><button data-v="big">크게</button><button data-v="mid">중간</button><button data-v="small">작게</button></div>
   <div class="mp-g" data-k="fe"><b>영어·숫자</b><button data-v="crt">ベストテン CRT</button><button data-v="dot">ベストテン DOT</button></div>
   <div class="mp-g" data-k="th"><b>화면</b><button data-v="dark">어두운</button><button data-v="light">밝은</button></div>
   <div class="mp-g" data-k="col"><b>색</b><button data-v="auto">탭 따라</button><button data-v="sky">하늘</button><button data-v="pink">분홍</button></div>
@@ -218,7 +236,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
   ];
   var OK=['HP','기분','경계심','포만도','귀여움'], KK=['설렘','애착','보호욕','자제력','질투','독점욕','불안'], ATT=['안정형','불안형','회피형','혼란형'];
   var EN={HP:'HIT POINT',기분:'MOOD',경계심:'GUARD',포만도:'FULLNESS',귀여움:'CUTENESS',설렘:'FLUTTER',애착:'ATTACHMENT',보호욕:'PROTECTION',자제력:'SELF-CONTROL',질투:'JEALOUSY',독점욕:'POSSESSION',불안:'ANXIETY'};
-  var S={fe:'crt',tab:'obs',th:'dark',col:'auto',shape:'wire',spin:'sway',ecg:'on',an:'on'}, MI={obs:0,kim:0};
+  var S={bf:'m1',sm:'bt',gw:'off',hs:'mid',fe:'dot',tab:'obs',th:'dark',col:'auto',shape:'wire',spin:'sway',ecg:'on',an:'on'}, MI={obs:0,kim:0};
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var md=function(d){ var p=d.split('-'); return p[1]+'.'+p[2]; };
   var ai=0, DL=1.4, A=function(){ return ' hu-anim" style="--d:'+DL+'s;--i:'+(ai++); };
@@ -237,7 +255,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     var g=[0,25,50,75,100].map(function(v){ return '<line class="gl" x1="'+cpl+'" x2="'+(CW-cpr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(CW-cpr+6)+'" y="'+(Y(v)+3)+'">'+v+'</text>'; }).join('');
     var step=Math.ceil(n/7), xl=D.map(function(r,j){ return (j%step&&j!==n-1)?'':'<text class="ax" x="'+X(j)+'" y="'+(CHh-6)+'" text-anchor="middle">'+md(r[0])+'</text>'; }).join('');
     return '<div data-key="CHART" class="hu-ch'+A()+'" data-k="'+k+'" data-ki="'+ki+'"><div class="hu-chh"><div class="nm">'+(S.tab==='kim'?'EMOTION INDEX':'STATUS FLOW')+' · '+EN[k]+'<b>'+k+'</b></div><div class="vl">'+last+'<em class="'+(df<0?'dn':'')+'">'+(df>0?'+':df<0?'−':'±')+Math.abs(df)+'</em></div></div>'+
-      '<div class="hu-pick"><button class="ar" data-mv="-1">◀</button>'+K.map(function(x,j){ return '<button data-mi="'+j+'" class="'+(j===i?'on':'')+'">'+x+'</button>'; }).join('')+'<button class="ar" data-mv="1">▶</button><span class="ct">'+(i+1)+' / '+K.length+'</span></div>'+
+      '<div class="hu-pick"><button class="ar" data-mv="-1">&lt;</button>'+K.map(function(x,j){ return '<button data-mi="'+j+'" class="'+(j===i?'on':'')+'">'+x+'</button>'; }).join('')+'<button class="ar" data-mv="1">&gt;</button><span class="ct">'+(i+1)+' / '+K.length+'</span></div>'+
       '<svg viewBox="0 0 '+CW+' '+CHh+'" id="huSvg"><defs><linearGradient id="huAg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a)" stop-opacity=".55"/><stop offset="1" stop-color="var(--a)" stop-opacity="0"/></linearGradient></defs>'+g+xl+
       '<path d="'+area+'" fill="url(#huAg)" class="car"/><path class="ln" d="'+d+'"/>'+P.map(function(p){ return '<circle class="pt" cx="'+p[0]+'" cy="'+p[1]+'" r="2.6"/>'; }).join('')+
       '<line class="xh" y1="'+cpt+'" y2="'+Y(0)+'"/><circle class="xd" r="4"/></svg><div class="hu-tip"></div></div>';
@@ -315,8 +333,8 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
       out.push(x,y,z,nx/L,ny/L,nz/L); } }
     return new Float32Array(out);
   })();
-  var COLS=104, ROWS=54, raf=0, last=0, rot=0, bpm=90, nud=0, nudT=0;
-  function sizeHeart(){ var pre=document.getElementById('huHeart'); if(!pre) return; var w=pre.parentNode.clientWidth-12; if(w<40) return; w=w, fs=w/(COLS*.6);
+  var HSZ={big:1,mid:.78,small:.58}, COLS=104, ROWS=54, raf=0, last=0, rot=0, bpm=90, nud=0, nudT=0;
+  function sizeHeart(){ var pre=document.getElementById('huHeart'); if(!pre) return; var w=pre.parentNode.clientWidth-12; if(w<40) return; w=w*HSZ[S.hs], fs=w/(COLS*.6);
     pre.style.fontSize=fs.toFixed(2)+'px'; pre.style.lineHeight=(fs*1.08).toFixed(2)+'px'; }
   function frame(t){
     raf=requestAnimationFrame(frame); var pre=document.getElementById('huHeart'); if(!pre||t-last<33) return;
@@ -362,7 +380,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     var cv=document.getElementById('huWire'); if(!cv) return; var box=cv.parentNode, W=box.clientWidth, H=box.clientHeight, dpr=devicePixelRatio||1;
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
     var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    var cw=pre.offsetWidth/COLS, ox=pre.offsetLeft+pre.offsetWidth/2, oy=pre.offsetTop+pre.offsetHeight/2, K=kx*cw;
+    var cw=(parseFloat(pre.style.fontSize)||8)*.6, ox=pre.offsetLeft+pre.offsetWidth/2, oy=pre.offsetTop+pre.offsetHeight/2, K=kx*cw;
     var hu=getComputedStyle(document.getElementById('hu')), col=hu.getPropertyValue('--a').trim(), dark=S.th==='dark', hiC=hu.getPropertyValue('--hi').trim();
     function P(q){ var x=q[0]*s, y=q[1]*s, z=q[2]*s-.12, xr=x*c-y*sn, yr=x*sn+y*c, y2=yr*ct-z*st, z2=yr*st+z*ct, ooz=1/(y2+4);
       var nyr=q[3]*sn+q[4]*c, ny2=nyr*ct-q[5]*st; return [ox+K*ooz*xr, oy-K*ooz*z2, ny2<0.02]; }
@@ -412,7 +430,7 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
   function rings(t){
     var cv=document.getElementById('huRings'); if(!cv) return; var box=cv.parentNode, W=box.clientWidth, H=box.clientHeight, dpr=devicePixelRatio||1;
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
-    var ctx=cv.getContext('2d'), hu=getComputedStyle(document.getElementById('hu')), col=hu.getPropertyValue('--tx').trim(), cx=W/2, cy=H/2+4, R=Math.min(W,H)*.43, sp=S.an==='on'?t/1000:0;
+    var ctx=cv.getContext('2d'), hu=getComputedStyle(document.getElementById('hu')), col=hu.getPropertyValue('--tx').trim(), cx=W/2, cy=H/2+4, R=Math.min(W,H)*.43*(S.hs==='big'?1:HSZ[S.hs]*1.08), sp=S.an==='on'?t/1000:0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.strokeStyle=col; ctx.lineWidth=1;
     ctx.globalAlpha=.16; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke();
     ctx.globalAlpha=.1; ctx.setLineDash([2,5]); ctx.beginPath(); ctx.arc(cx,cy,R*.78,0,7); ctx.stroke(); ctx.setLineDash([]);
@@ -461,10 +479,10 @@ body{margin:0;background:#fff;color:#000;font:13px Mona12,sans-serif}
     var m=e.target.closest('[data-mi]'); if(m){ setMetric(+m.dataset.mi); return; }
     var v=e.target.closest('[data-mv]'); if(v){ setMetric(MI[S.tab]+ +v.dataset.mv); return; }
   });
-  function apply(){ document.getElementById('huFontFace').textContent='@font-face{font-family:HuEn;src:url(fonts/BestTen-'+(S.fe==='dot'?'DOT':'CRT')+'-en.woff2) format("woff2")}'; document.body.className='th-'+S.th+' an-'+S.an;
+  function apply(){ document.getElementById('huFontFace').textContent='@font-face{font-family:HuEn;src:url(fonts/BestTen-'+(S.fe==='dot'?'DOT':'CRT')+'-en.woff2) format("woff2")}'; document.body.className='th-'+S.th+' an-'+S.an+' bf-'+S.bf+' sm-'+S.sm+' gw-'+S.gw;
     document.querySelectorAll('.mp-g').forEach(function(g){ g.querySelectorAll('button[data-v]').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S[g.dataset.k]); }); }); draw(); }
   document.querySelector('.mp-sw').onclick=function(e){ var b=e.target.closest('.mp-g button'); if(!b) return; if(b.dataset.x){ draw(); return; } var k=b.closest('.mp-g').dataset.k; S[k]=b.dataset.v;
-    if(k==='shape'||k==='spin'||k==='ecg'){ document.querySelectorAll('.mp-g[data-k='+k+'] button').forEach(function(x){ x.classList.toggle('on',x===b); }); return; } apply(); };
+    if(k==='hs'){ sizeHeart(); EG.ys=null; } if(k==='bf'||k==='sm'||k==='gw'){ document.body.className='th-'+S.th+' an-'+S.an+' bf-'+S.bf+' sm-'+S.sm+' gw-'+S.gw; } if(k==='shape'||k==='spin'||k==='ecg'||k==='hs'||k==='bf'||k==='sm'||k==='gw'){ document.querySelectorAll('.mp-g[data-k='+k+'] button').forEach(function(x){ x.classList.toggle('on',x===b); }); return; } apply(); };
   apply(); requestAnimationFrame(frame);
 })();
 </script>
