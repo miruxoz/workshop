@@ -524,13 +524,24 @@ const Excerpt = (() => {
   }
 
   // 📷 말풍선 사진 (dataURL 은 xp.nbimg 에 · 여기엔 불러온 그림)
+  // 사진은 IndexedDB 에 (localStorage 는 금방 꽉 차서)
   const NBIMG = {};
-  const nbImgs = () => store.json('xp.nbimg', {}) || {};
+  const NBDB = (() => {
+    let p;
+    const db = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('xp-nb', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+    const tx = (m, f) => db().then(d => new Promise((res, rej) => { const t = d.transaction('img', m), q = f(t.objectStore('img')); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }));
+    return { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  })();
+  const nbImgs = () => store.json('xp.nbimg', {}) || {};   // 예전에 넣은 사진 (localStorage)
+  const nbSetImg = (id, url) => { const im = new Image(); im.src = url; NBIMG[id] = im; return new Promise(res => { if (im.complete) res(); else im.onload = im.onerror = () => res(); }); };
   const loadNbImgs = paras => {
     const ids = new Set(); paras.forEach(p => (p.runs || []).forEach(r => { if (r.nb && r.nb.img) ids.add(r.nb.img); }));
-    if (!ids.size) return Promise.resolve();
-    const all = nbImgs();
-    return Promise.all([...ids].map(id => NBIMG[id] && NBIMG[id].complete ? 0 : new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = all[id] || ''; NBIMG[id] = im; if (!all[id]) res(); })));
+    return Promise.all([...ids].map(async id => {
+      if (NBIMG[id]) { if (!NBIMG[id].complete) await new Promise(res => { NBIMG[id].addEventListener('load', res); NBIMG[id].addEventListener('error', res); }); return; }
+      let u = null; try { u = await NBDB.get(id); } catch (e) {}
+      u = u || nbImgs()[id];
+      if (u) await nbSetImg(id, u);
+    }));
   };
   async function render(paras, opt) {
     await loadNbImgs(paras);
@@ -834,11 +845,11 @@ const Excerpt = (() => {
       im.src = URL.createObjectURL(f);
     });
     const nbAsk = (cur = {}) => {
-      const imgs = nbImgs(), src = cur.img ? imgs[cur.img] || '' : '';
+      const src = cur.img && NBIMG[cur.img] ? NBIMG[cur.img].src : '';
       const pr = Modal.open({
         title: '💬 말풍선',
         html: `<label class="md-field"><span>말풍선</span><textarea class="tx" name="note" rows="2" placeholder="말풍선에 쓸 말 (사진만 넣어도 돼요)">${escT(cur.note || '')}</textarea></label>
-          <div class="xs-bubc xs-nbr"><span class="xs-nbk">사진</span><img class="xs-nbth" alt=""${src ? ` src="${src}"` : ' hidden'}><button type="button" class="xs-nbp">📷 사진 넣기</button><button type="button" class="xs-nbx"${src ? '' : ' hidden'}>빼기</button><input type="hidden" name="img" value="${escA(cur.img || '')}"><input type="file" accept="image/*" hidden></div>` +
+          <div class="xs-bubc xs-nbr"><span class="xs-nbk">사진</span><img class="xs-nbth" alt=""${src ? ` src="${src}"` : ' hidden'}><label class="xs-nbp">📷 사진 넣기<input type="file" accept="image/*" style="display:none"></label><button type="button" class="xs-nbx"${src ? '' : ' hidden'}>빼기</button><input type="hidden" name="img" value="${escA(cur.img || '')}"></div>` +
           NB_SEL('ps', '사진 크기', [['s', '작게'], ['m', '보통'], ['l', '크게']], cur.ps || store.get('xp.nbPs', 'm')) +
           NB_SEL('t', '꼬리', [['up', '▲ 위'], ['dn', '▼ 아래'], ['none', '없음']], cur.t || store.get('xp.nbT', 'up')) +
           NB_SEL('a', '자리', [['l', '왼쪽'], ['c', '가운데'], ['r', '오른쪽'], ['end', '줄 끝 옆']], cur.a || store.get('xp.nbA', 'c')) +
@@ -849,7 +860,6 @@ const Excerpt = (() => {
       const box = [...document.querySelectorAll('.md-overlay')].pop();
       if (box) {
         const fi = box.querySelector('input[type=file]'), th = box.querySelector('.xs-nbth'), hid = box.querySelector('input[name=img]'), x = box.querySelector('.xs-nbx');
-        box.querySelector('.xs-nbp').onclick = () => fi.click();
         x.onclick = () => { hid.value = ''; th.hidden = true; x.hidden = true; };
         fi.onchange = async () => { const f = fi.files[0]; if (!f) return; try { const u = await shrink(f); hid.value = u; th.src = u; th.hidden = false; x.hidden = false; } catch (e) { toast('사진을 못 읽었어요'); } fi.value = ''; };
       }
@@ -859,12 +869,13 @@ const Excerpt = (() => {
       el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; el.dataset.a = v.a || 'c'; el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
       store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); if (el.dataset.a !== 'end') store.set('xp.nbA', el.dataset.a);
       if (v.img && v.img.startsWith('data:')) {
-        const id = 'i' + Date.now().toString(36), all = nbImgs(); all[id] = v.img;
-        const used = new Set([...ed.querySelectorAll('.xs-nb[data-img]')].map(n => n.dataset.img)); Object.keys(all).forEach(k => { if (k !== id && !used.has(k)) delete all[k]; });   // 안 쓰는 사진은 정리
-        if (store.setJson('xp.nbimg', all)) el.dataset.img = id;
+        const id = 'i' + Date.now().toString(36);
+        el.dataset.img = id; nbSetImg(id, v.img).then(() => soon());
+        NBDB.put(id, v.img).then(() => setTimeout(nbPrune, 3000)).catch(() => toast('⚠️ 사진을 저장하지 못했어요 (이번에만 보여요)'));
       } else if (!v.img) delete el.dataset.img;
       el.title = '💬 ' + el.dataset.note;
     };
+    const nbPrune = () => NBDB.keys().then(ks => { const used = new Set([...ed.querySelectorAll('.xs-nb[data-img]')].map(n => n.dataset.img)); ks.forEach(k => { if (!used.has(k)) NBDB.del(k); }); }).catch(() => {});   // 안 쓰는 사진 정리
     const nbEdit = async el => {
       const v = await nbAsk(nbOf(el));
       if (v === 'del') el.remove();
