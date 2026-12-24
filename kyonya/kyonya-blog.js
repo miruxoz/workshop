@@ -71,12 +71,33 @@
   var dLabel=function(d){ if(!d) return ''; var wd=new Date(d[0],d[1]-1,d[2]).getDay(); return d[0]+'年'+d[1]+'月'+d[2]+'日 <i>('+YJ.charAt(wd)+')</i>'; };
   var isQA=function(o){ return /백문백답|百問百答/.test(o.title); };
 
+  /* 🎌 백문백답: Q○. 질문 / A. 답 → 꼬리표 모양 (12/24) */
+  var QRE=/^Q\s*(\d+)\s*[.．:：)]\s*([\s\S]*)$/i, ARE=/^A\s*[.．:：)]\s*([\s\S]*)$/i;
+  function qaHtml(o){
+    var out=[], last=0, cur=null, list=[];
+    var push=function(){ if(cur){ list.push(cur); cur=null; } };
+    var outFlush=function(){ if(list.length){ out.push('<div class="qa-list">'+list.map(function(q){ var a=q.a.join('\n').trim(), pass=/^(패스|pass|ㅍㅅ)\b|^패스[.!…]*$/i.test(a);
+      return '<div class="qa-it'+(pass?' qa-pass':'')+'"><div class="qa-q"><span class="qa-n">Q'+(q.n<10?'0':'')+q.n+'</span><span class="qa-t">'+inl(q.q)+'</span></div>'+(a?'<div class="qa-a">'+inl(a)+'</div>':'')+'</div>'; }).join('')+'</div>'); list=[]; } };
+    var rest=[], txt=function(){ if(rest.length){ outFlush(); out.push('<p>'+inl(rest.join('\n'))+'</p>'); rest=[]; } };
+    o.paras.forEach(function(p,pi){ p.split('\n').forEach(function(l){ var m;
+        if(m=l.match(QRE)){ push(); txt(); cur={n:+m[1],q:m[2],a:[]}; last=Math.max(last,+m[1]); }
+        else if(cur && (m=l.match(ARE)) && !cur.a.length) cur.a.push(m[1]);
+        else if(cur && cur.a.length && !cur.br) cur.a.push(l);
+        else if(cur && !cur.a.length && !cur.br) cur.q+='\n'+l;
+        else { push(); rest.push(l); } });
+      if(cur){ if(cur.a.length) push(); else cur.br=false; } else txt(); });
+    push(); txt();
+    push(); outFlush();
+    if(last) out.unshift('<div class="qa-prog"><span>百問百答</span><i><b style="width:'+Math.min(100,last)+'%"></b></i><span>'+last+' / 100</span></div>');
+    return out.join('');
+  }
+
   function entryHtml(o,url,tm,B){
     return '<article class="bb-ent">'+
       (o.date?'<div class="bb-dbar">'+dLabel(o.date)+'</div>':'')+
       '<h3 class="bb-et">'+(url?'<a href="'+esc(url)+'">'+esc(o.title)+'</a>':esc(o.title))+'</h3>'+
       ((o.wi||o.mood)?'<div class="bb-meta">'+(o.wi?'<span class="wx">'+sv(o.wi)+'<b>'+WXN[o.wi]+'</b></span>':'')+(o.mood?'<span>'+sv('smile')+'今の気分：'+esc(o.mood)+'</span>':'')+'</div>':'')+
-      '<div class="bb-body">'+o.paras.map(function(x){ return '<p>'+inl(x)+'</p>'; }).join('')+'</div>'+
+      '<div class="bb-body">'+(isQA(o)?qaHtml(o):o.paras.map(function(x){ return '<p>'+inl(x)+'</p>'; }).join(''))+'</div>'+
       (o.add?'<div class="bb-add"><b>追記</b>'+inl(o.add)+'</div>':'')+
       '<div class="bb-ef">'+(tm?'<span>'+esc(tm)+'</span>':'')+'<span>カテゴリ：<a href="'+esc(catUrl(B))+'">'+esc(isQA(o)?'百問百答':B.cate)+'</a></span><span>'+sv('lock')+' 自分だけ</span><a href="'+(url?esc(url)+'#comment':'#comment')+'">コメント(0)</a><span class="bb-tb">トラックバック(0)</span></div>'+
     '</article>';

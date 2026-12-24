@@ -106,3 +106,16 @@ body.bb-mode>:not(#bbScreen):not(script):not(style):not(link){display:none!impor
 .bb-pk .bb-pav{width:50px;height:50px;border:1px solid #c9d9e8;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
 .bb-pk small{display:flex;align-items:center;gap:3px;color:#888;font-size:10.5px}
 .bb-pk:hover{filter:brightness(.98)}
+/* 🎌 백문백답 꼬리표 (12/24) */
+.bb-body .qa-prog{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:10.5px;color:#888}
+.bb-body .qa-prog i{flex:1;height:6px;border:1px solid var(--ln);background:#fff;position:relative}
+.bb-body .qa-prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--a)}
+.bb-body .qa-list{margin:0 0 1.5em}
+.bb-body .qa-it{margin:0 0 22px;line-height:1.9}
+.bb-body .qa-q{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.bb-body .qa-n{flex:none;min-width:34px;padding:0 5px;border:1px solid var(--a);color:var(--a);font-size:11px;line-height:17px;text-align:center}
+.bb-body .qa-t{flex:1;min-width:0}
+.bb-body .qa-a{position:relative;margin-left:17px;padding:2px 0 2px 25px;border-left:1px solid var(--ln);text-align:justify;word-break:break-word;overflow-wrap:anywhere;white-space:normal}
+.bb-body .qa-a:before{content:"A";position:absolute;left:8px;top:2px;color:var(--a);font-size:11px}
+.bb-body .qa-pass .qa-a{color:#999}
+

@@ -68,7 +68,7 @@
       if(!base || window.KyBlog || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       if(!document.querySelector('.la-list, .not-home>.la-post')) return;
       document.documentElement.classList.add('blog-wait'); setTimeout(function(){ document.documentElement.classList.remove('blog-wait'); },3000);
-      var v='?v=1222b', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-blog.css'+v; document.head.appendChild(l);
+      var v='?v=1224a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-blog.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-blog.js'+v; document.body.appendChild(sc); return true; }
     soon(blog);
     /* 📅 캘린더(カレンダー) 목록이면 캘린더 화면 파일을 불러요 */
