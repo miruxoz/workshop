@@ -43,6 +43,7 @@ body.xe .main{display:block;padding:0}
 /* ---------- 도구 두 줄 ---------- */
 .xe-tb{background:rgba(250,252,254,.98);border:1px solid #e3edf6;border-radius:16px;margin-bottom:12px}
 .xe-tb .r{display:flex;gap:6px;align-items:center;padding:7px 10px;overflow-x:auto;white-space:nowrap}
+.xe-tb .xe-chip:disabled{opacity:.4}
 .xe-tb .r + .r{border-top:1px solid #e3edf6}
 .xe-sepv{flex:none;width:1px;height:22px;background:#dfe7ef}
 .xe-hl{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #d6dde4;cursor:pointer;padding:0}
@@ -209,6 +210,8 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
             <button class="xe-chip" data-hl="">🧽 지우기</button>
             <span class="xe-sepv"></span>
             <button class="xe-chip" data-act="bub">💬 말풍선</button>
+            <span class="xe-sepv"></span>
+            <button class="xe-chip" data-act="undo" title="되돌리기 (Ctrl+Z)">↶ 되돌리기</button><button class="xe-chip" data-act="redo" title="다시 하기 (Ctrl+Shift+Z)">↷ 다시</button>
           </div>
         </div>
         <div class="xe-pwrap"><div class="xe-paper" id="xeEd" contenteditable="true" spellcheck="false"></div></div>
@@ -238,7 +241,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
 <script src="js/log-style.js?v=1207a"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/excerpt.js?v=1225f"></script>
+<script src="js/excerpt.js?v=1225g"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>

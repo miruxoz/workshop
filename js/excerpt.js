@@ -704,7 +704,18 @@ const Excerpt = (() => {
     };
     let tm;
     const soon = () => { clearTimeout(tm); tm = setTimeout(redraw, 350); };
-    const changed = () => { keep(); paperCss(); redraw(); };
+    /* ↶ 되돌리기 · ↷ 다시 하기 (글 칸 모양을 통째로 기억해요 · 최대 80번) */
+    const hist = [ed.innerHTML]; let hi = 0, htm = null;
+    const histBtns = () => { tb.querySelectorAll('[data-act="undo"]').forEach(b => b.disabled = hi <= 0); tb.querySelectorAll('[data-act="redo"]').forEach(b => b.disabled = hi >= hist.length - 1); };
+    const snap = () => { clearTimeout(htm); htm = null; const h = ed.innerHTML; if (h === hist[hi]) return; hist.splice(hi + 1); hist.push(h); if (hist.length > 80) hist.shift(); hi = hist.length - 1; histBtns(); };
+    const histGo = d => {
+      if (htm) snap();
+      const n = hi + d; if (n < 0 || n >= hist.length) return toast(d < 0 ? '더 되돌릴 게 없어요' : '다시 할 게 없어요');
+      hi = n; ed.innerHTML = hist[hi]; keep(); paperCss(); redraw(); histBtns();
+      toast(d < 0 ? '↶ 되돌렸어요' : '↷ 다시 했어요');
+    };
+    const changed = () => { keep(); paperCss(); redraw(); snap(); };
+    histBtns();
 
     /* --- 편집기 --- */
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
@@ -742,7 +753,7 @@ const Excerpt = (() => {
     const curPara = () => { const r = selIn(); if (!r) return null; let n = r.startContainer; while (n && n.parentNode !== ed) n = n.parentNode; return n && n.nodeType === 1 ? n : null; };
     const loose = () => [...ed.childNodes].some(c => (c.nodeType === 3 && c.nodeValue.trim()) || (c.nodeType === 1 && (c.tagName !== 'P' || !c.dataset.k)));
 
-    ed.addEventListener('input', () => { if (loose()) tidy(); keep(); soon(); });
+    ed.addEventListener('input', () => { if (loose()) tidy(); keep(); soon(); clearTimeout(htm); htm = setTimeout(snap, 700); });   // 글자 치는 건 잠깐 멈췄을 때 한 번에
     ed.addEventListener('paste', e => {          // 붙여넣기는 글자만 · 여러 줄이면 대사/지문 나눠서
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData).getData('text/plain');
@@ -768,6 +779,12 @@ const Excerpt = (() => {
       changed();
     });
     ed.addEventListener('keydown', e => { if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); document.execCommand('insertLineBreak'); } });
+    addEventListener('keydown', e => {   // Ctrl+Z / Ctrl+Shift+Z · Ctrl+Y (글 칸이나 그림을 보고 있을 때)
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || document.querySelector('.md-overlay')) return;
+      const k = e.key.toLowerCase(); if (k !== 'z' && k !== 'y') return;
+      const a = document.activeElement; if (a && a !== ed && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      e.preventDefault(); histGo(k === 'y' || e.shiftKey ? 1 : -1);
+    });
     /* 📝 메모 안에서 Enter = 줄바꿈 · 빈 줄에서 한 번 더 = 메모 밖으로 */
     let memoBr = null;
     const caretMemo = () => {
@@ -1020,7 +1037,7 @@ const Excerpt = (() => {
       if (b.dataset.k) return setKind(b.dataset.k);
       if (b.dataset.memo) { opt.memo = b.dataset.memo; saveStyle(); applyUI(); return addMemo(); }   // 색을 누르면 그 색 메모지가 바로 생겨요
       if (b.dataset.hl != null) return paint(b.dataset.hl);
-      ({ sep: addSep, cut: addCut, bub: bubble, done: () => ed.blur() })[b.dataset.act]?.();
+      ({ sep: addSep, cut: addCut, bub: bubble, undo: () => histGo(-1), redo: () => histGo(1), done: () => ed.blur() })[b.dataset.act]?.();
     });
 
     /* --- 📱 폰: 글 칸 안에서만 스크롤 → 도구는 글 칸 바로 위에 그대로 (보이는 화면 높이에 맞춰요) --- */
