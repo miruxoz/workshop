@@ -82,6 +82,18 @@ body.xe .main{display:block;padding:0}
 .xe-paper .xs-bub{border-bottom:2px solid #bbb}
 /* 💬 말풍선 = 글 옆에 이름표 (그림에선 진짜 말풍선) */
 .xe-paper .xs-bub[data-last]::after{content:"💬 " attr(data-note);display:inline-block;font:10.5px/1.5 var(--dk-font);color:#555;padding:0 7px;margin:0 3px;border:1px solid #bbb;border-radius:99px;background:#fff;box-shadow:1px 1px 0 #e6e6e6;vertical-align:2px;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}
+/* 💬 새 말풍선 = 글 속 작은 표 (그림에선 글 사이 칸 · 누르면 고치기) */
+.xe-paper .xs-nb{display:inline-block;vertical-align:2px;margin:0 3px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.xe-paper .xs-nb::before{content:"💬 " attr(data-note);display:inline-block;font:10.5px/1.5 var(--dk-font);color:#555;padding:0 7px;border:1px solid #bbb;border-radius:99px;background:#fff;box-shadow:1px 1px 0 #e6e6e6;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}
+.xe-paper .xs-nb[data-img]::before{content:"📷 " attr(data-note)}
+.xe-pg{position:relative}
+.xe-nbg{position:absolute;border:1.5px dashed #5b86b0;border-radius:8px;background:rgba(219,232,244,.35);pointer-events:none;z-index:2}
+.xe-nbm{position:absolute;background:#5b86b0;pointer-events:none;z-index:2;border-radius:2px}
+.xs-nbr{align-items:center}
+.xs-nbk{display:inline-block;width:5.2em;color:#999;font-size:11px}
+.xs-nbth{height:44px;max-width:80px;object-fit:cover;border:1px solid #ddd;border-radius:4px;margin-right:4px}
+.xs-nbp,.xs-nbx{font:11px var(--dk-font);background:#fff;border:1px solid var(--line,#ddd);padding:3px 8px;cursor:pointer;color:#000}
+.xs-nbp[hidden],.xs-nbx[hidden],.xs-nbth[hidden]{display:none}
 /* ✂ 나누는 자리 */
 .xe-paper p[data-k="cut"]{position:relative;height:0;margin:calc(var(--e) * 1.6) -100vw;border-top:2px solid #b9d6ef;cursor:pointer;user-select:none;-webkit-user-select:none}
 .xe-paper p[data-k="cut"] + p{margin-top:calc(var(--e) * 1.6)}
@@ -224,7 +236,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
 <script src="js/log-style.js?v=1207a"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/excerpt.js?v=1224f"></script>
+<script src="js/excerpt.js?v=1225a"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>
