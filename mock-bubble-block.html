@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 말풍선 끼워 넣기</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Mona12.woff2) format("woff2"),url(fonts/Mona12.woff2) format("woff2")}
+body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.mk-sw{background:#fff;border-bottom:1px solid #e6d3dd;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.mk-g{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mk-g b{font-weight:normal;color:#b0789a;margin-right:2px}
+.mk-g button{font:12px Mona12;background:#fff;border:1px solid #e3c9d6;padding:3px 8px;cursor:pointer;color:#000}
+.mk-g button.on{background:#f6c6dc;border-color:#e59bbd}
+.mk-main{max-width:560px;margin:0 auto;padding:20px 14px 50px}
+.mk-cv{display:block;width:100%;height:auto;border:1px solid #e3edf6;border-radius:4px;box-shadow:0 1px 4px rgba(111,159,201,.18);touch-action:pan-y}
+.mk-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.mk-bar button{font:12px Mona12;background:#fff;border:1px solid #c9d9e8;padding:5px 10px;cursor:pointer}
+.mk-bar button:disabled{opacity:.4}
+.mk-note{color:#9a8790;margin-top:14px;line-height:1.9}
+.mk-sel{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;padding:8px 10px;border:1px dashed #c9d9e8;background:#f6fafd}
+.mk-sel.on{display:flex}
+.mk-sel b{font-weight:normal;color:#5b86b0;margin-right:4px}
+.mk-sel button{font:12px Mona12;background:#fff;border:1px solid #c9d9e8;padding:3px 8px;cursor:pointer}
+.mk-sel button.on{background:#dbe8f4;border-color:#5b86b0}
+</style></head><body>
+<div class="mk-sw">
+  <div class="mk-g" data-k="mode"><b>끼워 넣으면</b><button data-v="gap">줄 사이만 벌어짐</button><button data-v="break">그 자리에서 문장이 끊김</button></div>
+  <div class="mk-g" data-k="snap"><b>옆으로 옮길 때</b><button data-v="3">왼·가운데·오른쪽 3칸</button><button data-v="free">자석 (반 칸씩)</button></div>
+</div>
+<div class="mk-main">
+  <div class="mk-bar"><button id="mkAdd">💬 말풍선 만들기</button><button id="mkDel" disabled>🗑 고른 말풍선 지우기</button></div>
+  <canvas class="mk-cv" id="mkCv"></canvas>
+  <div class="mk-sel" id="mkSel"><b>고른 말풍선</b>
+    <span>꼬리</span><button data-t="up">▲ 위</button><button data-t="dn">▼ 아래</button><button data-t="none">없음</button>
+    <span style="margin-left:8px">자리</span><button data-a="l">왼쪽</button><button data-a="c">가운데</button><button data-a="r">오른쪽</button>
+  </div>
+  <div class="mk-note">말풍선을 꾹 잡고 위아래로 끌면 <b>파란 줄</b>이 끼워질 자리를 보여 줘요 · 놓으면 글이 비켜서 자리가 생겨요<br>옆으로 끌면 왼쪽·가운데·오른쪽으로 · 말풍선을 톡 누르면 아래에서 꼬리·자리를 고를 수 있어요</div>
+</div>
+<script>
+(function(){
+  var S={mode:'gap',snap:'3'};
+  var cv=document.getElementById('mkCv'), g=cv.getContext('2d'), DPR=2, W=520, fs=16, X0=30, LH=fs*1.9, PT=26;
+  var TEXT=['숨결에 흔들리는 머리카락 한 올이 코끝에 닿아 간지럽히고 있었다. 손끝이 그 머리칼에 닿기 직전, 따뜻한 날숨이 검지 마디에 훅 와닿았다. 순간 손가락 끝이 화들짝 놀란 것처럼 허공에서 멈췄다.',
+    '그대로 손등을 돌려 눌린 볼을 한 번만 콕 찔러보고 싶다는 생각이 목구멍까지 치밀어 올랐다. 하지만 그랬다간 평온하게 감긴 눈꺼풀이 번쩍 뜨일 게 뻔했다. 아쉬운 대로 손가락에 힘을 빼고, 머리카락 끝만 아주 살짝 건드려 옆으로 치워주었다.'];
+  /* 말풍선 = 글 사이에 끼워 넣는 칸 · at = [문단, 글자 위치] (그 글자가 있는 줄 다음에 들어가요) */
+  var B=[{note:'여기 진짜 귀여워…',at:[0,58],t:'up',a:'c',dx:0},{note:'참았다 ㅋㅋ',at:[1,92],t:'up',a:'r',dx:0}], sel=-1, drag=null;
+  var bf=function(){ return Math.round(fs*.82)+'px Mona12, sans-serif'; };
+  function bsize(b){ g.font=bf(); return {w:g.measureText(b.note).width+fs*1.5, h:Math.round(fs*.82*1.45+fs*.9)}; }
+  /* 줄 나누기: 말풍선 자리에서 (끊김 모드면) 줄을 끊어요 */
+  function layout(){
+    g.font=fs+'px Mona12, sans-serif'; var maxW=W-X0*2, out=[], y=PT;
+    TEXT.forEach(function(t,pi){
+      var cuts=S.mode==='break'?B.filter(function(b){ return b.at[0]===pi; }).map(function(b){ return b.at[1]; }):[];
+      var line='', st=0, push=function(end){ out.push({type:'t',t:line,p:pi,s:st,e:end,y:y}); y+=LH; line=''; st=end; };
+      for(var i=0;i<t.length;i++){ if(cuts.indexOf(i)>=0&&line){ push(i); }
+        if(g.measureText(line+t[i]).width>maxW&&line){ push(i); } if(!line&&t[i]===' '){ st=i+1; continue; } line+=t[i]; }
+      if(line) push(t.length);
+      out.push({type:'pg',p:pi,y:y}); y+=LH*.55;
+    });
+    /* 말풍선 칸 넣기: 그 글자가 있는 줄 바로 다음 */
+    var rows=[], yy=PT;
+    out.forEach(function(r){
+      if(r.type==='pg'){ yy+=LH*.55; return; }
+      r.y=yy; rows.push(r); yy+=LH;
+      B.forEach(function(b,bi){ if(b.at[0]===r.p&&b.at[1]>=r.s&&b.at[1]<r.e+(S.mode==='break'?1:0)&&!(S.mode==='break'&&b.at[1]===r.s&&r.s>0)){
+        var sz=bsize(b), tl=b.t==='none'?0:Math.round(fs*.45), h=sz.h+tl+fs*.5; rows.push({type:'b',bi:bi,y:yy+fs*.25+(b.t==='up'?tl:0),w:sz.w,h:sz.h,slot:h,after:r}); yy+=h; } });
+    });
+    return {rows:rows,H:Math.max(260,yy+PT)};
+  }
+  function bx(r){ var b=B[r.bi], maxW=W-X0*2;
+    if(S.snap==='3') return b.a==='l'?X0:b.a==='r'?X0+maxW-r.w:X0+(maxW-r.w)/2;
+    return Math.min(Math.max(X0+(maxW-r.w)/2+b.dx,6),W-r.w-10); }
+  function bubble(x,y,w,h,tail,tx){ var r=Math.min(h*.3,fs*.55), tw=fs*.36, t=Math.round(fs*.45); tx=Math.min(Math.max(tx,x+r+tw+4),x+w-r-tw-4);
+    var p=function(){ g.beginPath(); g.moveTo(x+r,y); if(tail==='up'){ g.lineTo(tx-tw,y); g.lineTo(tx,y-t); g.lineTo(tx+tw,y); }
+      g.lineTo(x+w-r,y); g.arcTo(x+w,y,x+w,y+r,r); g.lineTo(x+w,y+h-r); g.arcTo(x+w,y+h,x+w-r,y+h,r);
+      if(tail==='dn'){ g.lineTo(tx+tw,y+h); g.lineTo(tx,y+h+t); g.lineTo(tx-tw,y+h); }
+      g.lineTo(x+r,y+h); g.arcTo(x,y+h,x,y+h-r,r); g.lineTo(x,y+r); g.arcTo(x,y,x+r,y,r); g.closePath(); };
+    var sh=Math.max(4,fs*.2); g.save(); g.translate(sh,sh); p(); g.fillStyle='rgba(0,0,0,.08)'; g.fill(); g.restore();
+    p(); g.fillStyle='#fff'; g.fill(); g.lineWidth=Math.max(1.4,fs/18); g.strokeStyle='#bdbdbd'; g.lineJoin='round'; g.stroke(); }
+  var L=null;
+  function draw(){
+    L=layout(); var H=L.H; if(cv.height!==H*DPR){ cv.width=W*DPR; cv.height=H*DPR; }
+    g.setTransform(DPR,0,0,DPR,0,0); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+    g.textBaseline='middle';
+    L.rows.forEach(function(r){
+      if(r.type==='t'){ g.font=fs+'px Mona12, sans-serif'; g.fillStyle='#777'; g.fillText(r.t,X0,r.y+LH/2); return; }
+      var b=B[r.bi], x=bx(r), isDrag=drag&&drag.bi===r.bi;
+      if(isDrag){ x+=drag.ox; }
+      g.globalAlpha=isDrag?.55:1;
+      bubble(x,r.y,r.w,r.h,b.t,x+r.w*.35);
+      g.font=bf(); g.fillStyle='#555'; g.fillText(b.note,x+fs*.75,r.y+r.h/2);
+      g.globalAlpha=1; r.x=x;
+      if(sel===r.bi&&!drag){ g.save(); g.setLineDash([3,3]); g.strokeStyle='#5b86b0'; g.strokeRect(x-5,r.y-(b.t==='up'?fs*.6:5),r.w+10,r.h+(b.t==='none'?10:fs*.6+5)); g.restore(); }
+    });
+    if(drag&&drag.slot){ var s=drag.slot; g.fillStyle='#5b86b0'; g.fillRect(X0-8,s.y-1,W-X0*2+16,2); g.beginPath(); g.arc(X0-8,s.y,3.5,0,Math.PI*2); g.fill();   // 끼워질 자리
+      g.font=Math.round(fs*.62)+'px Mona12'; g.fillStyle='#5b86b0'; g.textAlign='right'; g.fillText('여기에 끼워요',W-X0+8,s.y-9); g.textAlign='left'; }
+    document.getElementById('mkDel').disabled=sel<0;
+    var ps=document.getElementById('mkSel'); ps.classList.toggle('on',sel>=0);
+    if(sel>=0){ ps.querySelectorAll('[data-t]').forEach(function(x){ x.classList.toggle('on',x.dataset.t===B[sel].t); }); ps.querySelectorAll('[data-a]').forEach(function(x){ x.classList.toggle('on',S.snap==='3'&&x.dataset.a===B[sel].a); }); }
+  }
+  var pt=function(e){ var rc=cv.getBoundingClientRect(); return {x:(e.clientX-rc.left)/rc.width*W,y:(e.clientY-rc.top)/rc.height*(cv.height/DPR)}; };
+  var hit=function(p){ var f=-1; L.rows.forEach(function(r){ if(r.type==='b'&&p.x>=r.x-6&&p.x<=r.x+r.w+6&&p.y>=r.y-fs*.6&&p.y<=r.y+r.h+6) f=r.bi; }); return f; };
+  /* 가장 가까운 줄 사이 (그 줄 끝 글자 위치) */
+  var slotAt=function(y,bi){ var best=null; L.rows.forEach(function(r){ if(r.type!=='t') return; var yy=r.y+LH, d=Math.abs(y-yy); if(!best||d<best.d) best={d:d,y:yy,at:[r.p,Math.max(r.s,r.e-1)]}; }); return best; };
+  cv.addEventListener('touchstart',function(e){ var t=e.touches[0]; if(hit(pt(t))>=0) e.preventDefault(); },{passive:false});
+  cv.addEventListener('pointerdown',function(e){ var p=pt(e), i=hit(p); if(i<0){ if(sel>=0){ sel=-1; draw(); } return; }
+    e.preventDefault(); sel=i; drag={bi:i,sx:p.x,sy:p.y,ox:0,moved:false,dx0:B[i].dx}; cv.setPointerCapture(e.pointerId); draw(); });
+  cv.addEventListener('pointermove',function(e){ if(!drag) return; var p=pt(e), dy=p.y-drag.sy, dxx=p.x-drag.sx;
+    if(Math.abs(dy)+Math.abs(dxx)>4) drag.moved=true; if(!drag.moved) return;
+    drag.ox=dxx; drag.slot=Math.abs(dy)>LH*.6?slotAt(p.y,drag.bi):null; draw(); });
+  var end=function(e){ if(!drag) return; var d=drag, b=B[d.bi]; drag=null;
+    if(d.moved){ if(d.slot) b.at=d.slot.at;
+      if(S.snap==='3'){ var r=L.rows.filter(function(x){ return x.type==='b'&&x.bi===d.bi; })[0], cx=bx(r)+d.ox+r.w/2, k=(cx-X0)/(W-X0*2); b.a=k<.36?'l':k>.64?'r':'c'; }
+      else { var st=fs*.5; b.dx=Math.round((d.dx0+d.ox)/st)*st; } }
+    draw(); };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+  document.getElementById('mkSel').onclick=function(e){ var t=e.target.closest('[data-t]'), a=e.target.closest('[data-a]'); if(sel<0) return;
+    if(t) B[sel].t=t.dataset.t; if(a){ B[sel].a=a.dataset.a; B[sel].dx=a.dataset.a==='l'?-999:a.dataset.a==='r'?999:0; } draw(); };
+  document.getElementById('mkAdd').onclick=function(){ var n=prompt('말풍선에 쓸 메모','메모'); if(!n) return; B.push({note:n,at:[1,10],t:'up',a:'c',dx:0}); sel=B.length-1; draw(); };
+  document.getElementById('mkDel').onclick=function(){ if(sel<0) return; B.splice(sel,1); sel=-1; draw(); };
+  var paint=function(){ document.querySelectorAll('.mk-g').forEach(function(gr){ gr.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S[gr.dataset.k]); }); }); };
+  document.querySelector('.mk-sw').onclick=function(e){ var b=e.target.closest('button[data-v]'); if(!b) return; S[b.closest('.mk-g').dataset.k]=b.dataset.v; paint(); draw(); };
+  paint(); draw(); if(document.fonts) document.fonts.ready.then(draw);
+})();
+</script>
+</body></html>
