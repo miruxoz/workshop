@@ -40,7 +40,7 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 </div>
 <script>
 (function(){
-  var S={lh:'1.45',ph:'m'}, PHW={s:110,m:160,l:220};
+  var S={lh:'1.6',ph:'m'}, PHW={s:110,m:160,l:220};
   var cv=document.getElementById('mkCv'), g=cv.getContext('2d'), DPR=2, W=520, fs=16, X0=30, LH=Math.round(fs*1.9), PT=28, PG=Math.round(LH*.55);
   var TEXT=['숨결에 흔들리는 머리카락 한 올이 코끝에 닿아 간지럽히고 있었다. 손끝이 그 머리칼에 닿기 직전, 따뜻한 날숨이 검지 마디에 훅 와닿았다. 순간 손가락 끝이 화들짝 놀란 것처럼 허공에서 멈췄다.',
     '그대로 손등을 돌려 눌린 볼을 한 번만 콕 찔러보고 싶다는 생각이 목구멍까지 치밀어 올랐다. 하지만 그랬다간 평온하게 감긴 눈꺼풀이 번쩍 뜨일 게 뻔했다. 아쉬운 대로 손가락에 힘을 빼고, 머리카락 끝만 아주 살짝 건드려 옆으로 치워주었다.'];
@@ -76,14 +76,14 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
       /* 줄 사이 말풍선: 여러 개면 서로 작은 틈만 · 마지막 것과 다음 글 사이는 늘 같은 여백 */
       var gaps=B.map(function(b,i){ return i; }).filter(function(i){ return B[i].at===ri&&ends.indexOf(i)<0; });   // 줄 끝에 안 들어가면 줄 사이로
       if(gaps.length){
-        var top=Math.round(fs*.15), between=Math.round(fs*.45), bottom=Math.round(fs*.35);
+        var top=Math.round(fs*.15)+TAIL, between=Math.round(fs*.45);   // 위·아래 여백을 똑같이 (꼬리 방향과 상관없이)
         y+=top;
-        gaps.forEach(function(i,k){ var b=B[i], s=bsize(b); if(b.t==='up') y+=TAIL;
+        gaps.forEach(function(i,k){ var b=B[i], s=bsize(b); if(k&&b.t==='up') y+=TAIL;
           var maxW=W-X0*2, bx=b.a==='l'?X0:b.a==='r'?X0+maxW-s.w:X0+(maxW-s.w)/2;
           bub.push({bi:i,x:Math.round(bx),y:y,s:s,side:b.t==='up'?'t':b.t==='dn'?'b':'',tx:bx+s.w*.35});
-          y+=s.h+(b.t==='dn'?TAIL:0)+(k<gaps.length-1?between:bottom); });
+          y+=s.h+(k<gaps.length-1?between+(b.t==='dn'?TAIL:0):top); });
       }
-      if(r.last&&ri<rows.length-1) y+=PG;
+      if(r.last&&ri<rows.length-1&&!gaps.length) y+=PG;   // 말풍선이 있으면 문단 사이 여백은 말풍선이 대신
       r.after=y;
     });
     return {rows:rows,bub:bub,H:Math.max(260,y+PT)};
