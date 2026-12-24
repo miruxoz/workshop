@@ -335,8 +335,8 @@ const Excerpt = (() => {
       };
       const sum = a => a.reduce((s, b) => s + b.h + TAIL + GAP, 0) - GAP;
       const dn = bs.filter(b => b.d !== 'up').map(mk), up = bs.filter(b => b.d === 'up').map(mk);   // ▲ 꼬리 위 = 글 아래에 풍선
-      if (dn.length) { l.bubs = dn; l.room = sum(dn) - Math.round(fs * .25); }
-      if (up.length) { l.bubsB = up; l.roomB = Math.max(0, Math.round(sum(up) - (l.h / 2 - fs * .6) + fs * .35)); }
+      if (dn.length) { l.bubs = dn; l.room = sum(dn); }
+      if (up.length) { l.bubsB = up; l.roomB = Math.max(0, Math.round(sum(up) - (l.h / 2 - fs * .75) + fs * .35)); }
       l.h += (l.room || 0) + (l.roomB || 0);
       l.bf = { font: bfont, BF, BPX, BPY, TAIL, GAP };
     });
@@ -410,7 +410,7 @@ const Excerpt = (() => {
       g.textAlign = 'left'; g.textBaseline = 'middle';
       if (l0.bubs) {   // 💬 말풍선 (꼬리는 이 줄에서 그 부분 가운데를 가리켜요)
         const S = l0.bubs.reduce((a, b) => a + b.h + l0.bf.TAIL + l0.bf.GAP, 0) - l0.bf.GAP;
-        let by = Math.max(yb - Math.round(fs * .35), Math.round(mid - fs * .9 - S));   // 꼬리 끝이 글자 바로 위에 오게 (줄 위 여백까지 써요)
+        let by = Math.max(yb - Math.round(fs * .35), Math.round(mid - fs * 1.15 - S));   // 꼬리 끝이 글자 바로 위에 오게 (줄 위 여백까지 써요)
         l0.bubs.forEach(b => {
           const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
           const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
@@ -422,7 +422,7 @@ const Excerpt = (() => {
         });
       }
       if (l0.bubsB) {   // 💬 ▲ 꼬리 위: 글 바로 아래에 풍선
-        let by = Math.round(mid + fs * .6) + l0.bf.TAIL;
+        let by = Math.round(mid + fs * .75) + l0.bf.TAIL;
         l0.bubsB.forEach((b, k) => {
           const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
           const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
@@ -708,7 +708,9 @@ const Excerpt = (() => {
     const paint = color => {
       const r = selIn();
       if (!r || r.collapsed) return toast('칠할 곳을 먼저 드래그해 주세요');
+      const bids = new Set();   // 🧽 지우개: 걸친 말풍선도 같이 지워요
       textNodesIn(r).forEach(n => {
+        if (!color) { const bb = n.parentElement && n.parentElement.closest('.xs-bub'); if (bb) bids.add(bb.dataset.bid); }
         let s = 0, e = n.nodeValue.length;
         if (n === r.startContainer) s = r.startOffset;
         if (n === r.endContainer) e = r.endOffset;
@@ -732,6 +734,8 @@ const Excerpt = (() => {
         }
         if (color) { const sp = document.createElement('span'); sp.dataset.hl = color; sp.style.background = color; t.before(sp); sp.appendChild(t); }
       });
+      bids.forEach(id => ed.querySelectorAll(`.xs-bub[data-bid="${id}"]`).forEach(sp => sp.replaceWith(...sp.childNodes)));
+      if (bids.size) ed.normalize();
       window.getSelection().removeAllRanges();
       changed();
     };
