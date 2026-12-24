@@ -25,13 +25,14 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 </style></head><body>
 <div class="mk-sw">
   <div class="mk-g" data-k="lh"><b>말풍선 안 줄 간격</b><button data-v="1.45">1.45 (지금)</button><button data-v="1.5">1.5</button><button data-v="1.6">1.6</button><button data-v="1.7">1.7</button></div>
-  <div class="mk-g" data-k="ph"><b>사진 크기</b><button data-v="s">작게</button><button data-v="m">보통</button><button data-v="l">크게</button></div>
+  <div class="mk-g" data-k="ph"><b>사진 크기 (처음 넣을 때)</b><button data-v="s">작게</button><button data-v="m">보통</button><button data-v="l">크게</button></div>
 </div>
 <div class="mk-main">
   <div class="mk-bar"><button id="mkAdd">💬 말풍선 만들기</button><button id="mkDel" disabled>🗑 고른 말풍선 지우기</button></div>
   <canvas class="mk-cv" id="mkCv"></canvas>
   <div class="mk-sel" id="mkSel"><b>고른 말풍선</b>
     <button data-x="txt">✏ 글 고치기</button><button data-x="pic">📷 사진 넣기</button><button data-x="nopic">사진 빼기</button>
+    <span class="mk-ps">사진</span><button class="mk-ps" data-p="s">작게</button><button class="mk-ps" data-p="m">보통</button><button class="mk-ps" data-p="l">크게</button>
     <span>꼬리</span><button data-t="up">▲ 위</button><button data-t="dn">▼ 아래</button><button data-t="none">없음</button>
     <span>자리</span><button data-a="l">왼쪽</button><button data-a="c">가운데</button><button data-a="r">오른쪽</button>
   </div>
@@ -53,7 +54,7 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     String(b.note||'').split('\n').forEach(function(par){ var cur=''; Array.from(par).forEach(function(ch){ if(g.measureText(cur+ch).width>BW_MAX-BPX*2&&cur){ ls.push(cur); cur=''; } cur+=ch; }); ls.push(cur); });
     if(ls.length===1&&!ls[0]) ls=[];
     var tw=ls.reduce(function(m,t){ return Math.max(m,g.measureText(t).width); },0), iw=0, ih=0;
-    if(b.img&&b.img.naturalWidth){ iw=PHW[S.ph]; ih=Math.round(iw*b.img.naturalHeight/b.img.naturalWidth); if(ih>iw*1.3){ ih=Math.round(iw*1.3); } }
+    if(b.img&&b.img.naturalWidth){ iw=PHW[b.ps||S.ph]; ih=Math.round(iw*b.img.naturalHeight/b.img.naturalWidth); if(ih>iw*1.3){ ih=Math.round(iw*1.3); } }
     var w=Math.max(tw,iw)+BPX*2, h=BPY*2+ls.length*lh+(iw&&ls.length?Math.round(fs*.45):0)+ih;
     if(iw&&!ls.length) { w=iw+BPY*2; h=ih+BPY*2; }
     return {w:Math.ceil(Math.max(w,fs*2.2)),h:Math.ceil(h),ls:ls,lh:lh,iw:iw,ih:ih};
@@ -66,12 +67,12 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     var rows=lines(), y=PT, bub=[];
     B.forEach(function(b){ if(b.at<0||b.at>=rows.length) b.at=rows.length-1; });
     rows.forEach(function(r,ri){
-      var room=W-10-(X0+r.w+TAIL+fs*.35), ends=B.map(function(b,i){ return i; }).filter(function(i){ if(!(B[i].end&&B[i].at===ri)) return false; var w=bsize(B[i]).w; if(w>room) return false; room-=w+fs*.6; return true; });
+      var room=W-10-(X0+r.w+TAIL+fs*.35), ends=B.map(function(b,i){ return i; }).filter(function(i){ if(!(B[i].end&&B[i].at===ri)) return false; var z=bsize(B[i]); if(z.w>room||z.h>LH*1.35) return false;   // 줄 끝 = 줄 간격 그대로 · 사진처럼 큰 건 줄 사이로
+        var w=z.w; room-=w+fs*.6; return true; });
       var rh=LH, sizes=ends.map(function(i){ return bsize(B[i]); });
-      sizes.forEach(function(s){ rh=Math.max(rh,s.h+Math.round(fs*.1)); });   // 줄보다 크면 넘치는 만큼만 벌어져요
-      r.y=y; r.h=rh; r.mid=y+rh-LH/2;   // 글은 줄 아래쪽에 맞춰요 (말풍선은 위로 솟게)
+      r.y=y; r.h=rh; r.mid=y+LH/2;
       var x=X0+r.w+TAIL+Math.round(fs*.35);
-      ends.forEach(function(i,k){ var s=sizes[k]; bub.push({bi:i,x:x,y:Math.round(r.mid-s.h/2 - Math.max(0,s.h-LH)*.15),s:s,side:'l',tx:X0+r.w,ty:r.mid}); x+=s.w+fs*.6; });
+      ends.forEach(function(i,k){ var s=sizes[k]; bub.push({bi:i,x:x,y:Math.round(r.mid-s.h/2),s:s,side:'l',tx:X0+r.w,ty:r.mid}); x+=s.w+fs*.6; });
       y+=rh;
       /* 줄 사이 말풍선: 여러 개면 서로 작은 틈만 · 마지막 것과 다음 글 사이는 늘 같은 여백 */
       var gaps=B.map(function(b,i){ return i; }).filter(function(i){ return B[i].at===ri&&ends.indexOf(i)<0; });   // 줄 끝에 안 들어가면 줄 사이로
@@ -124,14 +125,15 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
       ps.querySelectorAll('span').forEach(function(x){ x.style.display=b.end?'none':''; });
       ps.querySelectorAll('[data-t]').forEach(function(x){ x.classList.toggle('on',x.dataset.t===b.t); });
       ps.querySelectorAll('[data-a]').forEach(function(x){ x.classList.toggle('on',x.dataset.a===b.a); });
-      ps.querySelector('[data-x=nopic]').style.display=b.img?'':'none'; }
+      ps.querySelector('[data-x=nopic]').style.display=b.img?'':'none';
+      ps.querySelectorAll('.mk-ps').forEach(function(x){ x.style.display=b.img?'':'none'; if(x.dataset.p) x.classList.toggle('on',x.dataset.p===(b.ps||S.ph)); }); }
   }
   var pt=function(e){ var rc=cv.getBoundingClientRect(); return {x:(e.clientX-rc.left)/rc.width*W,y:(e.clientY-rc.top)/rc.height*(cv.height/DPR)}; };
   var hit=function(p){ var f=-1; L.bub.forEach(function(o){ if(p.x>=o.dx-6&&p.x<=o.dx+o.s.w+6&&p.y>=o.dy-6&&p.y<=o.dy+o.s.h+6) f=o.bi; }); return f; };
   /* 놓을 자리: 줄 끝 빈자리가 넉넉하면 그 옆 · 아니면 가장 가까운 줄 사이 */
   var slotAt=function(p,bi){ var s=bsize(B[bi]), best=null;
     L.rows.forEach(function(r,ri){ var ex=X0+r.w+TAIL+fs*.35;
-      if(p.y>=r.y&&p.y<=r.y+r.h&&p.x>X0+r.w&&W-10-ex>=s.w) best={end:true,at:ri,x:X0+r.w+fs*.25,y:r.mid-fs*.7,h:fs*1.4,d:-1}; });
+      if(p.y>=r.y&&p.y<=r.y+r.h&&p.x>X0+r.w&&W-10-ex>=s.w&&s.h<=LH*1.35) best={end:true,at:ri,x:X0+r.w+fs*.25,y:r.mid-fs*.7,h:fs*1.4,d:-1}; });
     if(best) return best;
     L.rows.forEach(function(r,ri){ var yy=r.y+r.h, d=Math.abs(p.y-yy); if(!best||d<best.d) best={at:ri,y:yy,d:d}; });
     return best; };
@@ -148,7 +150,7 @@ body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
   cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
   var file=document.getElementById('mkFile');
   file.onchange=function(){ var f=file.files[0]; if(!f||sel<0) return; var im=new Image(), k=sel; im.onload=function(){ B[k].img=im; draw(); }; im.src=URL.createObjectURL(f); file.value=''; };
-  document.getElementById('mkSel').onclick=function(e){ if(sel<0) return; var t=e.target.closest('[data-t]'), a=e.target.closest('[data-a]'), x=e.target.closest('[data-x]');
+  document.getElementById('mkSel').onclick=function(e){ if(sel<0) return; var t=e.target.closest('[data-t]'), a=e.target.closest('[data-a]'), x=e.target.closest('[data-x]'), pz=e.target.closest('[data-p]'); if(pz) B[sel].ps=pz.dataset.p;
     if(t) B[sel].t=t.dataset.t; if(a) B[sel].a=a.dataset.a;
     if(x){ if(x.dataset.x==='pic') return file.click(); if(x.dataset.x==='nopic') B[sel].img=null;
       if(x.dataset.x==='txt'){ var n=prompt('말풍선 글 (줄바꿈은 \\n 대신 그냥 / 로)',B[sel].note.replace(/\n/g,' / ')); if(n!=null) B[sel].note=n.replace(/\s*\/\s*/g,'\n'); } }
