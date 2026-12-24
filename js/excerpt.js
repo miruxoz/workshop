@@ -336,7 +336,7 @@ const Excerpt = (() => {
       const sum = a => a.reduce((s, b) => s + b.h + TAIL + GAP, 0) - GAP;
       const dn = bs.filter(b => b.d !== 'up').map(mk), up = bs.filter(b => b.d === 'up').map(mk);   // ▲ 꼬리 위 = 글 아래에 풍선
       if (dn.length) { l.bubs = dn; l.room = sum(dn) - Math.round(fs * .25); }
-      if (up.length) { l.bubsB = up; l.roomB = Math.max(0, Math.round(sum(up) - (l.h / 2 - fs * 1) + fs * .35)); }
+      if (up.length) { l.bubsB = up; l.roomB = Math.max(0, Math.round(sum(up) - (l.h / 2 - fs * .8) + fs * .35)); }
       l.h += (l.room || 0) + (l.roomB || 0);
       l.bf = { font: bfont, BF, BPX, BPY, TAIL, GAP };
     });
@@ -422,7 +422,7 @@ const Excerpt = (() => {
         });
       }
       if (l0.bubsB) {   // 💬 ▲ 꼬리 위: 글 바로 아래에 풍선
-        let by = Math.round(mid + fs * 1) + l0.bf.TAIL;
+        let by = Math.round(mid + fs * .8) + l0.bf.TAIL;
         l0.bubsB.forEach((b, k) => {
           const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
           const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
