@@ -1192,6 +1192,7 @@ const Excerpt = (() => {
       const k = h.k, oL = h.cv.offsetLeft, oT = h.cv.offsetTop;
       Object.assign(gh.style, { left: oL + h.b.x / k + 'px', top: oT + h.b.y / k + 'px', width: h.b.w / k + 'px', height: h.b.h / k + 'px' });
       nbDrag = { ...h, sx: X, sy: Y, gh, mk, oL, oT, moved: false };
+      navigator.vibrate && navigator.vibrate(10);
     };
     pagesEl.addEventListener('touchstart', e => { if (nbDrag || e.touches.length > 1) return; const h = nbAt(e); if (!h) return; e.preventDefault(); nbStart(h, e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
     addEventListener('touchmove', e => { if (!nbDrag) return; e.preventDefault(); nbMove(e.touches[0]); }, { passive: false });
@@ -1208,6 +1209,7 @@ const Excerpt = (() => {
       const d = nbDrag; if (!d) return;
       const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
       if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      if (!d.moved) toast('💬 원하는 곳에 놓아 주세요');
       d.moved = true; d.gh.style.transform = `translate(${dx}px,${dy}px)`;
       d.slot = nbSlot(d, e); const sl = d.slot, k = d.k;
       if (!sl) { d.mk.hidden = true; return; }
