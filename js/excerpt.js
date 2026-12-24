@@ -139,7 +139,7 @@ const Excerpt = (() => {
   const runsHtml = runs => runs.map(r => {
     if (r.br) return '<br>';
     const t = r.hl ? `<span data-hl="${r.hl}" style="background:${r.hl}">${escT(r.t)}</span>` : escT(r.t);
-    return r.bub ? `<span class="xs-bub" data-bid="${escA(r.bub.id)}" data-note="${escA(r.bub.note)}" data-bc="${escA(r.bub.c)}" title="💬 ${escA(r.bub.note)}">${t}</span>` : t;
+    return r.bub ? `<span class="xs-bub" data-bid="${escA(r.bub.id)}" data-note="${escA(r.bub.note)}" data-bc="${escA(r.bub.c)}"${r.bub.d === 'up' ? ' data-bd="up"' : ''} title="💬 ${escA(r.bub.note)}">${t}</span>` : t;
   }).join('');
   const toHtml = paras => paras.map(p => p.k === 'sep' ? '<p data-k="sep">♡</p>' : `<p data-k="${p.k}">${runsHtml(p.runs) || '<br>'}</p>`).join('');
   const groupsHtml = groups => groups.map(toHtml).join('<p data-k="sep">♡</p>');
@@ -153,7 +153,7 @@ const Excerpt = (() => {
         if (c.nodeType === 3) { if (c.nodeValue) {
           const b = c.parentElement.closest('.xs-bub');
           p.runs.push({ t: c.nodeValue.replace(/[\r\n]+/g, ' '), hl: (c.parentElement.closest('[data-hl]') || {}).dataset?.hl || '',
-            bub: b && b.dataset.note ? { id: b.dataset.bid, note: b.dataset.note, c: b.dataset.bc } : null });
+            bub: b && b.dataset.note ? { id: b.dataset.bid, note: b.dataset.note, c: b.dataset.bc, d: b.dataset.bd === 'up' ? 'up' : '' } : null });
         } }
         else if (c.tagName === 'BR') p.runs.push({ br: 1 });
         else if (/^(P|DIV)$/.test(c.tagName)) { if (p.runs.length) p.runs.push({ br: 1 }); walkInline(c, p); }
@@ -323,7 +323,7 @@ const Excerpt = (() => {
       const bs = [];
       l.segs.forEach(s => { if (s.bub && !seen.has(s.bub.id)) { seen.add(s.bub.id); bs.push(s.bub); } });
       if (!bs.length) return;
-      l.bubs = bs.map(b => {   // 메모가 길면 말풍선 안에서 줄바꿈
+      const mk = b => {   // 메모가 길면 말풍선 안에서 줄바꿈
         const lim = maxW * .82 - BPX * 2, ls = [];
         String(b.note).split('\n').forEach(par => {
           let cur = '';
@@ -332,9 +332,12 @@ const Excerpt = (() => {
         });
         const w = Math.max(...ls.map(t => ctx.measureText(t).width)) + BPX * 2, h = Math.round(ls.length * BF * 1.45 + BPY * 2);
         return { ...b, ls, w, h };
-      });
-      l.room = l.bubs.reduce((a, b) => a + b.h + TAIL + GAP, 0) - GAP - Math.round(fs * .25);
-      l.h += l.room;
+      };
+      const sum = a => a.reduce((s, b) => s + b.h + TAIL + GAP, 0) - GAP;
+      const dn = bs.filter(b => b.d !== 'up').map(mk), up = bs.filter(b => b.d === 'up').map(mk);   // ▲ 꼬리 위 = 글 아래에 풍선
+      if (dn.length) { l.bubs = dn; l.room = sum(dn) - Math.round(fs * .25); }
+      if (up.length) { l.bubsB = up; l.roomB = Math.max(0, Math.round(sum(up) - (l.h / 2 - fs * .6) + fs * .35)); }
+      l.h += (l.room || 0) + (l.roomB || 0);
       l.bf = { font: bfont, BF, BPX, BPY, TAIL, GAP };
     });
     const height = out.reduce((s, l) => s + l.gapBefore + l.h, 0);
@@ -345,14 +348,15 @@ const Excerpt = (() => {
   const graphemes = t => segmenter ? [...segmenter.segment(t)].map(x => x.segment) : Array.from(t);
 
   // 💬 둥근 말풍선 + 아래 꼬리 · 메모지처럼 회색 테두리 + 오른쪽 아래 그림자
-  function bubble(g, x, y, w, h, tx, fs, bg, t) {
+  function bubble(g, x, y, w, h, tx, fs, bg, t, up) {
     const r = Math.round(Math.min(h * .3, fs * .55)), tw = Math.round(fs * .36), bw = Math.max(2, Math.round(fs / 18)), sh = Math.max(4, Math.round(fs * .2));
     tx = Math.min(Math.max(tx, x + r + tw + 4), x + w - r - tw - 4);
     const path = () => {
       g.beginPath(); g.moveTo(x + r, y);
+      if (up) { g.lineTo(tx - tw, y); g.lineTo(tx, y - t); g.lineTo(tx + tw, y); }   // ▲ 꼬리 위
       g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
       g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
-      g.lineTo(tx + tw, y + h); g.lineTo(tx, y + h + t); g.lineTo(tx - tw, y + h);
+      if (!up) { g.lineTo(tx + tw, y + h); g.lineTo(tx, y + h + t); g.lineTo(tx - tw, y + h); }
       g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
       g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
     };
@@ -365,7 +369,7 @@ const Excerpt = (() => {
     let y = y0;
     lines.forEach(l0 => {
       y += l0.gapBefore;
-      const yb = y, l = l0.room ? { ...l0, h: l0.h - l0.room } : l0;   // 💬 말풍선 자리만큼 아래로
+      const yb = y, l = (l0.room || l0.roomB) ? { ...l0, h: l0.h - (l0.room || 0) - (l0.roomB || 0) } : l0;   // 💬 말풍선 자리만큼 아래로
       y += l0.room || 0;
       const mid = l.memo ? y + l.pt + l.th / 2 : y + l.h / 2;
       if (l.memo) {   // 📝 쪽지 (줄마다 이어 그리기) = 연한 바탕 · 회색 테두리 · 오른쪽 아래 그림자 · 글줄마다 밑줄
@@ -417,6 +421,18 @@ const Excerpt = (() => {
           by += b.h + l0.bf.TAIL + l0.bf.GAP;
         });
       }
+      if (l0.bubsB) {   // 💬 ▲ 꼬리 위: 글 바로 아래에 풍선
+        let by = Math.round(mid + fs * .6) + l0.bf.TAIL;
+        l0.bubsB.forEach((b, k) => {
+          const idx = l.segs.map((s, i) => s.bub && s.bub.id === b.id ? i : -1).filter(i => i >= 0);
+          const cx = idx.length ? (segX[idx[0]] + segEnd(idx[idx.length - 1])) / 2 : x0 + maxW / 2;
+          const bx = Math.round(Math.min(Math.max(cx - b.w / 2, x0 - fs * .3), x0 + maxW + fs * .3 - b.w));
+          bubble(g, bx, by, b.w, b.h, cx, fs, (BUB_COL[b.c] || BUB_COL.white).bg, l0.bf.TAIL, true);
+          g.font = l0.bf.font; g.fillStyle = '#555'; g.textAlign = 'left'; g.textBaseline = 'middle';
+          b.ls.forEach((t, i) => g.fillText(t, bx + l0.bf.BPX, by + l0.bf.BPY + l0.bf.BF * 1.45 * (i + .5)));
+          by += b.h + l0.bf.TAIL + l0.bf.GAP;
+        });
+      }
       // 형광펜 먼저 (옆 글자와 이어지게)
       l.segs.forEach((s, i) => {
         if (!s.hl) return;
@@ -428,7 +444,7 @@ const Excerpt = (() => {
         if (!per) g.fillText(s.t, segX[i], mid);
         else chars[i].forEach((ch, j) => g.fillText(ch.c, pos[i][j], mid));
       });
-      y += l.h;
+      y += l.h + (l0.roomB || 0);
     });
   }
 
@@ -723,7 +739,8 @@ const Excerpt = (() => {
     const bubAsk = (cur = {}) => Modal.open({
       title: '💬 말풍선 메모',
       html: `<label class="md-field"><span>메모</span><textarea class="tx" name="note" rows="2" placeholder="말풍선에 쓸 메모">${escT(cur.note || '')}</textarea></label>
-        <div class="xs-bubc">${Object.entries(BUB_COL).map(([k, v]) => `<label class="xs-chip"><input type="radio" name="bc" value="${k}" ${k === (cur.c || store.get('xp.bubC', 'white')) ? 'checked' : ''}><span><i style="background:${v.bg}"></i>${v.label}</span></label>`).join('')}</div>`,
+        <div class="xs-bubc">${Object.entries(BUB_COL).map(([k, v]) => `<label class="xs-chip"><input type="radio" name="bc" value="${k}" ${k === (cur.c || store.get('xp.bubC', 'white')) ? 'checked' : ''}><span><i style="background:${v.bg}"></i>${v.label}</span></label>`).join('')}</div>
+        <div class="xs-bubc"><span style="color:#999;margin-right:4px">꼬리</span>${[['dn', '▼ 아래 (글 위에 풍선)'], ['up', '▲ 위 (글 아래에 풍선)']].map(([k, t]) => `<label class="xs-chip"><input type="radio" name="bd" value="${k}" ${k === (cur.d || store.get('xp.bubD', 'dn')) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>`,
       buttons: [...(cur.note ? [{ label: '🗑 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
       focus: 'textarea'
     });
@@ -734,16 +751,16 @@ const Excerpt = (() => {
       if (r.collapsed) {   // 커서만 → 이미 단 말풍선 고치기
         if (!host) return toast('말풍선 달 글을 먼저 드래그해 주세요');
         const all = [...ed.querySelectorAll(`.xs-bub[data-bid="${host.dataset.bid}"]`)];
-        const v = await bubAsk({ note: host.dataset.note, c: host.dataset.bc });
+        const v = await bubAsk({ note: host.dataset.note, c: host.dataset.bc, d: host.dataset.bd === 'up' ? 'up' : 'dn' });
         if (v === 'del') all.forEach(sp => sp.replaceWith(...sp.childNodes));
-        else if (v && v.note.trim()) all.forEach(sp => { sp.dataset.note = v.note.trim(); sp.dataset.bc = v.bc; sp.title = '💬 ' + v.note.trim(); store.set('xp.bubC', v.bc); });
+        else if (v && v.note.trim()) all.forEach(sp => { sp.dataset.note = v.note.trim(); sp.dataset.bc = v.bc; if (v.bd === 'up') sp.dataset.bd = 'up'; else delete sp.dataset.bd; sp.title = '💬 ' + v.note.trim(); store.set('xp.bubC', v.bc); store.set('xp.bubD', v.bd || 'dn'); });
         else return;
         ed.normalize(); changed(); return;
       }
       const kr = r.cloneRange(), nodes = textNodesIn(kr);
       const v = await bubAsk();
       if (!v || v === 'del' || !v.note.trim()) return;
-      store.set('xp.bubC', v.bc);
+      store.set('xp.bubC', v.bc); store.set('xp.bubD', v.bd || 'dn');
       const bid = 'b' + Date.now().toString(36);
       nodes.forEach(n => {
         let s0 = 0, e0 = n.nodeValue.length;
@@ -755,7 +772,7 @@ const Excerpt = (() => {
         if (s0 > 0) t = t.splitText(s0);
         if (t.parentElement.closest('.xs-bub')) return;
         const sp = document.createElement('span'); sp.className = 'xs-bub';
-        Object.assign(sp.dataset, { bid, note: v.note.trim(), bc: v.bc }); sp.title = '💬 ' + v.note.trim();
+        Object.assign(sp.dataset, { bid, note: v.note.trim(), bc: v.bc }); if (v.bd === 'up') sp.dataset.bd = 'up'; sp.title = '💬 ' + v.note.trim();
         t.before(sp); sp.appendChild(t);
       });
       window.getSelection().removeAllRanges();
