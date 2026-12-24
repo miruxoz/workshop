@@ -137,8 +137,8 @@ const Excerpt = (() => {
   const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const escA = s => escT(s).replace(/"/g, '&quot;');
   // 💬 새 말풍선 (글 사이에 끼우는 칸) = 편집기 안의 작은 표 · 사진은 따로 저장 (xp.nbimg)
-  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
-  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '' });
+  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.a === 'x' ? ` data-x="${+b.x || 0}"` : ''}${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
+  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '', x: +el.dataset.x || 0 });
   const runsHtml = runs => runs.map(r => {
     if (r.br) return '<br>';
     if (r.nb) return nbHtml(r.nb);
@@ -492,7 +492,7 @@ const Excerpt = (() => {
       });
       // 💬 새 말풍선 + 끌어 옮기기용 자리 기록
       const cv = g.canvas, lastX = l.segs.length ? segEnd(l.segs.length - 1) : x0 + (l.ind || 0), nf = l0.nf;
-      if (l0.anc) (cv._rows || (cv._rows = [])).push({ top: y, bot: y + l.h, gapY: y + l.h + (l0.roomB || 0), endX: lastX, room: x0 + maxW - lastX, anc: l0.anc, fs });
+      if (l0.anc) (cv._rows || (cv._rows = [])).push({ top: y, bot: y + l.h, gapY: y + l.h + (l0.roomB || 0), endX: lastX, room: x0 + maxW - lastX, anc: l0.anc, fs, x0, maxW });
       const drawNb = (b, bx, by, side, tx, ty) => {
         bubble(g, bx, by, b.w, b.h, { x: tx, y: ty }, fs, (BUB_COL[b.c] || BUB_COL.white).bg, nf.TAIL, side);
         let cy = by + b.pad;
@@ -512,7 +512,7 @@ const Excerpt = (() => {
         let by = y + l.h + (l0.roomB || 0) + nf.NTOP;
         l0.nbG.forEach((b, k) => {
           if (k && b.t === 'up') by += nf.TAIL;
-          const bx = Math.round(b.a === 'l' ? x0 : b.a === 'r' ? x0 + maxW - b.w : x0 + (maxW - b.w) / 2);
+          const bx = Math.round(b.a === 'l' ? x0 : b.a === 'r' ? x0 + maxW - b.w : b.a === 'x' ? x0 + (maxW - b.w) * Math.min(1, Math.max(0, +b.x || 0)) : x0 + (maxW - b.w) / 2);   // x = 줄 안에서 마음대로
           drawNb(b, bx, by, b.t === 'up' ? 't' : b.t === 'dn' ? 'b' : '', bx + b.w * (b.a === 'r' ? .65 : .35), 0);
           by += b.h + nf.NGAP + (b.t === 'dn' ? nf.TAIL : 0);
         });
@@ -858,7 +858,7 @@ const Excerpt = (() => {
           <div class="xs-bubc xs-nbr"><span class="xs-nbk">사진</span><img class="xs-nbth" alt=""${src ? ` src="${src}"` : ' hidden'}><label class="xs-nbp">📷 사진 넣기<input type="file" accept="image/*" style="display:none"></label><button type="button" class="xs-nbx"${src ? '' : ' hidden'}>빼기</button><input type="hidden" name="img" value="${escA(cur.img || '')}"></div>` +
           NB_SEL('ps', '사진 크기', [['s', '작게'], ['m', '보통'], ['l', '크게']], cur.ps || store.get('xp.nbPs', 'm')) +
           NB_SEL('t', '꼬리', [['up', '▲ 위'], ['dn', '▼ 아래'], ['none', '없음']], cur.t || store.get('xp.nbT', 'up')) +
-          NB_SEL('a', '자리', [['l', '왼쪽'], ['c', '가운데'], ['r', '오른쪽'], ['end', '줄 끝 옆']], cur.a || store.get('xp.nbA', 'c')) +
+          NB_SEL('a', '자리', [...(cur.a === 'x' ? [['x', '옮긴 자리']] : []), ['l', '왼쪽'], ['c', '가운데'], ['r', '오른쪽'], ['end', '줄 끝 옆']], cur.a || store.get('xp.nbA', 'c')) +
           NB_SEL('bc', '색', Object.entries(BUB_COL).map(([k, v]) => [k, `<i style="background:${v.bg}"></i>${v.label}`]), cur.c || store.get('xp.bubC', 'white')),
         buttons: [...(cur.id ? [{ label: '🗑 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
         focus: 'textarea'
@@ -872,8 +872,8 @@ const Excerpt = (() => {
       return pr;
     };
     const nbApply = (el, v) => {
-      el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; el.dataset.a = v.a || 'c'; el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
-      store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); if (el.dataset.a !== 'end') store.set('xp.nbA', el.dataset.a);
+      el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; el.dataset.a = v.a || 'c'; if (el.dataset.a !== 'x') delete el.dataset.x; el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
+      store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); if (el.dataset.a !== 'end' && el.dataset.a !== 'x') store.set('xp.nbA', el.dataset.a);
       if (v.img && v.img.startsWith('data:')) {
         const id = 'i' + Date.now().toString(36);
         el.dataset.img = id; nbSetImg(id, v.img).then(() => soon());
@@ -1227,7 +1227,12 @@ const Excerpt = (() => {
       if (at < n.nodeValue.length) n.splitText(at);
       n.after(el);
       if (sl.end) el.dataset.a = 'end';
-      else { const W0 = d.cv.width, cx = (d.b.x + d.b.w / 2) + (parseFloat(d.gh.style.transform.split('(')[1]) || 0) * d.k, q = cx / W0; el.dataset.a = q < .38 ? 'l' : q > .62 ? 'r' : 'c'; }
+      else {   // 줄 안에서 마음대로 (끝에 가까우면 딱 붙어요)
+        const r = sl.r, left = d.b.x + (parseFloat(d.gh.style.transform.split('(')[1]) || 0) * d.k, room = Math.max(1, r.maxW - d.b.w);
+        let q = Math.min(1, Math.max(0, (left - r.x0) / room));
+        if (q < .03) q = 0; if (q > .97) q = 1; if (Math.abs(q - .5) < .03) q = .5;
+        el.dataset.a = 'x'; el.dataset.x = Math.round(q * 1000) / 1000;
+      }
       changed();
     };
     addEventListener('pointerup', e => { if (e.pointerType !== 'touch') nbEnd(); }); addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') nbEnd(); });
