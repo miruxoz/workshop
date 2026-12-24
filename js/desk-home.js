@@ -30,7 +30,8 @@
       ['🔐', '감정선', '기밀문서', 'KIMITSU_OOC_A', '🔒 감정선 분석 OOC 복사! 분석 범위만 채워 주세요'], ['🔐', '무의식', '기밀문서', 'KIMITSU_OOC_C', '🧠 무의식 열람 OOC 복사!']]],
     ['연구실', [['🧪', '실험 시작', '', 'EXP_OOC_START', '🤫 시작 OOC 복사! 무슨 실험인지는 비밀이에요'], ['🧪', '실험 보고서', '', 'EXP_OOC_END', '📝 보고서 OOC 복사!'], ['📄', '논문', '', 'PAP_OOC', '📜 논문 OOC 복사!']]],
     ['커뮤니티', [['📰', '뉴스', '', 'news.html'], ['💬', '401ch', '', '2ch.html'], ['✉️', '메일', '', 'mail-desk.html'],
-      ['🏫', '동호회', '결성', 'CLUB_OOC_NEW', '🎌 동호회 결성 OOC 복사! 계기만 채워 주세요'], ['🏫', '동호회', '모임 글', 'CLUB_OOC_POST', '✏ 모임 글 OOC 복사! 명부 요약 + 글 종류를 채워 주세요'], ['🔒', '대사 봉인함', '', 'chat-seal.html'], ['📱', '쿄헤이 폰', '', 'phone.html']]]
+      ['🏫', '동호회', '결성', 'CLUB_OOC_NEW', '🎌 동호회 결성 OOC 복사! 계기만 채워 주세요'], ['🏫', '동호회', '모임 글', 'CLUB_OOC_POST', '✏ 모임 글 OOC 복사! 명부 요약 + 글 종류를 채워 주세요'], ['🔒', '대사 봉인함', '', 'chat-seal.html'], ['📱', '쿄헤이 폰', '', 'phone.html'],
+      ['📔', '블로그', '비공개 글', 'BLOG_OOC_POST', '📓 블로그 글 OOC 복사!'], ['📔', '블로그', '백문백답', 'BLOG_OOC_QA', '🎌 백문백답 OOC 복사! 질문 번호만 바꿔 주세요']]]
   ];
   const LINKS = [['GitHub', 'https://github.com/', '#24292f'], ['Gmail', 'https://mail.google.com/', '#d9534f'], ['티스토리', 'https://anonekyohei.tistory.com/manage', '#f06a32'], ['Pinterest', 'https://www.pinterest.com/', '#e60023']];
 
