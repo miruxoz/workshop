@@ -1185,17 +1185,26 @@ const Excerpt = (() => {
       let best = null; rows.forEach(r => { const dd = Math.abs(py - r.gapY); if (!best || dd < best.d) best = { r, d: dd }; });
       return best && { r: best.r, px };
     };
-    pagesEl.addEventListener('touchstart', e => { if (nbAt(e)) e.preventDefault(); }, { passive: false });
-    pagesEl.addEventListener('pointerdown', e => {
-      const h = nbAt(e); if (!h) return;
-      e.preventDefault(); e.stopImmediatePropagation();
+    // 손가락은 touch 이벤트로 (아이폰은 pointer 이벤트로 끌면 화면이 같이 밀려서 끊겨요)
+    const nbStart = (h, X, Y) => {
       const fig = h.cv.parentElement, gh = document.createElement('div'), mk = document.createElement('div');
       gh.className = 'xe-nbg'; mk.className = 'xe-nbm'; mk.hidden = true; fig.append(gh, mk);
       const k = h.k, oL = h.cv.offsetLeft, oT = h.cv.offsetTop;
       Object.assign(gh.style, { left: oL + h.b.x / k + 'px', top: oT + h.b.y / k + 'px', width: h.b.w / k + 'px', height: h.b.h / k + 'px' });
-      nbDrag = { ...h, sx: e.clientX, sy: e.clientY, gh, mk, oL, oT, moved: false };
+      nbDrag = { ...h, sx: X, sy: Y, gh, mk, oL, oT, moved: false };
+    };
+    pagesEl.addEventListener('touchstart', e => { if (nbDrag || e.touches.length > 1) return; const h = nbAt(e); if (!h) return; e.preventDefault(); nbStart(h, e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    addEventListener('touchmove', e => { if (!nbDrag) return; e.preventDefault(); nbMove(e.touches[0]); }, { passive: false });
+    addEventListener('touchend', e => { if (nbDrag) { e.preventDefault(); nbEnd(); } }, { passive: false });
+    addEventListener('touchcancel', () => nbEnd());
+    pagesEl.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;
+      const h = nbAt(e); if (!h) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      nbStart(h, e.clientX, e.clientY);
     });
-    addEventListener('pointermove', e => {
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') nbMove(e); });
+    const nbMove = e => {
       const d = nbDrag; if (!d) return;
       const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
       if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
@@ -1205,7 +1214,7 @@ const Excerpt = (() => {
       d.mk.hidden = false;
       if (sl.end) Object.assign(d.mk.style, { left: d.oL + (sl.r.endX + sl.r.fs * .25) / k + 'px', top: d.oT + sl.r.top / k + 'px', width: '2px', height: (sl.r.bot - sl.r.top) / k + 'px' });
       else Object.assign(d.mk.style, { left: d.oL + 4 + 'px', top: d.oT + sl.r.gapY / k - 1 + 'px', width: d.cv.clientWidth - 8 + 'px', height: '2px' });
-    });
+    };
     const nbEnd = () => {
       const d = nbDrag; if (!d) return; nbDrag = null; d.gh.remove(); d.mk.remove();
       const el = ed.querySelector(`.xs-nb[data-nid="${d.b.id}"]`); if (!el) return;
@@ -1219,7 +1228,7 @@ const Excerpt = (() => {
       else { const W0 = d.cv.width, cx = (d.b.x + d.b.w / 2) + (parseFloat(d.gh.style.transform.split('(')[1]) || 0) * d.k, q = cx / W0; el.dataset.a = q < .38 ? 'l' : q > .62 ? 'r' : 'c'; }
       changed();
     };
-    addEventListener('pointerup', nbEnd); addEventListener('pointercancel', nbEnd);
+    addEventListener('pointerup', e => { if (e.pointerType !== 'touch') nbEnd(); }); addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') nbEnd(); });
 
     /* --- ☁️ 꾸미기 설정은 보관함에 (PC · 폰이 같은 그림) --- */
     if (typeof LabSync !== 'undefined') LabSync.create('excerpt.json', [STYLE_KEY], {
