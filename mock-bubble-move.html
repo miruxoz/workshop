@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 말풍선 옮기기</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Mona12.woff2) format("woff2"),url(fonts/Mona12.woff2) format("woff2")}
+body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.mb-sw{background:#fff;border-bottom:1px solid #e6d3dd;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.mb-g{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mb-g b{font-weight:normal;color:#b0789a;margin-right:2px}
+.mb-g button{font:12px Mona12;background:#fff;border:1px solid #e3c9d6;padding:3px 8px;cursor:pointer;color:#000}
+.mb-g button.on{background:#f6c6dc;border-color:#e59bbd}
+.mb-main{max-width:560px;margin:0 auto;padding:22px 14px 50px}
+.mb-cv{display:block;width:100%;height:auto;border:1px solid #e3edf6;border-radius:4px;box-shadow:0 1px 4px rgba(111,159,201,.18);touch-action:none}
+.mb-note{color:#9a8790;margin-top:14px;line-height:1.9}
+.mb-act{display:flex;gap:6px;margin-top:12px}
+.mb-act button{font:12px Mona12;background:#fff;border:1px solid #c9d9e8;padding:5px 10px;cursor:pointer}
+</style></head><body>
+<div class="mb-sw">
+  <div class="mb-g" data-k="tail"><b>꼬리</b><button data-v="reach">글자까지 쭉</button><button data-v="short">짧게 방향만</button></div>
+  <div class="mb-g" data-k="snap"><b>옮길 때</b><button data-v="free">마음대로</button><button data-v="grid">조금씩 딱딱 (자석)</button></div>
+  <div class="mb-g" data-k="hint"><b>잡을 수 있다 표시</b><button data-v="on">켜기</button><button data-v="off">끄기</button></div>
+</div>
+<div class="mb-main">
+  <canvas class="mb-cv" id="mbCv"></canvas>
+  <div class="mb-act"><button id="mbReset">↺ 모두 원래 자리</button></div>
+  <div class="mb-note">말풍선을 손가락(마우스)으로 꾹 잡고 끌어 보세요 ♡<br>꼬리는 원래 글을 계속 가리켜요 · 말풍선을 두 번 톡 누르면 그 말풍선만 원래 자리로</div>
+</div>
+<script>
+(function(){
+  var S={tail:'reach',snap:'free',hint:'on'};
+  var cv=document.getElementById('mbCv'), g=cv.getContext('2d'), DPR=2, W=520, H=360, fs=17;
+  cv.width=W*DPR; cv.height=H*DPR;
+  var LINES=['첫째 줄 문장이에요. 여기는 위에 풍선이 달려요.','둘째 줄은 아래에 풍선이 달려요. 그 다음 줄이 이어져요.','셋째 줄 문장이 여기 있어요. 이건 그냥 본문이에요.','넷째 줄도 있어요. 말풍선을 여기까지 끌어도 돼요.'];
+  var LY=[118,188,258,318], X0=34;
+  /* 말풍선: 가리키는 글(줄·글자 범위) · 원래 자리 · 옮긴 만큼(dx,dy) */
+  var B=[{note:'꼬리 아래 풍선',line:0,from:13,to:19,up:false,dx:0,dy:0},{note:'꼬리 위 풍선',line:1,from:4,to:10,up:true,dx:0,dy:0}];
+  var font=function(){ return fs+'px Mona12, sans-serif'; }, bfont=function(){ return Math.round(fs*.78)+'px Mona12, sans-serif'; };
+  function tgt(b){ g.font=font(); var t=LINES[b.line], x1=X0+g.measureText(t.slice(0,b.from)).width, x2=X0+g.measureText(t.slice(0,b.to)).width; return {x:(x1+x2)/2,y:LY[b.line],x1:x1,x2:x2}; }
+  function box(b){ g.font=bfont(); var w=g.measureText(b.note).width+fs*1.4, h=Math.round(fs*.78*1.45+fs*.84), T=tgt(b), tl=Math.round(fs*.45);
+    var x=T.x-w/2, y=b.up?T.y+fs*.8+tl:T.y-fs*.9-tl-h; return {x:x+b.dx,y:y+b.dy,w:w,h:h,ox:x,oy:y}; }
+  /* 꼬리 달린 둥근 상자: 꼬리는 가리키는 점(T) 쪽 변에서 나와요 */
+  function bubble(r,T,t){
+    var x=r.x,y=r.y,w=r.w,h=r.h,rad=Math.min(h*.3,fs*.55), cx=x+w/2, cy=y+h/2, far=S.tail==='reach'?Math.hypot(T.x-cx,T.y-cy):0, tw=Math.min(fs*.75,Math.max(fs*.36,far*.05));   // 멀면 꼬리 밑동도 조금 굵게
+    var side; if(T.y>y+h) side='b'; else if(T.y<y) side='t'; else side=T.x<cx?'l':'r';
+    var bx=Math.min(Math.max(T.x,x+rad+tw+2),x+w-rad-tw-2), byy=Math.min(Math.max(T.y,y+rad+tw+2),y+h-rad-tw-2);
+    var tip; if(S.tail==='reach'){ var gap=fs*.28; tip={x:T.x,y:side==='b'?T.y-fs*.6:side==='t'?T.y+fs*.6:T.y}; if(side==='l') tip.x=Math.min(T.x+gap,x-4); if(side==='r') tip.x=Math.max(T.x-gap,x+w+4); }
+    else { var L=fs*.45, ax=(side==='b'||side==='t')?bx:(side==='l'?x:x+w), ay=(side==='l'||side==='r')?byy:(side==='b'?y+h:y), vx=T.x-ax, vy=T.y-ay, d=Math.hypot(vx,vy)||1; tip={x:ax+vx/d*L,y:ay+vy/d*L}; }
+    var p=function(){ g.beginPath(); g.moveTo(x+rad,y);
+      if(side==='t'){ g.lineTo(bx-tw,y); g.lineTo(tip.x,tip.y); g.lineTo(bx+tw,y); }
+      g.lineTo(x+w-rad,y); g.arcTo(x+w,y,x+w,y+rad,rad);
+      if(side==='r'){ g.lineTo(x+w,byy-tw); g.lineTo(tip.x,tip.y); g.lineTo(x+w,byy+tw); }
+      g.lineTo(x+w,y+h-rad); g.arcTo(x+w,y+h,x+w-rad,y+h,rad);
+      if(side==='b'){ g.lineTo(bx+tw,y+h); g.lineTo(tip.x,tip.y); g.lineTo(bx-tw,y+h); }
+      g.lineTo(x+rad,y+h); g.arcTo(x,y+h,x,y+h-rad,rad);
+      if(side==='l'){ g.lineTo(x,byy+tw); g.lineTo(tip.x,tip.y); g.lineTo(x,byy-tw); }
+      g.lineTo(x,y+rad); g.arcTo(x,y,x+rad,y,rad); g.closePath(); };
+    var sh=Math.max(4,fs*.2); g.save(); g.translate(sh,sh); p(); g.fillStyle='rgba(0,0,0,.08)'; g.fill(); g.restore();
+    p(); g.fillStyle='#fff'; g.fill(); g.lineWidth=Math.max(1.4,fs/18); g.strokeStyle='#bdbdbd'; g.lineJoin='round'; g.stroke();
+  }
+  var drag=null, hot=-1;
+  function draw(){
+    g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+    g.font=font(); g.textBaseline='middle'; g.fillStyle='#888'; LINES.forEach(function(t,i){ g.fillText(t,X0,LY[i]); });
+    B.forEach(function(b,i){ var r=box(b), T=tgt(b);
+      if(drag&&drag.i===i){ g.save(); g.setLineDash([3,4]); g.strokeStyle='#c9d9e8'; g.strokeRect(r.ox,r.oy,r.w,r.h); g.restore(); }   // 원래 자리 점선
+      if(drag&&drag.i===i){ g.fillStyle='rgba(91,134,176,.12)'; g.fillRect(T.x1-2,T.y-fs*.65,T.x2-T.x1+4,fs*1.3); }   // 가리키는 글 표시
+      bubble(r,T,fs*.45);
+      g.font=bfont(); g.fillStyle='#555'; g.textBaseline='middle'; g.fillText(b.note,r.x+fs*.7,r.y+r.h/2);
+      if(S.hint==='on'&&(hot===i||(drag&&drag.i===i))){ g.fillStyle='#9fb9d3'; for(var k=0;k<3;k++){ g.beginPath(); g.arc(r.x+r.w-8-k*5,r.y+6,1.3,0,Math.PI*2); g.fill(); } }
+    });
+  }
+  var pt=function(e){ var rc=cv.getBoundingClientRect(); return {x:(e.clientX-rc.left)/rc.width*W,y:(e.clientY-rc.top)/rc.height*H}; };
+  var hit=function(p){ for(var i=B.length-1;i>=0;i--){ var r=box(B[i]); if(p.x>=r.x-6&&p.x<=r.x+r.w+6&&p.y>=r.y-6&&p.y<=r.y+r.h+6) return i; } return -1; };
+  var lastTap=0;
+  cv.addEventListener('pointerdown',function(e){ var p=pt(e), i=hit(p); if(i<0) return; e.preventDefault();
+    var now=Date.now(); if(now-lastTap<320){ B[i].dx=B[i].dy=0; lastTap=0; draw(); return; } lastTap=now;
+    drag={i:i,sx:p.x,sy:p.y,dx:B[i].dx,dy:B[i].dy}; cv.setPointerCapture(e.pointerId); draw(); });
+  cv.addEventListener('pointermove',function(e){ var p=pt(e);
+    if(!drag){ var h=hit(p); if(h!==hot){ hot=h; cv.style.cursor=h>=0?'grab':''; draw(); } return; }
+    var b=B[drag.i], nx=drag.dx+p.x-drag.sx, ny=drag.dy+p.y-drag.sy;
+    if(S.snap==='grid'){ var st=fs*.5; nx=Math.round(nx/st)*st; ny=Math.round(ny/st)*st; }
+    var r=box(b); nx=Math.min(Math.max(nx,-r.ox+4),W-r.w-r.ox-4); ny=Math.min(Math.max(ny,-r.oy+4),H-r.h-r.oy-4);   // 그림 밖으로는 못 나가게
+    b.dx=nx; b.dy=ny; cv.style.cursor='grabbing'; draw(); });
+  var end=function(){ if(drag){ drag=null; cv.style.cursor=hot>=0?'grab':''; draw(); } };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+  document.getElementById('mbReset').onclick=function(){ B.forEach(function(b){ b.dx=b.dy=0; }); draw(); };
+  var paint=function(){ document.querySelectorAll('.mb-g').forEach(function(gr){ gr.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S[gr.dataset.k]); }); }); };
+  document.querySelector('.mb-sw').onclick=function(e){ var b=e.target.closest('button[data-v]'); if(!b) return; S[b.closest('.mb-g').dataset.k]=b.dataset.v; paint(); draw(); };
+  paint(); draw(); if(document.fonts) document.fonts.ready.then(draw);
+})();
+</script>
+</body></html>
