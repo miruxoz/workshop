@@ -179,10 +179,16 @@ const Excerpt = (() => {
       }
     });
     flush();
-    return mergeTrans(paras.filter(Boolean).map(p => {
+    // 💬 말풍선만 있는 빈 줄 → 앞 문단 끝에 붙여요 (앞이 없으면 다음 문단 앞에)
+    const kept = []; let orphan = [];
+    paras.filter(Boolean).forEach(p => {
       while (p.runs.length && p.runs[p.runs.length - 1].br) p.runs.pop();     // 끝의 빈 줄
-      return p;
-    }).filter(p => p.k === 'sep' || p.k === 'cut' || p.runs.some(r => r.t && r.t.trim())));
+      const hasText = p.k === 'sep' || p.k === 'cut' || p.runs.some(r => r.t && r.t.trim());
+      if (!hasText) { const nbs = p.runs.filter(r => r.nb); const prev = [...kept].reverse().find(q => q.k !== 'sep' && q.k !== 'cut'); if (prev) prev.runs.push(...nbs); else orphan.push(...nbs); return; }
+      if (orphan.length && p.k !== 'sep' && p.k !== 'cut') { p.runs.unshift(...orphan); orphan = []; }
+      kept.push(p);
+    });
+    return mergeTrans(kept);
   }
 
   /* 🇯🇵→🇰🇷 일본어 대사 바로 다음 줄의 (번역) 은 엔터로 나눠도 한 문단처럼 딱 붙여요 */
