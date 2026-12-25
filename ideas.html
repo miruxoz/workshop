@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 아이디어 보관함 모음</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1223g">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<style>
+.id-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.id-card{display:block;border:1px solid #e3c9d6;background:#fff;padding:14px 16px;color:#000;text-decoration:none;box-shadow:3px 3px 0 #f6e3ec;transition:transform .15s}
+.id-card:hover{transform:translateY(-2px)}
+.id-card b{display:block;font-weight:normal;font-size:14px;margin-bottom:6px}
+.id-card small{display:block;color:#b0789a;font-size:11px;margin-bottom:8px}
+.id-card p{margin:0;color:#555;line-height:1.8;font-size:12px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.id-card .id-go{display:inline-block;margin-top:10px;color:#b0789a;font-size:11px;border-bottom:1px dotted #e59bbd}
+.id-note{color:#9a8790;line-height:1.9;margin:0 0 14px}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+</style>
+<body>
+
+<div class="page">
+  <header class="top">
+    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
+    <p>💡 아이디어 보관함 ♪ 나중에 쓸 시안들</p>
+  </header>
+
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>💡 보관한 아이디어</span></div>
+      <div class="win-b">
+        <p class="id-note">바로 쓰진 않지만 나중에 꺼내 쓸 시안들이에요 ♡ 눌러서 열어 보세요</p>
+        <div class="id-list" id="idList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* 💡 보관한 아이디어 목록 — 새로 보관하면 맨 위에 추가 (파일은 ideas/ 폴더) */
+const IDEAS = [
+  { icon: '🚪', title: '노크하는 문 → 3D 복도', date: '12/25', href: 'ideas/door-hall.html',
+    desc: '문을 톡 누르면 「노크해 줘」 말풍선 · 똑똑 두 번이면 문이 열리고 3D 복도를 걸어가요. 방문을 누르면 그 카테고리로. 갠홈 입구나 게임 게시판에 쓸 수 있어요.' },
+];
+document.getElementById('idList').innerHTML = IDEAS.map(i => `<a class="id-card" href="${i.href}"><b>${i.icon} ${i.title}</b><small>${i.date} 보관</small><p>${i.desc}</p><span class="id-go">열어 보기 ›</span></a>`).join('');
+</script>
+<script src="js/common.js?v=1222p"></script>
+<script src="js/desk-icons.js?v=1225a"></script>
+<script src="js/desk.js?v=1225a"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>

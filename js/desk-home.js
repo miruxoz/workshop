@@ -14,7 +14,7 @@
   const GROUPS = {
     book: { name: '책장', en: 'log', items: [['🛠', '작업대', '로그 붙여넣기 · 정리 · 변환', 'workbench.html'], ['✂️', '발췌', '로그 → 예쁜 그림', 'excerpt.html'], ['📥', '우편함', '크랙에서 보낸 로그', 'inbox.html'], ['🗂', '보관함', '정리한 로그 · 글 보기', 'vault.html'], ['🔖', '북마크', '좋아하는 문장 모음', 'fav.html']] },
     deco: { name: '꾸미기', en: 'deco', items: [['🎨', '실험실', '블로그 꾸미기 실험', 'lab.html'], ['🖼', '이모지', 'GIF 이모지 모음', 'emoji.html'], ['🧺', '소재', '스티커 · 배경 · 테두리 · 폰트', 'assets.html'], ['📅', '캘린더 꾸미기', '캘린더 다꾸', 'cal-deco.html'], ['🧾', '기밀문서 틀', '기밀문서 양식', 'kim-tpl.html']] },
-    etc: { name: 'ETC', en: 'etc', items: [['✅', 'TO DO', '할일노트', 'todo.html'], ['🔗', '바로가기', 'GitHub · Gmail · 티스토리 · Pinterest', '@lk'], ['⌨', '명령어', '백업 · 요약 명령어 모음', 'commands.html'], ['🗃', '링크 모음', '', 'links.html']] }
+    etc: { name: 'ETC', en: 'etc', items: [['✅', 'TO DO', '할일노트', 'todo.html'], ['🔗', '바로가기', 'GitHub · Gmail · 티스토리 · Pinterest', '@lk'], ['⌨', '명령어', '백업 · 요약 명령어 모음', 'commands.html'], ['🗃', '링크 모음', '', 'links.html'], ['💡', '아이디어 보관함', '나중에 쓸 시안', 'ideas.html']] }
   };
   const OOC_ITEMS = {
     '관찰일지': ['📔', 'OOC 복사 · 일지 변환', 'journal.html'], '기밀문서': ['🔐', '감정선 · 무의식', 'journal.html#exp'], '주간 일정': ['🗓', '캘린더', 'journal.html#exp'],

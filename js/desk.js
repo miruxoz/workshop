@@ -40,6 +40,7 @@ const Desk = (() => {
     'todo.html': ['✅', 'TO DO', 'to do', 'etc'],
     'commands.html': ['⌨', '명령어', 'commands', 'etc'],
     'links.html': ['🗃', '링크 모음', 'links', 'etc'],
+    'ideas.html': ['💡', '아이디어 보관함', 'ideas', 'etc'],
   };
   const TABS = [['home', '🏠', '홈'], ['book', '📚', '책장'], ['ooc', '💌', 'OOC'], ['deco', '🎨', '꾸미기'], ['etc', '✨', 'ETC']];
   const WING = 'https://yokai.crd.co/assets/images/gallery03/58ed5769.gif?v=b4df531c';
