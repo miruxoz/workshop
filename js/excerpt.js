@@ -50,7 +50,7 @@ const Excerpt = (() => {
   const KIND = {
     talk:    { color: '#222' },
     narr:    { color: '#8c8c8c' },
-    thought: { color: '#a3a3a3', scale: .9 },
+    thought: { color: '#222', scale: .9 },   // 속마음 = 대사와 같은 색 (크기만 작게)
     h:       { color: '#b0b0b0', scale: .72, center: true },   // 상태창 소제목
     kv:      { color: '#333' },                                 // 라벨 : 값
     memo:    { color: '#222', scale: .9 }                       // 📝 메모 (줄 쳐진 연한 쪽지 · 블로그 기밀문서 Memo 와 같은 모양)
