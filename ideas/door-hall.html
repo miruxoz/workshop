@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>시안 · 노크하는 갠홈</title>
+<title>💡 아이디어 · 노크하는 문 → 3D 복도</title>
 <style>
-@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Mona12.woff2) format("woff2"),url(fonts/Mona12.woff2) format("woff2")}
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Mona12.woff2) format("woff2"),url(../fonts/Mona12.woff2) format("woff2")}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;color:#000;font:12px Mona12,sans-serif;overflow:hidden;overscroll-behavior:none}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
@@ -114,6 +114,11 @@ body[data-w=btn] .dr-tip{display:none}
 <div class="dr-pop" id="drPop"></div>
 <div class="dr-flash" id="drFlash"></div>
 
+<!--
+  💡 아이디어 보관 (12/25) · 노크하는 문 → 3D 복도 → 방문
+  · 나중에 게임 게시판 · 갠홈 입구로 쓸 수 있게 따로 저장해 둔 것 (시안 아님 · 지우지 말기)
+  · ROOMS = [문패, 왼쪽l/오른쪽r, 깊이, 잠김] · 방문 누르면 d.onclick 에서 이동 처리
+-->
 <script>
 (function(){
   var $=function(id){ return document.getElementById(id); }, body=document.body;
