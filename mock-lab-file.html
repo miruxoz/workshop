@@ -43,8 +43,8 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
 @keyframes lf-in{from{opacity:0;transform:translateY(6px)}}
 
 /* ===== 오른쪽 = 기본 종이 ===== */
-.lf-sheet{position:relative;z-index:0;background:var(--pp);color:var(--tx);border:1px solid rgba(0,0,0,.1);box-shadow:3px 3px 0 rgba(0,0,0,.07);padding:26px 24px 30px;transform:rotate(.4deg);min-height:100%}
-.lf-under{position:absolute;inset:4px -4px -6px 8px;background:var(--pp2);border:1px solid rgba(0,0,0,.08);transform:rotate(-1.4deg)}
+.lf-sheet{position:relative;z-index:0;background:#fff;color:var(--tx);border:1px solid rgba(0,0,0,.1);box-shadow:3px 3px 0 rgba(0,0,0,.07);padding:26px 24px 30px;transform:rotate(.4deg);min-height:100%}
+.lf-under{position:absolute;inset:4px -4px -6px 8px;background:#fbfbfb;border:1px solid rgba(0,0,0,.08);transform:rotate(-1.4deg)}
 .lf-sh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--tx);padding-bottom:8px;margin-bottom:4px;padding-right:110px}
 .lf-sh b{font-weight:normal;font-size:17px;letter-spacing:.08em}
 .lf-sh b small{display:block;font-size:10px;color:var(--mu);letter-spacing:.25em;margin-bottom:4px}
@@ -73,6 +73,24 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
 .lf-bar i{height:8px;border:1px solid var(--ac2);background:#fff}
 .lf-bar i b{display:block;height:100%;background:var(--ac)}
 .lf-bar em{font-style:normal;color:var(--mu);font-size:10px;text-align:right}
+/* 📜 긴 종이: 스크롤 / 넘기기 */
+.lf-stack{position:relative;height:var(--H,700px)}
+.lf-leaf{position:absolute;inset:0;background:#fff;color:var(--tx);border:1px solid rgba(0,0,0,.1);box-shadow:3px 3px 0 rgba(0,0,0,.07);padding:26px 24px 34px;transform:rotate(var(--lr,.4deg));transition:transform .7s cubic-bezier(.4,.1,.3,1),opacity .7s;backface-visibility:hidden;display:flex;flex-direction:column}
+.lf-leaf .lf-bd{flex:1;min-height:0;overflow:hidden;position:relative}
+body[data-long=scroll] .lf-leaf .lf-bd{overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--ac2) transparent}
+.lf-leaf .lf-bd::-webkit-scrollbar{width:6px}.lf-leaf .lf-bd::-webkit-scrollbar-thumb{background:var(--ac2);border-radius:3px}
+body[data-long=up] .lf-leaf{transform-origin:50% 0}
+body[data-long=up] .lf-leaf.gone{transform:perspective(1400px) rotateX(-170deg);opacity:0;pointer-events:none}
+body[data-long=side] .lf-leaf{transform-origin:0 50%}
+body[data-long=side] .lf-leaf.gone{transform:perspective(1800px) rotateY(-175deg);opacity:0;pointer-events:none}
+.lf-ear{position:absolute;right:-1px;bottom:-1px;width:26px;height:26px;cursor:pointer;background:linear-gradient(135deg,transparent 50%,var(--ac) 50%);border-left:1px solid rgba(0,0,0,.08);border-top:1px solid rgba(0,0,0,.08);transition:width .2s,height .2s}
+.lf-ear:hover{width:34px;height:34px}
+.lf-leaf:not(.cur) .lf-ear{visibility:hidden}
+body[data-long=scroll] .lf-ear,body[data-long=scroll] .lf-nav{display:none}
+.lf-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;color:var(--tx)}
+.lf-nav button{font:12px Mona12;background:#fff;border:1px solid var(--fl);padding:3px 12px;cursor:pointer;color:var(--tx)}
+.lf-nav button:disabled{opacity:.35;cursor:default}
+.lf-pno{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--mu);font-size:10px}
 /* 종이에 클립으로 끼운 쪽지 */
 .lf-clipped{position:absolute;right:-12px;top:-16px;width:140px;background:var(--t2);padding:18px 12px 10px;transform:rotate(5deg);box-shadow:2px 3px 0 rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.06);line-height:1.8;color:var(--tx);z-index:3}
 .lf-clipped small{display:block;color:var(--mu);font-size:10px;letter-spacing:.1em}
@@ -152,6 +170,10 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
 
 /* ===== 폰: 한 쪽씩 (위 = 장식 · 아래 = 종이) ===== */
 @media (max-width:780px){
+  .lf-stack{--H:620px}
+  body[data-long=scroll] .lf-stack{height:auto}
+  body[data-long=scroll] .lf-leaf{position:relative}
+  body[data-long=scroll] .lf-leaf .lf-bd{overflow:visible}
   .lf-wrap{padding:56px 10px 40px}
   .lf-spread{grid-template-columns:1fr;padding:10px;min-height:0}
   .lf-spread::after{display:none}
@@ -166,18 +188,19 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
   .lf-tabs button small{display:inline;margin:0 0 0 4px}
   .lf-clipped{right:-4px;width:112px}
   .lf-sh{padding-right:96px}
-  .lf-sheet{padding:22px 16px 24px}
+  .lf-leaf{padding:22px 16px 32px}
   .lf-r{grid-template-columns:1.8em 1fr;gap:2px 8px}
   .lf-r > :last-child{grid-column:2}
 }
 </style></head>
-<body data-pal="p1">
+<body data-pal="p1" data-long="scroll">
 <div class="lf-sw">
   <div class="lf-g" data-k="pal"><b>색감</b>
     <button data-v="st"><i style="background:#cfe6f8"></i><i style="background:#f6c6dc"></i> 스티커</button>
     <button data-v="p1"><i style="background:#f7dce9"></i><i style="background:#fffdf2"></i> 1 핑크·크림</button>
     <button data-v="p2"><i style="background:#6b5240"></i><i style="background:#c8d6ec"></i> 2 브라운·도트</button>
     <button data-v="p3"><i style="background:#43d3cf"></i><i style="background:#f7a9cf"></i> 3 민트·핑크</button></div>
+  <div class="lf-g" data-k="long"><b>긴 내용</b><button data-v="scroll">스크롤</button><button data-v="up">위로 넘기기</button><button data-v="side">옆으로 넘기기</button></div>
 </div>
 
 <div class="lf-wrap">
@@ -224,7 +247,7 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
       </div>
       <details class="lf-it lf-toc" style="--x:6%;--y:500px;--w:40%;--r:-1deg;--z:6">
         <summary>目次 · 목차</summary>
-        <ol><li><a data-go="s1">한줄 총평</a></li><li><a data-go="s2">핵심 심리</a></li><li><a data-go="s3">내면의 충돌</a></li><li><a data-go="s4">애착 유형</a></li><li><a data-go="s5">호감도</a></li></ol>
+        <ol><li><a data-go="s1">한줄 총평</a></li><li><a data-go="s2">핵심 심리</a></li><li><a data-go="s3">내면의 충돌</a></li><li><a data-go="s4">애착 유형</a></li><li><a data-go="s6">방어기제</a></li><li><a data-go="s7">하지 않은 것</a></li><li><a data-go="s8">거짓말</a></li><li><a data-go="s9">만약</a></li><li><a data-go="s5">호감도</a></li></ol>
       </details>
       <div class="lf-it lf-slip" style="--x:50%;--y:500px;--w:44%;--r:3deg;--z:7">
         <div class="k"><span>Rx. 処方箋 · 처방전</span><span>No.0423</span></div>
@@ -251,6 +274,15 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
           <p class="lf-p">결국 이긴 쪽은 「보고 싶다」.</p></div>
         <div class="lf-sec" id="s4"><div class="lf-st">애착 유형 <span>Attach</span></div>
           <div class="lf-chips"><span>안정형</span><span class="on">불안형</span><span>회피형</span><span>혼란형</span></div></div>
+        <div class="lf-sec" id="s6"><div class="lf-st">방어기제 <span>Defense</span></div>
+          <div class="lf-r"><i>01</i><b>농담</b><span>진지해질 것 같으면 일부러 장난을 침.</span></div>
+          <div class="lf-r"><i>02</i><b>회피</b><span>질문을 질문으로 돌려줌.</span></div></div>
+        <div class="lf-sec" id="s7"><div class="lf-st">하지 않은 것 <span>Undone</span></div>
+          <div class="lf-r"><i>01</i><b>먼저 연락</b><span>휴대폰을 들었다가 다시 내려놓음.</span></div>
+          <div class="lf-r"><i>02</i><b>솔직한 말</b><span>「보고 싶다」를 세 번 지움.</span></div></div>
+        <div class="lf-sec" id="s8"><div class="lf-st">스스로에게 하는 거짓말 <span>Lies</span></div>
+          <div class="lf-r"><i>01</i><b>바빠서 그래</b><span>→ 진실 : 답장을 기다리는 중.</span></div></div>
+        <div class="lf-sec" id="s9"><div class="lf-st">만약 <span>IF</span></div><p class="lf-p">만약 오늘 먼저 연락이 왔다면 → 하루 종일 기분이 좋았을 것.</p></div>
         <div class="lf-sec" id="s5"><div class="lf-st">호감도 <span>Affection</span></div>
           <div class="lf-bar"><span>호감</span><i><b style="width:92%"></b></i><em>92</em><span>신경 쓰임</span><i><b style="width:78%"></b></i><em>78</em><span>질투</span><i><b style="width:41%"></b></i><em>41</em></div>
           <table class="lf-tbl" style="margin-top:8px"><tr><th>현재 단계</th><td>동요</td></tr><tr><th>변화</th><td>▲ 3</td></tr></table></div>
@@ -334,9 +366,37 @@ body[data-pal=p3]{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--pp:#fff;--pp2:#f6f6f
   /* 인덱스 탭 */
   book.querySelector('.lf-tabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
     book.querySelectorAll('.lf-tabs button').forEach(function(x){ x.classList.toggle('on',x===b); });
-    book.querySelectorAll('.lf-pane').forEach(function(p){ p.classList.toggle('on',p.dataset.p===b.dataset.tab); }); };
-  /* 목차 → 그 칸으로 */
-  book.addEventListener('click',function(e){ var a=e.target.closest('[data-go]'); if(!a) return; var t=document.getElementById(a.dataset.go); t&&t.scrollIntoView({behavior:'smooth',block:'center'}); });
+    book.querySelectorAll('.lf-pane').forEach(function(p){ p.classList.toggle('on',p.dataset.p===b.dataset.tab); }); rebuild(); };
+  /* 📜 오른쪽 종이: 스크롤 / 넘기기 (넘기기는 칸이 넘치면 다음 장으로) */
+  var SRC=[].map.call(book.querySelectorAll('.lf-R'),function(R){ var sh=R.querySelector('.lf-sheet'), inner=sh.querySelector(':scope > div:not(.lf-under)');
+    var head=[].filter.call(inner.children,function(n){ return !n.classList.contains('lf-sec'); }), secs=[].filter.call(inner.children,function(n){ return n.classList.contains('lf-sec'); });
+    sh.remove(); return {R:R,head:head,secs:secs,at:0}; });
+  function build(o){
+    var R=o.R; R.innerHTML=''; var st=document.createElement('div'); st.className='lf-stack'; R.appendChild(st);
+    var mode=body.dataset.long, leaves=[];
+    var mk=function(){ var l=document.createElement('div'); l.className='lf-leaf'; var bd=document.createElement('div'); bd.className='lf-bd'; l.appendChild(bd); st.appendChild(l); leaves.push(l); return bd; };
+    var bd=mk(); o.head.forEach(function(n){ (n.classList.contains('lf-clipped')?bd.parentNode:bd).appendChild(n); });
+    o.secs.forEach(function(sc){ bd.appendChild(sc);
+      if(mode!=='scroll' && bd.scrollHeight>bd.clientHeight+1 && bd.querySelectorAll('.lf-sec').length>1){ bd=mk(); bd.appendChild(sc); } });
+    var n=leaves.length; o.at=Math.min(o.at,n-1);
+    leaves.forEach(function(l,i){ l.style.zIndex=n-i; l.style.setProperty('--lr',(i%2?-.5:.4)+'deg');
+      if(mode!=='scroll'&&n>1){ var p=document.createElement('div'); p.className='lf-pno'; p.textContent='- '+(i+1)+' / '+n+' -'; l.appendChild(p);
+        if(i<n-1){ var e=document.createElement('div'); e.className='lf-ear'; e.title='다음 장'; e.onclick=function(){ go(o,1); }; l.appendChild(e); } } });
+    if(mode!=='scroll'&&n>1){ var nv=document.createElement('div'); nv.className='lf-nav'; nv.innerHTML='<button data-d="-1">‹ 앞 장</button><span></span><button data-d="1">다음 장 ›</button>'; R.appendChild(nv);
+      nv.onclick=function(e){ var b=e.target.closest('button'); b&&go(o,+b.dataset.d); }; }
+    o.leaves=leaves; go(o,0);
+  }
+  function go(o,d){ var n=o.leaves.length; o.at=Math.max(0,Math.min(n-1,o.at+d));
+    o.leaves.forEach(function(l,i){ l.classList.toggle('gone',i<o.at); l.classList.toggle('cur',i===o.at); });
+    var nv=o.R.querySelector('.lf-nav'); if(nv){ nv.querySelector('span').textContent=(o.at+1)+' / '+n; nv.children[0].disabled=!o.at; nv.children[2].disabled=o.at>=n-1; } }
+  var rebuild=function(){ SRC.forEach(function(o){ if(o.R.closest('.lf-pane').classList.contains('on')) build(o); }); };
+  rebuild(); addEventListener('resize',function(){ clearTimeout(rebuild.t); rebuild.t=setTimeout(rebuild,200); });
+  document.querySelector('[data-k=long]').addEventListener('click',function(){ setTimeout(function(){ SRC.forEach(function(o){ o.at=0; }); rebuild(); }); });
+  /* 목차 → 그 칸으로 (넘기기면 그 장으로 넘겨요) */
+  book.addEventListener('click',function(e){ var a=e.target.closest('[data-go]'); if(!a) return; var t=document.getElementById(a.dataset.go); if(!t) return;
+    var lf=t.closest('.lf-leaf'), o=SRC.filter(function(x){ return x.leaves&&x.leaves.indexOf(lf)>-1; })[0];
+    if(o&&body.dataset.long!=='scroll'){ go(o,o.leaves.indexOf(lf)-o.at); lf.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+    else { var bd=t.closest('.lf-bd'); if(bd&&bd.scrollHeight>bd.clientHeight) bd.scrollTo({top:t.offsetTop-10,behavior:'smooth'}); else t.scrollIntoView({behavior:'smooth',block:'center'}); } });
   /* 쪽지 꺼내기 */
   book.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp)').forEach(function(p){
     p.addEventListener('click',function(){
