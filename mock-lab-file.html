@@ -23,7 +23,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-tip{border-bottom:1px solid #eee;padding:9px 14px;color:#9a8790;line-height:1.7}
 
 /* ===== 파일철 ===== */
-.lf-wrap{max-width:1260px;margin:0 auto;padding:22px 56px 0 16px}
+.lf-wrap{max-width:1260px;margin:0 auto;padding:22px 70px 0 16px}
 .lf-fit{transform-origin:50% 0}
 .lf-book{position:relative}
 .lf-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fd);border:1px solid var(--fl);border-radius:10px;padding:14px;height:740px}
@@ -31,11 +31,11 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-pg{position:relative}
 .lf-L{background:var(--pat);border:1px solid rgba(0,0,0,.06);border-radius:6px 0 0 6px;margin-right:8px;overflow:hidden}
 .lf-R{margin-left:8px;padding:20px 18px 18px 22px}
-.lf-tabs{position:absolute;right:-40px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.lf-tabs button{writing-mode:vertical-rl;font:12px var(--lff);letter-spacing:.15em;padding:12px 7px;border:1px solid var(--fl);border-left:0;border-radius:0 8px 8px 0;background:var(--fd2);color:#fff;cursor:pointer;transition:transform .2s;transform:translateX(-6px)}
+.lf-tabs{position:absolute;right:-54px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.lf-tabs button{writing-mode:vertical-rl;text-orientation:upright;line-height:1.3;font:12px var(--lff);letter-spacing:.2em;font-size:13px;padding:18px 0;width:54px;text-align:center;border:1px solid var(--fl);border-left:0;border-radius:0 8px 8px 0;background:var(--fd2);color:#fff;cursor:pointer;transition:transform .2s;transform:translateX(-6px)}
 .lf-tabs button:hover{transform:translateX(-2px)}
 .lf-tabs button.on{background:var(--fd);transform:none}
-.lf-tabs button small{display:block;font-size:10px;opacity:.85;margin-top:4px}
+.lf-tabs button small{display:block;font-size:10px;opacity:.85;margin-right:4px;letter-spacing:.15em}
 .lf-pane{display:none}
 .lf-pane.on{display:contents}
 .lf-pane.on .lf-L{animation:lf-in .4s ease-out}
@@ -63,6 +63,55 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-id tr:last-child>*{border-bottom:0}
 .lf-lv{display:inline-block;border:1px solid var(--tx);padding:0 6px}
 .lf-hole{position:absolute;right:10px;top:8px;width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:#fff}
+/* 바닥 종이 + 목차 */
+.lf-base{position:absolute;left:3%;right:3%;top:150px;bottom:14px;background:#fdfcf8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.06);transform:rotate(-.8deg);z-index:1;
+  background-image:repeating-linear-gradient(transparent 0 21px,rgba(0,0,0,.035) 21px 22px)}
+.lf-base .lf-toc{position:absolute;right:5%;bottom:16px;width:43%}
+.lf-toc .tt{font-family:Puzzle,var(--lff);font-size:15px;color:var(--tx);border-bottom:1px solid var(--tx);padding-bottom:4px;margin-bottom:4px}
+.lf-toc .tt small{font-family:var(--lff);font-size:10px;color:var(--mu);margin-left:6px}
+.lf-toc ol{list-style:none;margin:0;padding:0;line-height:19px}
+.lf-toc a{display:flex;gap:6px;color:var(--tx);cursor:pointer}
+.lf-toc a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-toc a::after{content:"";order:1;flex:1;border-bottom:1px dotted #c9cdd3;margin-bottom:6px}
+.lf-toc a i{order:2;font-style:normal;color:var(--mu);font-size:10px}
+.lf-toc a:hover,.lf-toc a.on{color:var(--ac2)}
+/* 신분증 */
+.lf-idc{padding:0;overflow:visible}
+.lf-idc .hd{display:flex;justify-content:space-between;background:var(--mt);padding:6px 14px;font-size:10px;letter-spacing:.12em;color:var(--fl)}
+.lf-idc .bd{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 14px 8px}
+.lf-idc .ph{border:1px solid rgba(0,0,0,.15);padding:3px 3px 0;background:#fff}
+.lf-idc .ph img{display:block;width:100%;aspect-ratio:3/3.9;object-fit:cover}
+.lf-idc .ph span{display:block;text-align:center;font-size:9px;color:var(--mu);letter-spacing:.08em;line-height:18px}
+.lf-idc table{width:100%;border-collapse:collapse;line-height:1.5;align-self:start}
+.lf-idc th{font-weight:normal;color:var(--mu);text-align:left;width:3.4em;vertical-align:top;padding:3px 0;border-bottom:1px solid var(--ln)}
+.lf-idc td{padding:3px 0;border-bottom:1px solid var(--ln)}
+.lf-idc tr:last-child>*{border-bottom:0}
+.lf-idc .bc{height:16px;margin:0 14px 10px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.55;width:45%}
+/* 소견 책자 */
+.lf-bk{padding:0;height:122px;box-shadow:3px 4px 0 rgba(0,0,0,.08)}
+.cv{height:100%;padding:14px 16px;display:flex;flex-direction:column;background:var(--hl);border-left:8px solid var(--ac);color:var(--tx);background-image:radial-gradient(rgba(229,122,174,.18) 1px,transparent 1.5px);background-size:9px 9px}
+.cv small{font-size:9px;letter-spacing:.3em;color:var(--ac2)}
+.cv b{font-weight:normal;font-family:Puzzle,var(--lff);font-size:19px;margin-top:6px}
+.cv span{color:var(--mu)}
+.cv em{font-style:normal;position:absolute;right:12px;top:12px;font-size:10px;color:var(--ac2)}
+.lf-b3{position:fixed;z-index:101;perspective:1400px;transition:left .45s cubic-bezier(.3,1.2,.5,1),top .45s cubic-bezier(.3,1.2,.5,1),transform .45s cubic-bezier(.3,1.2,.5,1);transform-origin:0 0;font-family:var(--lff);font-size:var(--lfs);color:var(--tx)}
+.lf-b3 .in{position:absolute;inset:0;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:3px 4px 0 rgba(0,0,0,.08);padding:22px 20px;overflow:auto;line-height:23px;
+  background-image:repeating-linear-gradient(transparent 0 22px,var(--ln) 22px 23px);background-position:0 21px;background-attachment:local}
+.lf-b3 .in .ti{display:flex;justify-content:space-between;color:var(--ac2);margin-bottom:8px}
+.lf-b3 .in .ti em{font-style:normal;color:var(--mu);font-size:10px}
+.lf-b3 .in p{margin:0}
+.lf-b3 .sg{text-align:right;color:var(--mu);margin-top:12px}
+.lf-b3 .cov{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,.1,.3,1)}
+.lf-b3.open .cov{transform:rotateY(-178deg)}
+.lf-b3 .fr,.lf-b3 .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(0,0,0,.12)}
+.lf-b3 .fr .cv{height:100%}
+.lf-b3 .fr .cv em{display:none}
+.lf-b3 .bk{transform:rotateY(180deg);background:#fff7fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--mu);text-align:center;line-height:1.6;
+  background-image:radial-gradient(rgba(229,122,174,.14) 1px,transparent 1.5px);background-size:9px 9px}
+.lf-b3 .bk .lf-stamp{transform:rotate(-8deg)}
+.lf-b3 .bk p{margin:0;font-size:11px}
+.lf-b3 .lf-x{right:6px;top:4px;z-index:5;opacity:0;transition:opacity .3s .8s}
+.lf-b3.open .lf-x{opacity:1}
 /* 3D 하트 + 감정지표 */
 .lf-hb{position:relative;height:118px;border:1px solid var(--ln);background:#fbfefe;margin-bottom:8px}
 .lf-hb canvas{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -84,17 +133,6 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-memo .ti em{font-style:normal;color:var(--mu)}
 .lf-mm{padding-bottom:4px;margin-bottom:4px;border-bottom:1px dashed rgba(0,0,0,.1)}
 .lf-mm:last-child{border:0;margin:0;padding:0}
-/* 목차 */
-.lf-toc{cursor:default}
-.lf-toc summary{list-style:none;display:flex;justify-content:space-between;cursor:pointer;color:var(--tx)}
-.lf-toc summary::-webkit-details-marker{display:none}
-.lf-toc summary::after{content:"[접기]";color:var(--mu);font-size:10px}
-.lf-toc:not([open]) summary::after{content:"[펴기]"}
-.lf-toc ol{margin:8px 0 0;padding-left:1.7em;line-height:1.8;color:var(--mu)}
-.lf-toc a{color:var(--tx);cursor:pointer}
-.lf-toc a:hover{color:var(--ac2)}
-.lf-toc a.on{color:var(--ac2)}
-.lf-toc a.on::after{content:" ◀";font-size:9px}
 /* 영수증 (처방전 · 검색 기록) */
 .lf-slip{padding-bottom:18px;line-height:1.8;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.07));box-shadow:none;
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,radial-gradient(circle at 5px 0,#000 5px,transparent 5.5px) bottom/10px 6px repeat-x;
@@ -130,10 +168,10 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-deck{position:relative;height:100%}
 .lf-sht{position:absolute;inset:0;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:0;transform:var(--t);transition:transform .45s cubic-bezier(.3,1.25,.5,1);color:var(--tx);cursor:pointer}
 .lf-sht > *{opacity:0;transition:opacity .2s}
-.lf-deco{position:absolute;inset:0;z-index:0;pointer-events:none;background:#fff6c9;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);transform:translate(14px,5px) rotate(3.4deg);
+.lf-deco{position:absolute;inset:0;z-index:0;pointer-events:none;background:#fffbe6;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);transform:translate(14px,5px) rotate(3.4deg);
   background-image:repeating-linear-gradient(transparent 0 22px,rgba(0,0,0,.05) 22px 23px)}
 .lf-ear{position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;cursor:pointer;z-index:3;transition:width .25s,height .25s;
-  background:linear-gradient(315deg,var(--fd) 0 49%,transparent 49% 51%,#fde3ef 51%);border-top-left-radius:4px;filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.12))}
+  background:linear-gradient(315deg,#fffbe6 0 49%,rgba(0,0,0,.06) 49% 51%,#fde3ef 51%);border-top-left-radius:4px;filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.12))}
 .lf-ear:hover{width:52px;height:52px}
 .lf-pgn{position:absolute;right:62px;bottom:9px;z-index:3;color:var(--mu);font-size:10px;letter-spacing:.05em;pointer-events:none}
 .lf-pgn b{font-weight:normal;color:var(--ac2)}
@@ -223,9 +261,14 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
   .lf-L{margin:0 0 14px;border-radius:6px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 4%;padding:26px 12px 20px;overflow:visible}
   .lf-R{margin:0;padding:8px 12px 18px;height:620px}
   .lf-it{position:relative;left:auto;top:auto;width:48%}
+  .lf-idc{width:100%}
+  .cv em{display:none}
+  .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;order:9;padding:14px;transform:none}
+  .lf-base .lf-toc{position:static;width:auto}
+  .lf-b3.open{margin-left:0}
   .lf-it.wide{width:100%}
   .lf-tabs{right:auto;left:14px;top:-34px;flex-direction:row}
-  .lf-tabs button{writing-mode:horizontal-tb;padding:7px 12px;border:1px solid var(--fl);border-bottom:0;border-radius:8px 8px 0 0;transform:translateY(5px)}
+  .lf-tabs button{writing-mode:horizontal-tb;width:auto;padding:7px 14px;border:1px solid var(--fl);border-bottom:0;border-radius:8px 8px 0 0;transform:translateY(5px)}
   .lf-tabs button:hover{transform:translateY(3px)}
   .lf-tabs button.on{transform:none}
   .lf-tabs button small{display:inline;margin:0 0 0 4px}
@@ -435,18 +478,20 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
       G.map(function(g){ return '<div class="lf-blk"><div class="lf-bars"><span>'+E(g.n)+'</span><i class="'+(g.v>=80?'':'mt')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'/100</em></div><p class="lf-tx">'+I(g.c)+'</p></div>'; }).join('')+'</div>'+
       '<div class="lf-sec" id="sec-호감도"><div class="lf-shh"><b>호감도 정리<small>Affection</small></b><em>page 2</em></div>'+SEC['호감도'][1](REP.secs['호감도']||[]).join('')+'</div>';
     deck(rd,[repCov+sects(RK.filter(function(k){ return k!=='호감도'; }),REP),p2]);
+    var opin=I((REP.secs['분석관소견']||[]).join(' '));
     repL.innerHTML=
-    '<figure class="lf-it lf-pol" style="--x:4%;--y:20px;--w:37%;--r:-3deg;--z:6;margin:0"><div class="lf-clip"></div><div class="lf-pic"><b>?</b>SUBJECT<br>photo.bmp</div><figcaption>SAKURABA K. · 04.23</figcaption><div class="lf-more" style="margin-top:8px;color:var(--mu)">쿄헤이 사진 자리예요.</div></figure>'+
-    '<div class="lf-it lf-id" style="--x:45%;--y:26px;--w:51%;--r:2deg;--z:7"><div class="lf-hole"></div><table>'+
+    '<div class="lf-base"><div class="lf-toc"><div class="tt">Table of contents <small>目次 · 목차</small></div><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k,n){ return '<li><a data-go="'+k+'"><span>'+E(nm(k))+'</span><i>'+nn(n)+'</i></a></li>'; }).join('')+'<li><a data-go="감정지표"><span>감정 지표 · 호감도</span><i>p.2</i></a></li></ol></div></div>'+
+    '<div class="lf-it lf-idc" style="--x:4%;--y:16px;--w:72%;--r:-1.5deg;--z:7"><div class="lf-clip"></div><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.0423</span></div><div class="bd">'+
+      '<div class="ph"><img src="kimitsu/kyohei-id.jpg" alt=""><span>SAKURABA K.</span></div><table>'+
       '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(range[1]||'')+'<br><span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
-      '<tr><th>level</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>stage</th><td>'+I(stage)+'</td></tr></table></div>'+
-    '<div class="lf-it lf-heart" style="--x:51%;--y:236px;--w:45%;--r:-1.5deg;--z:8"><div class="lf-clip"></div><h4>感情指標 <small>감정지표</small></h4>'+
+      '<tr><th>level</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>stage</th><td>'+I(stage)+'</td></tr></table></div><div class="bc"></div></div>'+
+    '<div class="lf-it lf-heart" style="--x:4%;--y:226px;--w:45%;--r:1.5deg;--z:8"><div class="lf-clip"></div><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
-      '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div>'+
-      '</div>'+
-    '<details class="lf-it lf-toc" open style="--x:5%;--y:262px;--w:41%;--r:-1deg;--z:6"><summary>目次 · 목차</summary><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k){ return '<li><a data-go="'+k+'">'+E(nm(k))+'</a></li>'; }).join('')+'<li><a data-go="감정지표">감정 지표 · 호감도 <span style="color:var(--mu)">p.2</span></a></li></ol></details>'+
-    '<div class="lf-it lf-memo" style="--x:3%;--y:566px;--w:46%;--r:2.5deg;--z:9"><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="lf-cl" style="--cl:3">'+I((REP.secs['분석관소견']||[]).join(' '))+'</div></div>'+
-    '<div class="lf-it lf-slip" style="--x:52%;--y:566px;--w:44%;--r:-2.5deg;--z:7"><div class="k"><span>処方箋 · 처방전</span><span>No.0423</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:2">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>';
+      '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
+    '<div class="lf-it lf-bk" style="--x:54%;--y:176px;--w:40%;--r:2.5deg;--z:9"><div class="cv"><small>CONFIDENTIAL</small><b>分析官所見</b><span>분석관 소견</span><em>▸ 펼쳐 보기</em></div></div>'+
+    '<div class="lf-it lf-slip" style="--x:57%;--y:280px;--w:38%;--r:-3deg;--z:10"><div class="k"><span>処方箋 · 처방전</span><span>No.0423</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:2">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
+    '<div class="lf-it lf-stamp" style="--x:12%;--y:612px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
+    repL.querySelector('.lf-bk').addEventListener('click',function(){ openBk(this,opin); });
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL);
   }
@@ -508,9 +553,23 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
   }
   requestAnimationFrame(frame);
 
+  /* ---------- 📖 소견 책자 (3D로 펼치기) ---------- */
+  function openBk(src,txt){ if(out) return;
+    var W=Math.min(300,(innerWidth-40)/2), Hh=Math.min(400,innerHeight*.8), r=src.getBoundingClientRect();
+    var b=document.createElement('div'); b.className='lf-b3'; b.style.cssText='width:'+W+'px;height:'+Hh+'px;left:'+(r.left)+'px;top:'+(r.top)+'px;transform:scale('+(r.width/W)+') rotate(2.5deg)';
+    b.innerHTML='<div class="in"><div class="ti">分析官所見 <em>분석관 소견</em></div><p class="lf-tx">'+txt+'</p><div class="sg">— 분석관 K.</div></div>'+
+      '<div class="cov"><div class="fr">'+src.querySelector('.cv').outerHTML+'</div><div class="bk"><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><p>この面は空白です<br><small>(이 면은 비어 있어요)</small></p></div></div><button class="lf-x">✕</button>';
+    document.body.appendChild(b); src.style.visibility='hidden'; ov.classList.add('on'); out=b;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.left=(innerWidth/2)+'px'; b.style.top=((innerHeight-Hh)/2)+'px'; b.style.transform='none';
+      setTimeout(function(){ b.classList.add('open'); },420); }); });
+    var close=function(e){ if(e&&e.target!==ov&&!e.target.closest('.lf-x')) return; b.classList.remove('open');
+      setTimeout(function(){ var rr=src.getBoundingClientRect(); b.style.left=rr.left+'px'; b.style.top=rr.top+'px'; b.style.transform='scale('+(rr.width/W)+') rotate(2.5deg)'; ov.classList.remove('on'); },650);
+      setTimeout(function(){ b.remove(); src.style.visibility=''; out=null; },1150); };
+    ov.onclick=close; b.querySelector('.lf-x').onclick=close; }
+
   /* ---------- 왼쪽 쪽지 꺼내기 ---------- */
   var ov=document.getElementById('lfOv'), out=null;
-  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart)').forEach(function(p){
+  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart):not(.lf-bk)').forEach(function(p){
     p.addEventListener('click',function(){ if(out) return;
       var r=p.getBoundingClientRect(), c=p.cloneNode(true), W=Math.min(innerWidth-40,420);
       c.classList.add('lf-big'); Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,transform:getComputedStyle(p).transform});
