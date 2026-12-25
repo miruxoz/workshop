@@ -87,7 +87,17 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-idc td{padding:3px 0;border-bottom:1px solid var(--ln)}
 .lf-idc tr:last-child>*{border-bottom:0}
 .lf-idc .bc{height:16px;margin:0 14px 10px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.55;width:45%}
-/* 소견 책자 */
+/* 소견 카드 (책장처럼 넘기기) */
+.lf-op{padding:0;background:none;border:0;box-shadow:none;height:164px;perspective:1300px}
+.lf-op .fl{position:relative;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.1,.3,1)}
+.lf-op.flip .fl{transform:rotateY(-176deg)}
+.lf-op .fc,.lf-op .bc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 14px 10px;border:1px solid rgba(0,0,0,.12);box-shadow:2px 3px 0 rgba(0,0,0,.07)}
+.lf-op .bc{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background-color:#fffbe6}
+.lf-op .bc .lf-stamp{transform:rotate(-8deg);font-size:13px}
+.lf-op .sc{height:calc(100% - 34px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.lf-op .sc::-webkit-scrollbar{display:none}
+.lf-op .hint{position:absolute;left:14px;bottom:3px;font-size:9px;color:var(--ac2);line-height:1.4}
+.lf-op.flip:hover{transform:rotate(var(--r))}
 .lf-bk{padding:0;height:122px;box-shadow:3px 4px 0 rgba(0,0,0,.08)}
 .cv{height:100%;padding:14px 16px;display:flex;flex-direction:column;background:var(--hl);border-left:8px solid var(--ac);color:var(--tx);background-image:radial-gradient(rgba(229,122,174,.18) 1px,transparent 1.5px);background-size:9px 9px}
 .cv small{font-size:9px;letter-spacing:.3em;color:var(--ac2)}
@@ -262,7 +272,8 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
   .lf-R{margin:0;padding:8px 12px 18px;height:620px}
   .lf-it{position:relative;left:auto;top:auto;width:48%}
   .lf-idc{width:100%}
-  .cv em{display:none}
+  .lf-op{height:200px}
+  .lf-op.flip .fl{transform:rotateY(-176deg) translateX(-4%)}
   .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;order:9;padding:14px;transform:none}
   .lf-base .lf-toc{position:static;width:auto}
   .lf-b3.open{margin-left:0}
@@ -481,17 +492,18 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
     var opin=I((REP.secs['분석관소견']||[]).join(' '));
     repL.innerHTML=
     '<div class="lf-base"><div class="lf-toc"><div class="tt">Table of contents <small>目次 · 목차</small></div><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k,n){ return '<li><a data-go="'+k+'"><span>'+E(nm(k))+'</span><i>'+nn(n)+'</i></a></li>'; }).join('')+'<li><a data-go="감정지표"><span>감정 지표 · 호감도</span><i>p.2</i></a></li></ol></div></div>'+
-    '<div class="lf-it lf-idc" style="--x:4%;--y:16px;--w:72%;--r:-1.5deg;--z:7"><div class="lf-clip"></div><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.0423</span></div><div class="bd">'+
+    '<div class="lf-it lf-idc" style="--x:4%;--y:16px;--w:64%;--r:-1.5deg;--z:7"><div class="lf-clip"></div><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.0423</span></div><div class="bd">'+
       '<div class="ph"><img src="kimitsu/kyohei-id.jpg" alt=""><span>SAKURABA K.</span></div><table>'+
       '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(range[1]||'')+'<br><span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
       '<tr><th>level</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>stage</th><td>'+I(stage)+'</td></tr></table></div><div class="bc"></div></div>'+
     '<div class="lf-it lf-heart" style="--x:4%;--y:226px;--w:45%;--r:1.5deg;--z:8"><div class="lf-clip"></div><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
-    '<div class="lf-it lf-bk" style="--x:54%;--y:176px;--w:40%;--r:2.5deg;--z:9"><div class="cv"><small>CONFIDENTIAL</small><b>分析官所見</b><span>분석관 소견</span><em>▸ 펼쳐 보기</em></div></div>'+
-    '<div class="lf-it lf-slip" style="--x:57%;--y:280px;--w:38%;--r:-3deg;--z:10"><div class="k"><span>処方箋 · 처방전</span><span>No.0423</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:2">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
+    '<div class="lf-it lf-op" style="--x:53%;--y:146px;--w:42%;--r:2.5deg;--z:11"><div class="fl"><div class="fc lf-memo"><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div><span class="hint">↺ 넘기기</span></div>'+
+      '<div class="bc lf-memo"><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↻ 되돌리기</span></div></div></div>'+
+    '<div class="lf-it lf-slip" style="--x:50%;--y:262px;--w:46%;--r:-3deg;--z:9"><div class="k"><span>処方箋 · 처방전</span><span>No.0423</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:3">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
     '<div class="lf-it lf-stamp" style="--x:12%;--y:612px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
-    repL.querySelector('.lf-bk').addEventListener('click',function(){ openBk(this,opin); });
+    var op=repL.querySelector('.lf-op'); op.addEventListener('click',function(){ op.classList.toggle('flip'); });   // 소견 카드 = 책장처럼 넘어가요
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL);
   }
@@ -569,7 +581,7 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
 
   /* ---------- 왼쪽 쪽지 꺼내기 ---------- */
   var ov=document.getElementById('lfOv'), out=null;
-  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart):not(.lf-bk)').forEach(function(p){
+  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart):not(.lf-op)').forEach(function(p){
     p.addEventListener('click',function(){ if(out) return;
       var r=p.getBoundingClientRect(), c=p.cloneNode(true), W=Math.min(innerWidth-40,420);
       c.classList.add('lf-big'); Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,transform:getComputedStyle(p).transform});
