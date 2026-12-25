@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>시안 · 노크하는 갠홈</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/Mona12.woff2) format("woff2"),url(fonts/Mona12.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:#000;font:12px Mona12,sans-serif;overflow:hidden;overscroll-behavior:none}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+/* 스위치 */
+.dr-sw{position:fixed;left:0;right:0;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid #f0dbe6;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.dr-g{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dr-g b{font-weight:normal;color:#b0789a;margin-right:2px}
+.dr-g button,.dr-btn{font:12px Mona12;background:#fff;border:1px solid #e3c9d6;padding:3px 8px;cursor:pointer;color:#000}
+.dr-g button.on{background:#f6c6dc;border-color:#e59bbd}
+/* 문 색 */
+body{--fr:#e59bbd;--df:#f9dce9;--pn:#fdeef4;--kn:#fff}
+body[data-c=sky]{--fr:#8fb6da;--df:#dcebf8;--pn:#eef5fc;--kn:#fff}
+body[data-c=wood]{--fr:#b98c66;--df:#e8cfb4;--pn:#f3e3d2;--kn:#fff6d8}
+/* ===== 1. 입구 ===== */
+.dr-entry{position:fixed;inset:0;display:flex;align-items:center;transition:transform 1s cubic-bezier(.6,0,.4,1),opacity .6s .55s}
+.dr-entry.go{transform:scale(4.2);opacity:0;pointer-events:none}
+.dr-dwrap{position:absolute;left:16%;top:50%;width:112px;height:206px;margin-top:-80px;perspective:500px}
+.dr-dark{position:absolute;inset:0;background:linear-gradient(#fff 0,#fbe9f1 70%,#f6d3e2);border:1px solid var(--fr);overflow:hidden}
+.dr-dark::after{content:"";position:absolute;left:30%;right:30%;top:22%;bottom:30%;background:linear-gradient(#fff,#fff6fa);border:1px solid #f1cfe0}
+.dr-door{position:absolute;inset:0;transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.3,1);cursor:pointer;transform-style:preserve-3d}
+.dr-door.open{transform:rotateY(-104deg)}
+.dr-leaf{position:absolute;inset:0;background:var(--df);border:1px solid var(--fr);box-shadow:inset 0 0 0 4px var(--df),inset 0 0 0 5px var(--fr)}
+.dr-leaf i{position:absolute;left:14px;right:14px;border:1px solid var(--fr);background:var(--pn)}
+.dr-leaf i:nth-child(1){top:16px;height:72px}
+.dr-leaf i:nth-child(2){top:100px;height:84px}
+.dr-knob{position:absolute;right:12px;top:108px;width:10px;height:10px;border-radius:50%;background:var(--kn);border:1px solid var(--fr)}
+.dr-knob::after{content:"";position:absolute;left:-7px;top:-7px;width:22px;height:22px;background:radial-gradient(circle,rgba(255,255,255,.95) 0 15%,transparent 16%) center/100% 100%;opacity:0;animation:dr-tw 2.6s infinite}
+@keyframes dr-tw{0%,70%,100%{opacity:0;transform:scale(.4) rotate(0)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
+.dr-plate{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#fff;border:1px solid var(--fr);padding:2px 10px;white-space:nowrap;font-size:11px}
+.dr-mat{position:absolute;left:-10px;right:-10px;bottom:-9px;height:8px;background:repeating-linear-gradient(90deg,var(--df) 0 6px,#fff 6px 8px);border:1px solid var(--fr)}
+.dr-floor{position:absolute;left:0;right:0;top:50%;margin-top:127px;border-top:1px solid #f0dbe6}
+/* 말풍선 */
+.dr-bub{position:absolute;left:150px;top:-14px;background:#fff;border:1px solid #bdbdbd;border-radius:10px;padding:8px 13px;white-space:nowrap;font-size:13px;box-shadow:3px 3px 0 rgba(0,0,0,.07);opacity:0;transform:translateY(4px) scale(.9);transform-origin:0 100%;transition:.25s;pointer-events:none}
+.dr-bub::before{content:"";position:absolute;left:-7px;top:16px;width:11px;height:11px;background:#fff;border-left:1px solid #bdbdbd;border-bottom:1px solid #bdbdbd;transform:rotate(45deg)}
+.dr-bub.on{opacity:1;transform:none}
+.dr-tok{position:absolute;font-size:26px;color:#d777a4;text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff,0 0 4px #fff;z-index:3;pointer-events:none;animation:dr-tok .7s ease-out forwards}
+@keyframes dr-tok{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-22px) scale(1)}}
+.dr-shake{animation:dr-sh .18s}
+@keyframes dr-sh{0%,100%{transform:translateX(0)}30%{transform:translateX(-2px)}70%{transform:translateX(2px)}}
+.dr-skip{position:absolute;right:16px;bottom:22px;color:#b0789a;font-size:11px;border-bottom:1px dotted #e59bbd;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;font-family:Mona12}
+.dr-hint{position:absolute;left:16%;top:50%;margin-top:150px;color:#c9a9b9;font-size:11px}
+/* ===== 2. 복도 ===== */
+.dr-hall{position:fixed;inset:0;perspective:430px;perspective-origin:50% 50%;opacity:0;pointer-events:none;transition:opacity .7s .5s;touch-action:none;background:#fff}
+.dr-hall.on{opacity:1;pointer-events:auto}
+.dr-world{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+.dr-pl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.dr-fl{background:repeating-conic-gradient(#fdeef4 0 25%,#fff 0 50%) 0 0/60px 60px;outline:1px solid #f0dbe6}
+.dr-ce{background:#fff radial-gradient(circle,#fff8d9 0 9px,transparent 30px) 50% 0/100% 400px}
+.dr-wl{background:linear-gradient(to top,var(--pn) 0 26%,var(--fr) 26% calc(26% + 1px),#fff calc(26% + 1px) calc(100% - 14px),var(--fr) calc(100% - 14px) calc(100% - 13px),#fff 0)}
+.dr-wl::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 299px,#f3dde8 299px 300px)}
+.dr-end{background:#fff;border:1px solid #f0dbe6;display:flex;align-items:center;justify-content:center}
+.dr-win{width:150px;height:150px;border:1px solid var(--fr);background:var(--sky);position:relative;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px var(--fr)}
+.dr-win::before,.dr-win::after{content:"";position:absolute;background:var(--fr)}
+.dr-win::before{left:50%;top:6px;bottom:6px;width:1px}
+.dr-win::after{top:50%;left:6px;right:6px;height:1px}
+.dr-win s{position:absolute;right:20px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+/* 방문 */
+.dr-rd{position:absolute;left:0;top:0;width:124px;height:228px;transform-style:preserve-3d;cursor:pointer}
+.dr-rd .dr-dark{border-color:var(--fr)}
+.dr-rd .dr-door{position:absolute;inset:0}
+.dr-rd .dr-leaf i:nth-child(1){top:18px;height:82px}
+.dr-rd .dr-leaf i:nth-child(2){top:114px;height:94px}
+.dr-rd .dr-knob{top:120px;right:12px}
+.dr-rd .dr-plate{top:-32px;font-size:14px}
+.dr-rd.lock .dr-leaf{filter:grayscale(.5) brightness(1.03)}
+.dr-rd.lock .dr-plate::after{content:" (준비 중)";color:#aaa;font-size:10px}
+.dr-rd:hover .dr-plate{background:#fdeef4}
+/* 복도 위 안내 */
+.dr-ui{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:20;pointer-events:none;opacity:0;transition:opacity .5s 1s}
+.dr-hall.on~.dr-ui{opacity:1}
+.dr-ui>*{pointer-events:auto}
+.dr-ui .dr-btn{padding:6px 14px;background:rgba(255,255,255,.92)}
+body:not([data-w=btn]) .dr-ui .dr-walk{display:none}
+.dr-tip{color:#b0789a;background:rgba(255,255,255,.9);border:1px solid #f0dbe6;padding:5px 12px}
+body[data-w=btn] .dr-tip{display:none}
+.dr-pop{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);background:#fff;border:1px solid #bdbdbd;border-radius:12px;padding:16px 22px;font-size:14px;box-shadow:4px 4px 0 rgba(0,0,0,.07);opacity:0;pointer-events:none;transition:.25s;z-index:40;text-align:center;line-height:1.8}
+.dr-pop.on{opacity:1;transform:translate(-50%,-50%)}
+.dr-pop small{display:block;color:#aaa;font-size:11px}
+.dr-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s;z-index:30}
+.dr-flash.on{opacity:1}
+</style></head>
+<body data-c="pink" data-w="scroll">
+<div class="dr-sw">
+  <div class="dr-g" data-k="c"><b>문 색</b><button data-v="pink">쿨핑크</button><button data-v="sky">하늘</button><button data-v="wood">나무</button></div>
+  <div class="dr-g" data-k="w"><b>걷기</b><button data-v="scroll">쓸어서 (스크롤)</button><button data-v="btn">버튼</button></div>
+  <div class="dr-g"><button class="dr-btn" id="drReset">↺ 처음부터</button></div>
+</div>
+
+<!-- 1. 입구 -->
+<div class="dr-entry" id="drEntry">
+  <div class="dr-floor"></div>
+  <div class="dr-dwrap" id="drDw">
+    <div class="dr-dark"></div>
+    <div class="dr-door" id="drDoor"><div class="dr-leaf"><i></i><i></i></div><div class="dr-knob"></div></div>
+    <div class="dr-plate">♡ 쿄냐의 방 ♡</div>
+    <div class="dr-mat"></div>
+    <div class="dr-bub" id="drBub">노크해 줘 ♡</div>
+  </div>
+  <div class="dr-hint">문을 톡 눌러 보세요</div>
+  <button class="dr-skip" id="drSkip">바로 들어가기 ›</button>
+</div>
+
+<!-- 2. 복도 -->
+<div class="dr-hall" id="drHall"><div class="dr-world" id="drWorld"></div></div>
+<div class="dr-ui">
+  <span class="dr-tip">위로 쓸면 앞으로 걸어가요</span>
+  <button class="dr-btn dr-walk" data-d="-1">▼ 뒤로</button><button class="dr-btn dr-walk" data-d="1">▲ 앞으로</button>
+</div>
+<div class="dr-pop" id="drPop"></div>
+<div class="dr-flash" id="drFlash"></div>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); }, body=document.body;
+  /* ---------- 스위치 ---------- */
+  var paint=function(){ document.querySelectorAll('.dr-g[data-k]').forEach(function(g){ g.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===body.dataset[g.dataset.k]); }); }); };
+  document.querySelector('.dr-sw').addEventListener('click',function(e){ var b=e.target.closest('.dr-g[data-k] button'); if(!b) return; body.dataset[b.closest('.dr-g').dataset.k]=b.dataset.v; paint(); });
+  paint();
+  /* ---------- 창밖 하늘 (지금 시간) ---------- */
+  var h=new Date().getHours(), sky=h<6||h>=19?['#3e4a7a','#fff6c8']:h<16?['#cfe6f8','#ffe9a8']:['#f8c9c9','#ffb38a'];
+  body.style.setProperty('--sky',sky[0]); body.style.setProperty('--sun',sky[1]);
+
+  /* ---------- 1. 입구: 톡 = 말풍선 · 똑똑(두 번) = 열려요 ---------- */
+  var door=$('drDoor'), dw=$('drDw'), bub=$('drBub'), taps=0, tt=null, opened=false, bt=null;
+  var tok=function(n){ var t=document.createElement('span'); t.className='dr-tok'; t.textContent='똑'; t.style.left=(36+n*30)+'px'; t.style.top=(40-n*12)+'px'; dw.appendChild(t); setTimeout(function(){ t.remove(); },800);
+    door.classList.remove('dr-shake'); void door.offsetWidth; door.classList.add('dr-shake'); };
+  door.addEventListener('click',function(){
+    if(opened) return;
+    taps++; tok(taps-1); clearTimeout(tt);
+    if(taps>=2){ taps=0; opened=true; bub.textContent='누구세요~? 들어와요 ♡'; bub.classList.add('on'); setTimeout(openDoor,450); return; }
+    bub.textContent='노크해 줘 ♡'; bub.classList.add('on'); clearTimeout(bt); bt=setTimeout(function(){ if(!opened) bub.classList.remove('on'); },2400);
+    tt=setTimeout(function(){ taps=0; },450);
+  });
+  function openDoor(){ door.classList.add('open'); setTimeout(function(){ bub.classList.remove('on');
+    var r=dw.getBoundingClientRect(); $('drEntry').style.transformOrigin=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px'; $('drEntry').classList.add('go'); enterHall(); },900); }
+  $('drSkip').onclick=function(){ opened=true; $('drEntry').classList.add('go'); enterHall(); };
+
+  /* ---------- 2. 복도 (CSS 3D) ---------- */
+  var CW=400, CH=440, L=2600, N=600, LL=L+N, ZC=(N-L)/2, world=$('drWorld');   // N = 카메라 뒤쪽까지 늘린 길이 (화면 아래가 안 비게)
+  var plane=function(cls,w,hh,tf,html){ var d=document.createElement('div'); d.className='dr-pl '+cls; d.style.width=w+'px'; d.style.height=hh+'px'; d.style.marginLeft=(-w/2)+'px'; d.style.marginTop=(-hh/2)+'px'; d.style.transform=tf; if(html) d.innerHTML=html; world.appendChild(d); return d; };
+  plane('dr-fl',CW,LL,'translateY('+CH/2+'px) translateZ('+ZC+'px) rotateX(90deg)');
+  plane('dr-ce',CW,LL,'translateY('+(-CH/2)+'px) translateZ('+ZC+'px) rotateX(-90deg)');
+  plane('dr-wl',LL,CH,'translateX('+(-CW/2)+'px) translateZ('+ZC+'px) rotateY(90deg)');
+  plane('dr-wl',LL,CH,'translateX('+(CW/2)+'px) translateZ('+ZC+'px) rotateY(-90deg)');
+  plane('dr-end',CW,CH,'translateZ('+(-L)+'px)','<div class="dr-win"><s></s></div>');
+  /* 방문: [문패, 왼쪽/오른쪽, 깊이, 잠김] */
+  var ROOMS=[['로그실','l',420],['메일함','r',640],['캘린더','l',900],['동호회','r',1140],['연구실','l',1400],['401ch','r',1640],['비밀의 방','l',1900,1],['くじ','r',2150]];
+  ROOMS.forEach(function(rm){
+    var d=document.createElement('div'); d.className='dr-rd'+(rm[3]?' lock':''); var left=rm[1]==='l';
+    d.innerHTML='<div class="dr-dark"></div><div class="dr-door"><div class="dr-leaf"><i></i><i></i></div><div class="dr-knob"></div></div><div class="dr-plate">'+rm[0]+'</div>';
+    d.style.marginLeft='-62px'; d.style.marginTop='-114px';
+    d.style.transform='translateX('+((left?-1:1)*(CW/2-1))+'px) translateY('+(CH/2-114)+'px) translateZ('+(-rm[2])+'px) rotateY('+(left?90:-90)+'deg)';
+    d.onclick=function(){ if(drag.moved) return;
+      if(rm[3]){ pop('똑똑… <br>아직 준비 중이에요~ 🔒<small>(잠긴 방)</small>'); return; }
+      var dd=d.querySelector('.dr-door'); dd.classList.add('open');
+      setTimeout(function(){ $('drFlash').classList.add('on'); },500);
+      setTimeout(function(){ $('drFlash').classList.remove('on'); dd.classList.remove('open'); pop('♡ '+rm[0]+' ♡<small>여기서 그 카테고리로 이동해요 (시안)</small>'); },1300);
+    };
+    world.appendChild(d);
+  });
+  var pt=null; function pop(h){ var p=$('drPop'); p.innerHTML=h; p.classList.add('on'); clearTimeout(pt); pt=setTimeout(function(){ p.classList.remove('on'); },1900); }
+
+  /* 걷기: 목표 깊이(goal) 를 향해 부드럽게 · 걸을 때 살짝 출렁 */
+  var z=0, goal=0, MAX=L-420, raf=null, inHall=false;
+  function enterHall(){ inHall=true; z=-160; goal=60; $('drHall').classList.add('on'); tick(); }
+  function tick(){ z+=(goal-z)*.12; var bob=Math.sin(z*.035)*2.2*Math.min(1,Math.abs(goal-z)/8);
+    world.style.transform='translateY('+bob+'px) translateZ('+z+'px)'; raf=Math.abs(goal-z)>.3?requestAnimationFrame(tick):null; }
+  var walk=function(d){ goal=Math.max(0,Math.min(MAX,goal+d)); if(!raf) tick(); };
+  addEventListener('wheel',function(e){ if(!inHall) return; e.preventDefault(); walk(e.deltaY*.9); },{passive:false});
+  var drag={y:0,on:false,moved:false};
+  $('drHall').addEventListener('pointerdown',function(e){ drag={y:e.clientY,on:true,moved:false}; });
+  addEventListener('pointermove',function(e){ if(!drag.on||body.dataset.w==='btn') return; var dy=e.clientY-drag.y; if(Math.abs(dy)>4) drag.moved=true; drag.y=e.clientY; walk(-dy*2.4); });
+  addEventListener('pointerup',function(){ drag.on=false; setTimeout(function(){ drag.moved=false; },30); });
+  var hold=null;
+  document.querySelectorAll('.dr-walk').forEach(function(b){ var d=+b.dataset.d;
+    b.addEventListener('pointerdown',function(e){ e.stopPropagation(); walk(d*120); clearInterval(hold); hold=setInterval(function(){ walk(d*40); },80); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(t){ b.addEventListener(t,function(){ clearInterval(hold); }); }); });
+  addEventListener('keydown',function(e){ if(!inHall) return; if(e.key==='ArrowUp') walk(120); if(e.key==='ArrowDown') walk(-120); });
+
+  /* 처음부터 */
+  $('drReset').onclick=function(){ inHall=false; opened=false; taps=0; z=goal=0; $('drHall').classList.remove('on'); door.classList.remove('open'); bub.classList.remove('on'); $('drEntry').classList.remove('go'); world.style.transform=''; };
+})();
+</script>
+</body></html>
