@@ -120,8 +120,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 
 /* ===== 오른쪽: 쌓인 종이 (밀착관찰처럼 넘기기) ===== */
 .lf-deck{position:relative;height:100%}
-.lf-sht{position:absolute;inset:0;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 22px 44px;
-  background-image:repeating-linear-gradient(transparent 0 22px,var(--ln) 22px 23px);background-position:0 50px;transform:var(--t);transition:transform .45s cubic-bezier(.3,1.25,.5,1);color:var(--tx);cursor:pointer}
+.lf-sht{position:absolute;inset:0;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:0;transform:var(--t);transition:transform .45s cubic-bezier(.3,1.25,.5,1);color:var(--tx);cursor:pointer}
 .lf-sht > *{opacity:0;transition:opacity .2s}
 .lf-sht:nth-child(3n+1){--t:translate(9px,8px) rotate(2deg);background-color:#fff4f9}
 .lf-sht:nth-child(3n+2){--t:translate(-7px,11px) rotate(-2.4deg);background-color:#effbfa}
@@ -133,7 +132,15 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-shh b{font-weight:normal;font-family:Puzzle,DonguriDuel,Mona12,sans-serif;font-size:14px;color:var(--tx)}
 .lf-shh b small{font-family:Mona12;font-size:10px;color:var(--mu);margin-left:6px;letter-spacing:.05em}
 .lf-shh em{font-style:normal;font-size:10px;color:var(--ac2);white-space:nowrap}
-.lf-sbd{height:calc(100% - 28px);overflow:hidden;line-height:23px}
+.lf-sbd{position:absolute;inset:0;overflow-y:auto;background-image:repeating-linear-gradient(transparent 0 22px,var(--ln) 22px 23px);background-attachment:local;background-position:0 21px;line-height:23px;scrollbar-width:none;overscroll-behavior:contain;padding:22px 22px 54px}
+.lf-sht:not(:has(.lf-nav)) .lf-sbd{padding-bottom:26px}
+.lf-sbd::-webkit-scrollbar{display:none}
+.lf-nav{z-index:2;background:linear-gradient(transparent,#fff 40%);padding-top:10px;bottom:0!important;padding-bottom:12px}
+.lf-sec{padding-top:23px}
+.lf-cover + .lf-sec{padding-top:0}
+.lf-bars i.mt{border-color:var(--mt2)}.lf-bars i.mt b{background:var(--mt)}
+.lf-heart{cursor:pointer}
+.lf-heart::after{content:"▸ 누르면 설명 (2쪽)";display:block;margin-top:6px;color:var(--mu);font-size:10px;text-align:right}
 .lf-sbd p{margin:0}
 .lf-nav{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .lf-nav button{font:11px DonguriDuel,Mona12,sans-serif;color:var(--ac2);cursor:pointer;padding:2px 11px;background:#fff;border:1px solid var(--ac2);border-radius:10px}
@@ -167,14 +174,14 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-bars em{font-style:normal;color:var(--mu);font-size:10px;text-align:right}
 .lf-none{color:var(--mu);text-align:center;padding:40px 0}
 /* 표지 */
-.lf-cover{display:flex;flex-direction:column;height:100%;padding-top:4px}
+.lf-cover{display:flex;flex-direction:column;padding-top:4px;margin-bottom:23px;position:relative}
 .lf-cover > small{color:var(--mu);letter-spacing:.3em;font-size:10px}
 .lf-cover h2{margin:2px 0 0;font-weight:normal;font-size:21px;letter-spacing:.08em}
 .lf-cover .sub{color:var(--ac2);margin-bottom:12px}
 .lf-cover .meta{display:grid;grid-template-columns:4em 1fr;column-gap:10px;border-top:2px solid var(--tx);padding-top:10px;margin-bottom:23px}
 .lf-cover .meta > span:nth-child(odd){color:var(--mu)}
 .lf-cover .lbl{color:var(--ac2);font-size:11px;letter-spacing:.1em}
-.lf-cover .st{margin-top:auto;align-self:flex-end;transform:rotate(-8deg);margin-bottom:6px;position:static}
+.lf-cover .st{position:absolute;right:0;top:8px;transform:rotate(-8deg)}
 
 /* 꺼낸 쪽지 */
 .lf-ov{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,0);pointer-events:none;transition:background .35s}
@@ -200,7 +207,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
   .lf-tabs button:hover{transform:translateY(3px)}
   .lf-tabs button.on{transform:none}
   .lf-tabs button small{display:inline;margin:0 0 0 4px}
-  .lf-sht{padding:18px 16px 44px}
+  .lf-sbd{padding:18px 16px 54px}
 }
 </style></head>
 <body>
@@ -369,16 +376,13 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
 
   /* ---------- 종이 묶음 (보이는 탭에서 만들어야 길이를 잴 수 있어요) ---------- */
   var NAV='<div class="lf-nav"><button data-d="-1">◀ まえ</button><span class="lf-dots"></span><button data-d="1">click!</button></div>';
-  function deck(el,cover,keys,doc){
-    el.innerHTML=''; var sheets=[], toc=[];
-    var mk=function(t,en,no){ var s=document.createElement('div'); s.className='lf-sht'; s.innerHTML='<div class="lf-shh"><b>'+E(t)+'<small>'+E(en)+'</small></b><em>'+no+'</em></div><div class="lf-sbd"></div>'+NAV; el.appendChild(s); sheets.push(s); return s.querySelector('.lf-sbd'); };
-    var c=document.createElement('div'); c.className='lf-sht'; c.innerHTML='<div class="lf-sbd" style="height:100%">'+cover+'</div>'+NAV; el.appendChild(c); sheets.push(c);
-    keys.forEach(function(k,ki){ var L=doc.secs[k]; if(!L) return; var f=SEC[k], no='記録 '+nn(ki), bd=mk(nm(k),f[0],no), n=0;
-      toc.push({k:k,i:sheets.length-1});
-      f[1](L).forEach(function(h){ var w=document.createElement('div'); w.innerHTML=h; var b=w.firstChild; bd.appendChild(b); n++;
-        if(bd.scrollHeight>bd.clientHeight+2 && n>1){ bd=mk(nm(k),f[0],no+' · 이어서'); bd.appendChild(b); n=1; } }); });
-    el._sheets=sheets; el._toc=toc; el._at=Math.min(el._at||0,sheets.length-1);
-    sheets.forEach(function(s,i){ s.querySelector('.lf-dots').innerHTML=sheets.map(function(_,j){ return '<i data-i="'+j+'"></i>'; }).join('');
+  function sects(keys,doc,start){ return keys.filter(function(k){ return doc.secs[k]; }).map(function(k,ki){ var f=SEC[k];
+    return '<div class="lf-sec" id="'+el_id(k)+'"><div class="lf-shh"><b>'+E(nm(k))+'<small>'+E(f[0])+'</small></b><em>記録 '+nn(ki+(start||0))+'</em></div>'+f[1](doc.secs[k]).join('')+'</div>'; }).join(''); }
+  var el_id=function(k){ return 'sec-'+k; };
+  function deck(el,pages){
+    el.innerHTML=''; var sheets=pages.map(function(h){ var s=document.createElement('div'); s.className='lf-sht'; s.innerHTML='<div class="lf-sbd">'+h+'</div>'+(pages.length>1?NAV:''); el.appendChild(s); return s; });
+    el._sheets=sheets; el._at=Math.min(el._at||0,sheets.length-1);
+    sheets.forEach(function(s,i){ var dt=s.querySelector('.lf-dots'); if(dt) dt.innerHTML=sheets.map(function(_,j){ return '<i data-i="'+j+'"></i>'; }).join('');
       s.addEventListener('click',function(e){ var b=e.target.closest('button[data-d]'), d=e.target.closest('.lf-dots i');
         if(b){ e.stopPropagation(); return go(el,el._at+(+b.dataset.d)); } if(d){ e.stopPropagation(); return go(el,+d.dataset.i); }
         if(!s.classList.contains('cur')) go(el,i); }); });
@@ -388,11 +392,10 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
     var z=function(j){ return n-((j-i+n)%n); };
     S.forEach(function(s,j){ s.style.zIndex=z(j); s.classList.toggle('cur',j===i);
       s.querySelectorAll('.lf-dots i').forEach(function(x,k){ x.classList.toggle('on',k===i); });
-      s.querySelector('[data-d="-1"]').disabled=i===0; s.querySelector('[data-d="1"]').disabled=i===n-1; });
+      var pv=s.querySelector('[data-d="-1"]'); if(pv){ pv.disabled=i===0; s.querySelector('[data-d="1"]').disabled=i===n-1; } });
     if(!quiet&&old&&old!==S[i]){ var oj=S.indexOf(old); old.style.zIndex=n+1;   // 넘긴 종이: 살짝 들렸다가 뒤로 쏙
       old.animate([{transform:'none'},{transform:'translate(-30px,-22px) rotate(-6deg)',offset:.4},{transform:getComputedStyle(old).getPropertyValue('--t')}],{duration:540,easing:'ease-in-out'});
       setTimeout(function(){ old.style.zIndex=z(oj); },220); }
-    if(el._tocEl){ var t=el._toc.filter(function(x){ return x.i<=i; }).pop(); el._tocEl.querySelectorAll('a').forEach(function(a){ a.classList.toggle('on',!!t&&+a.dataset.go===t.i); }); }
   }
   var cov=function(en,ja,ko,sum,st){ return '<div class="lf-cover"><small>'+en+'</small><h2>'+ja+'</h2><div class="sub">'+ko+'</div>'+
     '<div class="meta"><span>name</span><span>사쿠라바 쿄헤이</span><span>case</span><span>'+I(H['제목']||'')+'</span><span>range</span><span>'+I(range[1]||'')+' <span style="color:var(--mu)">'+E(range[2]||'')+'</span></span></div>'+
@@ -405,7 +408,10 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
   var bpm=Math.round(64+((G.filter(function(g){ return g.n==='설렘'; })[0]||{v:50}).v)*.5+((G.filter(function(g){ return g.n==='불안'; })[0]||{v:50}).v)*.2);
   var repL=document.getElementById('repL');
   function buildRep(){
-    deck(rd,repCov,RK,REP);
+    var p2='<div class="lf-sec" id="sec-감정지표"><div class="lf-shh"><b>감정 지표<small>Emotion</small></b><em>page 2</em></div>'+
+      G.map(function(g){ return '<div class="lf-blk"><div class="lf-bars"><span>'+E(g.n)+'</span><i class="'+(g.v>=80?'':'mt')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'/100</em></div><p class="lf-tx">'+I(g.c)+'</p></div>'; }).join('')+'</div>'+
+      '<div class="lf-sec" id="sec-호감도"><div class="lf-shh"><b>호감도 정리<small>Affection</small></b><em>page 2</em></div>'+SEC['호감도'][1](REP.secs['호감도']||[]).join('')+'</div>';
+    deck(rd,[repCov+sects(RK.filter(function(k){ return k!=='호감도'; }),REP),p2]);
     repL.innerHTML=
     '<figure class="lf-it lf-pol" style="--x:4%;--y:20px;--w:37%;--r:-3deg;--z:6;margin:0"><div class="lf-clip"></div><div class="lf-pic"><b>?</b>SUBJECT<br>photo.bmp</div><figcaption>SAKURABA K. · 04.23</figcaption><div class="lf-more" style="margin-top:8px;color:var(--mu)">쿄헤이 사진 자리예요.</div></figure>'+
     '<div class="lf-it lf-id" style="--x:45%;--y:26px;--w:51%;--r:2deg;--z:7"><div class="lf-hole"></div><table>'+
@@ -414,11 +420,12 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
     '<div class="lf-it lf-heart" style="--x:51%;--y:236px;--w:45%;--r:-1.5deg;--z:8"><div class="lf-clip"></div><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div>'+
-      '<div class="lf-more lf-gc">'+G.map(function(g){ return '<p><b>'+E(g.n)+' '+g.v+'</b> · '+I(g.c)+'</p>'; }).join('')+'</div></div>'+
-    '<details class="lf-it lf-toc" open style="--x:5%;--y:262px;--w:41%;--r:-1deg;--z:6"><summary>目次 · 목차</summary><ol>'+rd._toc.map(function(t){ return '<li><a data-go="'+t.i+'">'+E(nm(t.k))+'</a></li>'; }).join('')+'</ol></details>'+
+      '</div>'+
+    '<details class="lf-it lf-toc" open style="--x:5%;--y:262px;--w:41%;--r:-1deg;--z:6"><summary>目次 · 목차</summary><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k){ return '<li><a data-go="'+k+'">'+E(nm(k))+'</a></li>'; }).join('')+'<li><a data-go="감정지표">감정 지표 · 호감도 <span style="color:var(--mu)">p.2</span></a></li></ol></details>'+
     '<div class="lf-it lf-memo" style="--x:3%;--y:566px;--w:46%;--r:2.5deg;--z:9"><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="lf-cl" style="--cl:3">'+I((REP.secs['분석관소견']||[]).join(' '))+'</div></div>'+
     '<div class="lf-it lf-slip" style="--x:52%;--y:566px;--w:44%;--r:-2.5deg;--z:7"><div class="k"><span>処方箋 · 처방전</span><span>No.0423</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:2">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>';
-    rd._tocEl=repL.querySelector('.lf-toc'); go(rd,rd._at,true); pick(repL);
+    repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
+    go(rd,rd._at,true); pick(repL);
   }
 
   /* ---------- 🧠 무의식 ---------- */
@@ -430,7 +437,7 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
   var msgs=(UNC.secs['미발송메시지']||[]).filter(function(l){ return l.indexOf('|')>-1; }).map(function(l){ var c=pipe(l), st=c[2]||''; return '<div class="lf-ms '+(/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'')+'"><p class="lf-cl" style="--cl:1">'+I(c[1]||'')+'</p><small>'+E(c[0])+' · '+E(st)+'</small></div>'; }).join('');
   var uncL=document.getElementById('uncL');
   function buildUnc(){
-    deck(ud,uncCov,UK,UNC);
+    deck(ud,[uncCov+sects(UK,UNC)]);
     uncL.innerHTML=
     '<div class="lf-it lf-id" style="--x:4%;--y:26px;--w:45%;--r:-2deg;--z:7"><div class="lf-hole"></div><table><tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(range[1]||'')+'<br><span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr></table></div>'+
     '<div class="lf-it lf-memo hand" style="--x:52%;--y:22px;--w:44%;--r:3deg;--z:8"><h4>MEMO <small>쿄헤이 메모</small></h4>'+memo+'</div>'+
@@ -459,14 +466,14 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
   function frame(t){ requestAnimationFrame(frame); if(t-last<33) return; var dt=Math.min(.1,(t-last)/1000); last=t;
     var wc=document.querySelector('.lf-big .lf-wire')||document.querySelector('.lf-pane.on .lf-wire'); if(!wc||!wc.clientWidth) return;
     var beatT=(t/1000)*(bpm/60)%1, beat=Math.exp(-Math.pow((beatT-.23)/.05,2))+.5*Math.exp(-Math.pow((beatT-.45)/.06,2)), s=1+.07*beat;
-    var rot=Math.sin(t/1000*.8)*.45-.2, c=Math.cos(rot), sn=Math.sin(rot), ct=Math.cos(.22), st=Math.sin(.22);
+    var rot=-.365, c=Math.cos(rot), sn=Math.sin(rot), ct=Math.cos(.22), st=Math.sin(.22);
     var r=size(wc), g=r[0], W=r[1], Hh=r[2], K=Math.min(W,Hh*1.3)*2.1, ox=W/2, oy=Hh/2+2;
     function P(q){ var x=q[0]*s, y=q[1]*s, z=q[2]*s-.12, xr=x*c-y*sn, yr=x*sn+y*c, y2=yr*ct-z*st, z2=yr*st+z*ct, ooz=1/(y2+4), nyr=q[3]*sn+q[4]*c, ny2=nyr*ct-q[5]*st; return [ox+K*ooz*xr*.62, oy-K*ooz*z2*.62, ny2<.02]; }
     ['back','front'].forEach(function(pass){ WIRE.forEach(function(L){ var pr=L.p.map(P); g.beginPath(); var on=false;
       for(var i=0;i<pr.length;i++){ var vis=pass==='front'?pr[i][2]:!pr[i][2]; if(vis){ if(!on){ g.moveTo(pr[i][0],pr[i][1]); on=true; } else g.lineTo(pr[i][0],pr[i][1]); } else on=false; }
-      g.strokeStyle=L.hi?MINT:PINK; g.lineWidth=L.hi?1.6:.8; if(pass==='back'){ g.setLineDash([2,3]); g.globalAlpha=.25; } else { g.setLineDash([]); g.globalAlpha=L.hi?1:.8; } g.stroke(); }); });
+      g.strokeStyle=L.hi?'#b3b6bd':PINK; g.lineWidth=L.hi?1.6:.8; if(pass==='back'){ g.setLineDash([2,3]); g.globalAlpha=.25; } else { g.setLineDash([]); g.globalAlpha=L.hi?1:.8; } g.stroke(); }); });
     g.setLineDash([]); g.globalAlpha=1;
-    var ro=wc.parentNode.querySelector('.lf-rotv'); if(ro) ro.textContent='ROT '+(rot*57.3).toFixed(1)+'°';
+    var ro=wc.parentNode.querySelector('.lf-rotv'); if(ro) ro.textContent='ROT '+(rot*57.3).toFixed(1)+'° · TILT +12.6°';
     var ec=wc.parentNode.querySelector('.lf-ecgc'), e=size(ec), x=e[0], EW=Math.ceil(e[1]), EH=e[2];
     if(!EG.ys||EG.ys.length!==EW){ EG.ys=new Float32Array(EW).fill(NaN); EG.head=0; }
     var spd=EW/2.6*(bpm/60), n=Math.max(1,Math.round(spd*dt)), base=EH*.62, amp=EH*.3;
@@ -480,7 +487,7 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
 
   /* ---------- 왼쪽 쪽지 꺼내기 ---------- */
   var ov=document.getElementById('lfOv'), out=null;
-  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp)').forEach(function(p){
+  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart)').forEach(function(p){
     p.addEventListener('click',function(){ if(out) return;
       var r=p.getBoundingClientRect(), c=p.cloneNode(true), W=Math.min(innerWidth-40,420);
       c.classList.add('lf-big'); Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,transform:getComputedStyle(p).transform});
@@ -498,7 +505,10 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
     book.querySelectorAll('.lf-pane').forEach(function(p){ p.classList.toggle('on',p.dataset.p===tab); });
     if(!built[tab]){ (tab==='rep'?buildRep:buildUnc)(); built[tab]=1; } }
   book.querySelector('.lf-tabs').onclick=function(e){ var b=e.target.closest('button'); if(b) show(b.dataset.tab); };
-  book.addEventListener('click',function(e){ var a=e.target.closest('.lf-toc a'); if(a) go(rd,+a.dataset.go); });
+  book.addEventListener('click',function(e){ var a=e.target.closest('.lf-toc a'); if(!a) return; var t=document.getElementById('sec-'+a.dataset.go); if(!t) return;
+    var sh=t.closest('.lf-sht'), pg=rd._sheets.indexOf(sh); if(pg!==rd._at) go(rd,pg);
+    var bd=sh.querySelector('.lf-sbd'); setTimeout(function(){ bd.scrollTo({top:t.offsetTop-8,behavior:'smooth'}); },pg!==rd._at?0:0);
+    book.querySelectorAll('.lf-toc a').forEach(function(x){ x.classList.toggle('on',x===a); }); });
   var fitEl=document.getElementById('lfFit');
   function fit(){ fitEl.style.transform=''; fitEl.style.height=''; if(innerWidth<=780) return;
     var top=fitEl.getBoundingClientRect().top+scrollY, h=book.offsetHeight, k=Math.min(1,(innerHeight-top-14)/h); fitEl.style.transform='scale('+k+')'; fitEl.style.height=h*k+'px'; }
