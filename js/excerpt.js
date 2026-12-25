@@ -137,8 +137,8 @@ const Excerpt = (() => {
   const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const escA = s => escT(s).replace(/"/g, '&quot;');
   // 💬 새 말풍선 (글 사이에 끼우는 칸) = 편집기 안의 작은 표 · 사진은 따로 저장 (xp.nbimg)
-  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.a === 'x' ? ` data-x="${+b.x || 0}"` : ''}${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
-  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '', x: +el.dataset.x || 0 });
+  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.a === 'x' ? ` data-x="${+b.x || 0}"` : ''}${b.a === 'f' && b.fx != null ? ` data-fx="${b.fx}" data-fy="${b.fy}"` : ''}${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
+  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '', x: +el.dataset.x || 0, fx: el.dataset.fx != null ? +el.dataset.fx : null, fy: el.dataset.fy != null ? +el.dataset.fy : null });
   const runsHtml = runs => runs.map(r => {
     if (r.br) return '<br>';
     if (r.nb) return nbHtml(r.nb);
@@ -373,9 +373,10 @@ const Excerpt = (() => {
     out.forEach((l, i) => {
       if (!l.nbl) return;
       let room = maxW - (l.ind || 0) * 2 - (l.sh || 0) - l.w - TAIL - Math.round(fs * .35);
-      const ends = [], gaps = [];
-      l.nbl.map(mkNb).forEach(b => { if (b.a === 'end' && l.segs && !l.memo && b.w <= room && b.h <= l.h * 1.35) { ends.push(b); room -= b.w + Math.round(fs * .5); } else gaps.push(b); });
+      const ends = [], gaps = [], frees = [];
+      l.nbl.map(mkNb).forEach(b => { if (b.a === 'f') frees.push(b); else if (b.a === 'end' && l.segs && !l.memo && b.w <= room && b.h <= l.h * 1.35) { ends.push(b); room -= b.w + Math.round(fs * .5); } else gaps.push(b); });
       if (ends.length) l.nbE = ends;
+      if (frees.length) l.nbF = frees;   // 🏷 마음대로 = 스티커처럼 위에 붙여요 (줄 간격 그대로)
       if (gaps.length) {
         let h = NTOP;
         gaps.forEach((b, k) => { if (k && b.t === 'up') h += TAIL; h += b.h + (k < gaps.length - 1 ? NGAP + (b.t === 'dn' ? TAIL : 0) : NTOP); });
@@ -414,6 +415,7 @@ const Excerpt = (() => {
 
   function drawLines(g, lines, x0, y0, maxW, fs, align) {
     let y = y0;
+    const stick = [];   // 🏷 마음대로 말풍선은 글을 다 쓴 다음 맨 위에
     lines.forEach(l0 => {
       y += l0.gapBefore;
       const yb = y, l = (l0.room || l0.roomB || l0.nbH) ? { ...l0, h: l0.h - (l0.room || 0) - (l0.roomB || 0) - (l0.nbH || 0) } : l0;   // 💬 말풍선 자리만큼 아래로
@@ -493,7 +495,7 @@ const Excerpt = (() => {
       // 💬 새 말풍선 + 끌어 옮기기용 자리 기록
       const cv = g.canvas, lastX = l.segs.length ? segEnd(l.segs.length - 1) : x0 + (l.ind || 0), nf = l0.nf;
       if (l0.anc) (cv._rows || (cv._rows = [])).push({ top: y, bot: y + l.h, gapY: y + l.h + (l0.roomB || 0), endX: lastX, room: x0 + maxW - lastX, anc: l0.anc, fs, x0, maxW });
-      const drawNb = (b, bx, by, side, tx, ty) => {
+      const drawNb = (b, bx, by, side, tx, ty, a) => {
         bubble(g, bx, by, b.w, b.h, { x: tx, y: ty }, fs, (BUB_COL[b.c] || BUB_COL.white).bg, nf.TAIL, side);
         let cy = by + b.pad;
         const im = b.iw && NBIMG[b.img];
@@ -505,8 +507,14 @@ const Excerpt = (() => {
         }
         g.font = nf.font; g.fillStyle = '#555'; g.textAlign = 'left'; g.textBaseline = 'middle';
         b.ls.forEach((t, i) => { const tw = g.measureText(t).width; g.fillText(t, im && b.ls.length === 1 ? bx + (b.w - tw) / 2 : bx + nf.BPX, cy + b.lh * (i + .5)); });
-        (cv._nbs || (cv._nbs = [])).push({ id: b.id, x: bx, y: by, w: b.w, h: b.h, fs });
+        (cv._nbs || (cv._nbs = [])).push({ id: b.id, x: bx, y: by, w: b.w, h: b.h, fs, a: a || '' });
       };
+      if (l0.nbF) l0.nbF.forEach(b => {
+        const CW = cv.width, CH = cv.height, top = y;
+        let bx = b.fx != null ? x0 + b.fx * maxW : x0 + (maxW - b.w) / 2, by = b.fy != null ? top + b.fy * fs : top + l.h + nf.TAIL + fs * .15;
+        bx = Math.round(Math.min(Math.max(bx, 4), CW - b.w - 8)); by = Math.round(Math.min(Math.max(by, b.t === 'up' ? nf.TAIL + 4 : 4), CH - b.h - 8 - (b.t === 'dn' ? nf.TAIL : 0)));
+        stick.push(() => drawNb(b, bx, by, b.t === 'up' ? 't' : b.t === 'dn' ? 'b' : '', bx + b.w * .35, 0, 'f'));
+      });
       if (l0.nbE) { let bx = Math.round(lastX + nf.TAIL + fs * .3); l0.nbE.forEach(b => { drawNb(b, bx, Math.round(mid - b.h / 2), 'l', lastX, mid); bx += b.w + Math.round(fs * .5); }); }
       if (l0.nbG) {
         let by = y + l.h + (l0.roomB || 0) + nf.NTOP;
@@ -519,6 +527,7 @@ const Excerpt = (() => {
       }
       y += l.h + (l0.roomB || 0) + (l0.nbH || 0);
     });
+    stick.forEach(f => f());
   }
 
   // 여백 (참고 이미지처럼 넉넉하게 · 글자 크기와 상관없이 고정)
@@ -875,7 +884,7 @@ const Excerpt = (() => {
           <div class="xs-bubc xs-nbr"><span class="xs-nbk">사진</span><img class="xs-nbth" alt=""${src ? ` src="${src}"` : ' hidden'}><label class="xs-nbp">📷 사진 넣기<input type="file" accept="image/*" style="display:none"></label><button type="button" class="xs-nbx"${src ? '' : ' hidden'}>빼기</button><input type="hidden" name="img" value="${escA(cur.img || '')}"></div>` +
           NB_SEL('ps', '사진 크기', [['s', '작게'], ['m', '보통'], ['l', '크게']], cur.ps || store.get('xp.nbPs', 'm')) +
           NB_SEL('t', '꼬리', [['up', '▲ 위'], ['dn', '▼ 아래'], ['none', '없음']], cur.t || store.get('xp.nbT', 'up')) +
-          NB_SEL('a', '자리', [...(cur.a === 'x' ? [['x', '옮긴 자리']] : []), ['l', '왼쪽'], ['c', '가운데'], ['r', '오른쪽'], ['end', '줄 끝 옆']], cur.a || store.get('xp.nbA', 'c')) +
+          NB_SEL('a', '자리', [['f', '🏷 마음대로'], ['x', '줄 사이'], ['end', '줄 끝 옆']], ({ l: 'x', c: 'x', r: 'x' })[cur.a] || cur.a || ({ l: 'x', c: 'x', r: 'x' })[store.get('xp.nbA', 'f')] || store.get('xp.nbA', 'f')) +
           NB_SEL('bc', '색', Object.entries(BUB_COL).map(([k, v]) => [k, `<i style="background:${v.bg}"></i>${v.label}`]), cur.c || store.get('xp.bubC', 'white')),
         buttons: [...(cur.id ? [{ label: '🗑 지우기', value: 'del', cls: 'white' }] : []), { label: '취소', value: null, cls: 'white' }, { label: '저장 ♡', value: 'form', cls: 'pink', primary: true }],
         focus: 'textarea'
@@ -889,8 +898,11 @@ const Excerpt = (() => {
       return pr;
     };
     const nbApply = (el, v) => {
-      el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; el.dataset.a = v.a || 'c'; if (el.dataset.a !== 'x') delete el.dataset.x; el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
-      store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); if (el.dataset.a !== 'end' && el.dataset.a !== 'x') store.set('xp.nbA', el.dataset.a);
+      el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; const was = el.dataset.a; el.dataset.a = v.a || 'f';
+      if (el.dataset.a === 'x' && was !== 'x') el.dataset.x = ({ l: 0, r: 1 })[was] ?? .5;   // 옛 왼·가운데·오른쪽 → 줄 사이
+      if (el.dataset.a !== 'x') delete el.dataset.x;
+      if (el.dataset.a !== 'f') { delete el.dataset.fx; delete el.dataset.fy; } el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
+      store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); store.set('xp.nbA', el.dataset.a);
       if (v.img && v.img.startsWith('data:')) {
         const id = 'i' + Date.now().toString(36);
         el.dataset.img = id; nbSetImg(id, v.img).then(() => soon());
@@ -1228,6 +1240,7 @@ const Excerpt = (() => {
       if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
       if (!d.moved) toast('💬 원하는 곳에 놓아 주세요');
       d.moved = true; d.gh.style.transform = `translate(${dx}px,${dy}px)`;
+      if (d.b.a === 'f') return;   // 🏷 마음대로 = 표시 없이 그냥 따라와요
       d.slot = nbSlot(d, e); const sl = d.slot, k = d.k;
       if (!sl) { d.mk.hidden = true; return; }
       d.mk.hidden = false;
@@ -1238,6 +1251,15 @@ const Excerpt = (() => {
       const d = nbDrag; if (!d) return; nbDrag = null; d.gh.remove(); d.mk.remove();
       const el = ed.querySelector(`.xs-nb[data-nid="${d.b.id}"]`); if (!el) return;
       if (!d.moved) return nbEdit(el);
+      if (d.b.a === 'f') {   // 🏷 놓은 곳에서 가장 가까운 줄에 붙여요 (그 줄 기준 자리 기억 · 글이 바뀌어도 그 줄 따라 다녀요)
+        const m = (d.gh.style.transform.match(/-?[\d.]+/g) || [0, 0]).map(Number), left = d.b.x + m[0] * d.k, top = d.b.y + m[1] * d.k, rows = d.cv._rows || [];
+        let r = null; rows.forEach(q => { const dd = Math.abs(top + d.b.h / 2 - (q.top + q.bot) / 2); if (!r || dd < r.d) r = { q, d: dd }; });
+        if (!r) return; r = r.q;
+        const { n, o } = r.anc; if (!ed.contains(n)) return toast('다시 한 번 끌어 주세요');
+        const at = Math.min(o, n.nodeValue.length); if (at < n.nodeValue.length) n.splitText(at); n.after(el);
+        el.dataset.fx = Math.round((left - r.x0) / r.maxW * 1000) / 1000; el.dataset.fy = Math.round((top - r.top) / r.fs * 100) / 100;
+        return changed();
+      }
       const sl = d.slot; if (!sl) return;
       const { n, o } = sl.r.anc; if (!ed.contains(n)) return toast('다시 한 번 끌어 주세요');
       const at = Math.min(o, n.nodeValue.length);
