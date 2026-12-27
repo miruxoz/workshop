@@ -137,8 +137,8 @@ const Excerpt = (() => {
   const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const escA = s => escT(s).replace(/"/g, '&quot;');
   // 💬 새 말풍선 (글 사이에 끼우는 칸) = 편집기 안의 작은 표 · 사진은 따로 저장 (xp.nbimg)
-  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.a === 'x' ? ` data-x="${+b.x || 0}"` : ''}${b.a === 'f' && b.fx != null ? ` data-fx="${b.fx}" data-fy="${b.fy}"` : ''}${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
-  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '', x: +el.dataset.x || 0, fx: el.dataset.fx != null ? +el.dataset.fx : null, fy: el.dataset.fy != null ? +el.dataset.fy : null });
+  const nbHtml = b => `<span class="xs-nb" contenteditable="false" data-nid="${escA(b.id)}" data-note="${escA(b.note || '')}" data-t="${escA(b.t || 'up')}" data-a="${escA(b.a || 'c')}" data-ps="${escA(b.ps || 'm')}" data-bc="${escA(b.c || 'white')}"${b.a === 'x' ? ` data-x="${+b.x || 0}"${b.pre ? ' data-pre="1"' : ''}` : ''}${b.a === 'f' && b.fx != null ? ` data-fx="${b.fx}" data-fy="${b.fy}"` : ''}${b.img ? ` data-img="${escA(b.img)}"` : ''}></span>`;
+  const nbOf = el => ({ id: el.dataset.nid, note: el.dataset.note || '', t: el.dataset.t || 'up', a: el.dataset.a || 'c', ps: el.dataset.ps || 'm', c: el.dataset.bc || 'white', img: el.dataset.img || '', x: +el.dataset.x || 0, pre: el.dataset.pre === '1', fx: el.dataset.fx != null ? +el.dataset.fx : null, fy: el.dataset.fy != null ? +el.dataset.fy : null });
   const runsHtml = runs => runs.map(r => {
     if (r.br) return '<br>';
     if (r.nb) return nbHtml(r.nb);
@@ -373,8 +373,12 @@ const Excerpt = (() => {
     out.forEach((l, i) => {
       if (!l.nbl) return;
       let room = maxW - (l.ind || 0) * 2 - (l.sh || 0) - l.w - TAIL - Math.round(fs * .35);
-      const ends = [], gaps = [], frees = [];
-      l.nbl.map(mkNb).forEach(b => { if (b.a === 'f') frees.push(b); else if (b.a === 'end' && l.segs && !l.memo && b.w <= room && b.h <= l.h * 1.35) { ends.push(b); room -= b.w + Math.round(fs * .5); } else gaps.push(b); });
+      const ends = [], gaps = [], frees = [], pres = [];
+      l.nbl.map(mkNb).forEach(b => { if (b.a === 'f') frees.push(b); else if (b.a === 'end' && l.segs && !l.memo && b.w <= room && b.h <= l.h * 1.35) { ends.push(b); room -= b.w + Math.round(fs * .5); } else if (b.pre && b.a === 'x') pres.push(b); else gaps.push(b); });
+      if (pres.length) {   // ⬆ 첫 줄 위에 (맨 위 줄보다 더 위로 올린 말풍선)
+        let h = NTOP; pres.forEach((b, k) => { if (k && b.t === 'up') h += TAIL; h += b.h + (b.t === 'dn' ? TAIL : 0) + (k < pres.length - 1 ? NGAP : NTOP); });
+        l.nbP = pres; l.nbPH = h; l.h += h;
+      }
       if (ends.length) l.nbE = ends;
       if (frees.length) l.nbF = frees;   // 🏷 마음대로 = 스티커처럼 위에 붙여요 (줄 간격 그대로)
       if (gaps.length) {
@@ -418,8 +422,9 @@ const Excerpt = (() => {
     const stick = [];   // 🏷 마음대로 말풍선은 글을 다 쓴 다음 맨 위에
     lines.forEach(l0 => {
       y += l0.gapBefore;
-      const yb = y, l = (l0.room || l0.roomB || l0.nbH) ? { ...l0, h: l0.h - (l0.room || 0) - (l0.roomB || 0) - (l0.nbH || 0) } : l0;   // 💬 말풍선 자리만큼 아래로
+      const yb = y, l = (l0.room || l0.roomB || l0.nbH || l0.nbPH) ? { ...l0, h: l0.h - (l0.room || 0) - (l0.roomB || 0) - (l0.nbH || 0) - (l0.nbPH || 0) } : l0;   // 💬 말풍선 자리만큼 아래로
       y += l0.room || 0;
+      const preY = y; y += l0.nbPH || 0;
       const mid = l.memo ? y + l.pt + l.th / 2 : y + l.h / 2;
       if (l.memo) {   // 📝 쪽지 (줄마다 이어 그리기) = 연한 바탕 · 회색 테두리 · 오른쪽 아래 그림자 · 글줄마다 밑줄
         const sh = l.sh || 0, bw = Math.max(2, Math.round(fs / 18)), w = maxW - sh, h = l.h + (l.mBot ? 0 : 1);
@@ -494,7 +499,7 @@ const Excerpt = (() => {
       });
       // 💬 새 말풍선 + 끌어 옮기기용 자리 기록
       const cv = g.canvas, lastX = l.segs.length ? segEnd(l.segs.length - 1) : x0 + (l.ind || 0), nf = l0.nf;
-      if (l0.anc) (cv._rows || (cv._rows = [])).push({ top: y, bot: y + l.h, gapY: y + l.h + (l0.roomB || 0), endX: lastX, room: x0 + maxW - lastX, anc: l0.anc, fs, x0, maxW });
+      if (l0.anc) (cv._rows || (cv._rows = [])).push({ top: y, bot: y + l.h, gapY: y + l.h + (l0.roomB || 0), endX: lastX, room: x0 + maxW - lastX, anc: l0.anc, fs, x0, maxW, pre: preY });
       const drawNb = (b, bx, by, side, tx, ty, a) => {
         bubble(g, bx, by, b.w, b.h, { x: tx, y: ty }, fs, (BUB_COL[b.c] || BUB_COL.white).bg, nf.TAIL, side);
         let cy = by + b.pad;
@@ -516,6 +521,15 @@ const Excerpt = (() => {
         stick.push(() => drawNb(b, bx, by, b.t === 'up' ? 't' : b.t === 'dn' ? 'b' : '', bx + b.w * .35, 0, 'f'));
       });
       if (l0.nbE) { let bx = Math.round(lastX + nf.TAIL + fs * .3); l0.nbE.forEach(b => { drawNb(b, bx, Math.round(mid - b.h / 2), 'l', lastX, mid); bx += b.w + Math.round(fs * .5); }); }
+      if (l0.nbP) {
+        let by = preY + nf.NTOP;
+        l0.nbP.forEach((b, k) => {
+          if (k && b.t === 'up') by += nf.TAIL;
+          const bx = Math.round(x0 + (maxW - b.w) * Math.min(1, Math.max(0, +b.x || 0)));
+          drawNb(b, bx, by, b.t === 'up' ? 't' : b.t === 'dn' ? 'b' : '', bx + b.w * .35, 0);
+          by += b.h + nf.NGAP + (b.t === 'dn' ? nf.TAIL : 0);
+        });
+      }
       if (l0.nbG) {
         let by = y + l.h + (l0.roomB || 0) + nf.NTOP;
         l0.nbG.forEach((b, k) => {
@@ -900,7 +914,7 @@ const Excerpt = (() => {
     const nbApply = (el, v) => {
       el.dataset.note = (v.note || '').trim(); el.dataset.t = v.t || 'up'; const was = el.dataset.a; el.dataset.a = v.a || 'f';
       if (el.dataset.a === 'x' && was !== 'x') el.dataset.x = ({ l: 0, r: 1 })[was] ?? .5;   // 옛 왼·가운데·오른쪽 → 줄 사이
-      if (el.dataset.a !== 'x') delete el.dataset.x;
+      if (el.dataset.a !== 'x') { delete el.dataset.x; delete el.dataset.pre; }
       if (el.dataset.a !== 'f') { delete el.dataset.fx; delete el.dataset.fy; } el.dataset.ps = v.ps || 'm'; el.dataset.bc = v.bc || 'white';
       store.set('xp.nbT', el.dataset.t); store.set('xp.nbPs', el.dataset.ps); store.set('xp.bubC', el.dataset.bc); store.set('xp.nbA', el.dataset.a);
       if (v.img && v.img.startsWith('data:')) {
@@ -1212,6 +1226,8 @@ const Excerpt = (() => {
       const e1 = rows.find(r => py >= r.top && py <= r.bot && px > r.endX && r.room >= b.w + r.fs * .9 && b.h <= (r.bot - r.top) * 1.35);
       if (e1) return { end: true, r: e1 };
       let best = null; rows.forEach(r => { const dd = Math.abs(py - r.gapY); if (!best || dd < best.d) best = { r, d: dd }; });
+      const r0 = rows[0];   // ⬆ 맨 위 줄보다 더 위 = 첫 줄 위에
+      if (r0 && (!best || Math.abs(py - r0.pre) < best.d)) return { r: r0, px, pre: true };
       return best && { r: best.r, px };
     };
     // 손가락은 touch 이벤트로 (아이폰은 pointer 이벤트로 끌면 화면이 같이 밀려서 끊겨요)
@@ -1245,7 +1261,7 @@ const Excerpt = (() => {
       if (!sl) { d.mk.hidden = true; return; }
       d.mk.hidden = false;
       if (sl.end) Object.assign(d.mk.style, { left: d.oL + (sl.r.endX + sl.r.fs * .25) / k + 'px', top: d.oT + sl.r.top / k + 'px', width: '2px', height: (sl.r.bot - sl.r.top) / k + 'px' });
-      else Object.assign(d.mk.style, { left: d.oL + 4 + 'px', top: d.oT + sl.r.gapY / k - 1 + 'px', width: d.cv.clientWidth - 8 + 'px', height: '2px' });
+      else Object.assign(d.mk.style, { left: d.oL + 4 + 'px', top: d.oT + (sl.pre ? sl.r.pre : sl.r.gapY) / k - 1 + 'px', width: d.cv.clientWidth - 8 + 'px', height: '2px' });
     };
     const nbEnd = () => {
       const d = nbDrag; if (!d) return; nbDrag = null; d.gh.remove(); d.mk.remove();
@@ -1265,12 +1281,13 @@ const Excerpt = (() => {
       const at = Math.min(o, n.nodeValue.length);
       if (at < n.nodeValue.length) n.splitText(at);
       n.after(el);
-      if (sl.end) el.dataset.a = 'end';
+      if (sl.end) { el.dataset.a = 'end'; delete el.dataset.pre; }
       else {   // 줄 안에서 마음대로 (끝에 가까우면 딱 붙어요)
         const r = sl.r, left = d.b.x + (parseFloat(d.gh.style.transform.split('(')[1]) || 0) * d.k, room = Math.max(1, r.maxW - d.b.w);
         let q = Math.min(1, Math.max(0, (left - r.x0) / room));
         if (q < .03) q = 0; if (q > .97) q = 1; if (Math.abs(q - .5) < .03) q = .5;
         el.dataset.a = 'x'; el.dataset.x = Math.round(q * 1000) / 1000;
+        if (sl.pre) el.dataset.pre = '1'; else delete el.dataset.pre;
       }
       changed();
     };
