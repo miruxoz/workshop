@@ -60,7 +60,7 @@
     function lab(){ var n=(KY.LAB&&KY.LAB.cat)||'研究室', p=decodeURIComponent(location.pathname), c=document.querySelector('.la-post .la-cat');
       if(!base || window.KyLab || !(p.indexOf('/category/'+n)>-1 || (c && c.textContent.trim().indexOf(n)===0))) return;
       document.documentElement.classList.add('lab-wait'); setTimeout(function(){ document.documentElement.classList.remove('lab-wait'); },3000);
-      var v='?v=1222a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
+      var v='?v=1228a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-lab.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-lab.js'+v; document.body.appendChild(sc); return true; }
     soon(lab);
     /* 📓 블로그 속 블로그 (ブログ / 恭平の日記 · せいの日記) 목록·글이면 블로그 화면 파일을 불러요 */

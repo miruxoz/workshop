@@ -226,6 +226,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-vs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .lf-vs span{border:1px solid var(--ln);padding:0 8px;background:#fff;line-height:21px}
 .lf-vs span.w{border-color:var(--ac2);background:var(--hl)}
+.lf-win{font-size:9px;color:#fff;background:var(--ac2);border-radius:6px;padding:0 4px;margin-left:2px;vertical-align:1px}
 .lf-vs i{font-style:normal;color:var(--mu)}
 .lf-chips{display:flex;flex-wrap:wrap;gap:5px}
 .lf-chips span{border:1px solid var(--ln);padding:0 9px;color:var(--mu);background:#fff;line-height:21px}
@@ -338,8 +339,8 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
 욕구: 세이가 스스로를 해치거나 고립시키지 않고 안전한 울타리 안에서 온전히 회복하는 것.
 두려움: 자신의 시야에서 벗어난 세이가 해로운 관계나 차가운 공간에 홀로 방치되어 다시 쓰러지는 것.
 [내면의 충돌]
-끝까지 따라가 안전을 확인하고 싶은 마음 vs 억지로 몰아세워 세이를 더 도망치게 만들고 싶지 않은 마음 | 세이를 배려해 택시라는 퇴로를 열어주고 휴대폰 내용을 묻지 않기로 한 이성이 이겼으나, 그 대가로 구겨 신은 구두 뒷모습을 보며 하루 종일 연락을 기다리는 속앓이를 하게 됨.
-남자친구의 연락을 차단하고 개입하고 싶은 마음 vs 남의 사생활에 끼어들 자격이 없다는 자각 | 자격이 없음을 인정하고 물러서는 쪽을 택했으나, 속으로는 아침부터 세이의 안색을 어둡게 만든 상대에게 강한 분노를 삼킴.
+끝까지 따라가 안전을 확인하고 싶은 마음 vs 억지로 몰아세워 세이를 더 도망치게 만들고 싶지 않은 마음 [WIN] | 세이를 배려해 택시라는 퇴로를 열어주고 휴대폰 내용을 묻지 않기로 한 이성이 이겼으나, 그 대가로 구겨 신은 구두 뒷모습을 보며 하루 종일 연락을 기다리는 속앓이를 하게 됨.
+남자친구의 연락을 차단하고 개입하고 싶은 마음 vs 남의 사생활에 끼어들 자격이 없다는 자각 [WIN] | 자격이 없음을 인정하고 물러서는 쪽을 택했으나, 속으로는 아침부터 세이의 안색을 어둡게 만든 상대에게 강한 분노를 삼킴.
 [방어기제]
 합리화 | "39도 열로 쓰러졌던"(T751) 환자를 슬리퍼 차림으로 보낼 수 없다는 의학적·상식적 명분을 내세워, 왜 상관하느냐는 핵심 질문을 비껴가고 자신의 집요한 보호 행동을 정당화함.
 유머 | 밤샘 간호로 인한 다크서클과 컨디션 난조를 동료들에게 들키자 "봄 밤바람이 기분 좋길래"(T755) 드라이브를 했다는 능청스러운 농담으로 넘기며 세이와의 일을 철저히 은폐함.
@@ -443,7 +444,8 @@ T754 | 병원 정문에서 기다리던 인물이 남자친구가 아닌 친오�
     '터닝포인트':['Turning Point',function(L){ return L.map(function(l){ var c=pipe(l); return '<div class="lf-blk"><p class="lf-tx"><span class="lf-tn">'+E(c[0])+'</span>'+I(c[1]||'')+'</p><p class="lf-tx"><span class="lf-ar">↳ </span>'+I(c.slice(2).join(' '))+'</p></div>'; }); }],
     '핵심심리':['Core',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
     '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return [tb('욕구',I(o['욕구']||'')),tb('두려움',I(o['두려움']||''))]; }],
-    '내면의충돌':['Conflict',function(L){ return L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i); return '<div class="lf-blk"><div class="lf-vs"><span class="w">'+I(ab[0])+'</span><i>vs</i><span>'+I(ab[1]||'')+'</span></div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
+    '내면의충돌':['Conflict',function(L){ return L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), wn=ab.map(function(x){ return /\[\s*WIN\s*\]/i.test(x); }), cl=function(x){ return (x||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim(); }; if(!wn[0]&&!wn[1]) wn[0]=true;
+      return '<div class="lf-blk"><div class="lf-vs"><span class="'+(wn[0]?'w':'')+'">'+I(cl(ab[0]))+(wn[0]?' <small class="lf-win">WIN</small>':'')+'</span><i>vs</i><span class="'+(wn[1]?'w':'')+'">'+I(cl(ab[1]))+(wn[1]?' <small class="lf-win">WIN</small>':'')+'</span></div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
     '방어기제':['Defense',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
     '애착유형':['Attach',function(L){ var c=pipe(L[0]||''); return ['<div class="lf-blk"><div class="lf-chips">'+['안정형','불안형','회피형','혼란형'].map(function(t){ return '<span class="'+(c[0].indexOf(t)>-1?'on':'')+'">'+t+'</span>'; }).join('')+'</div></div>','<div class="lf-blk"><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>']; }],
     '분기점':['Branch',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk"><div class="lf-kt"><span class="no">'+nn(i)+'</span><b>'+I(c[0])+'</b></div><div class="lf-bx"><span style="color:var(--mu)">✕</span><span class="x">'+I(c[1]||'')+'</span><span style="color:var(--ac2)">○</span><span>'+I(c[2]||'')+'</span></div><p class="lf-tx"><span class="lf-ar">↳ </span>'+I(c.slice(3).join(' '))+'</p></div>'; }); }],

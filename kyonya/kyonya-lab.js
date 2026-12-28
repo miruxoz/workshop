@@ -377,7 +377,8 @@ function kimitsuNewHTML(o){
   const kv=(L,k)=>(L.find(l=>l.replace(/\s/g,'').startsWith(k))||'').replace(/^[^:：]*[:：]\s*/,'');
   const lvS=(H['위험등급']||'').trim(), lv=/위험/.test(lvS)?['危険','위험']:/경계/.test(lvS)?['警戒','경계']:lvS?['要注意','요주의']:null;
   // 이긴 쪽 찾기: 「○○가 승리」 앞에 나온 낱말이 A/B 끝 낱말과 같으면 그쪽
-  const winner=(ab,tx)=>{ const pre=tx.split(/승리|이겼|이김|우세/)[0], last=s=>(s||'').trim().split(/\s+/).pop(); return ab.map(s=>!!last(s)&&pre.includes(last(s))); };
+  const winner=(ab,tx)=>{ if(ab.some(s=>/\[\s*WIN\s*\]/i.test(s))) return ab.map(s=>/\[\s*WIN\s*\]/i.test(s));   // [WIN] 표시가 있으면 그쪽이 이긴 쪽
+    const pre=tx.split(/승리|이겼|이김|우세/)[0], last=s=>(s||'').trim().split(/\s+/).pop(); return ab.map(s=>!!last(s)&&pre.includes(last(s))); };
   const meters=L=>{ const r=L.map(l=>l.match(/^(.+?)\s*[:：]\s*(\d+)\s*\/\s*100\s*(?:\|\s*(.*))?$/)).filter(Boolean), mx=Math.max.apply(null,r.map(m=>+m[2])); return r.map(m=>({n:m[1],v:+m[2],c:m[3]||'',top:+m[2]===mx})); };
   const ATT=['안정형','불안형','회피형','혼란형'];
   // 타임라인 자: 분석 범위의 T번호 처음~끝 · 변곡점 턴에 표시
@@ -399,7 +400,7 @@ function kimitsuNewHTML(o){
     '핵심욕구와두려움':L=>P('Want_Fear','ini','<table class="kvb-ini"><tr><th class="kvb-want">want</th><td>'+I(kv(L,'욕구'))+'</td></tr><tr><th>fear</th><td>'+I(kv(L,'두려움'))+'</td></tr></table>'),
     '핵심심리':L=>P('Core','txt',L.filter(l=>l.indexOf('|')>-1).map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '내면의충돌':L=>P('Conflict','cmp',L.map(l=>{const c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx);
-      return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'kvb-win':'')+'">'+I(ab[0]||'')+'</span><i>vs</i><span class="'+(w[1]?'kvb-win':'')+'">'+I(ab[1]||'')+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
+      return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'kvb-win':'')+'">'+I((ab[0]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim())+'</span><i>vs</i><span class="'+(w[1]?'kvb-win':'')+'">'+I((ab[1]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim())+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
     '방어기제':L=>P('Defense','sys',L.map(l=>{const c=pipe(l);return row(I(c[0]),'',I(c.slice(1).join(' ')),1);}).join('')),
     '애착유형':L=>{const c=pipe(L[0]||'');return P('Attach','cfg','<div class="kvb-it"><div class="kvb-att">'+ATT.map(t=>'<span class="'+((c[0]||'').indexOf(t)>-1?'kvb-on':'')+'">'+t+'</span>').join('')+'</div><p>'+I(c.slice(1).join(' ')+(L.length>1?' '+L.slice(1).join(' '):''))+'</p></div>');},
     '하지않은것':L=>P('Undone','tmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
@@ -486,7 +487,8 @@ function kimitsuCtx(o){
   var rg=(H['분석범위']||'').match(/T(\d+)\s*[~〜-]\s*T?(\d+)/), turn=R('터닝포인트').concat(R('변곡점'));
   var marks=rg?turn.map(function(l){ var t=+((l.match(/T(\d+)/)||[])[1]); return t?{t:'T'+t,pos:((t-rg[1])/Math.max(1,rg[2]-rg[1])*100).toFixed(1)+'%'}:null; }).filter(Boolean):[];
   var meters=R('감정지표').map(function(l){return l.match(/^(.+?)\s*[:：]\s*(\d+)\s*\/\s*100\s*(?:\|\s*(.*))?$/);}).filter(Boolean), mx=Math.max.apply(null,meters.map(function(m){return +m[2];}).concat([0]));
-  var winner=function(ab,tx){ var pre=tx.split(/승리|이겼|이김|우세/)[0], last=function(s){return (s||'').trim().split(/\s+/).pop();}; return ab.map(function(s){return !!last(s)&&pre.indexOf(last(s))>-1;}); };
+  var winner=function(ab,tx){ if(ab.some(function(s){return /\[\s*WIN\s*\]/i.test(s);})) return ab.map(function(s){return /\[\s*WIN\s*\]/i.test(s);});
+    var pre=tx.split(/승리|이겼|이김|우세/)[0], last=function(s){return (s||'').trim().split(/\s+/).pop();}; return ab.map(function(s){return !!last(s)&&pre.indexOf(last(s))>-1;}); };
   var att=pipe(R('애착유형')[0]||''), ATT=['안정형','불안형','회피형','혼란형'];
   var rxD=(H['제목']||'').match(/(\d+)月\s*(\d+)日/);
   var rep={
@@ -496,7 +498,7 @@ function kimitsuCtx(o){
     emotion:meters.map(function(m){ return {name:kEsc(m[1]),val:+m[2],cmt:I(m[3]||''),top:+m[2]===mx?'top':''}; }),
     want:I(kv(R('핵심욕구와두려움'),'욕구')), fear:I(kv(R('핵심욕구와두려움'),'두려움')),
     core:rows(R('핵심심리')),
-    conflict:R('내면의충돌').map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx); return {a:I(ab[0]||''),b:I(ab[1]||''),aWin:w[0]?'win':'',bWin:w[1]?'win':'',text:I(tx)}; }),
+    conflict:R('내면의충돌').map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), tx=c.slice(1).join(' '), w=winner(ab,tx); return {a:I((ab[0]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim()),b:I((ab[1]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim()),aWin:w[0]?'win':'',bWin:w[1]?'win':'',text:I(tx)}; }),
     defense:R('방어기제').map(function(l){ var c=pipe(l); return {name:I(c[0]),text:I(c.slice(1).join(' '))}; }),
     attach:{type:I(att[0]||''),text:I(att.slice(1).join(' ')+(R('애착유형').length>1?' '+R('애착유형').slice(1).join(' '):'')),opts:ATT.map(function(t){return {name:t,on:(att[0]||'').indexOf(t)>-1?'on':''};})},
     branch:R('분기점').map(function(l,j){ var c=pipe(l); return {n:n2(j),no:j+1,sit:I(c[0]),skip:I(c[1]||''),pick:I(c[2]||''),mean:I(c.slice(3).join(' '))}; }),
