@@ -387,10 +387,11 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   /* 📱 폰 = 한 장씩 넘기기: 0 = 왼쪽 자료 한 장 · 1~ = 보고서 쪽 */
   .lf-wrap{padding:38px 6px 0}
   html,body{overscroll-behavior:none}
-  .lf-mb{bottom:8px;left:10px}
-  .lf-menu{bottom:52px}
+  .lf-mb{position:absolute;top:4px;bottom:auto;left:auto;right:8px;width:32px;height:30px}
+  .lf-menu{position:absolute;top:40px;bottom:auto;left:auto;right:8px}
+  body{position:relative}
   .lf-fit{transform:none!important;height:auto!important}
-  .lf-spread{grid-template-columns:1fr;grid-template-rows:1fr;padding:6px;height:calc(100svh - 90px);height:calc(100dvh - 90px);min-height:420px;border-radius:8px}
+  .lf-spread{grid-template-columns:1fr;grid-template-rows:1fr;padding:6px;height:calc(100svh - 44px);height:calc(100dvh - 44px);min-height:420px;border-radius:8px}
   .lf-spread::after{display:none}
   .lf-book:not([data-pp]) .lf-pane.on .lf-R,.lf-book[data-pp="0"] .lf-pane.on .lf-R{display:none}
   .lf-book[data-pp]:not([data-pp="0"]) .lf-pane.on .lf-L{display:none}
@@ -420,7 +421,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-L>.lf-stamp{align-self:flex-start;order:10;margin-left:14px}
   .lf-b3.open{margin-left:0}
   /* 인덱스 탭 = 파일 윗변에 붙여서 */
-  .lf-tabs{right:auto;left:12px;top:-31px;flex-direction:row;align-items:flex-end;gap:4px}
+  .lf-tabs{right:auto;left:12px;top:auto;bottom:calc(100% - 1px);flex-direction:row;align-items:flex-end;gap:4px}
   .lf-tabs button{writing-mode:horizontal-tb;width:auto;padding:6px 16px 5px;border:1px solid var(--fl);border-bottom:0;border-radius:8px 8px 0 0;transform:none!important}
   .lf-tabs button.on{padding-bottom:7px;margin-bottom:-1px}
   .lf-tabs button small{display:inline;margin:0 0 0 4px}
@@ -435,7 +436,8 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-cover .lf-stw,body.st-o .lf-cover .lf-stw{position:absolute;left:auto;right:4px;top:6px}
   .lf-cover .hd>small{letter-spacing:.15em}
   /* 아래 쪽 넘김 막대 */
-  .lf-pp{display:flex!important}
+  .lf-pp{display:none!important}
+  .lf-pane.on .lf-R,.lf-pane.on .lf-L{cursor:pointer}
 }
 @keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
 @keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
@@ -829,6 +831,10 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     pp.querySelector('em').textContent=at?(unc?'열람 ':'보고서 ')+at+' / '+(T-1):'자료 모음'; }
   document.getElementById('lfPp').addEventListener('click',function(e){ var b=e.target.closest('button'), d=e.target.closest('.dots i'), at=+(book.dataset.pp||0);
     if(b) ppGo(at+(+b.dataset.d)); else if(d) ppGo(+d.dataset.i); });
+  book.querySelector('.lf-spread').addEventListener('click',function(e){ if(!PH()) return;
+    if(e.target.closest('.lf-rxp,.lf-heart,.lf-toc a,button,a,input,select,.lf-dots,.lf-big')) return;
+    var r=this.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, at=+(book.dataset.pp||0);
+    if(x>.6){ e.stopPropagation(); e.preventDefault(); ppGo(at+1); } else if(x<.3&&at>0){ e.stopPropagation(); e.preventDefault(); ppGo(at-1); } },true);
   (function(){ var sp=book.querySelector('.lf-spread'), x0=0, y0=0, t0=0;   // 옆으로 밀어서 넘기기
     sp.addEventListener('touchstart',function(e){ if(!PH()) return; var t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
     sp.addEventListener('touchend',function(e){ if(!PH()||!t0) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; t0=0;
