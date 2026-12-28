@@ -384,29 +384,65 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 
 /* ===== 폰 ===== */
 @media (max-width:780px){
-  .lf-wrap{padding:56px 10px 40px}
+  /* 📱 폰 = 한 장씩 넘기기: 0 = 왼쪽 자료 한 장 · 1~ = 보고서 쪽 */
+  .lf-wrap{padding:40px 6px 0}
   .lf-fit{transform:none!important;height:auto!important}
-  .lf-spread{grid-template-columns:1fr;padding:10px;height:auto}
+  .lf-spread{grid-template-columns:1fr;grid-template-rows:1fr;padding:6px;height:calc(100svh - 104px);min-height:480px;border-radius:8px}
   .lf-spread::after{display:none}
-  .lf-L{margin:0 0 14px;border-radius:6px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 4%;padding:26px 12px 20px;overflow:visible}
-  .lf-R{margin:0;padding:8px 12px 18px;height:620px}
-  .lf-it{position:relative;left:auto;top:auto;width:48%}
-  .lf-idc{width:100%}
-  .lf-op{height:220px}
+  .lf-book:not([data-pp]) .lf-pane.on .lf-R,.lf-book[data-pp="0"] .lf-pane.on .lf-R{display:none}
+  .lf-book[data-pp]:not([data-pp="0"]) .lf-pane.on .lf-L{display:none}
+  .lf-book.pp-r .lf-pane.on .lf-pg{animation:lf-ppr .35s ease-out}
+  .lf-book.pp-l .lf-pane.on .lf-pg{animation:lf-ppl .35s ease-out}
+  .lf-pane.on .lf-L{animation:none}
+  .lf-L{margin:0;border-radius:5px;display:flex;flex-direction:column;gap:18px;padding:26px 12px 26px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0}
+  .lf-L::-webkit-scrollbar{display:none}
+  .lf-R{margin:0;padding:0;min-height:0}
+  .lf-it{position:relative;left:auto;top:auto;width:auto;flex:none;margin:0 4px}
+  .lf-it:hover{transform:rotate(var(--r))}
   .lf-stk{display:none}
-  .lf-op{height:260px}
-  .lf-rxp.flip .fl{transform:rotateY(-178deg) translateX(-4%)}
-  .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;order:9;padding:14px;transform:none}
+  /* 감정지표 = 가로로: 하트 왼쪽 · 수치 오른쪽 */
+  .lf-heart{display:grid;grid-template-columns:42% 1fr;column-gap:12px;align-items:center}
+  .lf-heart h4{grid-column:1/-1}
+  .lf-heart .lf-hb{margin:0;height:130px}
+  .lf-heart::after{grid-column:1/-1}
+  .lf-op{height:210px}
+  /* 처방전 = 소견 오른쪽 아래에 겹쳐서 · 아래로 넘어가요 */
+  .lf-rxp{width:66%;align-self:flex-end;margin-top:-118px;margin-right:6px}
+  .lf-rxp .fl{transform-origin:50% 100%}
+  .lf-rxp.flip .fl{transform:rotateX(-178deg)}
+  .lf-rxp .bc{transform:rotateX(180deg)}
+  .lf-rxp.flip{margin-bottom:0}
+  .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;order:9;padding:6px 6px 0;transform:none}
   .lf-base .lf-toc{position:static;width:auto}
+  .lf-L>.lf-stamp{align-self:flex-start;order:10;margin-left:14px}
   .lf-b3.open{margin-left:0}
-  .lf-it.wide{width:100%}
-  .lf-tabs{right:auto;left:14px;top:-34px;flex-direction:row}
-  .lf-tabs button{writing-mode:horizontal-tb;width:auto;padding:7px 14px;border:1px solid var(--fl);border-bottom:0;border-radius:8px 8px 0 0;transform:translateY(5px)}
-  .lf-tabs button:hover{transform:translateY(3px)}
-  .lf-tabs button.on{transform:none}
+  /* 인덱스 탭 = 파일 윗변에 붙여서 */
+  .lf-tabs{right:auto;left:12px;top:-31px;flex-direction:row;align-items:flex-end;gap:4px}
+  .lf-tabs button{writing-mode:horizontal-tb;width:auto;padding:6px 16px 5px;border:1px solid var(--fl);border-bottom:0;border-radius:8px 8px 0 0;transform:none!important}
+  .lf-tabs button.on{padding-bottom:7px;margin-bottom:-1px}
   .lf-tabs button small{display:inline;margin:0 0 0 4px}
   .lf-sbd{padding:18px 16px 54px}
+  .lf-deco{transform:translate(5px,4px) rotate(1.4deg)}
+  .lf-sht:nth-child(2n){--t:translate(-3px,5px) rotate(-1.2deg)}
+  .lf-sht:nth-child(2n+1){--t:translate(-2px,3px) rotate(-.6deg)}
+  .lf-cover h2{font-size:18px}
+  .lf-cover .hd{order:0;padding-right:84px!important}
+  .lf-cover .lf-sum{order:1;position:relative;right:auto;top:auto;width:auto;margin:6px 4px 16px;transform:rotate(1deg)}
+  .lf-cover .meta{order:2}
+  .lf-cover .lf-stw,body.st-o .lf-cover .lf-stw{position:absolute;left:auto;right:4px;top:6px}
+  .lf-cover .hd>small{letter-spacing:.15em}
+  /* 아래 쪽 넘김 막대 */
+  .lf-pp{display:flex!important}
 }
+@keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
+@keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
+.lf-pp{display:none;align-items:center;justify-content:center;gap:14px;height:56px;color:var(--mu);font-size:11px}
+.lf-pp button{width:34px;height:34px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:50%;font:16px/1 Mona12,sans-serif;cursor:pointer}
+.lf-pp .dots{display:flex;gap:7px;align-items:center}
+.lf-pp .dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ac2);background:#fff;cursor:pointer}
+.lf-pp .dots i.on{background:var(--ac2)}
+.lf-pp .dots i:first-child{border-radius:2px}
+.lf-pp em{font-style:normal;min-width:5.5em;text-align:center}
 </style></head>
 <body data-hd="h6" class="rx-ko st-o">
 <button class="lf-mb" id="lfMb" title="시안 메뉴"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -426,6 +462,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
     <div class="lf-pane on" data-p="rep"><section class="lf-pg lf-L" id="repL"></section><section class="lf-pg lf-R"><div class="lf-deck" id="repD"></div></section></div>
     <div class="lf-pane" data-p="unc"><section class="lf-pg lf-L" id="uncL"></section><section class="lf-pg lf-R"><div class="lf-deck" id="uncD"></div></section></div>
   </div>
+  <div class="lf-pp" id="lfPp"><button data-d="-1" aria-label="앞 장">‹</button><span class="dots"></span><em></em><button data-d="1" aria-label="다음 장">›</button></div>
 </div></div></div>
 <div class="lf-ov" id="lfOv"></div>
 
@@ -593,12 +630,13 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     el.innerHTML='<div class="lf-deco"></div>'; var N=pages.length, sheets=pages.map(function(h,i){ var s=document.createElement('div'); s.className='lf-sht'; s.innerHTML='<div class="lf-sbd">'+h+'</div>'+(N>1?'<span class="lf-pgn"><b>'+(i+1)+'</b> / '+N+' · めくる</span><span class="lf-ear" title="넘기기"></span>':''); el.appendChild(s); return s; });
     el._sheets=sheets; el._at=Math.min(el._at||0,sheets.length-1);
     sheets.forEach(function(s,i){ var dt=s.querySelector('.lf-dots'); if(dt) dt.innerHTML=sheets.map(function(_,j){ return '<i data-i="'+j+'"></i>'; }).join('');
-      s.addEventListener('click',function(e){ if(e.target.closest('.lf-ear')){ e.stopPropagation(); return go(el,(el._at+1)%sheets.length); } var b=e.target.closest('button[data-d]'), d=e.target.closest('.lf-dots i');
+      s.addEventListener('click',function(e){ if(e.target.closest('.lf-ear')){ e.stopPropagation(); if(PH()&&el._at===sheets.length-1) return ppGo(0); return go(el,(el._at+1)%sheets.length); } var b=e.target.closest('button[data-d]'), d=e.target.closest('.lf-dots i');
         if(b){ e.stopPropagation(); return go(el,el._at+(+b.dataset.d)); } if(d){ e.stopPropagation(); return go(el,+d.dataset.i); }
         if(!s.classList.contains('cur')) go(el,i); }); });
     go(el,el._at,true);
   }
   function go(el,i,quiet){ var S=el._sheets, n=S.length; i=Math.max(0,Math.min(n-1,i)); var old=S[el._at]; el._at=i;
+    if(!quiet&&PH()&&typeof book!=='undefined'&&el===ppDeck()&&+(book.dataset.pp||0)!==i+1){ ppSet(i+1); }
     var z=function(j){ return 1+n-((j-i+n)%n); };
     S.forEach(function(s,j){ s.style.zIndex=z(j); s.classList.toggle('cur',j===i);
       s.querySelectorAll('.lf-dots i').forEach(function(x,k){ x.classList.toggle('on',k===i); });
@@ -768,14 +806,30 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
 
   /* ---------- 탭 · 목차 · 화면 맞춤 ---------- */
   var book=document.getElementById('lfBook'), built={};
-  function show(tab){ book.querySelectorAll('.lf-tabs button').forEach(function(x){ x.classList.toggle('on',x.dataset.tab===tab); });
+  function show(tab,keep){ book.querySelectorAll('.lf-tabs button').forEach(function(x){ x.classList.toggle('on',x.dataset.tab===tab); });
     book.querySelectorAll('.lf-pane').forEach(function(p){ p.classList.toggle('on',p.dataset.p===tab); });
-    if(!built[tab]){ (tab==='rep'?buildRep:buildUnc)(); built[tab]=1; } }
+    if(!built[tab]){ (tab==='rep'?buildRep:buildUnc)(); built[tab]=1; }
+    if(!keep) book.dataset.pp=0; else { var T=ppN(), at=Math.min(+(book.dataset.pp||0),T-1), d=ppDeck(); book.dataset.pp=at; if(at>0&&d) go(d,at-1,true); } ppDots(); }
   book.querySelector('.lf-tabs').onclick=function(e){ var b=e.target.closest('button'); if(b) show(b.dataset.tab); };
   book.addEventListener('click',function(e){ var a=e.target.closest('.lf-toc a'); if(!a) return; var t=document.getElementById('sec-'+a.dataset.go); if(!t) return;
-    var sh=t.closest('.lf-sht'), pg=rd._sheets.indexOf(sh); if(pg!==rd._at) go(rd,pg);
+    var sh=t.closest('.lf-sht'), pg=rd._sheets.indexOf(sh); if(PH()) ppGo(pg+1); else if(pg!==rd._at) go(rd,pg);
     var bd=sh.querySelector('.lf-sbd'); setTimeout(function(){ bd.scrollTo({top:t.offsetTop-8,behavior:'smooth'}); },pg!==rd._at?0:0);
     book.querySelectorAll('.lf-toc a').forEach(function(x){ x.classList.toggle('on',x===a); }); });
+  /* ---------- 📱 폰: 한 장씩 넘기기 (0 = 왼쪽 자료 · 1~ = 보고서 쪽) ---------- */
+  function PH(){ return innerWidth<=780; }
+  function ppDeck(){ return book.querySelector('.lf-pane.on .lf-deck'); }
+  function ppN(){ var d=ppDeck(); return d&&d._sheets?d._sheets.length+1:1; }
+  function ppSet(i){ var was=+(book.dataset.pp||0); book.dataset.pp=i; book.classList.remove('pp-l','pp-r'); void book.offsetWidth; book.classList.add(i>=was?'pp-r':'pp-l'); ppDots(); }
+  function ppGo(i){ var T=ppN(); i=(i+T)%T; var d=ppDeck(); if(i>0&&d&&d._at!==i-1) go(d,i-1,true); ppSet(i); }
+  function ppDots(){ var pp=document.getElementById('lfPp'); if(!pp) return; var T=ppN(), at=+(book.dataset.pp||0), unc=book.querySelector('.lf-pane.on').dataset.p==='unc';
+    pp.querySelector('.dots').innerHTML=Array.from({length:T},function(_,k){ return '<i data-i="'+k+'" class="'+(k===at?'on':'')+'" title="'+(k?(unc?'열람 ':'보고서 ')+k+'쪽':'자료')+'"></i>'; }).join('');
+    pp.querySelector('em').textContent=at?(unc?'열람 ':'보고서 ')+at+' / '+(T-1):'자료 모음'; }
+  document.getElementById('lfPp').addEventListener('click',function(e){ var b=e.target.closest('button'), d=e.target.closest('.dots i'), at=+(book.dataset.pp||0);
+    if(b) ppGo(at+(+b.dataset.d)); else if(d) ppGo(+d.dataset.i); });
+  (function(){ var sp=book.querySelector('.lf-spread'), x0=0, y0=0, t0=0;   // 옆으로 밀어서 넘기기
+    sp.addEventListener('touchstart',function(e){ if(!PH()) return; var t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
+    sp.addEventListener('touchend',function(e){ if(!PH()||!t0) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; t0=0;
+      if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&!document.querySelector('.lf-big')) ppGo(+(book.dataset.pp||0)+(dx<0?1:-1)); },{passive:true}); })();
   var fitEl=document.getElementById('lfFit');
   function fit(){ fitEl.style.transform=''; fitEl.style.height=''; if(innerWidth<=780) return;
     var top=fitEl.getBoundingClientRect().top+scrollY, h=book.offsetHeight, k=Math.min(1,(innerHeight-top-14)/h); fitEl.style.transform='scale('+k+')'; fitEl.style.height=h*k+'px'; }
@@ -789,7 +843,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   document.getElementById('lfSw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
     document.body.classList.remove('f-heul','f-ttob'); if(b.dataset.f) document.body.classList.add(b.dataset.f); setTimeout(again,60); };
   show('rep'); fit();
-  var again=function(){ built={}; var on=book.querySelector('.lf-tabs .on').dataset.tab; show(on); fit(); };   // 글꼴이 늦게 오거나 창 크기가 바뀌면 종이를 다시 나눠요
+  var again=function(){ built={}; var on=book.querySelector('.lf-tabs .on').dataset.tab; show(on,1); fit(); };   // 글꼴이 늦게 오거나 창 크기가 바뀌면 종이를 다시 나눠요
   document.fonts&&document.fonts.ready.then(again); addEventListener('myfonts',again);
   var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(again,250); });
 })();
