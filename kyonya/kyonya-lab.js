@@ -337,7 +337,7 @@ function kimitsuHTML(o){
 }
 /* 🔒 기밀 문서 새 양식 (12/18~) → .kvb  — 변곡점 · 핵심 욕구와 두려움 · 방어기제 … 칸이 있으면 이 모양
    (디자인 시안: 저장소 맨 위 mock-kim.html · mock-kim2.html) */
-var KVB_KEYS={'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
+var KVB_KEYS={'사랑의유형':1,'변곡점':1,'터닝포인트':1,'분기점':1,'핵심욕구와두려움':1,'내면의충돌':1,'방어기제':1,'애착유형':1,'하지않은것':1,'무의식신호':1,'스스로에게하는거짓말':1,'만약':1,'분석관소견':1,'처방':1};
 // 🧠 무의식 열람 (12/18~) — 기밀 문서 글 안에 「■ 사쿠라바 쿄헤이 무의식 열람」 으로 이어 붙이면 옆 탭으로
 var KIMG=window.KVB_IMG||'https://miruxoz.github.io/workshop/kyonya/img/';   // 뇌·몸 그림 있는 곳
 var UNC_KEYS={'무의식관계키워드':1,'머릿속점유율':1,'몸이기억하는것':1,'세이사용설명서':1,'메모':1,'계획':1,'검색기록':1,'미발송메시지':1,'위시리스트':1,'수면기록':1,'꿈기록':1};
@@ -403,6 +403,22 @@ function kimitsuNewHTML(o){
       return '<div class="kvb-it kvb-vs"><div class="ab"><span class="'+(w[0]?'kvb-win':'')+'">'+I((ab[0]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim())+'</span><i>vs</i><span class="'+(w[1]?'kvb-win':'')+'">'+I((ab[1]||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim())+'</span></div><p>'+I(tx)+'</p></div>';}).join('')),
     '방어기제':L=>P('Defense','sys',L.map(l=>{const c=pipe(l);return row(I(c[0]),'',I(c.slice(1).join(' ')),1);}).join('')),
     '애착유형':L=>{const c=pipe(L[0]||'');return P('Attach','cfg','<div class="kvb-it"><div class="kvb-att">'+ATT.map(t=>'<span class="'+((c[0]||'').indexOf(t)>-1?'kvb-on':'')+'">'+t+'</span>').join('')+'</div><p>'+I(c.slice(1).join(' ')+(L.length>1?' '+L.slice(1).join(' '):''))+'</p></div>');},
+    // 💞 사랑의 유형 + 사랑의 삼각형 (12/28~)
+    '사랑의유형':L=>{ const o={}; L.forEach(l=>{ const m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(m) o[m[1].replace(/\s+/g,'')]=m[2]; });
+      const sp=v=>{ const c=pipe(v||''); return {t:(c[0]||'').trim(),d:c.slice(1).join(' ')}; }, mn=sp(o['주유형']), sb=sp(o['보조유형']), sf=sp(o['겉으로보이는유형']);
+      const sbL=sb.t.split(/\s*[,，、/]\s*/), LT=[['아가페','헌신'],['스토르게','우정'],['루두스','유희'],['마니아','집착'],['에로스','낭만'],['프라그마','실용']];
+      const tri={}; (o['사랑의삼각형']||'').split(/\s*[·,]\s*/).forEach(x=>{ const m=x.match(/^(\S+)\s*(\d+)/); if(m) tri[m[1]]=+m[2]; });
+      const Iv=tri['친밀감']||0, Pv=tri['열정']||0, Cv=tri['헌신']||0, cx=90, cy=88, RR=66;
+      const pt=(a,v)=>{ const r=RR*v/100, t=(a-90)*Math.PI/180; return [(cx+r*Math.cos(t)).toFixed(1),(cy+r*Math.sin(t)).toFixed(1)]; }, A=[0,240,120];
+      const svg='<svg class="kvb-tri" viewBox="0 0 180 166">'+[100,66,33].map(v=>'<polygon points="'+A.map(a=>pt(a,v).join(',')).join(' ')+'" class="'+(v===100?'o':'g')+'"/>').join('')+
+        '<polygon class="v" points="'+[pt(0,Iv),pt(240,Pv),pt(120,Cv)].map(q=>q.join(',')).join(' ')+'"/>'+[pt(0,Iv),pt(240,Pv),pt(120,Cv)].map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.6"/>').join('')+
+        '<text x="90" y="12" text-anchor="middle">친밀감 '+Iv+'</text><text x="4" y="160">열정 '+Pv+'</text><text x="176" y="160" text-anchor="end">헌신 '+Cv+'</text></svg>';
+      const form=(o['현재형태']||'').trim(), FM=['좋아함','열정적 사랑','공허한 사랑','낭만적 사랑','우애적 사랑','얼빠진 사랑','완전한 사랑'];
+      return P('Love','dat','<div class="kvb-it"><div class="kvb-lt">'+LT.map(t=>'<span class="'+(t[0]===mn.t?'kvb-on':sbL.indexOf(t[0])>-1?'kvb-sub':'')+(t[0]===sf.t?' kvb-surf':'')+'">'+t[0]+'<small>'+t[1]+'</small></span>').join('')+'</div>'+
+          '<p class="kvb-ltk"><i class="a"></i>주 유형 <i class="b"></i>보조 유형 <i class="c"></i>겉으로 보이는 유형</p></div>'+
+        '<table class="kvb-ini">'+[['주 유형',mn],['보조 유형',sb],['겉모습',sf]].filter(x=>x[1].t).map(x=>'<tr><th>'+x[0]+'</th><td><b class="kvb-ltn">'+E(x[1].t)+'</b> '+I(x[1].d)+'</td></tr>').join('')+'</table>'+
+        (o['사랑의삼각형']?'<div class="kvb-it kvb-trw">'+svg+'<div><div class="kvb-qh">현재 형태</div><div class="kvb-lt kvb-fm">'+FM.map(t=>'<span class="'+(t===form?'kvb-on':'')+'">'+t+'</span>').join('')+'</div>'+(FM.indexOf(form)<0&&form?'<p>'+I(form)+'</p>':'')+'</div></div>':'')+
+        (o['종합분석']?'<div class="kvb-it"><div class="kvb-qh">종합 분석</div><p>'+I(o['종합분석'])+'</p></div>':'')); },
     '하지않은것':L=>P('Undone','tmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '무의식신호':L=>P('Signal','bmp',L.map((l,j)=>{const c=pipe(l);return row(no(j),I(c[0]),I(c.slice(1).join(' ')));}).join('')),
     '스스로에게하는거짓말':L=>P('Lies','bak',L.map((l,j)=>{const c=arrow(l);return row(no(j),I(c[0]),'<span class="kvb-arr">→ 진실</span>'+I(c.slice(1).join(' → ')));}).join('')),
@@ -418,10 +434,11 @@ function kimitsuNewHTML(o){
   const DISP={'변곡점':'터닝포인트'};   // 옛 글의 「변곡점」도 화면에선 터닝포인트로
   // 🧠 무의식 열람 칸들
   const ON=(t,opts)=>opts.map(x=>'<span class="'+(t.indexOf(x)>-1?'kvb-on':'')+'">'+x+'</span>').join('');
-  const lab=l=>l.replace(/^[^:：|]{1,12}[:：]\s*/,'');   // 「잠든 시각: 」 같은 머리말 떼기
+  const lab=l=>l.replace(/^[^\d:：|][^:：|]{0,11}[:：]\s*/,'');   // 숫자로 시작하면(01:40) 그대로   // 「잠든 시각: 」 같은 머리말 떼기
   const OCC=['kvb-c0','kvb-c1','kvb-c2','kvb-c3','kvb-c3'];
   const U={
     '한줄총평':R['한줄총평'],
+    '무의식신호':R['무의식신호'],   // 12/28~ 무의식 열람 쪽으로 옮겼어요
     // 「무의식이 세이에게 하고 싶은 말:」 머리말만 블로그에서 숨기고 내용은 따옴표 상자로 (OOC 양식은 그대로)
     '무의식관계키워드':L=>{ const q=L.find(l=>/하고\s*싶은\s*말/.test(l))||'', kw=L.filter(l=>l!==q).join(' / ').split(/\s*\/\s*/).filter(x=>x.trim());
       const say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^\s*「|」\s*$/g,'').trim();

@@ -616,3 +616,25 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
 /* 맨 아래 */
 .kvb-cute .kvb-st{border-top:1px dashed var(--ln);background:#fde8f0;color:#b06a88}
 .kvb-cute .kvb-st>span:first-child:before{content:"♡ "}
+
+/* 💞 사랑의 유형 · 사랑의 삼각형 (12/28) */
+.kvb-lt{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.kvb-lt span{border:1px solid var(--ln);padding:1px 8px;font-size:11px;color:#aaa;background:var(--card)}
+.kvb-lt span small{font-size:9px;margin-left:4px;color:#bbb}
+.kvb-lt span.kvb-on{border-color:#000;color:#000;background:var(--bar)}
+.kvb-lt span.kvb-sub{border-color:#000;color:#000;background:var(--soft)}
+.kvb-lt span.kvb-surf{border-style:dashed;border-color:#000;color:#000}
+.kvb-ltk{font-size:10px;color:var(--mute);margin:0}
+.kvb-ltk i{display:inline-block;width:9px;height:9px;border:1px solid #000;vertical-align:-1px;margin:0 3px 0 8px}
+.kvb-ltk i:first-child{margin-left:0}
+.kvb-ltk i.a{background:var(--bar)}.kvb-ltk i.b{background:var(--soft)}.kvb-ltk i.c{border-style:dashed}
+.kvb-ltn{font-weight:normal;padding:0 5px;border:1px solid #000;background:var(--soft);margin-right:4px}
+.kvb-trw{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+.kvb-tri{width:170px;height:auto;font:10px DenkiChip,Mona12;fill:#555}
+.kvb-tri polygon{fill:none;stroke:#ccc}
+.kvb-tri polygon.g{stroke-dasharray:2 3}
+.kvb-tri polygon.o{stroke:#999}
+.kvb-tri polygon.v{fill:var(--bar);fill-opacity:.55;stroke:#000;stroke-width:1}
+.kvb-tri circle{fill:#fff;stroke:#000}
+.kvb-fm span{font-size:10px;padding:0 6px}
+@media (max-width:520px){.kvb-trw{grid-template-columns:1fr;justify-items:center}}
