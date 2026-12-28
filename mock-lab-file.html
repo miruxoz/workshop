@@ -365,7 +365,7 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 .lf-cover .meta{margin-bottom:6px!important}
 /* 동그라미 도장 */
 body.st-o .lf-cover .lf-stw .st{border-radius:50%;width:72px;height:72px;box-sizing:border-box;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:0;font-size:12px;line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 0 3px var(--ac2);transform:rotate(-12deg)}
-body.st-o .lf-cover .lf-stw .st small{font-size:7px;letter-spacing:0;margin-top:2px;max-width:56px;text-align:center;line-height:1.2}
+body.st-o .lf-cover .lf-stw .st small{font-size:8.5px;letter-spacing:0;margin-top:2px;max-width:56px;text-align:center;line-height:1.2}
 body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-cover .st{display:inline-block;transform:rotate(-8deg)}
 .lf-sum{position:absolute;right:-4px;top:-6px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:10px 12px 8px;line-height:22px;
@@ -408,11 +408,11 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-sbd{padding:18px 16px 54px}
 }
 </style></head>
-<body data-hd="h6" class="rx-ko">
+<body data-hd="h6" class="rx-ko st-o">
 <button class="lf-mb" id="lfMb" title="시안 메뉴"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="lf-menu" id="lfMenu">
   <div class="lf-mr"><b>본문 글꼴</b><span class="lf-sw" id="lfSw"><button data-f="" class="on">Mona12</button><button data-f="f-heul">묘은흘림</button><button data-f="f-ttob">묘은또박</button></span></div>
-  <div class="lf-mr"><b>도장 모양</b><span class="lf-sw" id="lfSt"><button data-v="" class="on">네모</button><button data-v="st-o">동그라미</button></span></div>
+  <div class="lf-mr"><b>도장 모양</b><span class="lf-sw" id="lfSt"><button data-v="st-o" class="on">동그라미</button><button data-v="">네모</button></span></div>
   <div class="lf-mr"><b>처방전 모양</b><span class="lf-sw" id="lfRx"><button data-v="" class="on">処方箋 양식</button><button data-v="rx-b">약 봉투</button></span></div>
   <div class="lf-mr"><b>처방전 글씨</b><span class="lf-sw" id="lfRxL"><button data-v="rx-ko" class="on">한국어만</button><button data-v="">일본어 + 한국어</button></span></div>
   <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h1">인덱스 탭</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button><button data-v="h6" class="on">스티커</button><button data-v="h7">꼬리표</button><button data-v="h8">옛날 창</button><button data-v="h9">큰 번호</button></span></div>
@@ -636,7 +636,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
 
   /* ---------- 📄 보고서 ---------- */
   var RK=['터닝포인트','핵심심리','핵심욕구와두려움','내면의충돌','방어기제','애착유형','스스로에게하는거짓말','만약','호감도'];
-  var rd=document.getElementById('repD'), repCov=cov('EMOTIONAL LINE REPORT','感情線分析報告書','감정선 분석 보고서',(REP.secs['한줄총평']||[''])[0],lvJ+'<small>위험 등급 · '+E(lv)+'</small>');
+  var rd=document.getElementById('repD'), repCov=cov('EMOTIONAL LINE REPORT','感情線分析報告書','감정선 분석 보고서',(REP.secs['한줄총평']||[''])[0],lvJ+'<small>'+E(lv)+'</small>');
   var G=(REP.secs['감정지표']||[]).map(function(l){ var c=pipe(l), m=c[0].match(/^(.+?)\s*[:：]\s*(\d+)/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; });
   var bpm=Math.round(60+((G.filter(function(g){ return g.n==='설렘'; })[0]||{v:50}).v)*.6);   // 💓 설렘 0 → 60bpm · 100 → 120bpm
   var repL=document.getElementById('repL');
