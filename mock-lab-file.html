@@ -88,9 +88,9 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-idc{padding:0;overflow:visible}
 .lf-idc .hd{display:flex;justify-content:space-between;background:var(--mt);padding:6px 14px;font-size:10px;letter-spacing:.12em;color:var(--fl)}
 .lf-idc .bd{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 14px 8px}
-.lf-idc .ph{border:1px solid rgba(0,0,0,.15);padding:3px 3px 0;background:#fff}
+.lf-idc .ph{border:1px solid rgba(0,0,0,.15);padding:0;background:#fff;align-self:start}
 .lf-idc .ph img{display:block;width:100%;aspect-ratio:3/3.9;object-fit:cover}
-.lf-idc .ph span{display:block;text-align:center;font-size:9px;color:var(--mu);letter-spacing:.08em;line-height:18px}
+.lf-idc .ph span{display:none;text-align:center;font-size:9px;color:var(--mu);letter-spacing:.08em;line-height:18px}
 .lf-idc table{width:100%;border-collapse:collapse;line-height:1.5;align-self:start}
 .lf-idc th{font-weight:normal;color:var(--mu);text-align:left;width:3.4em;vertical-align:top;padding:3px 0;border-bottom:1px solid var(--ln)}
 .lf-idc td{padding:3px 0;border-bottom:1px solid var(--ln)}
@@ -105,7 +105,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-rxp .fl{position:relative;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.45,.1,.3,1)}
 .lf-rxp.flip .fl{transform:rotateY(-178deg)}
 .lf-rxp .fc,.lf-rxp .bc{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;padding:12px 14px 24px}
-.lf-rxp .fc{position:relative}
+.lf-rxp .fc{position:relative;background:#e8f8f7}
 .lf-rxp .bc{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;background:#fffbe6}
 .lf-rxp .bc .lf-stamp{position:static;margin:auto;transform:rotate(-8deg);font-size:13px}
 .lf-rxp .hint{position:absolute;left:14px;bottom:8px;font-size:9px;color:var(--ac2);line-height:1.4}
@@ -315,10 +315,10 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 .lf-cover .lbl{color:var(--ac2);font-size:11px;letter-spacing:.1em}
 .lf-cover .hd{min-height:150px;padding-right:46%}
 .lf-cover .st{display:inline-block;transform:rotate(-8deg);margin-top:10px}
-.lf-sum{position:absolute;right:-4px;top:-6px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:10px 12px 8px;line-height:22px;
+.lf-sum{position:absolute;right:-4px;top:24px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:10px 12px 8px;line-height:22px;
   background-image:repeating-linear-gradient(transparent 0 21px,rgba(229,122,174,.18) 21px 22px);background-position:0 31px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-sum .ti{color:var(--ac2);font-size:10px;letter-spacing:.1em;display:block}
-.lf-sum::before{content:"";position:absolute;left:50%;top:-30px;width:30px;height:44px;margin-left:-12px;background:url(kimitsu/deco/pin-pink.png) 0 0/contain no-repeat;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.15));z-index:2}
+.lf-sum::before{content:"";position:absolute;left:50%;top:-22px;width:28px;height:41px;margin-left:-12px;background:url(kimitsu/deco/pin-pink.png) 0 0/contain no-repeat;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.15));z-index:2}
 
 /* 꺼낸 쪽지 */
 .lf-ov{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,0);pointer-events:none;transition:background .35s}
@@ -367,8 +367,8 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 <div class="lf-wrap"><div class="lf-fit" id="lfFit"><div class="lf-book" id="lfBook">
   <div class="lf-tabs"><button data-tab="rep" class="on">報告書<small>보고서</small></button><button data-tab="unc">無意識<small>무의식</small></button></div>
   <div class="lf-spread">
-    <div class="lf-pane on" data-p="rep"><section class="lf-pg lf-L" id="repL"></section><section class="lf-pg lf-R"><img class="lf-dc" src="kimitsu/deco/clip-stripe.png" style="left:232px;top:-26px;width:76px;transform:rotate(-4deg)" alt=""><div class="lf-deck" id="repD"></div></section></div>
-    <div class="lf-pane" data-p="unc"><section class="lf-pg lf-L" id="uncL"></section><section class="lf-pg lf-R"><img class="lf-dc" src="kimitsu/deco/clip-yellow.png" style="left:232px;top:-30px;width:66px;transform:rotate(-4deg)" alt=""><div class="lf-deck" id="uncD"></div></section></div>
+    <div class="lf-pane on" data-p="rep"><section class="lf-pg lf-L" id="repL"></section><section class="lf-pg lf-R"><div class="lf-deck" id="repD"></div></section></div>
+    <div class="lf-pane" data-p="unc"><section class="lf-pg lf-L" id="uncL"></section><section class="lf-pg lf-R"><div class="lf-deck" id="uncD"></div></section></div>
   </div>
 </div></div></div>
 <div class="lf-ov" id="lfOv"></div>
@@ -593,21 +593,21 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     var opin=I((REP.secs['분석관소견']||[]).join(' '));
     repL.innerHTML=
     '<div class="lf-base"><div class="lf-toc"><div class="tt">Table of contents <small>目次 · 목차</small></div><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k,n){ return '<li><a data-go="'+k+'"><span>'+E(nm(k))+'</span><i>'+nn(n)+'</i></a></li>'; }).join('')+'<li><a data-go="감정지표"><span>감정 지표 · 사랑 · 호감도</span><i>p.2</i></a></li></ol></div></div>'+
-    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:55%;--r:-2.5deg;--z:8"><img class="lf-dc" src="kimitsu/deco/clip-archive.png" style="left:47%;top:-34px;width:84px;transform:rotate(-3deg)" alt=""><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.'+MD.no+'</span></div><div class="bd">'+
+    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:52%;--r:-2.5deg;--z:8"><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.'+MD.no+'</span></div><div class="bd">'+
       '<div class="ph"><img src="kimitsu/kyohei-id.jpg" alt=""><span>SAKURABA K.</span></div><table>'+
       '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>case</th><td>'+I(H['제목']||'')+'</td></tr><tr><th>range</th><td>'+I(range[1]||'')+'<br><span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
       '<tr><th>level</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>stage</th><td>'+I(stage)+'</td></tr></table></div><div class="bc"></div></div>'+
-    '<div class="lf-it lf-heart" style="--x:58%;--y:22px;--w:39%;--r:2.5deg;--z:9"><img class="lf-dc" src="kimitsu/deco/clip-dot.png" style="left:50%;top:-28px;width:68px;margin-left:-34px;transform:rotate(4deg)" alt=""><h4>感情指標 <small>감정지표</small></h4>'+
+    '<div class="lf-it lf-heart" style="--x:3%;--y:236px;--w:44%;--r:2deg;--z:9"><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
-    '<div class="lf-it lf-op lf-memo" style="--x:3%;--y:292px;--w:60%;--r:-1.5deg;--z:10;--h:204px"><img class="lf-dc" src="kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
-    '<div class="lf-it lf-rxp" style="--x:5%;--y:318px;--w:34%;--r:-2deg;--z:12"><div class="fl">'+
-      '<div class="fc lf-slip"><div class="k"><span>処方箋 · 처방전</span><span>No.'+MD.no+'</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:4">'+I((REP.secs['처방']||[]).join(' '))+'</div><span class="hint">↶ 넘기면 소견</span></div>'+
+    '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
+    '<div class="lf-it lf-rxp" style="--x:54%;--y:170px;--w:31%;--r:-2.5deg;--z:12"><div class="fl">'+
+      '<div class="fc lf-slip"><div class="k"><span>処方箋 · 처방전</span><span>No.'+MD.no+'</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:6">'+I((REP.secs['처방']||[]).join(' '))+'</div><span class="hint">↶ 넘기면 소견</span></div>'+
       '<div class="bc lf-slip"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
-    '<div class="lf-it lf-stamp" style="--x:8%;--y:600px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
+    '<div class="lf-it lf-stamp" style="--x:9%;--y:632px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
-    repL.insertAdjacentHTML('beforeend',ST('star','51%','196px',30,-12,'#f7a9cf')+ST('heart','89%','276px',26,14,'#bfeeec')+ST('spark','4%','4px',22,0,'#fde3ef')+ST('star','6%','508px',22,18,'#bfeeec')+ST('heart','30%','655px',20,-10,'#f7a9cf')+ST('spark','47%','470px',18,0,'#f7a9cf'));
+    repL.insertAdjacentHTML('beforeend',ST('star','42%','640px',26,-12,'#f7a9cf')+ST('heart','89%','276px',26,14,'#bfeeec')+ST('spark','4%','4px',22,0,'#fde3ef')+ST('star','6%','612px',22,18,'#bfeeec')+ST('heart','30%','655px',20,-10,'#f7a9cf')+ST('spark','47%','470px',18,0,'#f7a9cf'));
     var rx=repL.querySelector('.lf-rxp'); rx.addEventListener('click',function(){ rx.classList.toggle('flip'); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL);
