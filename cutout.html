@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 누끼 따기</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1223g">
+<link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    .text-emoji { display: inline-block !important; float: none !important; clear: none !important; height: 1.2em; width: auto; vertical-align: middle; margin: 0 2px; }
+    .ct-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+    @media (max-width: 780px) { .ct-wrap { grid-template-columns: 1fr; } }
+    /* 사진 놓는 곳 */
+    .ct-drop { border: 1px dashed var(--pink, #f39bc4); background: #fff; padding: 34px 16px; text-align: center; font-size: 12px; line-height: 1.9; color: var(--ink-soft, #777); cursor: pointer; outline: none; }
+    .ct-drop.on, .ct-drop:focus { background: #fff6fa; }
+    .ct-drop b { color: #000; font-weight: normal; }
+    /* 미리보기 */
+    .ct-view { position: relative; border: 1px solid var(--line, #e5e5e5); min-height: 260px; display: grid; place-items: center; padding: 14px; overflow: hidden; touch-action: none; }
+    .ct-view[data-bg="chk"] { background: #fff repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+    .ct-view[data-bg="mint"] { background: #bfeeec; }
+    .ct-view[data-bg="pink"] { background: #fde3ef; }
+    .ct-view[data-bg="black"] { background: #222; }
+    .ct-view canvas { display: block; max-width: 100%; max-height: 62vh; height: auto; cursor: crosshair; }
+    .ct-view .ct-cur { position: absolute; pointer-events: none; border: 1px solid #000; border-radius: 50%; box-shadow: 0 0 0 1px #fff; display: none; transform: translate(-50%, -50%); }
+    .ct-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .ct-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ct-chips button { padding: 3px 10px; font-size: 11px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; background: #fff; cursor: pointer; font-family: inherit; color: #000; }
+    .ct-chips button.on { background: var(--pink-bg, #fde3ef); border-color: var(--pink, #f39bc4); color: #b4436f; }
+    /* 오른쪽 도구 */
+    .ct-tools { display: flex; flex-direction: column; gap: 14px; font-size: 12px; }
+    .ct-tools h4 { margin: 0 0 6px; font-weight: normal; font-size: 11px; color: #b4436f; letter-spacing: .05em; }
+    .ct-tools label { display: flex; align-items: center; gap: 8px; }
+    .ct-tools label > span { width: 5.2em; flex: none; color: var(--ink-soft, #777); }
+    .ct-tools input[type=range] { flex: 1; min-width: 0; }
+    .ct-tools label > b { width: 2.6em; text-align: right; font-weight: normal; }
+    .ct-sw { width: 22px; height: 22px; border: 1px solid #000; flex: none; }
+    .ct-hint { font-size: 10.5px; color: var(--ink-soft, #777); line-height: 1.7; margin: 4px 0 0; }
+    .ct-tools .tx { width: 100%; box-sizing: border-box; }
+    .ct-state { font-size: 11px; color: var(--ink-soft, #777); min-height: 1.4em; }
+    .ct-state.err { color: #d0336b; }
+    .ct-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ct-btns .btn { flex: 1; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <h1><img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""> ろぐ こうぼう <img class="text-emoji" src="https://i.imgur.com/u0X82vZ.gif" alt=""></h1>
+    <p>🧪 누끼 따기 ♪ 사진 배경 지우고 스티커 폴더에 넣기</p>
+  </header>
+
+  <nav class="menu"></nav>
+
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>🧪 누끼 따기 <small>배경 지우기 → 🌟 스티커</small></span><a class="btn mini white" href="assets.html" style="text-decoration:none;color:inherit">🧺 소재 ›</a></div>
+      <div class="win-b">
+        <div class="ct-wrap">
+          <div>
+            <div class="ct-drop" id="ctDrop" tabindex="0">
+              여기를 누르고 <b>Ctrl+V</b> 로 사진 붙여넣기<br>
+              또는 사진을 끌어다 놓기 · <b>눌러서 파일 고르기</b><br>
+              <small>배경이 흰색이나 한 가지 색인 사진이 제일 잘 돼요 (상품 사진 같은 것)</small>
+              <input type="file" id="ctFile" accept="image/*" hidden>
+            </div>
+            <div id="ctMain" hidden>
+              <div class="ct-view" id="ctView" data-bg="chk"><canvas id="ctCv"></canvas><div class="ct-cur" id="ctCur"></div></div>
+              <div class="ct-row">
+                <span style="font-size:11px;color:var(--ink-soft,#777)">바탕</span>
+                <div class="ct-chips" id="ctBg"><button data-v="chk" class="on">체크</button><button data-v="mint">민트</button><button data-v="pink">분홍</button><button data-v="black">검정</button></div>
+                <span style="flex:1"></span>
+                <button class="btn white mini" id="ctNew">↺ 다른 사진</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ct-tools" id="ctTools" hidden>
+            <div>
+              <h4>① 배경 지우기</h4>
+              <label><span>배경색</span><i class="ct-sw" id="ctBgSw"></i><button class="btn white mini" id="ctPick" style="flex:1">💧 사진에서 찍기</button></label>
+              <label style="margin-top:8px"><span>얼마나</span><input type="range" id="ctTol" min="2" max="120" value="26"><b id="ctTolV">26</b></label>
+              <label><span>가장자리</span><input type="range" id="ctSoft" min="0" max="3" step="0.5" value="1"><b id="ctSoftV">1</b></label>
+              <label style="margin-top:4px"><input type="checkbox" id="ctHole" checked> 안쪽 구멍도 지우기 <small style="color:var(--ink-soft,#777)">(집게 구멍 같은 것)</small></label>
+              <p class="ct-hint">덜 지워지면 「얼마나」를 오른쪽으로, 물건까지 지워지면 왼쪽으로 옮겨요.</p>
+            </div>
+            <div>
+              <h4>② 손으로 고치기</h4>
+              <div class="ct-chips" id="ctBrush"><button data-v="" class="on">안 씀</button><button data-v="1">🧽 지우개</button><button data-v="2">🖌 되살리기</button></div>
+              <label style="margin-top:8px"><span>붓 크기</span><input type="range" id="ctSize" min="4" max="120" value="24"><b id="ctSizeV">24</b></label>
+              <div class="ct-btns" style="margin-top:6px"><button class="btn white mini" id="ctUndo">↶ 되돌리기</button><button class="btn white mini" id="ctClr">손질 다 지우기</button></div>
+              <p class="ct-hint">미리보기 위를 문질러요. 흰 물건이 흰 바탕에 있으면 「되살리기」로 칠해 주세요.</p>
+            </div>
+            <div>
+              <h4>③ 저장</h4>
+              <label><span>크기 (가로)</span><select class="tx" id="ctW" style="flex:1"><option value="0">원래대로</option><option value="480">480px</option><option value="320">320px</option><option value="240" selected>240px</option><option value="160">160px</option><option value="100">100px</option></select></label>
+              <label style="margin-top:6px"><span>이름</span><input class="tx" id="ctName" placeholder="예: 분홍압정"></label>
+              <div class="ct-btns" style="margin-top:8px"><button class="btn pink" id="ctSave">🌟 스티커 폴더에 저장</button></div>
+              <div class="ct-btns" style="margin-top:6px"><button class="btn white mini" id="ctDown">⬇ PNG 내려받기</button><button class="btn white mini" id="ctCopy">📋 그림 복사</button></div>
+              <div class="ct-state" id="ctState"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">저장하면 작업대 저장소 stickers/ 폴더에 PNG로 들어가요 ♡ 🧺 소재 → 🌟 스티커에서 보여요 (🗂 보관함 토큰 사용)</footer>
+</div>
+
+<script src="js/common.js?v=1222p"></script>
+<script src="js/desk-icons.js?v=1225a"></script>
+<script src="js/desk.js?v=1225b"></script>
+<script src="js/repo.js?v=1125c"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const MAXS = 1400;   // 너무 큰 사진은 이 크기로 줄여서 작업해요
+  let W = 0, H = 0, src = null, bgc = [255, 255, 255], auto = null, man = null, hist = [], alpha = null, brush = '', picking = false;
+  const cv = $('ctCv'), cx = cv.getContext('2d');
+
+  /* ---------- 사진 받기 ---------- */
+  const drop = $('ctDrop');
+  drop.onclick = () => $('ctFile').click();
+  $('ctFile').onchange = e => e.target.files[0] && load(e.target.files[0]);
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('on'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('on'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); const f = [...e.dataTransfer.files].find(f => /^image\//.test(f.type)); if (f) load(f); });
+  document.addEventListener('paste', e => { const it = [...(e.clipboardData || {}).items || []].find(i => /^image\//.test(i.type)); if (it) { e.preventDefault(); load(it.getAsFile()); } });
+  $('ctNew').onclick = () => { $('ctMain').hidden = true; $('ctTools').hidden = true; drop.hidden = false; drop.focus(); };
+
+  function load(file) {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, MAXS / Math.max(img.width, img.height)); W = Math.round(img.width * k); H = Math.round(img.height * k);
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+      src = g.getImageData(0, 0, W, H).data; URL.revokeObjectURL(url);
+      cv.width = W; cv.height = H; man = new Uint8Array(W * H); hist = [];
+      bgc = edgeColor(); swatch();
+      if (!$('ctName').value) $('ctName').value = (file.name || '').replace(/\.[^.]+$/, '').replace(/[^\w가-힣ㄱ-ㅎ\-]+/g, '').slice(0, 30);
+      drop.hidden = true; $('ctMain').hidden = false; $('ctTools').hidden = false; run();
+    };
+    img.onerror = () => toast('⚠ 사진을 못 열었어요');
+    img.src = url;
+  }
+  // 가장자리 색 중 제일 많은 색 = 배경색
+  function edgeColor() {
+    const cnt = {}; let best = null, bn = 0;
+    const add = (x, y) => { const i = (y * W + x) * 4, k = (src[i] >> 3) + ',' + (src[i + 1] >> 3) + ',' + (src[i + 2] >> 3); const n = (cnt[k] = (cnt[k] || 0) + 1); if (n > bn) { bn = n; best = [src[i], src[i + 1], src[i + 2]]; } };
+    for (let x = 0; x < W; x += 2) { add(x, 0); add(x, H - 1); }
+    for (let y = 0; y < H; y += 2) { add(0, y); add(W - 1, y); }
+    return best || [255, 255, 255];
+  }
+  const swatch = () => { $('ctBgSw').style.background = `rgb(${bgc.join(',')})`; };
+
+  /* ---------- 배경 지우기 (가장자리에서부터 비슷한 색을 퍼져 나가며) ---------- */
+  function run() {
+    const tol = +$('ctTol').value, N = W * H, near = new Uint8Array(N), out = new Uint8Array(N);
+    for (let p = 0, i = 0; p < N; p++, i += 4) { const dr = src[i] - bgc[0], dg = src[i + 1] - bgc[1], db = src[i + 2] - bgc[2]; near[p] = Math.sqrt(dr * dr + dg * dg + db * db) <= tol ? 1 : 0; if (src[i + 3] < 10) near[p] = 1; }
+    const st = new Int32Array(N); let sp = 0;
+    const seed = p => { if (near[p] && !out[p]) { out[p] = 1; st[sp++] = p; } };
+    for (let x = 0; x < W; x++) { seed(x); seed((H - 1) * W + x); }
+    for (let y = 0; y < H; y++) { seed(y * W); seed(y * W + W - 1); }
+    const flood = () => { while (sp) { const p = st[--sp], x = p % W;
+      if (x > 0) seed(p - 1); if (x < W - 1) seed(p + 1); if (p >= W) seed(p - W); if (p < N - W) seed(p + W); } };
+    flood();
+    if ($('ctHole').checked) {   // 안에 갇힌 배경색 덩어리 중 큰 것 = 구멍
+      const seen = new Uint8Array(N), min = Math.max(40, N * 0.0004);
+      for (let p0 = 0; p0 < N; p0++) { if (!near[p0] || out[p0] || seen[p0]) continue;
+        const comp = []; const q = [p0]; seen[p0] = 1;
+        while (q.length) { const p = q.pop(), x = p % W; comp.push(p);
+          for (const n of [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, p - W, p + W]) if (n >= 0 && n < N && near[n] && !out[n] && !seen[n]) { seen[n] = 1; q.push(n); } }
+        if (comp.length >= min) comp.forEach(p => { out[p] = 1; });
+      }
+    }
+    auto = out; paint();
+  }
+  // 자동 결과 + 손질 → 투명도 (가장자리는 살짝 부드럽게)
+  function mask() {
+    const N = W * H, a = new Float32Array(N);
+    for (let p = 0; p < N; p++) a[p] = man[p] === 1 ? 0 : man[p] === 2 ? 1 : auto[p] ? 0 : 1;
+    const r = +$('ctSoft').value;
+    if (r > 0) { const R = Math.ceil(r), tmp = new Float32Array(N);   // 상자 흐림 가로·세로
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let k = -R; k <= R; k++) { const xx = x + k; if (xx >= 0 && xx < W) { s += a[y * W + xx]; n++; } } tmp[y * W + x] = s / n; }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let k = -R; k <= R; k++) { const yy = y + k; if (yy >= 0 && yy < H) { s += tmp[yy * W + x]; n++; } } const v = s / n; a[y * W + x] = a[y * W + x] ? Math.max(v * 2 - 1, man[y * W + x] === 2 ? 1 : 0) : 0; }
+    }
+    return a;
+  }
+  function paint() {
+    alpha = mask(); const im = cx.createImageData(W, H), d = im.data;
+    for (let p = 0, i = 0; p < W * H; p++, i += 4) { d[i] = src[i]; d[i + 1] = src[i + 1]; d[i + 2] = src[i + 2]; d[i + 3] = Math.round(alpha[p] * (src[i + 3] / 255) * 255); }
+    cx.putImageData(im, 0, 0);
+  }
+
+  /* ---------- 도구 ---------- */
+  const val = (id, f) => { const e = $(id), v = $(id + 'V'); e.oninput = () => { if (v) v.textContent = e.value; f && f(); }; };
+  let tm = 0; const later = f => { clearTimeout(tm); tm = setTimeout(f, 60); };
+  val('ctTol', () => later(run)); val('ctSoft', () => later(paint)); val('ctSize');
+  $('ctHole').onchange = run;
+  const chips = (id, f) => { $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); f(b.dataset.v); }; };
+  chips('ctBg', v => { $('ctView').dataset.bg = v; });
+  chips('ctBrush', v => { brush = v; picking = false; $('ctPick').classList.remove('pink'); });
+  $('ctPick').onclick = () => { picking = !picking; $('ctPick').classList.toggle('pink', picking); toast(picking ? '💧 미리보기에서 배경 부분을 눌러 주세요' : '찍기 그만'); };
+  $('ctUndo').onclick = () => { if (!hist.length) return; man = hist.pop(); paint(); };
+  $('ctClr').onclick = () => { hist.push(man.slice()); man = new Uint8Array(W * H); paint(); };
+
+  // 미리보기 위 → 사진 좌표
+  const at = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height, k: W / r.width }; };
+  let down = false, last = null;
+  const dab = (x, y, rr, v) => { const R2 = rr * rr; for (let yy = Math.max(0, Math.floor(y - rr)); yy <= Math.min(H - 1, Math.ceil(y + rr)); yy++) for (let xx = Math.max(0, Math.floor(x - rr)); xx <= Math.min(W - 1, Math.ceil(x + rr)); xx++) { const dx = xx - x, dy = yy - y; if (dx * dx + dy * dy <= R2) man[yy * W + xx] = v; } };
+  const stroke = e => { const p = at(e), rr = +$('ctSize').value / 2 * p.k, v = +brush;
+    if (last) { const dx = p.x - last.x, dy = p.y - last.y, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (rr / 2 || 1))); for (let i = 1; i <= n; i++) dab(last.x + dx * i / n, last.y + dy * i / n, rr, v); } else dab(p.x, p.y, rr, v);
+    last = p; later(paint); };
+  cv.addEventListener('pointerdown', e => {
+    if (picking) { const p = at(e), i = (Math.floor(p.y) * W + Math.floor(p.x)) * 4; bgc = [src[i], src[i + 1], src[i + 2]]; swatch(); picking = false; $('ctPick').classList.remove('pink'); run(); return; }
+    if (!brush) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); hist.push(man.slice()); if (hist.length > 20) hist.shift(); down = true; last = null; stroke(e); });
+  cv.addEventListener('pointermove', e => { const cur = $('ctCur'), vr = $('ctView').getBoundingClientRect();
+    if (brush) { const s = +$('ctSize').value; Object.assign(cur.style, { display: 'block', width: s + 'px', height: s + 'px', left: e.clientX - vr.left + 'px', top: e.clientY - vr.top + 'px' }); } else cur.style.display = 'none';
+    if (down) stroke(e); });
+  cv.addEventListener('pointerleave', () => { $('ctCur').style.display = 'none'; });
+  window.addEventListener('pointerup', () => { if (down) { down = false; last = null; paint(); } });
+
+  /* ---------- 내보내기: 빈 곳 잘라내고 크기 맞추기 ---------- */
+  function output() {
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (alpha[y * W + x] > 0.04) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) throw new Error('남은 부분이 없어요 · 「얼마나」를 왼쪽으로 옮겨 보세요');
+    const pad = 2; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, tw = +$('ctW').value || w, k = Math.min(1, tw / w) || 1;
+    const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, x0, y0, w, h, 0, 0, c.width, c.height);
+    return c;
+  }
+  const name = () => ($('ctName').value.trim() || 'sticker-' + Date.now().toString(36)).replace(/[\\/:*?"<>|#%\s]+/g, '_').slice(0, 40);
+  const state = (t, bad) => { const e = $('ctState'); e.textContent = t; e.classList.toggle('err', !!bad); };
+  $('ctDown').onclick = () => { try { const a = document.createElement('a'); a.href = output().toDataURL('image/png'); a.download = name() + '.png'; a.click(); } catch (er) { state('⚠ ' + er.message, true); } };
+  $('ctCopy').onclick = () => { try { output().toBlob(async b => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast('📋 복사했어요'); } catch (er) { state('⚠ 이 브라우저는 그림 복사가 안 돼요', true); } }, 'image/png'); } catch (er) { state('⚠ ' + er.message, true); } };
+
+  // 깃허브 stickers/ 폴더에 올리기 (토큰은 브라우저 vault.cfg 에만)
+  const tgt = () => { const cfg = store.json('vault.cfg', null) || {}; const r = (typeof Repo !== 'undefined' && Repo.info()) || (cfg.owner ? { owner: cfg.owner, repo: 'workshop' } : null); return { r, tok: cfg.token || '' }; };
+  $('ctSave').onclick = async () => {
+    const { r, tok } = tgt();
+    if (!tok || !r) { state('🗂 보관함에서 깃허브 토큰을 먼저 설정해 주세요', true); return; }
+    let data; try { data = output().toDataURL('image/png'); } catch (er) { state('⚠ ' + er.message, true); return; }
+    const nm = name(), path = `stickers/${nm}.png`, url = `https://api.github.com/repos/${r.owner}/${r.repo}/contents/${encodeURIComponent('stickers')}/${encodeURIComponent(nm + '.png')}`;
+    const h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: `Bearer ${tok}` };
+    try {
+      state('☁ 올리는 중…');
+      const old = await fetch(url + '?t=' + Date.now(), { headers: h, cache: 'no-store' });
+      if (old.ok && !confirm(`「${nm}」 스티커가 이미 있어요. 바꿀까요?`)) { state('저장 안 했어요'); return; }
+      const sha = old.ok ? (await old.json()).sha : undefined;
+      const res = await fetch(url, { method: 'PUT', headers: h, cache: 'no-store', body: JSON.stringify({ message: `🌟 스티커: ${nm}`, content: data.split(',')[1], sha }) });
+      if (!res.ok) throw new Error(res.status === 401 ? '토큰이 맞지 않거나 만료됐어요' : res.status === 403 ? '토큰 권한을 확인해 주세요 (Contents 읽기·쓰기)' : `올리기 실패 (${res.status})`);
+      store.remove && store.remove('lab.repo.stickers');   // 소재 페이지가 새로 읽게
+      state(`✔ ${path} 에 저장했어요 ♡ 1~2분 뒤 🧺 소재에 떠요`);
+      toast('🌟 스티커 폴더에 저장했어요');
+    } catch (er) { state('⚠ ' + er.message, true); }
+  };
+})();
+</script>
+</body>
+</html>

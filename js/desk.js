@@ -23,6 +23,7 @@ const Desk = (() => {
     'inbox.html': ['📥', '우편함', 'inbox', 'book'],
     'scrap.html': ['📎', '스크랩', 'scrap', 'ooc'],
     'assets.html': ['🧺', '소재', 'assets', 'deco'],
+    'cutout.html': ['🧪', '누끼 따기', 'cutout', 'deco'],
     'vault.html': ['🗂', '보관함', 'archive', 'book'],
     'view.html': ['🗂', '글 보기', 'view', 'book'],
     'fav.html': ['🔖', '북마크', 'bookmark', 'book'],
