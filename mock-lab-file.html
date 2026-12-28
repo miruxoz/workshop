@@ -358,7 +358,15 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 .lf-cover .meta > span:nth-child(odd){color:var(--mu)}
 .lf-cover .lbl{color:var(--ac2);font-size:11px;letter-spacing:.1em}
 .lf-cover .hd{min-height:0;padding-right:46%}
-.lf-cover .lf-stw{display:flex;justify-content:flex-end;margin:-14px 10px 6px}
+.lf-cover .lf-stw{position:absolute;left:38.5%;top:34px;z-index:1;margin:0}
+.lf-cover .lf-stw .st{font-size:13px;padding:3px 8px;letter-spacing:.12em}
+.lf-cover .lf-stw .st small{font-size:8px;letter-spacing:.02em}
+.lf-cover .lf-sum{z-index:2}
+.lf-cover .meta{margin-bottom:6px!important}
+/* 동그라미 도장 */
+body.st-o .lf-cover .lf-stw .st{border-radius:50%;width:72px;height:72px;box-sizing:border-box;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;letter-spacing:0;font-size:12px;line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 0 3px var(--ac2);transform:rotate(-12deg)}
+body.st-o .lf-cover .lf-stw .st small{font-size:7px;letter-spacing:0;margin-top:2px;max-width:56px;text-align:center;line-height:1.2}
+body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-cover .st{display:inline-block;transform:rotate(-8deg)}
 .lf-sum{position:absolute;right:-4px;top:-6px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:10px 12px 8px;line-height:22px;
   background-image:repeating-linear-gradient(transparent 0 21px,rgba(229,122,174,.18) 21px 22px);background-position:0 31px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
@@ -400,12 +408,13 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
   .lf-sbd{padding:18px 16px 54px}
 }
 </style></head>
-<body data-hd="h6">
+<body data-hd="h6" class="rx-ko">
 <button class="lf-mb" id="lfMb" title="시안 메뉴"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="lf-menu" id="lfMenu">
   <div class="lf-mr"><b>본문 글꼴</b><span class="lf-sw" id="lfSw"><button data-f="" class="on">Mona12</button><button data-f="f-heul">묘은흘림</button><button data-f="f-ttob">묘은또박</button></span></div>
+  <div class="lf-mr"><b>도장 모양</b><span class="lf-sw" id="lfSt"><button data-v="" class="on">네모</button><button data-v="st-o">동그라미</button></span></div>
   <div class="lf-mr"><b>처방전 모양</b><span class="lf-sw" id="lfRx"><button data-v="" class="on">処方箋 양식</button><button data-v="rx-b">약 봉투</button></span></div>
-  <div class="lf-mr"><b>처방전 글씨</b><span class="lf-sw" id="lfRxL"><button data-v="" class="on">일본어 + 한국어</button><button data-v="rx-ko">한국어만</button></span></div>
+  <div class="lf-mr"><b>처방전 글씨</b><span class="lf-sw" id="lfRxL"><button data-v="rx-ko" class="on">한국어만</button><button data-v="">일본어 + 한국어</button></span></div>
   <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h1">인덱스 탭</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button><button data-v="h6" class="on">스티커</button><button data-v="h7">꼬리표</button><button data-v="h8">옛날 창</button><button data-v="h9">큰 번호</button></span></div>
   <div class="lf-mr"><b>칸 제목 글꼴</b><span class="lf-sw" id="lfHf"><button data-v="Mona12" class="on">Mona12</button><button data-v="DonguriDuel">Donguri</button><button data-v="NostalgicMyoeunHeullim">묘은흘림</button><button data-v="BelovedMyoeunttobak">묘은또박</button></span></div>
   <p>✂ 시안 · 오른쪽 인덱스 탭(폰은 위)으로 보고서 ↔ 무의식 · 왼쪽 쪽지는 마우스를 올리면 들리고, 누르면 꺼내져서 전부 읽혀요 · 오른쪽 종이는 스크롤 · 오른쪽 아래 접힌 귀퉁이(めくる = 넘기기)를 누르면 1쪽 ↔ 2쪽 · 왼쪽 감정지표를 눌러도 2쪽으로 가요 · 노란 종이는 장식이에요</p>
@@ -774,6 +783,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   mb.onclick=function(){ mb.classList.toggle('on'); mn.classList.toggle('on'); };
   document.getElementById('lfRx').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('rx-b',b.dataset.v==='rx-b'); };
   document.getElementById('lfRxL').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('rx-ko',b.dataset.v==='rx-ko'); };
+  document.getElementById('lfSt').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('st-o',b.dataset.v==='st-o'); };
   document.getElementById('lfHd').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.dataset.hd=b.dataset.v; setTimeout(again,60); };
   document.getElementById('lfHf').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.style.setProperty('--hf',/Myoeun/.test(b.dataset.v)?'MikiyuKanji,'+b.dataset.v:b.dataset.v); setTimeout(again,60); };
   document.getElementById('lfSw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
