@@ -111,20 +111,28 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 /* 처방전 A = 処方箋 양식 */
 .lf-rxB{display:none}
 body.rx-b .lf-rxA{display:none} body.rx-b .lf-rxB{display:block}
-.lf-rxA{color:var(--tx);--rl:#7fcfcb}
-.lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--fl);line-height:1.2}
+.lf-rxA{color:var(--tx);--rl:#a9cdef;--rs:#4a8fd0;--rb:#eaf3fd}
+.lf-rxA i{font-style:normal}
+.lf-rxA .k{display:none}
+body.rx-ko .lf-rxA .j{display:none} body.rx-ko .lf-rxA .k{display:inline}
+body.rx-ko .lf-rxA .t small{display:none}
+body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
+.lf-rxp .fc:has(.lf-rxA){background:#f4f9ff}
+body.rx-b .lf-rxp .fc{background:#f3fbfa}
+.lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--rs);line-height:1.2}
 .lf-rxA .t small{display:block;font-size:9px;letter-spacing:.1em;color:var(--mu)}
 .lf-rxA .nt{text-align:center;font-size:8.5px;color:var(--mu);margin:2px 0 6px;letter-spacing:-.02em}
-.lf-rxA table{width:100%;border-collapse:collapse;border:1px solid var(--fl);font-size:10.5px;line-height:1.55;background:#fff}
-.lf-rxA th{width:3.8em;white-space:nowrap;font-weight:normal;color:var(--fl);border:1px solid var(--rl);padding:3px 2px;text-align:center;vertical-align:middle;background:#e8f8f7;font-size:10px;line-height:1.25}
+.lf-rxA table{width:100%;border-collapse:collapse;border:1px solid var(--rs);font-size:10.5px;line-height:1.55;background:#fff}
+.lf-rxA th{width:3.8em;white-space:nowrap;font-weight:normal;color:var(--rs);border:1px solid var(--rl);padding:3px 2px;text-align:center;vertical-align:middle;background:var(--rb);font-size:10px;line-height:1.25}
 .lf-rxA th small{display:block;font-size:8px;color:var(--mu)}
 .lf-rxA td{border:1px solid var(--rl);padding:3px 6px;vertical-align:middle;position:relative}
+.lf-rxA td:has(.in){padding-right:34px}
 .lf-rxA td b{font-weight:normal;font-size:11.5px}
-.lf-rxA .sx{float:right;border:1px solid var(--rl);border-radius:50%;width:15px;height:15px;line-height:13px;text-align:center;font-size:9px;color:var(--fl)}
+.lf-rxA .sx{float:right;border:1px solid var(--rl);border-radius:50%;width:15px;height:15px;line-height:13px;text-align:center;font-size:9px;color:var(--rs)}
 .lf-rxA tr.rp td{padding:6px 7px 5px;vertical-align:top}
 .lf-rxA .rpx,.lf-rxB .rpx{font-size:14px;color:var(--ac2);font-style:italic;margin-right:2px;line-height:1}
 .lf-rxA .rp .lf-cl{margin-top:2px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-.lf-rxA .us{margin-top:4px;padding-top:3px;border-top:1px dashed var(--rl);font-size:9.5px;color:var(--fl)}
+.lf-rxA .us{margin-top:4px;padding-top:3px;border-top:1px dashed var(--rl);font-size:9.5px;color:var(--rs)}
 .lf-rxA .us small{color:var(--mu)}
 .lf-rxA .in,.lf-rxB .in{position:absolute;right:5px;top:50%;margin-top:-13px;width:26px;height:26px;border:1.5px solid #e2577f;border-radius:50%;color:#e2577f;font-size:8px;line-height:1.15;text-align:center;padding-top:4px;box-sizing:border-box;transform:rotate(-12deg);font-style:normal;opacity:.85}
 .lf-rxA .ft,.lf-rxB .ft{display:flex;justify-content:space-between;font-size:8.5px;color:var(--mu);margin-top:5px;letter-spacing:.04em}
@@ -397,6 +405,7 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 <div class="lf-menu" id="lfMenu">
   <div class="lf-mr"><b>본문 글꼴</b><span class="lf-sw" id="lfSw"><button data-f="" class="on">Mona12</button><button data-f="f-heul">묘은흘림</button><button data-f="f-ttob">묘은또박</button></span></div>
   <div class="lf-mr"><b>처방전 모양</b><span class="lf-sw" id="lfRx"><button data-v="" class="on">処方箋 양식</button><button data-v="rx-b">약 봉투</button></span></div>
+  <div class="lf-mr"><b>처방전 글씨</b><span class="lf-sw" id="lfRxL"><button data-v="" class="on">일본어 + 한국어</button><button data-v="rx-ko">한국어만</button></span></div>
   <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h1">인덱스 탭</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button><button data-v="h6" class="on">스티커</button><button data-v="h7">꼬리표</button><button data-v="h8">옛날 창</button><button data-v="h9">큰 번호</button></span></div>
   <div class="lf-mr"><b>칸 제목 글꼴</b><span class="lf-sw" id="lfHf"><button data-v="Mona12" class="on">Mona12</button><button data-v="DonguriDuel">Donguri</button><button data-v="NostalgicMyoeunHeullim">묘은흘림</button><button data-v="BelovedMyoeunttobak">묘은또박</button></span></div>
   <p>✂ 시안 · 오른쪽 인덱스 탭(폰은 위)으로 보고서 ↔ 무의식 · 왼쪽 쪽지는 마우스를 올리면 들리고, 누르면 꺼내져서 전부 읽혀요 · 오른쪽 종이는 스크롤 · 오른쪽 아래 접힌 귀퉁이(めくる = 넘기기)를 누르면 1쪽 ↔ 2쪽 · 왼쪽 감정지표를 눌러도 2쪽으로 가요 · 노란 종이는 장식이에요</p>
@@ -641,12 +650,12 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
-        '<div class="t">処 方 箋<small>처방전</small></div><div class="nt">（どの心の薬局でも有効です）</div>'+
-        '<table><tr><th>患者<small>환자</small></th><td><b>사쿠라바 쿄헤이</b> 様<span class="sx">男</span></td></tr>'+
-        '<tr><th>交付日<small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
-        '<tr class="rp"><th>処方<small>처방</small></th><td><span class="rpx">Rp.</span><div class="lf-cl" style="--cl:6">'+I((REP.secs['처방']||[]).join(' '))+'</div><div class="us">1日1回 · 頓服 <small>(필요할 때)</small></div></td></tr>'+
-        '<tr><th>医師<small>담당의</small></th><td>쿄냐연구소 심리분석실<span class="in">分析<br>済</span></td></tr></table>'+
-        '<div class="ft"><span>No.'+MD.no+'</span><span>KYONYA LAB · 心理分析室</span></div></div>'+
+        '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
+        '<table><tr><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span></td></tr>'+
+        '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
+        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div><div class="us"><i class="j">1日1回 · 頓服 <small>(필요할 때)</small></i><i class="k">하루 1번 · 필요할 때</i></div></td></tr>'+
+        '<tr><th><i class="j">医師</i><small>담당의</small></th><td>쿄냐연구소 심리분석실<span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr></table>'+
+        '<div class="ft"><span>No.'+MD.no+'</span><span><i class="j">KYONYA LAB · 心理分析室</i><i class="k">쿄냐연구소 · 심리분석실</i></span></div></div>'+
         '<div class="lf-rxB"><div class="t"><span>お く す り</span><small>약 봉투</small></div>'+
         '<div class="nm"><b>사쿠라바 쿄헤이</b> 様</div>'+
         '<div class="ck"><span>内服</span><span class="on">頓服</span><span>外用</span></div>'+
@@ -764,6 +773,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   var mb=document.getElementById('lfMb'), mn=document.getElementById('lfMenu');
   mb.onclick=function(){ mb.classList.toggle('on'); mn.classList.toggle('on'); };
   document.getElementById('lfRx').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('rx-b',b.dataset.v==='rx-b'); };
+  document.getElementById('lfRxL').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('rx-ko',b.dataset.v==='rx-ko'); };
   document.getElementById('lfHd').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.dataset.hd=b.dataset.v; setTimeout(again,60); };
   document.getElementById('lfHf').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.style.setProperty('--hf',/Myoeun/.test(b.dataset.v)?'MikiyuKanji,'+b.dataset.v:b.dataset.v); setTimeout(again,60); };
   document.getElementById('lfSw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
