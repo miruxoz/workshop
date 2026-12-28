@@ -6,7 +6,6 @@
 @font-face{font-family:DonguriDuel;src:url(fonts/x10y12pxDonguriDuel.woff) format("woff");font-display:swap}
 @font-face{font-family:NostalgicMyoeunHeullim;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_MyoeunHeullim-Rg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:BelovedMyoeunttobak;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Myoeunddobak-Rg.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Puzzle;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2606-1@1.1/PuzzleSans.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{--lff:MikiyuKanji,Mona12,sans-serif;--lfs:12px;margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
@@ -74,7 +73,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-base{position:absolute;left:4%;right:2%;top:96px;bottom:12px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.06);transform:rotate(-.8deg);z-index:1;
   background-image:repeating-linear-gradient(0deg,#d9eeee 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,#d9eeee 0 1px,transparent 1px 14px)}
 .lf-base .lf-toc{position:absolute;right:6%;bottom:18px;width:42%}
-.lf-toc .tt{font-family:Puzzle,var(--lff);font-size:15px;color:var(--tx);border-bottom:1px solid var(--tx);padding-bottom:4px;margin-bottom:4px}
+.lf-toc .tt{font-family:var(--lff);font-size:15px;color:var(--tx);border-bottom:1px solid var(--tx);padding-bottom:4px;margin-bottom:4px}
 .lf-toc .tt small{font-family:var(--lff);font-size:10px;color:var(--mu);margin-left:6px}
 .lf-toc ol{list-style:none;margin:0;padding:0;line-height:19px}
 .lf-toc a{display:flex;gap:6px;color:var(--tx);cursor:pointer}
@@ -95,23 +94,24 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-idc tr:last-child>*{border-bottom:0}
 .lf-idc .bc{height:16px;margin:0 14px 10px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.55;width:45%}
 /* 소견 카드 (책장처럼 넘기기) */
-.lf-op{padding:0;background:none;border:0;box-shadow:none;height:var(--h,164px);perspective:1300px}
-.lf-op .fl{position:relative;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.1,.3,1)}
-.lf-op.flip .fl{transform:rotateY(-176deg)}
-.lf-op .fc,.lf-op .bc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px 14px 10px;border:1px solid rgba(0,0,0,.12);box-shadow:2px 3px 0 rgba(0,0,0,.07)}
-.lf-op .fc{background-color:#fff}
-.lf-op .bc{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background-color:#fffbe6}
-.lf-op .bc .lf-stamp{transform:rotate(-8deg);font-size:13px}
-.lf-op .sc{height:calc(100% - 34px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.lf-op{height:var(--h,300px);padding:12px 14px 10px;cursor:default}
+.lf-op .sc{height:calc(100% - 26px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
 .lf-op .sc::-webkit-scrollbar{display:none}
-.lf-op .hint{position:absolute;left:14px;bottom:3px;font-size:9px;color:var(--ac2);line-height:1.4}
-.lf-op.flip:hover{transform:rotate(var(--r))}
-.lf-op.flip{z-index:30}
+.lf-rxp{padding:0;background:none;border:0;box-shadow:none;perspective:1500px}
+.lf-rxp .fl{position:relative;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.45,.1,.3,1)}
+.lf-rxp.flip .fl{transform:rotateY(-178deg)}
+.lf-rxp .fc,.lf-rxp .bc{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;padding:12px 14px 24px}
+.lf-rxp .fc{position:relative}
+.lf-rxp .bc{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;background:#fffbe6}
+.lf-rxp .bc .lf-stamp{position:static;margin:auto;transform:rotate(-8deg);font-size:13px}
+.lf-rxp .hint{position:absolute;left:14px;bottom:8px;font-size:9px;color:var(--ac2);line-height:1.4}
+.lf-rxp.flip{z-index:30}
+.lf-rxp.flip:hover{transform:rotate(var(--r))}
 .lf-stk{position:absolute;z-index:25;pointer-events:none;stroke:#e57aae;stroke-width:1;stroke-linejoin:round;filter:drop-shadow(1px 1.5px 0 rgba(0,0,0,.12))}
 .lf-bk{padding:0;height:122px;box-shadow:3px 4px 0 rgba(0,0,0,.08)}
 .cv{height:100%;padding:14px 16px;display:flex;flex-direction:column;background:var(--hl);border-left:8px solid var(--ac);color:var(--tx);background-image:radial-gradient(rgba(229,122,174,.18) 1px,transparent 1.5px);background-size:9px 9px}
 .cv small{font-size:9px;letter-spacing:.3em;color:var(--ac2)}
-.cv b{font-weight:normal;font-family:Puzzle,var(--lff);font-size:19px;margin-top:6px}
+.cv b{font-weight:normal;font-family:var(--lff);font-size:19px;margin-top:6px}
 .cv span{color:var(--mu)}
 .cv em{font-style:normal;position:absolute;right:12px;top:12px;font-size:10px;color:var(--ac2)}
 .lf-b3{position:fixed;z-index:101;perspective:1400px;transition:left .45s cubic-bezier(.3,1.2,.5,1),top .45s cubic-bezier(.3,1.2,.5,1),transform .45s cubic-bezier(.3,1.2,.5,1);transform-origin:0 0;font-family:var(--lff);font-size:var(--lfs);color:var(--tx)}
@@ -204,25 +204,15 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-sht.cur{cursor:default;transform:none;background-color:#fff}
 .lf-sht.cur > *{opacity:1;transition-delay:.15s}
 .lf-shh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;height:28px}
-.lf-shh b{font-weight:normal;font-family:var(--hf,Puzzle),MikiyuKanji,DonguriDuel,Mona12,sans-serif;font-size:14px;color:var(--tx)}
+.lf-shh b{font-weight:normal;font-family:var(--hf,Mona12),MikiyuKanji,DonguriDuel,Mona12,sans-serif;font-size:14px;color:var(--tx)}
 .lf-shh b small{font-family:var(--lff);font-size:10px;color:var(--mu);margin-left:6px;letter-spacing:.05em}
+.lf-shh em i{font-style:normal}
 .lf-shh em{font-style:normal;font-size:10px;color:var(--ac2);white-space:nowrap}
 /* ① 인덱스 탭 */
 body[data-hd=h1] .lf-shh{height:auto;margin-bottom:12px;border-bottom:1.5px solid var(--ac2);align-items:flex-end;justify-content:flex-start;gap:0}
 body[data-hd=h1] .lf-shh b{background:var(--ac2);color:#fff;padding:4px 14px 3px;border-radius:7px 7px 0 0;font-size:14px;line-height:1.4}
 body[data-hd=h1] .lf-shh b small{color:#fff;opacity:.85}
 body[data-hd=h1] .lf-shh em{order:-1;background:var(--mt);color:var(--fl);padding:4px 8px 3px;border-radius:7px 7px 0 0;margin-right:3px;line-height:1.4}
-/* ② 형광펜 */
-body[data-hd=h2] .lf-shh{height:auto;margin-bottom:10px;padding-bottom:4px;border-bottom:1px dotted #c9cdd3;align-items:baseline}
-body[data-hd=h2] .lf-shh b{font-size:17px;background:linear-gradient(transparent 58%,var(--mt) 58% 92%,transparent 92%);padding:0 4px}
-body[data-hd=h2] .lf-shh b small{display:block;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:0 0 0 1px;color:var(--fl)}
-body[data-hd=h2] .lf-shh em{color:var(--mu)}
-/* ③ 서류 칸 */
-body[data-hd=h3] .lf-shh{height:auto;margin-bottom:12px;border:1px solid var(--tx);align-items:stretch;gap:0;justify-content:flex-start}
-body[data-hd=h3] .lf-shh b{flex:1;padding:4px 10px;font-size:13px;line-height:1.5}
-body[data-hd=h3] .lf-shh b::before{content:"■ ";color:var(--ac2)}
-body[data-hd=h3] .lf-shh b small{float:right;margin-top:2px;letter-spacing:.15em;text-transform:uppercase}
-body[data-hd=h3] .lf-shh em{order:-1;border-right:1px solid var(--tx);background:var(--hl);color:var(--tx);padding:4px 8px;display:flex;align-items:center}
 /* ④ 리본 */
 body[data-hd=h4] .lf-shh{height:auto;margin:0 0 12px -12px;align-items:center}
 body[data-hd=h4] .lf-shh b{background:var(--ac);color:#fff;padding:3px 20px 2px 14px;font-size:14px;line-height:1.5;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);text-shadow:1px 1px 0 rgba(0,0,0,.08)}
@@ -234,6 +224,30 @@ body[data-hd=h5] .lf-shh b{font-family:var(--hf,NostalgicMyoeunHeullim),Nostalgi
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%2343d3cf' stroke-width='1.2'/%3E%3C/svg%3E") 0 100%/12px 5px repeat-x}
 body[data-hd=h5] .lf-shh b::before{content:"✦ ";font-size:12px;color:var(--mt2)}
 body[data-hd=h5] .lf-shh b small{font-family:var(--lff);color:var(--mu)}
+/* ⑥ 스티커 */
+body[data-hd=h6] .lf-shh{height:auto;margin-bottom:12px;align-items:center;justify-content:flex-start;gap:8px}
+body[data-hd=h6] .lf-shh b{background:#fff;border:1px solid var(--ac2);border-radius:20px;padding:3px 14px 2px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--mt),2px 3px 0 4px rgba(67,211,207,.25);transform:rotate(-1.5deg);font-size:14px;line-height:1.5}
+body[data-hd=h6] .lf-shh b::before{content:"♡ ";color:var(--ac2)}
+body[data-hd=h6] .lf-shh em{margin-left:auto;color:var(--mu)}
+/* ⑦ 꼬리표 */
+body[data-hd=h7] .lf-shh{height:auto;margin-bottom:12px;align-items:center;justify-content:flex-start;gap:10px;border-bottom:1px dashed var(--ac2);padding-bottom:6px}
+body[data-hd=h7] .lf-shh b{position:relative;background:var(--hl);border:1px solid var(--ac2);padding:2px 12px 1px 22px;font-size:14px;line-height:1.5;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+body[data-hd=h7] .lf-shh b::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-3px;border:1px solid var(--ac2);border-radius:50%;background:#fff}
+body[data-hd=h7] .lf-shh em{margin-left:auto}
+/* ⑧ 옛날 창 제목줄 */
+body[data-hd=h8] .lf-shh{height:auto;margin-bottom:12px;align-items:center;background:linear-gradient(90deg,var(--ac2),#f7c2dc);border:1px solid var(--tx);padding:2px 4px 2px 8px}
+body[data-hd=h8] .lf-shh b{color:#fff;font-size:13px;line-height:1.5}
+body[data-hd=h8] .lf-shh b small{color:#fff;opacity:.9}
+body[data-hd=h8] .lf-shh em{color:var(--tx);font-size:0;display:flex;gap:2px}
+body[data-hd=h8] .lf-shh em::before,body[data-hd=h8] .lf-shh em::after{font-size:9px;line-height:12px;width:14px;text-align:center;background:#fff;border:1px solid var(--tx)}
+body[data-hd=h8] .lf-shh em::before{content:"_"}
+body[data-hd=h8] .lf-shh em::after{content:"×"}
+/* ⑨ 큰 번호 */
+body[data-hd=h9] .lf-shh{height:auto;margin-bottom:12px;align-items:flex-end;justify-content:flex-start;gap:10px;border-bottom:3px double var(--tx);padding-bottom:4px}
+body[data-hd=h9] .lf-shh em{order:-1;font-size:30px;line-height:.9;color:#fff;-webkit-text-stroke:1px var(--ac2);text-shadow:2px 2px 0 var(--mt)}
+body[data-hd=h9] .lf-shh em i{display:none}
+body[data-hd=h9] .lf-shh b{font-size:15px;display:flex;flex-direction:column-reverse}
+body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac2)}
 .lf-sbd{position:absolute;inset:0;overflow-y:auto;padding-bottom:40px!important;background-image:repeating-linear-gradient(transparent 0 22px,var(--ln) 22px 23px);background-attachment:local;background-position:0 21px;line-height:23px;scrollbar-width:none;overscroll-behavior:contain;padding:22px 22px 54px}
 .lf-sht:not(:has(.lf-nav)) .lf-sbd{padding-bottom:26px}
 .lf-sbd::-webkit-scrollbar{display:none}
@@ -322,7 +336,8 @@ body[data-hd=h5] .lf-shh b small{font-family:var(--lff);color:var(--mu)}
   .lf-idc{width:100%}
   .lf-op{height:220px}
   .lf-stk{display:none}
-  .lf-op.flip .fl{transform:rotateY(-176deg) translateX(-4%)}
+  .lf-op{height:260px}
+  .lf-rxp.flip .fl{transform:rotateY(-178deg) translateX(-4%)}
   .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;order:9;padding:14px;transform:none}
   .lf-base .lf-toc{position:static;width:auto}
   .lf-b3.open{margin-left:0}
@@ -335,12 +350,12 @@ body[data-hd=h5] .lf-shh b small{font-family:var(--lff);color:var(--mu)}
   .lf-sbd{padding:18px 16px 54px}
 }
 </style></head>
-<body>
+<body data-hd="h1">
 <button class="lf-mb" id="lfMb" title="시안 메뉴"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="lf-menu" id="lfMenu">
   <div class="lf-mr"><b>본문 글꼴</b><span class="lf-sw" id="lfSw"><button data-f="" class="on">Mona12</button><button data-f="f-heul">묘은흘림</button><button data-f="f-ttob">묘은또박</button></span></div>
-  <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h0" class="on">지금</button><button data-v="h1">인덱스 탭</button><button data-v="h2">형광펜</button><button data-v="h3">서류 칸</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button></span></div>
-  <div class="lf-mr"><b>칸 제목 글꼴</b><span class="lf-sw" id="lfHf"><button data-v="Puzzle" class="on">Puzzle</button><button data-v="Mona12">Mona12</button><button data-v="DonguriDuel">Donguri</button><button data-v="NostalgicMyoeunHeullim">묘은흘림</button><button data-v="BelovedMyoeunttobak">묘은또박</button></span></div>
+  <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h1" class="on">인덱스 탭</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button><button data-v="h6">스티커</button><button data-v="h7">꼬리표</button><button data-v="h8">옛날 창</button><button data-v="h9">큰 번호</button></span></div>
+  <div class="lf-mr"><b>칸 제목 글꼴</b><span class="lf-sw" id="lfHf"><button data-v="Mona12" class="on">Mona12</button><button data-v="DonguriDuel">Donguri</button><button data-v="NostalgicMyoeunHeullim">묘은흘림</button><button data-v="BelovedMyoeunttobak">묘은또박</button></span></div>
   <p>✂ 시안 · 오른쪽 인덱스 탭(폰은 위)으로 보고서 ↔ 무의식 · 왼쪽 쪽지는 마우스를 올리면 들리고, 누르면 꺼내져서 전부 읽혀요 · 오른쪽 종이는 스크롤 · 오른쪽 아래 접힌 귀퉁이(めくる = 넘기기)를 누르면 1쪽 ↔ 2쪽 · 왼쪽 감정지표를 눌러도 2쪽으로 가요 · 노란 종이는 장식이에요</p>
 </div>
 
@@ -511,7 +526,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   /* ---------- 종이 묶음 (보이는 탭에서 만들어야 길이를 잴 수 있어요) ---------- */
   var NAV='<div class="lf-nav"><button data-d="-1">◀ まえ</button><span class="lf-dots"></span><button data-d="1">click!</button></div>';
   function sects(keys,doc,start){ return keys.filter(function(k){ return doc.secs[k]; }).map(function(k,ki){ var f=SEC[k];
-    return '<div class="lf-sec" id="'+el_id(k)+'"><div class="lf-shh"><b>'+E(nm(k))+'<small>'+E(f[0])+'</small></b><em>記録 '+nn(ki+(start||0))+'</em></div>'+f[1](doc.secs[k]).join('')+'</div>'; }).join(''); }
+    return '<div class="lf-sec" id="'+el_id(k)+'"><div class="lf-shh"><b>'+E(nm(k))+'<small>'+E(f[0])+'</small></b><em><i>記録 </i>'+nn(ki+(start||0))+'</em></div>'+f[1](doc.secs[k]).join('')+'</div>'; }).join(''); }
   var el_id=function(k){ return 'sec-'+k; };
   function deck(el,pages){
     el.innerHTML='<div class="lf-deco"></div>'; var N=pages.length, sheets=pages.map(function(h,i){ var s=document.createElement('div'); s.className='lf-sht'; s.innerHTML='<div class="lf-sbd">'+h+'</div>'+(N>1?'<span class="lf-pgn"><b>'+(i+1)+'</b> / '+N+' · めくる</span><span class="lf-ear" title="넘기기"></span>':''); el.appendChild(s); return s; });
@@ -580,14 +595,15 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     '<div class="lf-it lf-heart" style="--x:2%;--y:214px;--w:44%;--r:2deg;--z:9"><div class="lf-clip"></div><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
-    '<div class="lf-it lf-op" style="--x:56%;--y:24px;--w:41%;--r:4deg;--z:9;--h:290px"><div class="fl"><div class="fc lf-memo"><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div><span class="hint">↺ 넘기기</span></div>'+
-      '<div class="bc lf-memo"><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↻ 되돌리기</span></div></div></div>'+
-    '<div class="lf-it lf-slip" style="--x:49%;--y:262px;--w:48%;--r:-4.5deg;--z:10"><div class="k"><span>処方箋 · 처방전</span><span>No.'+MD.no+'</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:3">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
+    '<div class="lf-it lf-op lf-memo" style="--x:51%;--y:22px;--w:46%;--r:2.5deg;--z:8;--h:440px"><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
+    '<div class="lf-it lf-rxp" style="--x:49%;--y:96px;--w:34%;--r:-3deg;--z:12"><div class="fl">'+
+      '<div class="fc lf-slip"><div class="k"><span>処方箋 · 처방전</span><span>No.'+MD.no+'</span></div><span class="lf-seal">分析<br>済</span><span class="rx">Rx.</span><div class="lf-cl" style="--cl:6">'+I((REP.secs['처방']||[]).join(' '))+'</div><span class="hint">↶ 넘기면 소견</span></div>'+
+      '<div class="bc lf-slip"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
     '<div class="lf-it lf-stamp" style="--x:10%;--y:560px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
     repL.insertAdjacentHTML('beforeend',ST('star','51%','196px',30,-12,'#f7a9cf')+ST('heart','89%','276px',26,14,'#bfeeec')+ST('spark','4%','4px',22,0,'#fde3ef')+ST('star','6%','508px',22,18,'#bfeeec')+ST('heart','30%','655px',20,-10,'#f7a9cf')+ST('spark','47%','470px',18,0,'#f7a9cf'));
-    var op=repL.querySelector('.lf-op'); op.addEventListener('click',function(){ op.classList.toggle('flip'); });   // 소견 카드 = 책장처럼 넘어가요
+    var rx=repL.querySelector('.lf-rxp'); rx.addEventListener('click',function(){ rx.classList.toggle('flip'); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL);
   }
@@ -665,7 +681,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
 
   /* ---------- 왼쪽 쪽지 꺼내기 ---------- */
   var ov=document.getElementById('lfOv'), out=null;
-  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart):not(.lf-op)').forEach(function(p){
+  function pick(root){ root.querySelectorAll('.lf-it:not(.lf-toc):not(.lf-stamp):not(.lf-heart):not(.lf-op):not(.lf-rxp)').forEach(function(p){
     p.addEventListener('click',function(){ if(out) return;
       var r=p.getBoundingClientRect(), c=p.cloneNode(true), W=Math.min(innerWidth-40,420);
       c.classList.add('lf-big'); Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,transform:getComputedStyle(p).transform});
