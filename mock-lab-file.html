@@ -50,6 +50,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 /* ===== 왼쪽: 붙여 둔 것들 (고정) ===== */
 .lf-it{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.4,.5,1);cursor:pointer;z-index:var(--z,5);color:var(--tx);background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:12px 14px}
 .lf-it:hover{transform:rotate(calc(var(--r) * .4)) translateY(-6px);z-index:20}
+.lf-it.lf-op:hover{transform:rotate(var(--r));z-index:var(--z,5)}
 .lf-it h4{margin:0 0 8px;font-weight:normal;font-size:11px;color:var(--ac2);letter-spacing:.1em;display:flex;justify-content:space-between;gap:6px}
 .lf-it h4 small{color:var(--mu);letter-spacing:0}
 .lf-cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cl,4);overflow:hidden}
