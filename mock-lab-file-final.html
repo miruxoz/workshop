@@ -122,7 +122,12 @@ body.rx-b .lf-rxA{display:none} body.rx-b .lf-rxB{display:block}
 body.rx-ko .lf-rxA .j{display:none} body.rx-ko .lf-rxA .k{display:inline}
 body.rx-ko .lf-rxA .t small{display:none}
 body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
-.lf-rxp .fc:has(.lf-rxA){background:#f4f9ff}
+.lf-rxp .fc:has(.lf-rxA){background-color:#f4f9ff;background-image:url("https://i.postimg.cc/7LzcNPgF/205ef5190c8d09f59f2a72c3c98d7bec.jpg");background-repeat:repeat;background-size:200px auto;background-position:0 0;
+  text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}   /* 처방전: 땡땡이 배경 · 글자 흰색 1px 테두리 */
+.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{background:#fff}
+.lf-rxA tr.r1 td{padding-right:40px}
+.lf-rxA tr.r1 .in{top:auto;bottom:-15px;margin-top:0;right:6px;width:28px;height:28px;padding-top:5px;z-index:2;background:rgba(255,255,255,.55)}   /* 분석 완료 도장 = 환자 · 발행일 사이 줄 오른쪽 */
+.lf-rxA .sx{float:none;display:inline-block;margin-left:6px;background:#fff;vertical-align:1px}
 body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--rs);line-height:1.2}
 .lf-rxA .t small{display:block;font-size:9px;letter-spacing:.1em;color:var(--mu)}
@@ -893,10 +898,10 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
         '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
-        '<table><tr><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span></td></tr>'+
+        '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
         '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
         '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
-        '<tr><th><i class="j">医師</i><small>담당의</small></th><td>쿄냐연구소 심리분석실<span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr></table>'+
+        '</table>'+
         '<div class="ft"><span>No.'+MD.no+'</span><span><i class="j">KYONYA LAB · 心理分析室</i><i class="k">쿄냐연구소 · 심리분석실</i></span></div></div>'+
         '<div class="lf-rxB"><div class="t"><span>お く す り</span><small>약 봉투</small></div>'+
         '<div class="nm"><b>사쿠라바 쿄헤이</b> 様</div>'+
@@ -904,7 +909,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
         '<div class="ys"><b>用法</b> 마음이 아플 때 · 1回 1包</div>'+
         '<div class="bx"><span class="rpx">Rp.</span><div class="lf-cl" style="--cl:6">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
         '<div class="ft"><span>'+E(range[1]||'')+'</span><span>쿄냐연구소 약국<i class="in">調剤<br>済</i></span></div></div>'+
-        '<span class="hint">↶ 넘기면 소견</span></div>'+
+        '</div>'+
       '<div class="bc"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
     '<div class="lf-it lf-stamp" style="--x:9%;--y:632px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
