@@ -399,6 +399,71 @@ body.em-c .lf-em{color:#d6559a}
 .lf-frm .lf-stamp{display:inline-block;transform:rotate(-6deg);margin:6px 0 10px;font-size:14px;letter-spacing:.1em}
 .lf-frm .lf-chips span{font-size:10px;line-height:18px;padding:0 6px}
 .lf-none{color:var(--mu);text-align:center;padding:40px 0}
+/* ---- 2쪽: 감정 지표 (누르면 설명) ---- */
+.lf-gd{border-bottom:1px dashed var(--ln)}
+.lf-gd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.2em 1fr 3.4em;align-items:center;gap:10px;padding:9px 2px}
+.lf-gd summary::-webkit-details-marker{display:none}
+.lf-gd summary .nm::before{content:"▸";display:inline-block;width:1em;color:var(--mu);font-size:9px;transition:transform .2s}
+.lf-gd[open] summary .nm::before{transform:rotate(90deg);color:var(--ac2)}
+.lf-gd summary em{font-style:normal;text-align:right;color:var(--tx);font-size:12px}
+.lf-gd summary em small{font-size:9px;color:var(--mu)}
+.lf-gd>p{margin:0 0 12px!important;padding:8px 10px;background:#fbfdfd;border:1px solid var(--ln);border-radius:3px;animation:lf-in .25s ease-out}
+.lf-gd .br{position:relative;display:block;height:12px}
+.lf-gd .br .hs{display:none}
+.lf-gh{margin:6px 0 0!important;text-align:right;color:var(--mu);font-size:10px}
+/* ① 관찰일지 */
+body.gb-j .lf-gd .br{height:14px;padding:2px;box-sizing:border-box;border-radius:10px;background:#f6f4f1;box-shadow:inset 0 0 0 1px rgba(185,179,175,.55)}
+body.gb-j .lf-gd .br i{display:block;width:var(--v);height:100%;border-radius:8px;background:var(--c) linear-gradient(rgba(255,255,255,.65) 0 35%,transparent 35%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.06),0 0 0 1px rgba(255,255,255,.8)}
+/* ② 픽셀 칸 */
+body.gb-px .lf-gd .br{height:12px;border:1px solid var(--mt2);background:#fff}
+body.gb-px .lf-gd.top .br{border-color:var(--ac2)}
+body.gb-px .lf-gd .br i{display:block;height:100%;width:var(--vp);background:var(--mt)}
+body.gb-px .lf-gd.top .br i{background:var(--ac)}
+body.gb-px .lf-gd .br::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#fff calc(10% - 1px) 10%)}
+/* ③ 눈금자 */
+body.gb-rl .lf-gd .br{height:16px;background:repeating-linear-gradient(90deg,#c9cdd3 0 1px,transparent 1px 10%) 0 100%/100% 5px no-repeat,linear-gradient(#c9cdd3,#c9cdd3) 0 100%/100% 1px no-repeat}
+body.gb-rl .lf-gd .br i{position:absolute;left:0;bottom:0;height:3px;width:var(--v);background:var(--mt2)}
+body.gb-rl .lf-gd.top .br i{background:var(--ac2)}
+body.gb-rl .lf-gd .br i::after{content:"♥";position:absolute;right:-5px;top:-13px;font-size:11px;color:var(--mt2)}
+body.gb-rl .lf-gd.top .br i::after{color:var(--ac2)}
+/* ④ 하트 다섯 개 */
+body.gb-hs .lf-gd .br{height:auto}
+body.gb-hs .lf-gd .br .hs{display:block;color:var(--ac);letter-spacing:4px;font-size:14px;line-height:14px}
+body.gb-hs .lf-gd .br .hs u{text-decoration:none;color:#ece6ea}
+/* ---- 사랑의 유형 ---- */
+.lf-lt6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.lf-lt6>span{position:relative;border:1px solid var(--ln);background:#fff;color:var(--mu);text-align:center;padding:7px 0 5px;font-size:11px;line-height:15px;white-space:nowrap;letter-spacing:-.03em}
+.lf-lt6>span small{display:block;font-size:9px;color:var(--mu)}
+.lf-lt6>span.on{border-color:var(--ac2);background:var(--hl);color:var(--tx)}
+.lf-lt6>span.sub{border-color:var(--mt2);background:#effbfa;color:var(--tx)}
+.lf-lt6>span.surf{outline:1px dashed var(--tx);outline-offset:2px;color:var(--tx)}
+.lf-lt6 .tg{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8px;line-height:12px;padding:0 4px;border-radius:6px;background:var(--ac2);color:#fff;white-space:nowrap}
+.lf-lt6 .sub .tg{background:var(--mt2)}
+.lf-lt6 .tg.tf{top:auto;bottom:-9px;background:#fff;color:var(--tx);border:1px dashed var(--tx)}
+.lf-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:10px;color:var(--mu)}
+.lf-lg .sw{display:inline-block;width:12px;height:9px;margin-right:4px;vertical-align:-1px;border:1px solid var(--ln)}
+.lf-lg .sw.on{border-color:var(--ac2);background:var(--hl)}
+.lf-lg .sw.sub{border-color:var(--mt2);background:#effbfa}
+.lf-lg .sw.surf{border:1px dashed var(--tx)}
+.lf-lty .r{display:grid;grid-template-columns:5em 1fr;column-gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.lf-lty .r:first-child{border-top:1px solid var(--ln)}
+.lf-lty .k{font-size:10px;line-height:24px}
+.lf-lty .on .k{color:var(--ac2)} .lf-lty .sub .k{color:var(--fl)} .lf-lty .surf .k{color:var(--tx)}
+.lf-lty b{font-weight:normal}
+.lf-lty .lf-tx{grid-column:2}
+/* ---- 사랑의 삼각형 ---- */
+.lf-sbd{container-type:inline-size}
+@container (max-width:420px){ .lf-trw{grid-template-columns:1fr!important;justify-items:center} .lf-frm{width:100%} }
+.lf-frm .cap{display:block;color:var(--mu);font-size:10px}
+.lf-frm .now{display:block;font-weight:normal;font-size:15px;color:var(--ac2);margin:0 0 8px}
+.lf-fl{display:grid;grid-template-columns:1fr 22px 22px 22px;font-size:11px;line-height:21px;border-top:1px solid var(--tx)}
+.lf-fl>span{border-bottom:1px solid var(--ln);text-align:center}
+.lf-fl .n{text-align:left;padding-left:4px;color:var(--mu)}
+.lf-fl .d{color:var(--mt2)}
+.lf-fl .hd{color:var(--mu);font-size:9px}
+.lf-fl .on{background:var(--hl);color:var(--tx)}
+.lf-fl .d.on{color:var(--ac2)}
+.lf-fk{margin:4px 0 0!important;font-size:9px;color:var(--mu)}
 /* 표지 */
 .lf-cover{display:flex;flex-direction:column;padding-top:4px;margin-bottom:23px;position:relative}
 .lf-cover .hd > small{color:var(--mu);letter-spacing:.3em;font-size:10px}
@@ -499,7 +564,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-pp .dots i:first-child{border-radius:2px}
 .lf-pp em{font-style:normal;min-width:5.5em;text-align:center}
 </style></head>
-<body data-hd="h6" class="rx-ko st-o em-a">
+<body data-hd="h6" class="rx-ko st-o em-a gb-j">
 <button class="lf-mb" id="lfMb" title="시안 메뉴"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="lf-menu" id="lfMenu">
   <div class="lf-mr"><b>본문 글꼴</b><span class="lf-sw" id="lfSw"><button data-f="" class="on">Mona12</button><button data-f="f-heul">묘은흘림</button><button data-f="f-ttob">묘은또박</button></span></div>
@@ -507,6 +572,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   <div class="lf-mr"><b>처방전 모양</b><span class="lf-sw" id="lfRx"><button data-v="" class="on">処方箋 양식</button><button data-v="rx-b">약 봉투</button></span></div>
   <div class="lf-mr"><b>처방전 글씨</b><span class="lf-sw" id="lfRxL"><button data-v="rx-ko" class="on">한국어만</button><button data-v="">일본어 + 한국어</button></span></div>
   <div class="lf-mr"><b>칸 제목 모양</b><span class="lf-sw" id="lfHd"><button data-v="h1">인덱스 탭</button><button data-v="h4">리본</button><button data-v="h5">손글씨</button><button data-v="h6" class="on">스티커</button><button data-v="h7">꼬리표</button><button data-v="h8">옛날 창</button><button data-v="h9">큰 번호</button></span></div>
+  <div class="lf-mr"><b>감정 막대</b><span class="lf-sw" id="lfGb"><button data-v="gb-j" class="on">관찰일지</button><button data-v="gb-px">픽셀 칸</button><button data-v="gb-rl">눈금자</button><button data-v="gb-hs">하트 5개</button></span></div>
   <div class="lf-mr"><b>본문 강조</b><span class="lf-sw" id="lfEm"><button data-v="em-a" class="on">A 연한 배경</button><button data-v="em-b">B 물결 밑줄</button><button data-v="em-c">C 글자색</button></span></div>
   <div class="lf-mr"><b>칸 제목 글꼴</b><span class="lf-sw" id="lfHf"><button data-v="Mona12" class="on">Mona12</button><button data-v="DonguriDuel">Donguri</button><button data-v="NostalgicMyoeunHeullim">묘은흘림</button><button data-v="BelovedMyoeunttobak">묘은또박</button></span></div>
   <p>✂ 시안 · 오른쪽 인덱스 탭(폰은 위)으로 보고서 ↔ 무의식 · 왼쪽 쪽지는 마우스를 올리면 들리고, 누르면 꺼내져서 전부 읽혀요 · 오른쪽 종이는 스크롤 · 오른쪽 아래 접힌 귀퉁이(めくる = 넘기기)를 누르면 1쪽 ↔ 2쪽 · 왼쪽 감정지표를 눌러도 2쪽으로 가요 · 노란 종이는 장식이에요</p>
@@ -709,6 +775,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
 
   /* ---------- 💞 사랑의 유형 + 삼각형 ---------- */
   var LT=[['아가페','헌신'],['스토르게','우정'],['루두스','유희'],['마니아','집착'],['에로스','낭만'],['프라그마','실용']];
+  var LFC=[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]];   // 친밀감 · 열정 · 헌신
   var LF=['좋아함','열정적 사랑','공허한 사랑','낭만적 사랑','우애적 사랑','얼빠진 사랑','완전한 사랑'];
   function loveSec(L){ var o={}; L.forEach(function(l){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/); if(m) o[m[1].replace(/\s+/g,'')]=m[2]; });
     var sp=function(v){ var c=pipe(v||''); return {t:c[0]||'',d:c.slice(1).join(' ')}; }, mn=sp(o['주유형']), sb=sp(o['보조유형']), sf=sp(o['겉으로보이는유형']);
@@ -722,11 +789,15 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
       '<text x="90" y="12" text-anchor="middle">친밀감 '+I1+'</text><text x="8" y="150">열정 '+P1+'</text><text x="172" y="150" text-anchor="end">헌신 '+C1+'</text></svg>';
     var form=(o['현재형태']||'').trim();
     return '<div class="lf-shh"><b>사랑의 유형<small>Love Style</small></b><em>page 2</em></div>'+
-      '<div class="lf-blk"><div class="lf-chips lf-lt">'+LT.map(function(t){ var c=t[0]===mn.t?'on':has(t[0],sb.t)?'sub':''; return '<span class="'+c+(t[0]===sf.t?' surf':'')+'">'+t[0]+'<small>'+t[1]+'</small></span>'; }).join('')+'</div>'+
-        '<p class="lf-tx" style="color:var(--mu);font-size:10px;line-height:20px">■ 주 유형 · ▨ 보조 유형 · ┅ 겉으로 보이는 유형</p></div>'+
-      tb('주 유형','<b class="lf-hl">'+E(mn.t)+'</b> '+I(mn.d))+tb('보조 유형','<b class="lf-hl">'+E(sb.t)+'</b> '+I(sb.d))+tb('겉모습','<b class="lf-hl">'+E(sf.t)+'</b> '+I(sf.d))+
+      '<div class="lf-blk"><div class="lf-lt6">'+LT.map(function(t){ var c=t[0]===mn.t?'on':has(t[0],sb.t)?'sub':'', f=t[0]===sf.t;
+          return '<span class="'+c+(f?' surf':'')+'">'+(c==='on'?'<i class="tg">주</i>':c==='sub'?'<i class="tg">보조</i>':'')+(f?'<i class="tg tf">겉</i>':'')+t[0]+'<small>'+t[1]+'</small></span>'; }).join('')+'</div>'+
+        '<div class="lf-lg"><span><i class="sw on"></i>주 유형</span><span><i class="sw sub"></i>보조 유형</span><span><i class="sw surf"></i>겉으로 보이는 유형</span></div></div>'+
+      '<div class="lf-blk lf-lty">'+[['on','주 유형',mn],['sub','보조 유형',sb],['surf','겉모습',sf]].map(function(q){ return '<div class="r '+q[0]+'"><span class="k">'+q[1]+'</span><b>'+E(q[2].t)+'</b><p class="lf-tx">'+I(q[2].d)+'</p></div>'; }).join('')+'</div>'+
       '<div class="lf-shh" style="margin-top:4px"><b>사랑의 삼각형<small>Triangle</small></b><em>page 2</em></div>'+
-      '<div class="lf-blk lf-trw">'+svg+'<div class="lf-frm"><span>現在の形 · 현재 형태</span><div class="lf-stamp">'+E(form)+'</div><div class="lf-chips">'+LF.map(function(t){ return '<span class="'+(t===form?'on':'')+'">'+t+'</span>'; }).join('')+'</div></div></div>'+
+      '<div class="lf-blk lf-trw">'+svg+'<div class="lf-frm"><span class="cap">現在の形 · 현재 형태</span><b class="now">♡ '+E(form)+'</b>'+
+        '<div class="lf-fl"><span class="hd"></span><span class="hd">친</span><span class="hd">열</span><span class="hd">헌</span>'+LF.map(function(t,k){ var f=LFC[k];
+          return '<span class="n'+(t===form?' on':'')+'">'+t+'</span>'+f.map(function(x){ return '<span class="d'+(t===form?' on':'')+'">'+(x?'●':'·')+'</span>'; }).join(''); }).join('')+'</div>'+
+        '<p class="lf-fk">친 = 친밀감 · 열 = 열정 · 헌 = 헌신</p></div></div>'+
       '<div class="lf-blk"><div class="lf-kt"><span class="no">✎</span><b>종합 분석</b></div><p class="lf-tx">'+I(o['종합분석']||'')+'</p></div>';
   }
 
@@ -738,7 +809,9 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   var repL=document.getElementById('repL');
   function buildRep(){
     var p2='<div class="lf-sec" id="sec-감정지표"><div class="lf-shh"><b>감정 지표<small>Emotion</small></b><em>page 2</em></div>'+
-      G.map(function(g){ return '<div class="lf-blk"><div class="lf-bars"><span>'+E(g.n)+'</span><i class="'+(g.v>=80?'':'mt')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'/100</em></div><p class="lf-tx">'+I(g.c)+'</p></div>'; }).join('')+'</div>'+
+      '<div class="lf-blk lf-gds">'+G.map(function(g,k){ var hs=Math.round(g.v/20), C=['#f6c3d4','#f6df8e','#bcd9f2','#c9e9c4','#d9c8f0','#f7cfb4','#bfe8e6'][k%7];
+        return '<details class="lf-gd'+(g.v>=90?' top':'')+'" style="--v:'+g.v+'%;--vp:'+Math.round(g.v/10)*10+'%;--c:'+C+'"><summary><span class="nm">'+E(g.n)+'</span><span class="br"><i></i><span class="hs">'+'♥♥♥♥♥'.slice(0,hs)+'<u>'+'♥♥♥♥♥'.slice(hs)+'</u></span></span><em>'+g.v+'<small> / 100</small></em></summary><p class="lf-tx">'+I(g.c)+'</p></details>'; }).join('')+
+        '<p class="lf-gh">▸ 누르면 설명이 나와요</p></div></div>'+
       '<div class="lf-sec" id="sec-사랑">'+loveSec(REP.secs['사랑의유형']||[])+'</div>'+
       '<div class="lf-sec" id="sec-호감도"><div class="lf-shh"><b>호감도 정리<small>Affection</small></b><em>page 2</em></div>'+SEC['호감도'][1](REP.secs['호감도']||[]).join('')+'</div>';
     deck(rd,[repCov+sects(RK.filter(function(k){ return k!=='호감도'; }),REP),p2]);
@@ -758,7 +831,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
         '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
         '<table><tr><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span></td></tr>'+
         '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
-        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div><div class="us"><i class="j">1日1回 · 頓服 <small>(필요할 때)</small></i><i class="k">하루 1번 · 필요할 때</i></div></td></tr>'+
+        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
         '<tr><th><i class="j">医師</i><small>담당의</small></th><td>쿄냐연구소 심리분석실<span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr></table>'+
         '<div class="ft"><span>No.'+MD.no+'</span><span><i class="j">KYONYA LAB · 心理分析室</i><i class="k">쿄냐연구소 · 심리분석실</i></span></div></div>'+
         '<div class="lf-rxB"><div class="t"><span>お く す り</span><small>약 봉투</small></div>'+
@@ -901,6 +974,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   document.getElementById('lfRxL').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('rx-ko',b.dataset.v==='rx-ko'); };
   document.getElementById('lfSt').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.classList.toggle('st-o',b.dataset.v==='st-o'); };
   document.getElementById('lfHd').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.dataset.hd=b.dataset.v; setTimeout(again,60); };
+  document.getElementById('lfGb').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); document.body.classList.toggle(x.dataset.v,x===b); }); };
   document.getElementById('lfEm').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); document.body.classList.toggle(x.dataset.v,x===b); }); };
   document.getElementById('lfHf').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.style.setProperty('--hf',/Myoeun/.test(b.dataset.v)?'MikiyuKanji,'+b.dataset.v:b.dataset.v); setTimeout(again,60); };
   document.getElementById('lfSw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
