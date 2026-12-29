@@ -2,23 +2,24 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기밀문서 · 감정선 분석 보고서</title>
 <style>
-@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK,Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
 @font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
 @font-face{font-family:PfStardust30S;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2506-1@1.0/PFStardustS.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}   /* entergal 한글·영문·숫자만 (한자·가나·이모지는 Mona12로) */
 @font-face{font-family:entergal;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap}
 @font-face{font-family:DonguriDuel;src:url(https://miruxoz.github.io/workshop/fonts/x10y12pxDonguriDuel.woff) format("woff");font-display:swap}
 @font-face{font-family:NostalgicMyoeunHeullim;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_MyoeunHeullim-Rg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:BelovedMyoeunttobak;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Myoeunddobak-Rg.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{--lff:Mona12,sans-serif;--lfs:12px;margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+body{--lff:EntergalK,Mona12,sans-serif;--lfs:13px;margin:0;background:#fff;color:#000;font:13px EntergalK,Mona12,sans-serif}
 body.f-heul{--lff:MikiyuKanji,NostalgicMyoeunHeullim,Mona12,sans-serif;--lfs:14px}
 body.f-ttob{--lff:MikiyuKanji,BelovedMyoeunttobak,Mona12,sans-serif;--lfs:14px}
 body.f-star{--lff:PfStardust30S,Mona12,sans-serif;--lfs:13px}
 body.f-ent{--lff:entergal,Mona12,sans-serif;--lfs:12px}
 .lf-book{font-family:var(--lff);font-size:var(--lfs)}
 .lf-sw{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
-.lf-sw button{font:11px Mona12;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.lf-sw button{font:11px EntergalK,Mona12;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
 .lf-sw button.on{border-color:var(--ac2);color:var(--ac2);background:var(--hl)}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 /* 🎨 민트 · 핑크 */
@@ -127,7 +128,7 @@ body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
 .lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{background:#fff}
 .lf-rxA tr.r1 td{padding-right:40px}
 .lf-rxA tr.r1 .in{top:auto;bottom:-15px;margin-top:0;right:6px;width:28px;height:28px;padding-top:5px;z-index:2;background:rgba(255,255,255,.55)}   /* 분석 완료 도장 = 환자 · 발행일 사이 줄 오른쪽 */
-.lf-rxA,.lf-rxA *{font-family:entergal,Mona12,sans-serif}   /* 처방전 글자 = entergal · 이름·처방 내용 = 묘은또박 */
+.lf-rxA,.lf-rxA *{font-family:EntergalK,Mona12,sans-serif}   /* 처방전 글자 = entergal · 이름·처방 내용 = 묘은또박 */
 .lf-rxA .rxv{font-family:BelovedMyoeunttobak,Mona12,sans-serif!important}
 .lf-rxA .rp .rxv{font-size:13px;line-height:1.6}
 .lf-rxp .lf-rxA table,.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{border-color:var(--rl)}   /* 선 = 전부 같은 색 1px */
@@ -265,7 +266,7 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-sht.cur{cursor:default;transform:none;background-color:#fff}
 .lf-sht.cur > *{opacity:1;transition-delay:.15s}
 .lf-shh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;height:28px}
-.lf-shh b{font-weight:normal;font-family:var(--hf,Mona12),Mona12,sans-serif;font-size:14px;color:var(--tx)}
+.lf-shh b{font-weight:normal;font-family:var(--hf,EntergalK),EntergalK,Mona12,sans-serif;font-size:14px;color:var(--tx)}
 .lf-shh b small{font-family:var(--lff);font-size:10px;color:var(--mu);margin-left:6px;letter-spacing:.05em}
 .lf-shh em i{font-style:normal}
 body:not([data-hd=h8]):not([data-hd=h9]) .lf-R .lf-shh em{display:none}
@@ -350,7 +351,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-tln{display:inline-block;font-size:10px;color:var(--fl);letter-spacing:.08em;line-height:16px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
-.lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:Mona12,sans-serif;letter-spacing:-.02em}
+.lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
 /* 욕구·두려움 = 두 칸 */
 .lf-nf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lf-nf>div{border:1px solid var(--ln);padding:8px 10px 10px;background:#fff}
@@ -409,7 +410,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-lt span.surf{border-style:dashed;border-color:var(--tx)}
 .lf-hl{font-weight:normal;color:var(--ac2);margin-right:4px}
 .lf-trw{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
-.lf-tri{width:180px;height:160px;font:10px Mona12,sans-serif;fill:var(--tx)}
+.lf-tri{width:180px;height:160px;font:10px EntergalK,Mona12,sans-serif;fill:var(--tx)}
 .lf-frm > span{display:block;color:var(--mu);font-size:10px}
 .lf-frm .lf-stamp{display:inline-block;transform:rotate(-6deg);margin:6px 0 10px;font-size:14px;letter-spacing:.1em}
 .lf-frm .lf-chips span{font-size:10px;line-height:18px;padding:0 6px}
@@ -569,7 +570,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-big:hover{transform:none}
 .lf-big .lf-cl{display:block;-webkit-line-clamp:unset;overflow:visible}
 .lf-big .lf-more{display:block}
-.lf-x{position:absolute;right:8px;top:6px;font:13px Mona12;background:none;border:0;color:var(--mu);cursor:pointer;z-index:3}
+.lf-x{position:absolute;right:8px;top:6px;font:13px EntergalK,Mona12;background:none;border:0;color:var(--mu);cursor:pointer;z-index:3}
 
 /* ===== 폰 ===== */
 @media (max-width:780px){
@@ -631,7 +632,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 @keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
 @keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
 .lf-pp{display:none;align-items:center;justify-content:center;gap:14px;height:52px;color:var(--mu);font-size:11px}
-.lf-pp button{width:34px;height:34px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:50%;font:16px/1 Mona12,sans-serif;cursor:pointer}
+.lf-pp button{width:34px;height:34px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:50%;font:16px/1 EntergalK,Mona12,sans-serif;cursor:pointer}
 .lf-pp .dots{display:flex;gap:7px;align-items:center}
 .lf-pp .dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ac2);background:#fff;cursor:pointer}
 .lf-pp .dots i.on{background:var(--ac2)}
