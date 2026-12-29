@@ -353,8 +353,9 @@ body.em-c .lf-em{color:#d6559a}
 /* 내면의 충돌 = 마주 보기 */
 .lf-vs2{display:grid;grid-template-columns:1fr 22px 1fr;align-items:stretch;margin-bottom:8px}
 .lf-vs2 .sd{border:1px dashed var(--ln);padding:6px 8px;text-align:center;line-height:20px;color:var(--mu);background:#fff;position:relative}
-.lf-vs2 .sd.w{border:1px solid var(--ac2);color:var(--tx);background:#fff8fb}
-.lf-vs2 .sd .lf-win{position:absolute;top:-8px;left:50%;transform:translateX(-50%);margin:0}
+.lf-vs2 .sd.w{border:1px solid var(--ac2);color:var(--tx);background:#fff8fb;padding-top:7px}
+.lf-vs2 .sd{display:flex;flex-direction:column;justify-content:center}
+.lf-vs2 .sd .lf-win{display:table;margin:0 auto 4px;line-height:14px;padding:0 7px;border-radius:7px;letter-spacing:.08em}
 .lf-vs2 i{font-style:normal;align-self:center;text-align:center;color:var(--ac2)}
 /* 방어기제 = 진료 기록 표 */
 .lf-dt{display:grid;grid-template-columns:6.4em 1fr;column-gap:10px;border-bottom:1px solid var(--ln);padding:9px 0!important}
@@ -456,7 +457,6 @@ body.lt-a .lf-lt6 .c .ic{order:-1}
 body.lt-a .lf-lt6 .c small{display:none}
 body.lt-a .lf-lt6 .c em{color:inherit;opacity:.85}
 body.lt-a .lf-lt6 .c .tg{order:5;padding:0 6px;line-height:16px;border:1px solid var(--k);border-radius:8px;background:#fff}
-body.lt-a .lf-lt6 .c.surf .tg{border-style:dashed}
 body.lt-a .lf-lt6 .c:not(.on):not(.sub):not(.surf) .tg{display:none}
 body.lt-a .lf-lt6 .c.on{background:#fff7fb}
 /* B 동그라미 배지 */
@@ -496,6 +496,9 @@ body.lt-d .lf-lt6 .c em{display:none}
 .lf-lg .sw{display:inline-block;width:12px;height:9px;margin-right:4px;vertical-align:-1px;border:1px solid var(--ln);border-radius:2px}
 .lf-lg .sw.on{border-color:var(--ac2);background:#fff5fa}
 body.lt-a .lf-lg{display:none}
+body.lt-a .lf-blk:has(>.lf-lt6){padding-bottom:0}
+body.lt-a .lf-blk:has(>.lf-lt6)+.lf-lty .r:first-child{border-top:0}
+body.lt-a .lf-lt6 .c:last-of-type{border-bottom:1px solid var(--tx)}
 .lf-lg .sw.sub{border-color:var(--mt2);background:#f2fbfb}
 .lf-lg .sw.surf{border:1px dashed #8d8793}
 .lf-lty .r{display:grid;grid-template-columns:5em 1fr;column-gap:10px;row-gap:4px;padding:10px 0;border-bottom:1px solid var(--ln)}
@@ -506,7 +509,7 @@ body.lt-a .lf-lg{display:none}
 .lf-lty .ns b{font-weight:normal;font-size:12px;line-height:20px;padding:0 9px;border:1px solid;border-radius:11px;background:#fff}
 .lf-lty .on .ns b{color:var(--ac2);border-color:var(--ac2)}
 .lf-lty .sub .ns b{color:var(--fl);border-color:var(--mt2)}
-.lf-lty .surf .ns b{color:#6f6a75;border:1px dashed #8d8793}
+.lf-lty .surf .ns b{color:#6f6a75;border:1px solid #8d8793}
 .lf-lty .lf-tx{grid-column:2}
 /* 종합 분석 = 줄노트 */
 .lf-nt{border:1px solid #e3e8ec;border-radius:3px;background:#fff linear-gradient(90deg,transparent 22px,rgba(229,122,174,.35) 22px 23px,transparent 23px);padding:0 12px 0 32px!important;margin-bottom:24px}
