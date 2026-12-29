@@ -2,23 +2,24 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시안 · 기밀문서 파일철 3</title>
 <style>
-@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK,Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
 @font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
 @font-face{font-family:PfStardust30S;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2506-1@1.0/PFStardustS.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}   /* entergal 한글·영문·숫자만 (한자·가나·이모지는 Mona12로) */
 @font-face{font-family:entergal;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap}
 @font-face{font-family:DonguriDuel;src:url(fonts/x10y12pxDonguriDuel.woff) format("woff");font-display:swap}
 @font-face{font-family:NostalgicMyoeunHeullim;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_MyoeunHeullim-Rg.woff2) format("woff2");font-display:swap}
 @font-face{font-family:BelovedMyoeunttobak;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Myoeunddobak-Rg.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{--lff:Mona12,sans-serif;--lfs:12px;margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+body{--lff:EntergalK,Mona12,sans-serif;--lfs:13px;margin:0;background:#fff;color:#000;font:13px EntergalK,Mona12,sans-serif}
 body.f-heul{--lff:MikiyuKanji,NostalgicMyoeunHeullim,Mona12,sans-serif;--lfs:14px}
 body.f-ttob{--lff:MikiyuKanji,BelovedMyoeunttobak,Mona12,sans-serif;--lfs:14px}
 body.f-star{--lff:PfStardust30S,Mona12,sans-serif;--lfs:13px}
 body.f-ent{--lff:entergal,Mona12,sans-serif;--lfs:12px}
 .lf-book{font-family:var(--lff);font-size:var(--lfs)}
 .lf-sw{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
-.lf-sw button{font:11px Mona12;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.lf-sw button{font:11px EntergalK,Mona12;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
 .lf-sw button.on{border-color:var(--ac2);color:var(--ac2);background:var(--hl)}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 /* 🎨 민트 · 핑크 */
@@ -122,7 +123,15 @@ body.rx-b .lf-rxA{display:none} body.rx-b .lf-rxB{display:block}
 body.rx-ko .lf-rxA .j{display:none} body.rx-ko .lf-rxA .k{display:inline}
 body.rx-ko .lf-rxA .t small{display:none}
 body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
-.lf-rxp .fc:has(.lf-rxA){background:#f4f9ff}
+.lf-rxp .fc:has(.lf-rxA){background-color:#f4f9ff;background-image:url("https://i.postimg.cc/7LzcNPgF/205ef5190c8d09f59f2a72c3c98d7bec.jpg");background-repeat:repeat;background-size:200px auto;background-position:0 0;
+  text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}   /* 처방전: 땡땡이 배경 · 글자 흰색 1px 테두리 */
+.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{background:#fff}
+.lf-rxA tr.r1 td{padding-right:40px}
+.lf-rxA tr.r1 .in{top:auto;bottom:-15px;margin-top:0;right:6px;width:28px;height:28px;padding-top:5px;z-index:2;background:rgba(255,255,255,.55)}   /* 분석 완료 도장 = 환자 · 발행일 사이 줄 오른쪽 */
+.lf-rxA,.lf-rxA *{font-family:EntergalK,Mona12,sans-serif}   /* 처방전 글자 = entergal · 이름·처방 내용 = 묘은또박 */
+.lf-rxA .rxv{font-family:BelovedMyoeunttobak,Mona12,sans-serif!important}
+.lf-rxA .rp .rxv{font-size:13px;line-height:1.6}
+.lf-rxp .lf-rxA table,.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{border-color:var(--rl)}   /* 선 = 전부 같은 색 1px */
 body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--rs);line-height:1.2}
 .lf-rxA .t small{display:block;font-size:9px;letter-spacing:.1em;color:var(--mu)}
@@ -257,7 +266,7 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-sht.cur{cursor:default;transform:none;background-color:#fff}
 .lf-sht.cur > *{opacity:1;transition-delay:.15s}
 .lf-shh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;height:28px}
-.lf-shh b{font-weight:normal;font-family:var(--hf,Mona12),Mona12,sans-serif;font-size:14px;color:var(--tx)}
+.lf-shh b{font-weight:normal;font-family:var(--hf,EntergalK),EntergalK,Mona12,sans-serif;font-size:14px;color:var(--tx)}
 .lf-shh b small{font-family:var(--lff);font-size:10px;color:var(--mu);margin-left:6px;letter-spacing:.05em}
 .lf-shh em i{font-style:normal}
 body:not([data-hd=h8]):not([data-hd=h9]) .lf-R .lf-shh em{display:none}
@@ -342,7 +351,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-tln{display:inline-block;font-size:10px;color:var(--fl);letter-spacing:.08em;line-height:16px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
-.lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:Mona12,sans-serif;letter-spacing:-.02em}
+.lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
 /* 욕구·두려움 = 두 칸 */
 .lf-nf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lf-nf>div{border:1px solid var(--ln);padding:8px 10px 10px;background:#fff}
@@ -366,6 +375,32 @@ body.em-c .lf-em{color:#d6559a}
 .lf-dt+.lf-blk:not(.lf-dt){margin-top:22px}
 .lf-sec:has(.lf-dt){padding-bottom:22px}
 /* 애착 유형 = 진단 카드 */
+/* 욕구·두려움 = 영수증 (닫힌 상자 · 두 칸) */
+.lf-rc{background:#fff;border:1px solid #dfe3e7;padding:12px 13px!important;margin-bottom:24px;box-shadow:2px 3px 0 rgba(0,0,0,.05)}
+.lf-rc .cols{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 12px}
+.lf-rc .vl{background:repeating-linear-gradient(transparent 0 3px,#d8dde2 3px 6px)}
+.lf-rc .it{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;padding-bottom:4px;border-bottom:1px dashed #c9cdd3;margin-bottom:6px}
+.lf-rc .nd .it{color:var(--ac2)} .lf-rc .fr .it{color:var(--fl)}
+.lf-rc .lf-tx{margin:0}
+/* 내면의 충돌 = 승패 도장 */
+.lf-vc{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:8px;margin-bottom:8px}
+.lf-vc .s{position:relative;border:1px solid #dfe3e7;padding:12px 10px 10px;line-height:1.65;text-align:center;background:#fff;color:var(--mu)}
+.lf-vc .s.w{color:var(--tx);border-color:#e9b8cf}
+.lf-vc .s em{position:absolute;right:-6px;top:-11px;font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--ac2);border:1.5px solid var(--ac2);border-radius:4px;padding:0 6px;line-height:1.5;background:rgba(255,255,255,.9);transform:rotate(10deg)}
+.lf-vc .s:not(.w) em{color:#b6bbc1;border-color:#c9cdd3;transform:rotate(-8deg);font-size:10px}
+/* 애착 유형 = 모눈 사분면 + 결과 */
+.lf-qd{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-bottom:14px}
+@container (max-width:300px){ .lf-qd{grid-template-columns:1fr;justify-items:start} }
+.lf-qg{position:relative;width:140px;height:140px;margin:6px 0 18px 18px;background:#fff linear-gradient(#e6eef4 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,#e6eef4 1px,transparent 1px) 0 0/14px 14px;border-left:1.5px solid var(--tx);border-bottom:1.5px solid var(--tx);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.lf-qg span{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mu);position:relative;z-index:1}
+.lf-qg span.on{background:rgba(247,169,207,.35);color:var(--tx)}
+.lf-qg::before{content:"\25B4";position:absolute;left:-6.5px;top:-12px;font-size:15px;line-height:1;color:var(--tx);font-family:Mona12,sans-serif}
+.lf-qg::after{content:"\25B8";position:absolute;right:-9px;bottom:-9px;font-size:15px;line-height:1;color:var(--tx);font-family:Mona12,sans-serif}
+.lf-qg .md{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),#b9c2ca calc(50% - .5px) calc(50% + .5px),transparent 0),linear-gradient(transparent calc(50% - .5px),#b9c2ca calc(50% - .5px) calc(50% + .5px),transparent 0)}
+.lf-qg .yl{position:absolute;left:-18px;top:50%;transform:translateY(-50%);font-size:9px;line-height:1.25;color:var(--mu);text-align:center;font-style:normal}
+.lf-qg .xl{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mu);white-space:nowrap;font-style:normal}
+.lf-qr b{display:table;font-weight:normal;font-size:19px;line-height:1.3;margin:0 0 8px;padding:3px 12px;border:1px solid currentColor;color:var(--tx)}
+.lf-qr p{margin:0;line-height:24px;color:#5d5a63;background:repeating-linear-gradient(transparent 0 23px,#e3e9ef 23px 24px);text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-dg{border:1px solid var(--mt2);background:#f6fcfc;padding:10px 12px 12px!important;margin-bottom:14px;text-align:center}
 .lf-dg .lb{display:block;font-size:9px;color:var(--fl);letter-spacing:.16em}
 .lf-dg b{display:block;font-weight:normal;font-size:19px;line-height:30px;margin:2px 0 8px;color:var(--tx)}
@@ -401,7 +436,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-lt span.surf{border-style:dashed;border-color:var(--tx)}
 .lf-hl{font-weight:normal;color:var(--ac2);margin-right:4px}
 .lf-trw{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
-.lf-tri{width:180px;height:160px;font:10px Mona12,sans-serif;fill:var(--tx)}
+.lf-tri{width:180px;height:160px;font:10px EntergalK,Mona12,sans-serif;fill:var(--tx)}
 .lf-frm > span{display:block;color:var(--mu);font-size:10px}
 .lf-frm .lf-stamp{display:inline-block;transform:rotate(-6deg);margin:6px 0 10px;font-size:14px;letter-spacing:.1em}
 .lf-frm .lf-chips span{font-size:10px;line-height:18px;padding:0 6px}
@@ -561,7 +596,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-big:hover{transform:none}
 .lf-big .lf-cl{display:block;-webkit-line-clamp:unset;overflow:visible}
 .lf-big .lf-more{display:block}
-.lf-x{position:absolute;right:8px;top:6px;font:13px Mona12;background:none;border:0;color:var(--mu);cursor:pointer;z-index:3}
+.lf-x{position:absolute;right:8px;top:6px;font:13px EntergalK,Mona12;background:none;border:0;color:var(--mu);cursor:pointer;z-index:3}
 
 /* ===== 폰 ===== */
 @media (max-width:780px){
@@ -623,7 +658,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 @keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
 @keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
 .lf-pp{display:none;align-items:center;justify-content:center;gap:14px;height:52px;color:var(--mu);font-size:11px}
-.lf-pp button{width:34px;height:34px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:50%;font:16px/1 Mona12,sans-serif;cursor:pointer}
+.lf-pp button{width:34px;height:34px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:50%;font:16px/1 EntergalK,Mona12,sans-serif;cursor:pointer}
 .lf-pp .dots{display:flex;gap:7px;align-items:center}
 .lf-pp .dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ac2);background:#fff;cursor:pointer}
 .lf-pp .dots i.on{background:var(--ac2)}
@@ -778,13 +813,14 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
   var SEC={
     '터닝포인트':['Turning Point',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-tl'+(i===L.length-1?' end':'')+'"><span class="lf-tln">'+E(c[0])+'</span><p class="lf-ttl">'+I(c[1]||'')+'</p><p class="lf-tx">'+I(c.slice(2).join(' '))+'</p></div>'; }); }],
     '핵심심리':['Core',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-bn"><span class="n">'+nn(i)+'</span><div><p class="lf-ttl">'+I(c[0])+'</p><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }); }],
-    '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return ['<div class="lf-blk lf-nf"><div class="nd"><span class="h">♡ 욕구 <small>need</small></span><p class="lf-tx">'+I(o['욕구']||'')+'</p></div><div class="fr"><span class="h">⚠ 두려움 <small>fear</small></span><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div>']; }],
+    '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return ['<div class="lf-blk lf-rc"><div class="cols"><div class="nd"><div class="it"><span>♡ 욕구</span><span>×1</span></div><p class="lf-tx">'+I(o['욕구']||'')+'</p></div><i class="vl"></i><div class="fr"><div class="it"><span>⚠ 두려움</span><span>×1</span></div><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div></div>']; }],
     '내면의충돌':['Conflict',function(L){ return L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), wn=ab.map(function(x){ return /\[\s*WIN\s*\]/i.test(x); }), cl=function(x){ return (x||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim(); }; if(!wn[0]&&!wn[1]) wn[0]=true;
-      var sd=function(k){ return '<div class="sd'+(wn[k]?' w':'')+'">'+(wn[k]?'<small class="lf-win">WIN</small>':'')+I(cl(ab[k]))+'</div>'; };
-      return '<div class="lf-blk"><div class="lf-vs2">'+sd(0)+'<i>⇄</i>'+sd(1)+'</div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
+      var sd=function(k){ return '<div class="s'+(wn[k]?' w':'')+'"><em>'+(wn[k]?'WIN':'LOSE')+'</em>'+I(cl(ab[k]))+'</div>'; };
+      return '<div class="lf-blk"><div class="lf-vc">'+sd(0)+sd(1)+'</div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
     '방어기제':['Defense',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-dt'+(i===0?' first':'')+'"><span class="k">'+I(c[0])+'</span><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
-    '애착유형':['Attach',function(L){ var c=pipe(L[0]||''), ty=['안정형','불안형','회피형','혼란형'].filter(function(t){ return c[0].indexOf(t)>-1; });
-      return ['<div class="lf-blk lf-dg"><span class="lb">DIAGNOSIS · 진단</span><b>'+I(c[0])+'</b><div class="lf-chips">'+['안정형','불안형','회피형','혼란형'].map(function(t){ return '<span class="'+(ty.indexOf(t)>-1?'on':'')+'">'+t+'</span>'; }).join('')+'</div></div>','<div class="lf-blk"><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>']; }],
+    '애착유형':['Attach',function(L){ var c=pipe(L[0]||''), ty=['안정형','불안형','회피형','혼란형'].filter(function(t){ return c[0].indexOf(t)>-1; })[0]||'',
+        DS={'안정형':'가까워지는 것도, 혼자 있는 것도 편안한 사람.<br>상대를 믿고 기다릴 줄 안다.','불안형':'버려질까 봐 늘 마음이 쓰이는 사람.<br>확인받고 싶고, 작은 신호에도 흔들린다.','회피형':'너무 가까워지면 숨이 막히는 사람.<br>혼자 해결하려 하고 한 발 물러선다.','혼란형':'다가가고 싶으면서도 무서운 사람.<br>가까워지면 밀어내고, 멀어지면 붙잡는다.'};
+      return ['<div class="lf-blk lf-qd"><div class="lf-qg">'+['불안형','혼란형','안정형','회피형'].map(function(t){ return '<span class="'+(t===ty?'on':'')+'">'+t+'</span>'; }).join('')+'<i class="md"></i><i class="yl">↑<br>불<br>안</i><i class="xl">회피 →</i></div><div class="lf-qr"><b>'+I(c[0])+'</b>'+(DS[ty]?'<p>'+DS[ty]+'</p>':'')+'</div></div>','<div class="lf-blk"><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>']; }],
     '분기점':['Branch',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk"><div class="lf-kt"><span class="no">'+nn(i)+'</span><b>'+I(c[0])+'</b></div><div class="lf-bx"><span style="color:var(--mu)">✕</span><span class="x">'+I(c[1]||'')+'</span><span style="color:var(--ac2)">○</span><span>'+I(c[2]||'')+'</span></div><p class="lf-tx"><span class="lf-ar">↳ </span>'+I(c.slice(3).join(' '))+'</p></div>'; }); }],
     '무의식신호':['Signal',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
     '스스로에게하는거짓말':['Lies',function(L){ return L.map(function(l,i){ var c=arrow(l); return '<div class="lf-blk lf-ly"><p class="lie"><span>LIE</span><s>'+I(c[0].replace(/^["「“]|["」”]$/g,''))+'</s></p><p class="lf-tx tru"><span>진짜 속마음</span>'+I(c.slice(1).join(' → '))+'</p></div>'; }); }],
@@ -902,10 +938,10 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
         '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
-        '<table><tr><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span></td></tr>'+
+        '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b class="rxv">사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
         '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
-        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
-        '<tr><th><i class="j">医師</i><small>담당의</small></th><td>쿄냐연구소 심리분석실<span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr></table>'+
+        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl rxv" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
+        '</table>'+
         '<div class="ft"><span>No.'+MD.no+'</span><span><i class="j">KYONYA LAB · 心理分析室</i><i class="k">쿄냐연구소 · 심리분석실</i></span></div></div>'+
         '<div class="lf-rxB"><div class="t"><span>お く す り</span><small>약 봉투</small></div>'+
         '<div class="nm"><b>사쿠라바 쿄헤이</b> 様</div>'+
@@ -913,7 +949,7 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
         '<div class="ys"><b>用法</b> 마음이 아플 때 · 1回 1包</div>'+
         '<div class="bx"><span class="rpx">Rp.</span><div class="lf-cl" style="--cl:6">'+I((REP.secs['처방']||[]).join(' '))+'</div></div>'+
         '<div class="ft"><span>'+E(range[1]||'')+'</span><span>쿄냐연구소 약국<i class="in">調剤<br>済</i></span></div></div>'+
-        '<span class="hint">↶ 넘기면 소견</span></div>'+
+        '</div>'+
       '<div class="bc"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
     '<div class="lf-it lf-stamp" style="--x:9%;--y:632px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
