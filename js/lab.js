@@ -1694,7 +1694,13 @@ body[contenteditable]{outline:none}`;
     return { add, draw, get, edit, del, newTag };
   })();
 
-  function bgStyles(url, mode) {
+  function bgStyles(url, mode) {   // 연하게 하기: 그림 위에 반투명 한 겹(linear-gradient)을 덮어요
+    const st = bgStyles0(url, mode), f = +ui.gFade || 0;
+    if (!f) return st;
+    const n = parseInt((ui.gFadeC || '#ffffff').slice(1), 16), c = `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${(f / 100).toFixed(2)})`;
+    return { 'background-image': `linear-gradient(${c},${c}),${st['background-image']}`, 'background-repeat': `repeat,${st['background-repeat']}`, 'background-size': `auto,${st['background-size']}`, 'background-position': `0 0,${st['background-position']}` };
+  }
+  function bgStyles0(url, mode) {
     const size = +ui.gSize;
     switch (mode) {
       case 'stretch': return { 'background-image': `url('${url}')`, 'background-repeat': 'no-repeat', 'background-size': '100% 100%', 'background-position': 'center' };
@@ -1736,10 +1742,15 @@ body[contenteditable]{outline:none}`;
     const b = e.target.closest('[data-m]'); if (!b) return; ui.gMode = b.dataset.m; saveUi(); drawGMode();
     if (sel) { const bi = sel.style.getPropertyValue('background-image'); const u = (bi.match(/url\(["']?([^"')]+)/) || [])[1]; if (u) { Object.entries(bgStyles(u, ui.gMode)).forEach(([k, v]) => sel.style.setProperty(k, v)); commit(); } }
   };
+  const drawFade = () => { $('gFade').value = ui.gFade || 0; $('gFadeV').textContent = +ui.gFade ? ui.gFade + '%' : '안 함'; $('gFadeC').value = ui.gFadeC || '#ffffff'; };
+  const refade = () => { if (!sel) return; const u = (sel.style.getPropertyValue('background-image').match(/url\(["']?([^"')]+)/) || [])[1]; if (!u) return; Object.entries(bgStyles(u, ui.gMode)).forEach(([k, v]) => sel.style.setProperty(k, v)); commitSoon(); };
+  $('gFade').oninput = () => { ui.gFade = +$('gFade').value; saveUi(); drawFade(); refade(); };
+  $('gFadeC').oninput = () => { ui.gFadeC = $('gFadeC').value; saveUi(); drawFade(); refade(); };
+  drawFade();
   const drawSize = () => { $('gSize').value = ui.gSize; $('gSizeV').textContent = +ui.gSize ? ui.gSize + 'px' : '원래대로'; };
   $('gSize').oninput = () => {
     ui.gSize = +$('gSize').value; saveUi(); drawSize();
-    if (sel && /url\(/.test(sel.style.getPropertyValue('background-image')) && ui.gMode === 'tile') { sel.style.setProperty('background-size', ui.gSize ? ui.gSize + 'px auto' : 'auto'); commitSoon(); }
+    if (sel && /url\(/.test(sel.style.getPropertyValue('background-image')) && ui.gMode === 'tile') { sel.style.setProperty('background-size', ui.gSize ? ui.gSize + 'px auto' : 'auto'); if (+ui.gFade) refade(); commitSoon(); }
   };
   $('gTags').onclick = e => {
     if (e.target.closest('[data-gt-new]')) { Gal.newTag(); return; }
