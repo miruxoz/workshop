@@ -69,6 +69,8 @@
     save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
     pixel: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
     menu: '<line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>',
+    dice: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/>',
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'
   };
   const svg = k => `<svg class="i" viewBox="0 0 24 24">${P[k] || ''}</svg>`;
@@ -2406,6 +2408,153 @@ body[contenteditable]{outline:none}`;
   LS.sync($('syncSt')).finally(() => {
     if (store.get('lab.seed.v1') !== '1') { BD.seed(PRESET_BORDERS); ST.seed(PRESET_STICKERS); store.set('lab.seed.v1', '1'); }
   }); drawGMode(); drawSize(); Gal.draw(); BD.draw(); BD.prev(); saveSnaps();
+  /* ---------------- 🎀 CSS 무늬 (배경 탭) ----------------
+     무늬 하나 = { k 종류, bg, c1, c2, clear, s 크기, g 간격, t 굵기, a 진하기%, ang 각도, stag, alt, out, anim, l2 아래 무늬 }
+     줄·깅엄·타탄·줄노트 = CSS 그라데이션 · 나머지 = 작은 SVG 그림을 타일로 깔아요 */
+  const PT = (() => {
+    const KINDS = [
+      ['줄', [['sh', '가로 줄'], ['sv', '세로 줄'], ['sd', '사선 줄'], ['gh', '깅엄 체크'], ['tt', '타탄']]],
+      ['점', [['dt', '도트'], ['ds', '엇갈린 도트'], ['pk', '폴카 큰 점']]],
+      ['칸', [['gr', '모눈종이'], ['ck', '바둑판'], ['nt', '줄노트']]],
+      ['모양', [['heart', '하트'], ['star', '별'], ['ribbon', '리본'], ['flower', '꽃'], ['spark', '반짝이'], ['cherry', '체리'], ['cloud', '구름']]],
+      ['기타', [['zz', '지그재그'], ['wv', '물결'], ['sc', '비늘'], ['ag', '아가일']]]
+    ];
+    const NAME = Object.fromEntries(KINDS.flatMap(g => g[1]));
+    const DEF = { sh: { ang: 0, s: 8, g: 8 }, sv: { ang: 90, s: 8, g: 8 }, sd: { ang: 45, s: 6, g: 6 }, gh: { s: 14, g: 14 }, tt: { s: 18, g: 22, t: 2 }, dt: { s: 6, g: 12, stag: false }, ds: { s: 6, g: 12, stag: true }, pk: { s: 18, g: 18, stag: true },
+      gr: { s: 16, t: 1 }, ck: { s: 14 }, nt: { s: 24, t: 1 }, heart: { s: 14, g: 14 }, star: { s: 14, g: 14 }, ribbon: { s: 18, g: 14 }, flower: { s: 16, g: 12 }, spark: { s: 12, g: 14 }, cherry: { s: 18, g: 12 }, cloud: { s: 22, g: 12 },
+      zz: { s: 20, t: 2 }, wv: { s: 24, t: 2 }, sc: { s: 24, t: 1 }, ag: { s: 26, t: 1 } };
+    const SHAPE = {
+      heart: (f, o) => `<path ${o} d="M12 20.5s-7.3-4.4-9.2-8.8C1.4 8.4 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3.1C13.7 6.1 15.2 5 17.2 5c3.5 0 5.4 3.4 4 6.7-1.9 4.4-9.2 8.8-9.2 8.8z"/>`,
+      star: (f, o) => `<path ${o} d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>`,
+      spark: (f, o) => `<path ${o} d="M12 2c.6 4.8 2.4 7.2 8 10-5.6 2.8-7.4 5.2-8 10-.6-4.8-2.4-7.2-8-10 5.6-2.8 7.4-5.2 8-10z"/>`,
+      ribbon: (f, o) => `<path ${o} d="M12 12C8.5 7.5 3.5 6.5 3.2 9.6 2.9 13 7.6 14.2 12 12zM12 12c3.5-4.5 8.5-5.5 8.8-2.4.3 3.4-4.4 4.6-8.8 2.4zM11 12.6l-3.4 7 2.4-.6 1.5 2zM13 12.6l3.4 7-2.4-.6-1.5 2z"/><circle ${o} cx="12" cy="12" r="1.9"/>`,
+      flower: (f, o, o2) => [0, 72, 144, 216, 288].map(d => { const r = d * Math.PI / 180; return `<circle ${o} cx="${(12 + 5.2 * Math.sin(r)).toFixed(2)}" cy="${(12 - 5.2 * Math.cos(r)).toFixed(2)}" r="3.7"/>`; }).join('') + `<circle ${o2} cx="12" cy="12" r="2.6"/>`,
+      cherry: (f, o, o2, sw) => `<path fill="none" stroke="${f.c2}" stroke-width="${sw || 1.3}" stroke-linecap="round" d="M7.5 14C8.6 9.5 10.8 6.2 14 3.6M16.3 13C15.8 9.4 15 6.3 14 3.6"/><path ${o2} d="M14 3.6c2.6-1.1 5.2-.5 6.2 1.6-2.6 1-4.7.5-6.2-1.6z"/><circle ${o} cx="7.5" cy="17" r="3.6"/><circle ${o} cx="16.3" cy="16.2" r="3.6"/>`,
+      cloud: (f, o) => `<path ${o} d="M7 18h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6-1.2A4.6 4.6 0 0 0 7 18z"/>`
+    };
+    const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${(a / 100).toFixed(2)})`; };
+    const uri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
+    const svgT = (w, h, body) => `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>${body}</svg>`;
+
+    /* 한 겹 → { img, size, rep, w, h } */
+    function layer(o, k, col) {
+      const c1 = rgba(col, o.a), c2 = rgba(o.c2, o.a), S = +o.s, G = +o.g, T = +o.t, ang = +o.ang;
+      const lin = (a, c, w, gap) => `repeating-linear-gradient(${a}deg,${c} 0 ${w}px,transparent ${w}px ${w + gap}px)`;
+      if (k === 'sh' || k === 'sv' || k === 'sd') { const p = S + G; return { img: lin(ang, c1, S, G), size: 'auto', w: p, h: p }; }
+      const ch = rgba(col, o.a * .5);   // 깅엄·타탄: 반투명 두 겹이 겹치는 곳이 진해져요
+      if (k === 'gh') return { img: `${lin(ang, ch, S, G)},${lin(ang + 90, ch, S, G)}`, size: 'auto,auto', n: 2, w: S + G, h: S + G };
+      if (k === 'tt') return { img: `${lin(ang, c2, T, S + G - T)},${lin(ang + 90, c2, T, S + G - T)},${lin(ang, ch, S, G)},${lin(ang + 90, ch, S, G)}`, size: 'auto,auto,auto,auto', n: 4, w: S + G, h: S + G };
+      if (k === 'nt') return { img: `linear-gradient(90deg,transparent 28px,${c2} 28px ${28 + Math.max(1, T)}px,transparent ${28 + Math.max(1, T)}px),repeating-linear-gradient(180deg,transparent 0 ${S - T}px,${c1} ${S - T}px ${S}px)`, size: 'auto,auto', rep: 'no-repeat,repeat', n: 2, w: S, h: S };
+      if (k === 'gr') return { img: uri(svgT(S, S, `<path d='M${S - T / 2} 0V${S}M0 ${S - T / 2}H${S}' stroke='${c1}' stroke-width='${T}' fill='none'/>`)), size: `${S}px ${S}px`, w: S, h: S };
+      if (k === 'ck') return { img: uri(svgT(S * 2, S * 2, `<rect width='${S}' height='${S}' fill='${c1}'/><rect x='${S}' y='${S}' width='${S}' height='${S}' fill='${c1}'/>`)), size: `${S * 2}px ${S * 2}px`, w: S * 2, h: S * 2 };
+      if (k === 'zz') { const h = S / 2 + T * 2; return { img: uri(svgT(S, h, `<path d='M0 ${h - T} L${S / 2} ${T} L${S} ${h - T}' stroke='${c1}' stroke-width='${T}' fill='none' stroke-linejoin='round'/>`)), size: `${S}px ${h}px`, w: S, h }; }
+      if (k === 'wv') { const h = S / 2 + T * 2, m = h / 2; return { img: uri(svgT(S, h, `<path d='M0 ${m} Q${S / 4} ${T} ${S / 2} ${m} T${S} ${m}' stroke='${c1}' stroke-width='${T}' fill='none'/>`)), size: `${S}px ${h}px`, w: S, h }; }
+      if (k === 'sc') { const r = S / 2, h = r; return { img: uri(svgT(S, h, `<path d='M0 ${h}A${r} ${r} 0 0 1 ${S} ${h}M${-r} 0A${r} ${r} 0 0 1 ${r} 0M${r} 0A${r} ${r} 0 0 1 ${S + r} 0' stroke='${c1}' stroke-width='${T}' fill='none'/>`)), size: `${S}px ${h}px`, w: S, h }; }
+      if (k === 'ag') { const w = S, h = Math.round(S * 1.4); return { img: uri(svgT(w, h, `<path d='M${w / 2} 0L${w} ${h / 2}L${w / 2} ${h}L0 ${h / 2}Z' fill='${c1}'/><path d='M0 0L${w} ${h}M${w} 0L0 ${h}' stroke='${c2}' stroke-width='${T}' stroke-dasharray='3 3' fill='none'/>`)), size: `${w}px ${h}px`, w, h }; }
+      // 점 · 모양: 타일 하나에 그림 하나 (엇갈리기 = 두 줄 타일)
+      const dot = k === 'dt' || k === 'ds' || k === 'pk', stag = dot ? (k !== 'dt' || o.stag) : o.stag;
+      const W = S + G, H = S + G, sc = S / 24;
+      const one = (x, y, rot) => {
+        if (dot) return o.out ? `<circle cx='${x}' cy='${y}' r='${Math.max(.5, S / 2 - T / 2)}' fill='none' stroke='${c1}' stroke-width='${T}'/>` : `<circle cx='${x}' cy='${y}' r='${S / 2}' fill='${c1}'/>`;
+        const sw = (T / sc).toFixed(2);
+        const at = o.out ? `fill='none' stroke='${c1}' stroke-width='${sw}' stroke-linejoin='round'` : `fill='${c1}'`;
+        const at2 = o.out ? `fill='none' stroke='${c2}' stroke-width='${sw}'` : `fill='${c2}'`;
+        return `<g transform='translate(${x} ${y}) rotate(${rot}) scale(${sc.toFixed(4)}) translate(-12 -12)'>${SHAPE[k]({ c2 }, at, at2, o.out ? sw : 0)}</g>`;
+      };
+      const r1 = dot ? 0 : ang, rA = o.alt ? r1 - 14 : r1, r2 = o.alt ? r1 + 14 : r1;   // 번갈아 기울이기 = ∓14°
+      let w = W, h = H, body;
+      if (stag) { h = H * 2; body = one(W / 2, H / 2, rA) + [0, W].map(x => one(x, H * 1.5, r2)).join('') + one(W / 2, H / 2 + h, rA) + [0, W].map(x => one(x, H * 1.5 - h, r2)).join(''); }
+      else if (o.alt) { w = W * 2; body = one(W / 2, H / 2, rA) + one(W * 1.5, H / 2, r2); }
+      else body = one(W / 2, H / 2, r1);
+      return { img: uri(svgT(w, h, body)), size: `${w}px ${h}px`, w, h };
+    }
+    function css(o) {
+      const L = [layer(o, o.k, o.c1)]; if (o.l2 && o.l2 !== o.k) L.push(layer(Object.assign({}, o, { stag: false, alt: false, out: false }), o.l2, o.c2));
+      const n = x => x.n || 1, rep = L.map(x => x.rep || Array(n(x)).fill('repeat').join(',')).join(','), pos = L.map(x => Array(n(x)).fill('0 0').join(',')).join(',');
+      const st = { 'background-color': o.clear ? 'transparent' : o.bg, 'background-image': L.map(x => x.img).join(','), 'background-size': L.map(x => x.size).join(','), 'background-repeat': rep, 'background-position': pos };
+      if (o.anim) { st['--kp-x'] = L[0].w * 4 + 'px'; st['--kp-y'] = L[0].h * 4 + 'px'; st.animation = 'kyPatFlow 12s linear infinite'; }
+      return st;
+    }
+    const KF = '@keyframes kyPatFlow{from{background-position:0 0}to{background-position:var(--kp-x) var(--kp-y)}}';
+    const PROPS = ['background-color', 'background-image', 'background-size', 'background-repeat', 'background-position', '--kp-x', '--kp-y', 'animation'];
+    return { KINDS, NAME, DEF, css, KF, PROPS };
+  })();
+
+  (() => {
+    const box = $('gPatBox'); if (!box) return;
+    const KP = 'lab.patUi', KS = 'lab.pats';
+    let o = Object.assign({ k: 'heart', bg: '#ffffff', c1: '#f7a9cf', c2: '#a9dcf0', clear: false, s: 14, g: 14, t: 2, a: 100, ang: 0, stag: false, alt: false, out: false, anim: false, l2: '' }, store.json(KP, {}) || {});
+    let saved = store.json(KS, []) || [];
+    const put = (el, st) => { PT.PROPS.forEach(p => el.style.removeProperty(p)); Object.entries(st).forEach(([k, v]) => el.style.setProperty(k, v)); };
+    // 종류 단추 (작은 견본)
+    $('ptKinds').innerHTML = PT.KINDS.map(g => `<div class="g"><span>${g[0]}</span>${g[1].map(([k, n]) => `<button data-k="${k}" title="${n}"></button>`).join('')}</div>`).join('');
+    $('ptL2').innerHTML = '<option value="">없음</option>' + PT.KINDS.map(g => `<optgroup label="${g[0]}">${g[1].map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</optgroup>`).join('');
+    function drawKinds() {
+      document.querySelectorAll('#ptKinds button').forEach(b => {
+        const d = Object.assign({}, o, { k: b.dataset.k, l2: '', anim: false, stag: b.dataset.k === 'ds' || b.dataset.k === 'pk' }, PT.DEF[b.dataset.k] || {});
+        d.s = Math.min(d.s, 14); d.g = Math.min(d.g, 8); if (b.dataset.k === 'nt') d.s = 8; if (b.dataset.k === 'tt') { d.s = 8; d.g = 8; }
+        put(b, PT.css(d)); b.classList.toggle('on', b.dataset.k === o.k);
+      });
+    }
+    const R = { ptS: ['s', 'px'], ptG: ['g', 'px'], ptT: ['t', 'px'], ptA: ['a', '%'], ptAng: ['ang', '°'] };
+    const C = { ptBg: 'bg', ptC1: 'c1', ptC2: 'c2' }, X = { ptClear: 'clear', ptStag: 'stag', ptAlt: 'alt', ptOut: 'out', ptAnim: 'anim' };
+    function hint() {
+      const k = o.k, line = ['sh', 'sv', 'sd', 'gh', 'tt'].includes(k), shape = !!['heart', 'star', 'ribbon', 'flower', 'spark', 'cherry', 'cloud'].includes(k);
+      const tips = { tt: '무늬 2 = 가는 줄', nt: '무늬 2 = 왼쪽 여백선', ag: '무늬 2 = 점선', flower: '무늬 2 = 꽃 가운데', cherry: '무늬 2 = 꼭지·잎' };
+      $('ptHint').textContent = [line ? '크기 = 줄 굵기 · 간격 = 줄 사이' : shape ? '크기 = 그림 크기 · 간격 = 그림 사이 · 굵기 = 테두리만일 때 선' : '', tips[k] || '', o.l2 ? '아래 무늬는 무늬 2 색으로 그려요' : ''].filter(Boolean).join(' · ');
+    }
+    function drawUi() {
+      Object.entries(R).forEach(([id, [k, u]]) => { $(id).value = o[k]; $(id + 'V').textContent = o[k] + u; });
+      Object.entries(C).forEach(([id, k]) => { $(id).value = o[k]; }); Object.entries(X).forEach(([id, k]) => { $(id).checked = !!o[k]; });
+      $('ptL2').value = o.l2 || ''; $('ptBg').disabled = o.clear; drawKinds(); hint();
+      put($('ptPre'), PT.css(Object.assign({}, o, { clear: false, bg: o.clear ? '#ffffff' : o.bg })));
+    }
+    const targets = () => (typeof group === 'function' ? group() : [sel]).filter(Boolean);
+    function needKf(el) {   // 천천히 흐르기: 움직임 이름표(@keyframes)를 글 안에 한 번만
+      const d = el.ownerDocument, host = isDoc ? (d.head || d.body) : d.body;
+      if (!host.querySelector('style.ky-patfx')) { const st = d.createElement('style'); st.className = 'ky-patfx'; st.textContent = PT.KF; host.insertBefore(st, host.firstChild); }
+    }
+    function apply(record) {
+      const T = targets(); if (!T.length) { if (record) toast('상자를 먼저 골라 주세요'); return false; }
+      const st = PT.css(o); T.forEach(el => { put(el, st); if (o.anim) needKf(el); });
+      if (record) { commit(); showBox(); toast('🎀 무늬를 입혔어요 · 마음에 안 들면 ↶'); } else commitSoon();
+      return true;
+    }
+    function changed() { store.setJson(KP, o); drawUi(); if ($('ptLive').checked && sel) apply(false); }
+    $('ptKinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; o.k = k; o.ang = 0; Object.assign(o, PT.DEF[k] || {}); if (k === 'dt') o.stag = false; changed(); };
+    Object.entries(R).forEach(([id, [k]]) => { $(id).oninput = () => { o[k] = +$(id).value; changed(); }; });
+    Object.entries(C).forEach(([id, k]) => { $(id).oninput = () => { o[k] = $(id).value; changed(); }; });
+    Object.entries(X).forEach(([id, k]) => { $(id).onchange = () => { o[k] = $(id).checked; changed(); }; });
+    $('ptL2').onchange = () => { o.l2 = $('ptL2').value; changed(); };
+    $('ptApply').onclick = () => apply(true);
+    $('ptOff').onclick = () => { const T = targets(); if (!T.length) return toast('상자를 먼저 골라 주세요'); T.forEach(el => PT.PROPS.forEach(p => el.style.removeProperty(p))); commit(); showBox(); toast('무늬를 뺐어요'); };
+    $('ptRnd').onclick = () => {
+      const all = PT.KINDS.flatMap(g => g[1].map(x => x[0])), pick = a => a[Math.floor(Math.random() * a.length)];
+      const hsl = (h, s, l) => { s /= 100; l /= 100; const f = n => { const k = (n + h / 30) % 12, c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(c * 255).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+      const h = Math.random() * 360; o.k = pick(all); Object.assign(o, PT.DEF[o.k] || {});
+      o.ang = ['sd', 'heart', 'star'].includes(o.k) ? [0, 15, 30, 45][Math.floor(Math.random() * 4)] : (PT.DEF[o.k] || {}).ang || 0; o.bg = hsl(h, 70, 96); o.c1 = hsl((h + 20 + Math.random() * 40) % 360, 70, 78); o.c2 = hsl((h + 150 + Math.random() * 60) % 360, 60, 80);
+      o.s = Math.round(o.s * (.7 + Math.random() * .7)); o.g = Math.round((o.g || 10) * (.6 + Math.random() * .9)); o.stag = Math.random() < .5; o.alt = Math.random() < .3; o.out = Math.random() < .2; o.l2 = Math.random() < .25 ? pick(['dt', 'gr', 'sd', 'gh']) : '';
+      changed();
+    };
+    function drawSaved() {
+      $('ptSaved').innerHTML = saved.map((x, i) => `<div class="it" data-i="${i}" title="${(x.name || '').replace(/"/g, '&quot;')}"><b>${(x.name || PT.NAME[x.o.k] || '').replace(/</g, '&lt;')}</b><i data-del="${i}">×</i></div>`).join('');
+      $('ptSaved').querySelectorAll('.it').forEach(el => put(el, PT.css(Object.assign({}, saved[+el.dataset.i].o, { anim: false }))));
+    }
+    $('ptSave').onclick = () => { const name = prompt('무늬 이름 (비워도 돼요)', PT.NAME[o.k] || ''); if (name === null) return; saved.unshift({ name: name.trim(), o: Object.assign({}, o) }); store.setJson(KS, saved); drawSaved(); toast('⭐ 저장했어요'); };
+    $('ptSaved').onclick = e => {
+      const d = e.target.closest('[data-del]'); if (d) { if (!confirm('이 무늬를 지울까요?')) return; saved.splice(+d.dataset.del, 1); store.setJson(KS, saved); drawSaved(); return; }
+      const it = e.target.closest('.it'); if (!it) return; o = Object.assign({}, o, saved[+it.dataset.i].o); changed(); if (sel && !$('ptLive').checked) apply(true);
+    };
+    $('ptCss').onclick = () => {
+      const st = PT.css(o), txt = Object.entries(st).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+      copyText(`{\n${txt}\n}` + (o.anim ? '\n' + PT.KF : '')).then(ok => toast(ok ? '📋 CSS를 복사했어요' : '⚠️ 복사 실패'));
+    };
+    // 이미지 ↔ CSS 무늬
+    const showKind = k => { $('gImgBox').hidden = k !== 'img'; box.hidden = k !== 'pat'; document.querySelectorAll('#gKind button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); };
+    $('gKind').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; ui.gKind = b.dataset.k; saveUi(); showKind(ui.gKind); };
+    showKind(ui.gKind === 'pat' ? 'pat' : 'img'); drawUi(); drawSaved();
+  })();
+
   RepoImg.load('pattern').then(ok => ok && Gal.draw());
   RepoImg.load('stickers').then(ok => ok && ST.draw());
   render(cur); afterChange(); showBox();

@@ -874,3 +874,26 @@ body.dk.lbx .lb-fsm button.red, .lb-fsm button.red svg.i { color: #c94f7c; }
 @media (max-width: 600px) { .fb-pill .fp-seg button { padding: 0 6px; } .fb-pill .fp-seg button svg.i { display: none; } }
 #fpIc, #fpMode { display: none !important; }
 .tb-pop .tp-t { padding-right: 28px; }
+
+/* 🎀 CSS 무늬 (배경 탭) */
+.pt { display: flex; flex-direction: column; gap: 9px; }
+.pt[hidden], #gImgBox[hidden] { display: none; }
+.pt-pre { height: 110px; border: 1px solid #e3edf6; border-radius: 10px; background-color: #fff; }
+.pt-kinds { display: flex; flex-direction: column; gap: 5px; }
+.pt-kinds .g { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pt-kinds .g > span { width: 34px; font-size: 10px; color: var(--mute); flex: none; }
+.pt-kinds button { width: 34px; height: 34px; padding: 0; border: 1px solid #e3edf6; border-radius: 8px; cursor: pointer; background-color: #fff; box-shadow: none; position: relative; }
+.pt-kinds button.on { border-color: var(--sky-d, #6f9fc9); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--sky-d, #6f9fc9); }
+.pt-kinds button:hover::after { content: attr(title); position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; font-size: 10px; background: #fff; border: 1px solid #e3edf6; border-radius: 6px; padding: 1px 6px; z-index: 5; pointer-events: none; }
+.pt-cols { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 11px; color: #4b5866; }
+.pt-cols label { display: flex; align-items: center; gap: 4px; }
+.pt-cols input[type=color] { width: 30px; height: 24px; padding: 0; border: 1px solid #e3edf6; border-radius: 6px; background: #fff; cursor: pointer; }
+.pt-chks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.pt-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+.pt-saved { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.pt-saved:empty { display: none; }
+.pt-saved .it { position: relative; height: 46px; border: 1px solid #e3edf6; border-radius: 8px; cursor: pointer; }
+.pt-saved .it b { position: absolute; left: 3px; right: 3px; bottom: 2px; font-weight: 400; font-size: 9px; background: rgba(255,255,255,.85); border-radius: 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-saved .it i { position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1px solid #e3edf6; font: 10px/14px sans-serif; text-align: center; font-style: normal; color: #999; display: none; }
+.pt-saved .it:hover i { display: block; }
+#ptL2 { flex: 1; min-width: 0; }

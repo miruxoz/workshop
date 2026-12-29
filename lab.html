@@ -6,7 +6,7 @@
   <title>♡ ろぐ こうぼう ♡ 꾸미기 실험실</title>
   <link rel="stylesheet" href="css/site.css?v=1221a">
   <link rel="stylesheet" href="css/glass.css?v=1221a">
-  <link rel="stylesheet" href="css/lab.css?v=1222a">
+  <link rel="stylesheet" href="css/lab.css?v=1229a">
 <link rel="stylesheet" href="css/desk.css?v=1223g">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -261,6 +261,8 @@
 
       <!-- 배경 -->
       <div class="deco-pane" data-dp="bg" hidden>
+        <div class="row"><span class="lbl">종류</span><div class="seg" id="gKind"><button data-k="img" class="on">🖼 이미지</button><button data-k="pat">🎀 CSS 무늬</button></div></div>
+        <div id="gImgBox">
         <div id="imgGoal"></div>
         <input class="inp wide" id="gUrl" placeholder="🔗 이미지 주소를 붙여 넣으면 바로 저장돼요">
         <p class="hint" id="gWhere"></p>
@@ -273,6 +275,40 @@
         <div class="bulk-bar" id="gBulk"></div>
         <div class="lab-gal" id="gal"></div>
         <button class="lb-btn sm" id="bxNoBg" data-ic="eraser" data-txt="고른 상자 배경 이미지 빼기"></button>
+        </div>
+        <!-- 🎀 CSS 무늬 -->
+        <div id="gPatBox" class="pt" hidden>
+          <div class="pt-pre" id="ptPre"></div>
+          <div class="pt-kinds" id="ptKinds"></div>
+          <div class="pt-cols">
+            <label>배경 <input type="color" id="ptBg" value="#ffffff"></label>
+            <label>무늬 <input type="color" id="ptC1" value="#f7a9cf"></label>
+            <label>무늬 2 <input type="color" id="ptC2" value="#a9dcf0"></label>
+            <label class="chk"><input type="checkbox" id="ptClear"> 배경 투명</label>
+          </div>
+          <label class="lab-range">크기 <input type="range" class="rng" id="ptS" min="2" max="120" value="16"><b id="ptSV"></b></label>
+          <label class="lab-range">간격 <input type="range" class="rng" id="ptG" min="0" max="120" value="12"><b id="ptGV"></b></label>
+          <label class="lab-range">굵기 <input type="range" class="rng" id="ptT" min="1" max="30" value="2"><b id="ptTV"></b></label>
+          <label class="lab-range">진하기 <input type="range" class="rng" id="ptA" min="5" max="100" value="100"><b id="ptAV"></b></label>
+          <label class="lab-range">각도 <input type="range" class="rng" id="ptAng" min="0" max="180" value="0"><b id="ptAngV"></b></label>
+          <div class="pt-chks">
+            <label class="chk"><input type="checkbox" id="ptStag"> 엇갈리기</label>
+            <label class="chk"><input type="checkbox" id="ptAlt"> 번갈아 기울이기</label>
+            <label class="chk"><input type="checkbox" id="ptOut"> 테두리만 ♡</label>
+            <label class="chk"><input type="checkbox" id="ptAnim"> 천천히 흐르기</label>
+          </div>
+          <div class="row"><span class="lbl">아래 무늬</span><select id="ptL2" class="inp"></select></div>
+          <p class="hint" id="ptHint"></p>
+          <label class="chk"><input type="checkbox" id="ptLive" checked> 고른 상자에 바로 입혀 보기</label>
+          <div class="pt-btns">
+            <button class="lb-btn sm" id="ptApply" data-ic="check" data-txt="상자에 입히기"></button>
+            <button class="lb-btn sm" id="ptRnd" data-ic="dice" data-txt="무작위"></button>
+            <button class="lb-btn sm" id="ptSave" data-ic="star" data-txt="저장"></button>
+            <button class="lb-btn sm" id="ptCss" data-ic="copy" data-txt="CSS 복사"></button>
+            <button class="lb-btn sm" id="ptOff" data-ic="eraser" data-txt="무늬 빼기"></button>
+          </div>
+          <div class="pt-saved" id="ptSaved"></div>
+        </div>
       </div>
 
       <!-- 테두리 -->
@@ -457,7 +493,7 @@
 <script src="js/meta.js"></script>
 <script src="js/fonts.js?v=1220c"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/lab.js?v=1222a"></script>
+<script src="js/lab.js?v=1229a"></script>
 <script src="js/widget.js?v=1220b"></script>
 </body>
 </html>
