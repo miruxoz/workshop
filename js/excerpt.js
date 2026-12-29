@@ -706,6 +706,13 @@ const Excerpt = (() => {
       $('xeCount').textContent = `${SIZES[opt.size].label} · ${n}장`;
     };
     let busy = false, again = false, bubDrag = null;
+    // 🔍 문제 찾기용: 크기 글씨(1080×…)를 톡 = 편집기 속 모양 + 말풍선 개수를 복사해요 (채팅에 붙여 보내기용)
+    info.addEventListener('click', () => {
+      let rd = null; try { rd = readEditor(ed); } catch (e) { rd = 'ERR ' + e.message; }
+      const nbIn = ed.querySelectorAll('.xs-nb').length, nbRead = Array.isArray(rd) ? rd.reduce((n, q) => n + q.runs.filter(r => r.nb).length, 0) : rd, nbDrawn = canvases.reduce((n, c) => n + ((c._nbs || []).length), 0);
+      const t = `[발췌 진단] ${navigator.userAgent}\n말풍선: 편집기 ${nbIn} · 읽음 ${nbRead} · 그림 ${nbDrawn}\n꾸미기: ${JSON.stringify({ ...opt, font: useFont() })}\n${ed.innerHTML.slice(0, 3000)}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('🔍 진단 내용을 복사했어요 · 채팅에 붙여 넣어 주세요'), () => toast('복사가 안 됐어요'));
+    });
     const redraw = async () => {
       if (busy) { again = true; return; }
       busy = true;
