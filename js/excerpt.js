@@ -701,7 +701,7 @@ const Excerpt = (() => {
         f.prepend(cv); return f;
       }));
       body.classList.toggle('xe-multi', n > 1);
-      info.innerHTML = `${c0.width}×${c0.height} · <b>${n}장</b>` + (r.cut ? ' · ✂ 1장 높이에 맞췄어요' : n > 1 ? ' · 길어서 나뉘었어요' : '') +
+      info.innerHTML = `${c0.width}×${c0.height} · <b>${n}장</b> <small style="opacity:.45">v1229b</small>` + (r.cut ? ' · ✂ 1장 높이에 맞췄어요' : n > 1 ? ' · 길어서 나뉘었어요' : '') +
         (r.fs !== opt.fs ? ` · 글자를 ${r.fs}px로 줄였어요` : '');
       $('xeCount').textContent = `${SIZES[opt.size].label} · ${n}장`;
     };
