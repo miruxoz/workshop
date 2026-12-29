@@ -127,7 +127,10 @@ body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
 .lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{background:#fff}
 .lf-rxA tr.r1 td{padding-right:40px}
 .lf-rxA tr.r1 .in{top:auto;bottom:-15px;margin-top:0;right:6px;width:28px;height:28px;padding-top:5px;z-index:2;background:rgba(255,255,255,.55)}   /* 분석 완료 도장 = 환자 · 발행일 사이 줄 오른쪽 */
-.lf-rxA .sx{float:none;display:inline-block;margin-left:6px;background:#fff;vertical-align:1px}
+.lf-rxA,.lf-rxA *{font-family:entergal,Mona12,sans-serif}   /* 처방전 글자 = entergal · 이름·처방 내용 = 묘은또박 */
+.lf-rxA .rxv{font-family:BelovedMyoeunttobak,Mona12,sans-serif!important}
+.lf-rxA .rp .rxv{font-size:13px;line-height:1.6}
+.lf-rxp .lf-rxA table,.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{border-color:var(--rl)}   /* 선 = 전부 같은 색 1px */
 body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--rs);line-height:1.2}
 .lf-rxA .t small{display:block;font-size:9px;letter-spacing:.1em;color:var(--mu)}
@@ -898,9 +901,9 @@ T812 | 비연애 선언에 대한 역발상 | 세이가 미나토를 좋아한 �
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
         '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
-        '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b>사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="sx"><i class="j">男</i><i class="k">남</i></span><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
+        '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b class="rxv">사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
         '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
-        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
+        '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl rxv" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
         '</table>'+
         '<div class="ft"><span>No.'+MD.no+'</span><span><i class="j">KYONYA LAB · 心理分析室</i><i class="k">쿄냐연구소 · 심리분석실</i></span></div></div>'+
         '<div class="lf-rxB"><div class="t"><span>お く す り</span><small>약 봉투</small></div>'+
