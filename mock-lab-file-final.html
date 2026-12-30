@@ -294,9 +294,8 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-ear{position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;cursor:pointer;z-index:3;transition:width .25s,height .25s;
   background:linear-gradient(315deg,#fff 0 49%,rgba(0,0,0,.06) 49% 51%,#fde3ef 51%);border-top-left-radius:4px;filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.12))}
 .lf-ear:hover{width:52px;height:52px}
-.lf-pgb{display:none;position:absolute;bottom:3px;z-index:30;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.lf-pgb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;transition:transform .15s}
-.lf-pgb:active img{transform:scale(.88)}
+.lf-pgb{display:none;position:absolute;bottom:2px;z-index:30;width:22px;height:26px;padding:0;border:0;background:none;font:20px/24px EntergalK,Mona12,sans-serif;color:#9a9a9a;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lf-pgb:active{color:#6f6f6f}
 .lf-pgb.l{left:3px} .lf-pgb.r{right:3px}
 .lf-pgb[hidden]{display:none!important}
 .lf-pgn{position:absolute;right:62px;bottom:9px;z-index:3;color:var(--mu);font-size:10px;letter-spacing:.05em;pointer-events:none}
@@ -363,8 +362,8 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 .lf-sec{padding-top:23px}
 .lf-cover + .lf-sec{padding-top:0}
 .lf-bars i.mt{border-color:var(--mt2)}.lf-bars i.mt b{background:var(--mt)}
-.lf-heart{cursor:pointer}
-.lf-heart::after{content:"▸ 누르면 설명 (2쪽)";display:block;margin-top:6px;color:var(--mu);font-size:10px;text-align:right}
+.lf-heart{cursor:default}
+.lf-heart::after{content:"▸ 설명은 보고서 2쪽";display:block;margin-top:6px;color:var(--mu);font-size:10px;text-align:right}
 .lf-sbd p{margin:0}
 .lf-nav{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .lf-nav button{font:11px DonguriDuel,Mona12,sans-serif;color:var(--ac2);cursor:pointer;padding:2px 11px;background:#fff;border:1px solid var(--ac2);border-radius:10px}
@@ -1020,7 +1019,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '<div class="lf-it lf-heart" style="--x:3%;--y:236px;--w:44%;--r:2deg;--z:9"><img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/날개왼.png" style="z-index:50;width:44px;left:-26px;top:-12px" alt=""><img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/날개오.png" style="z-index:50;width:42px;right:-24px;top:-12px" alt=""><div class="pp"><div class="tt">感情指標 <small>감정지표 · 차트</small></div>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="ch">'+G.map(function(g){ return '<div class="'+(g.v>=80?'hot':'')+'"><i style="--v:'+g.v+'%"><em>'+g.v+'</em></i></div>'; }).join('')+'</div>'+
-      '<div class="lb">'+G.map(function(g){ return '<span>'+E(g.n)+'</span>'; }).join('')+'</div><span class="more">▸ 누르면 설명 (2쪽)</span></div></div>'+
+      '<div class="lb">'+G.map(function(g){ return '<span>'+E(g.n)+'</span>'; }).join('')+'</div><span class="more">▸ 설명은 보고서 2쪽</span></div></div>'+
     '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><img class="lf-dc rxclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" style="right:-16px;top:-27px;width:50px;transform:rotate(18deg)" alt=""><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
@@ -1057,7 +1056,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     repL.insertAdjacentHTML('beforeend','<img class="lf-dc lf-mclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" alt="">');
     window.lfMclip=function(){ var c=repL.querySelector('.lf-mclip'); if(!c||!PH()) return; c.style.top=(mo.offsetTop-22)+'px'; c.style.left=(mo.offsetLeft+mo.offsetWidth-34)+'px'; };   // 📎 별 클립 = 소견 오른쪽 위 · 맨 앞
     setTimeout(lfMclip,0);   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
-    repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
+    /* 감정지표 카드 = 눌러도 이동 안 해요 (뺐어요) */
     go(rd,rd._at,true); pick(repL);
   }
 
@@ -1161,12 +1160,13 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   function PH(){ return innerWidth<=780; }
   function ppDeck(){ return book.querySelector('.lf-pane.on .lf-deck'); }
   function ppN(){ var d=ppDeck(); return d&&d._sheets?d._sheets.length+1:1; }
-  function ppSet(i){ var was=+(book.dataset.pp||0); book.dataset.pp=i; book.classList.remove('pp-l','pp-r'); void book.offsetWidth; book.classList.add(i>=was?'pp-r':'pp-l'); ppDots(); }
-  function ppGo(i){ var T=ppN(); i=(i+T)%T; var d=ppDeck(); if(i>0&&d&&d._at!==i-1) go(d,i-1,true); ppSet(i); }
+  function ppSet(i,fw){ var was=+(book.dataset.pp||0); book.dataset.pp=i; book.classList.remove('pp-l','pp-r'); void book.offsetWidth; book.classList.add((fw==null?i>=was:fw)?'pp-r':'pp-l'); ppDots(); }
+  function ppGo(i,fw){ var T=ppN(); i=(i+T)%T; var d=ppDeck(); if(i>0&&d&&d._at!==i-1) go(d,i-1,true); ppSet(i,fw); }
   (function(){ var sp=book.querySelector('.lf-spread');   // 📱 쪽 버튼 (좌 = 앞 쪽 · 우 = 다음 쪽)
-    sp.insertAdjacentHTML('beforeend','<button type="button" class="lf-pgb l" aria-label="앞 쪽"><img src="https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_682c474089c32488d7702edef6082a7e_94716759_75.png" alt=""></button><button type="button" class="lf-pgb r" aria-label="다음 쪽"><img src="https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_91bef3fd33fedf0208e3d785f947b60c_7e91aa9f_75.png" alt=""></button>');
-    sp.addEventListener('click',function(e){ var b=e.target.closest('.lf-pgb'); if(!b) return; e.stopPropagation(); var at=+(book.dataset.pp||0), to=at+(b.classList.contains('r')?1:-1); if(to>=ppN()) to=0; if(to>=0) ppGo(to); });   /* 마지막 장 → 첫 장 */ })();
-  function pgbSet(){ var at=+(book.dataset.pp||0), T=ppN(), l=book.querySelector('.lf-pgb.l'), r=book.querySelector('.lf-pgb.r'); if(l) l.hidden=at<=0; if(r) r.hidden=false; }
+    sp.insertAdjacentHTML('beforeend','<button type="button" class="lf-pgb l" aria-label="앞 쪽">‹</button><button type="button" class="lf-pgb r" aria-label="다음 쪽">›</button>');
+    sp.addEventListener('click',function(e){ var b=e.target.closest('.lf-pgb'); if(!b) return; e.stopPropagation(); var r=b.classList.contains('r'), O=ppOrd(), k=O.indexOf(+(book.dataset.pp||0))+(r?1:-1); if(k>=O.length) k=0; if(k>=0) ppGo(O[k],r); });   /* 순서 = 1쪽 → 2쪽 → 자료 → 다시 1쪽 */ })();
+  function ppOrd(){ var T=ppN(), o=[]; for(var k=1;k<T;k++) o.push(k); o.push(0); return o; }   // 📱 폰 쪽 순서: 보고서 먼저, 자료는 마지막
+  function pgbSet(){ var at=+(book.dataset.pp||0), l=book.querySelector('.lf-pgb.l'), r=book.querySelector('.lf-pgb.r'); if(l) l.hidden=ppOrd().indexOf(at)<=0; if(r) r.hidden=false; }
   function ppDots(){ pgbSet(); var pp=document.getElementById('lfPp'); if(!pp) return; var T=ppN(), at=+(book.dataset.pp||0), unc=book.querySelector('.lf-pane.on').dataset.p==='unc';
     pp.querySelector('.dots').innerHTML=Array.from({length:T},function(_,k){ return '<i data-i="'+k+'" class="'+(k===at?'on':'')+'" title="'+(k?(unc?'열람 ':'보고서 ')+k+'쪽':'자료')+'"></i>'; }).join('');
     pp.querySelector('em').textContent=at?(unc?'열람 ':'보고서 ')+at+' / '+(T-1):'자료 모음'; }
@@ -1176,8 +1176,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   (function(){ var sp=book.querySelector('.lf-spread'), x0=0, y0=0, t0=0;   // 옆으로 밀어서 넘기기
     sp.addEventListener('touchstart',function(e){ if(!PH()) return; var t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
     sp.addEventListener('touchend',function(e){ if(!PH()||!t0) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; t0=0;
-      var at=+(book.dataset.pp||0), to=at+(dx<0?1:-1);   // 끝에서 처음으로 돌아가지 않아요 (2쪽 → 자료 ✕)
-      if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2&&!document.querySelector('.lf-big')&&to>=0&&to<ppN()) ppGo(to); },{passive:true}); })();
+      var O=ppOrd(), k=O.indexOf(+(book.dataset.pp||0))+(dx<0?1:-1);   // 버튼이랑 같은 순서 (1쪽 → 2쪽 → 자료) · 끝에서 안 돌아가요
+      if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2&&!document.querySelector('.lf-big')&&k>=0&&k<O.length) ppGo(O[k],dx<0); },{passive:true}); })();
   var fitEl=document.getElementById('lfFit');
   function fit(){ fitEl.style.transform=''; fitEl.style.height=''; if(innerWidth<=780) return;
     var top=fitEl.getBoundingClientRect().top+scrollY, h=book.offsetHeight, k=Math.min(1,(innerHeight-top-14)/h); fitEl.style.transform='scale('+k+')'; fitEl.style.height=h*k+'px'; }
