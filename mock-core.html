@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 핵심 심리</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;--ac:#f7a9cf;--ac2:#e57aae;--hl:#fff2f8;--mt:#efe3d6;--mt2:#c7aa8d;--mu:#ab9c8d;--ln:#f1e8df;--tx:#5e4c3c;--mk:rgba(247,169,207,.45)}
+body.c-br{--ac:#d9c3ab;--ac2:#a5876a;--hl:#f8f1ea;--mk:rgba(217,195,171,.5)}
+body.c-gr{--ac:#d6d6d6;--ac2:#777;--hl:#f4f4f4;--mk:rgba(200,200,200,.5)}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.cp-bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #f0e6ee;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px}
+.cp-bar b{font-weight:normal;color:var(--ac2)}
+.cp-sw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.cp-sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.cp-sw button.on{border-color:var(--ac2);color:var(--ac2);background:var(--hl)}
+.cp-wrap{padding:28px 16px 60px;display:flex;justify-content:center}
+.cp-pg{width:540px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 22px 30px;transition:width .3s}
+body.w-ph .cp-pg{width:360px;padding:18px 16px 26px}
+/* 칸 제목 (지금 쓰는 ⑥ 스티커) */
+.cp-shh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cp-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.cp-shh b::before{content:"♡";color:var(--ac2);margin-right:5px}
+.cp-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.cp-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.cp-it{margin-bottom:26px}
+.cp-it:last-child{margin-bottom:0}
+.cp-no{display:none}
+.cp-note{max-width:540px;margin:0 auto 14px;font-size:11.5px;line-height:1.7;color:#8a7c70}
+.cp-note em{font-style:normal;color:var(--ac2)}
+
+/* A 지금 = 큰 번호 */
+.vA .cp-it{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
+.vA .cp-no{display:block;font-size:24px;line-height:28px;color:var(--mt2)}
+.vA .cp-t{margin:0 0 2px;font-size:15px}
+
+/* B 번호 태그 + 제목 밑줄 */
+.vB .cp-no{display:inline-block;font-size:9.5px;letter-spacing:.12em;color:#fff;background:var(--ac2);padding:0 7px;line-height:16px;border-radius:8px;margin-bottom:5px}
+.vB .cp-t{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--tx);font-size:15px;line-height:23px}
+.vB .cp-tx{color:#6f6157}
+
+/* C 진료 카드 = 머리띠 + 본문 */
+.vC .cp-it{border:1px solid #e6dcd2;border-radius:4px;background:#fff;box-shadow:2px 2px 0 rgba(94,76,60,.06);overflow:hidden}
+.vC .cp-hd{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;background:var(--hl);border-bottom:1px dashed var(--ac);padding:8px 12px}
+.vC .cp-no{display:block;font-size:11px;letter-spacing:.06em;color:var(--ac2);white-space:nowrap}
+.vC .cp-t{margin:0;font-size:14.5px;line-height:22px}
+.vC .cp-tx{padding:9px 12px 11px}
+
+/* D 형광펜 제목 + 들여 쓴 본문 */
+.vD .cp-no{display:inline;font-size:11px;color:var(--ac2);margin-right:6px}
+.vD .cp-t{margin:0 0 8px;font-size:15px;line-height:26px;text-decoration:none}
+.vD .cp-t span{background:linear-gradient(transparent 62%,var(--mk) 62%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.vD .cp-tx{padding-left:14px;border-left:2px solid var(--mt);color:#6f6157}
+
+/* E 인덱스 탭 카드 */
+.vE .cp-it{position:relative;margin-top:20px;border:1px solid var(--mt2);border-radius:0 5px 5px 5px;padding:11px 13px 12px;background:#fffdfb}
+.vE .cp-no{display:block;position:absolute;left:-1px;top:-19px;height:19px;line-height:18px;padding:0 12px;font-size:10px;letter-spacing:.1em;color:#fff;background:var(--mt2);border-radius:6px 6px 0 0}
+.vE .cp-it:nth-child(3n+2) .cp-no{left:70px;background:var(--ac)} .vE .cp-it:nth-child(3n+2){border-color:var(--ac)}
+.vE .cp-it:nth-child(3n+3) .cp-no{left:140px}
+.vE .cp-t{margin:0 0 7px;padding-bottom:7px;border-bottom:1px dashed #e2d6ca;font-size:14.5px;line-height:23px}
+
+/* F 질문 → 답 (Q/A 메모) */
+.vF .cp-it{display:grid;grid-template-columns:26px 1fr;column-gap:8px;row-gap:6px}
+.vF .cp-no{display:block;grid-row:1;width:24px;height:24px;border-radius:50%;border:1px solid var(--ac2);color:var(--ac2);font-size:10px;line-height:22px;text-align:center}
+.vF .cp-t{grid-column:2;margin:0;font-size:15px;line-height:24px}
+.vF .cp-tx{grid-column:1/-1;background:#faf7f3;border-radius:4px;padding:8px 11px;position:relative;margin-left:13px}
+.vF .cp-tx::before{content:"";position:absolute;left:-13px;top:-6px;width:13px;height:20px;border-left:1px solid var(--ac);border-bottom:1px solid var(--ac);border-radius:0 0 0 6px}
+</style></head>
+<body class="vA">
+<div class="cp-bar">
+  <b>모양</b><span class="cp-sw" id="swV"><button data-v="vA" class="on">A 지금 (큰 번호)</button><button data-v="vB">B 번호 태그 + 밑줄</button><button data-v="vC">C 진료 카드</button><button data-v="vD">D 형광펜 제목</button><button data-v="vE">E 인덱스 탭</button><button data-v="vF">F 제목 → 풀이</button></span>
+  <b>색</b><span class="cp-sw" id="swC"><button data-v="" class="on">분홍</button><button data-v="c-br">갈색</button><button data-v="c-gr">회색</button></span>
+  <b>폭</b><span class="cp-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
+</div>
+<div class="cp-wrap"><div>
+  <p class="cp-note">💡 핵심 심리 = <em>한 줄 요약(제목)</em> + <em>풀어 쓴 설명(본문)</em>. 두 개가 한눈에 갈라져 보이는지 봐 주세요. 실제 오른쪽 종이 폭(PC 540 · 폰 360)이에요.</p>
+  <div class="cp-pg">
+    <div class="cp-shh"><b>핵심 심리<small>Core</small></b></div>
+    <div id="list"></div>
+  </div>
+</div></div>
+<script>
+var D=[['타인의 속을 긁으며 우위를 점하던 남자가, 단 한 사람 앞에서는 먼저 속내를 바닥에 펼쳐 보이고 처분을 기다림','평소 능청스러운 말장난으로 본심을 숨기던 인물이 상대의 진지한 추궁 앞에서는 웃음기를 지우고 정직하게 응답함. 상대가 부담을 느끼자 자신이 세운 최소한의 규칙마저 즉시 철회할 정도로 상대의 안위를 자신의 자존심보다 위에 둠.'],
+['대가 없는 호의를 믿지 못하는 상대의 방어기제를 정확히 읽고, 가장 안전한 도피처가 되어주려 함','상대가 친절의 값을 계산하느라 피로해한다는 사실을 간파하자, 손목에 묶으려던 풍선을 문고리에 걸어두는 식으로 거리를 조절함. 언제든 자신을 쫓아내도 괜찮다는 면죄부를 먼저 쥐여줌으로써 상대의 심리적 부채감을 덜어냄.'],
+['상대의 무방비한 순간을 지키는 것에서 경기의 승리보다 큰 충만감을 얻음','수만 명의 함성과 수훈선수 인터뷰라는 화려한 보상을 미련 없이 포기하고, 조용한 방에서 상대의 숨소리를 듣는 쪽을 선택함. 상대가 도망가지 않고 자신의 영역 안에서 무사히 잠들어 있다는 사실 자체에 깊은 안도와 기쁨을 느낌.']];
+var NO={vA:function(i){return '0'+(i+1)},vB:function(i){return 'CORE 0'+(i+1)},vC:function(i){return 'No.0'+(i+1)},vD:function(i){return '#0'+(i+1)},vE:function(i){return 'CORE 0'+(i+1)},vF:function(i){return '0'+(i+1)}};
+var V='vA';
+function draw(){ document.getElementById('list').innerHTML=D.map(function(d,i){ var no='<span class="cp-no">'+NO[V](i)+'</span>', t='<p class="cp-t"><span>'+d[0]+'</span></p>';
+  var head=V==='vC'?'<div class="cp-hd">'+no+t+'</div>':V==='vD'?'<p class="cp-t">'+no+'<span>'+d[0]+'</span></p>':no+(V==='vA'?'<div>'+t+'<p class="cp-tx">'+d[1]+'</p></div>':t);
+  return '<div class="cp-it">'+head+(V==='vA'?'':'<p class="cp-tx">'+d[1]+'</p>')+'</div>'; }).join(''); }
+function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
+var C='',W='';
+function cls(){ document.body.className=[V,C,W].filter(Boolean).join(' '); }
+sw('swV',function(v){ V=v; cls(); draw(); }); sw('swC',function(v){ C=v; cls(); }); sw('swW',function(v){ W=v; cls(); });
+draw();
+</script>
+</body></html>
