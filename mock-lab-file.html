@@ -684,7 +684,13 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-mclip{display:block!important;position:absolute;z-index:40;width:50px;transform:rotate(18deg)}
   .lf-op,.lf-rxp{cursor:pointer;touch-action:manipulation}
   .lf-base{display:none!important}   /* 폰: 목차 없음 */
-  .lf-L.rx-back .lf-op{z-index:13}
+  .lf-L.rx-back .lf-op{z-index:13!important}
+  /* 아이폰(사파리)은 3D로 뒤집는 종이를 z-index 무시하고 늘 위에 그려요 → 폰에서는 3D 끄기 */
+  .lf-rxp{perspective:none}
+  .lf-rxp .fl{transform-style:flat!important;transform:none!important;transition:none}
+  .lf-rxp .fc{-webkit-backface-visibility:visible;backface-visibility:visible}
+  .lf-rxp .bc{display:none}
+  .lf-op:hover,.lf-rxp:hover{transform:rotate(var(--r))!important}
   .lf-sw-in{animation:lfSwap .45s ease-out}
   .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;order:9;padding:6px 6px 0;transform:none}
   .lf-base .lf-toc{position:static;width:auto}
