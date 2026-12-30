@@ -160,6 +160,9 @@ body.rx-ko .lf-rxA th small{font-size:10px;color:var(--rs)}
 .lf-rxA .rxv{font-family:BelovedMyoeunttobak,Mona12,sans-serif!important}
 .lf-rxA .rp .rxv{font-size:13px;line-height:1.6}
 .lf-rxp .lf-rxA table,.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{border-color:var(--rl)}   /* 선 = 전부 같은 색 1px */
+/* 선 굵기 통일: 칸마다 오른쪽·아래 선 하나씩만 (겹쳐서 두꺼워지는 줄 없음) */
+.lf-rxp .lf-rxA table{border-collapse:separate;border-spacing:0;border:0!important;border-top:1px solid var(--rl)!important;border-left:1px solid var(--rl)!important}
+.lf-rxp .lf-rxA th,.lf-rxp .lf-rxA td{border:0!important;border-right:1px solid var(--rl)!important;border-bottom:1px solid var(--rl)!important}
 body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-rxA .t{text-align:center;font-size:15px;letter-spacing:.35em;color:var(--rs);line-height:1.2}
 .lf-rxA .t small{display:block;font-size:9px;letter-spacing:.1em;color:var(--mu)}
@@ -1041,7 +1044,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><img class="lf-dc rxclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" style="right:-16px;top:-27px;width:50px;transform:rotate(18deg)" alt=""><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
-        '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
+        '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 약국에서든 쓸 수 있어요）</i></div>'+
         '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b class="rxv">사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
         '<tr><th><i class="j">交付日</i><small>발행일</small></th><td>'+E((range[1]||'').replace(/\./g,' . '))+'</td></tr>'+
         '<tr class="rp"><th><i class="j">処方</i><small>처방</small></th><td><div class="lf-cl rxv" style="--cl:7">'+I((REP.secs['처방']||[]).join(' '))+'</div></td></tr>'+
