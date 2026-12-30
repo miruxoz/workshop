@@ -25,7 +25,6 @@ var KY = {
       ['블로그', '쿄헤이 · 세이의 비공개 블로그 (FC2)'],
       ['수첩', '준비 중'],
       ['WIKI', '준비 중'],
-      ['HOT 랭킹', '준비 중'],
       ['놀아볼까?', '준비 중']
     ]],
     ['🔬 연구실', '쿄헤이 연구원(자칭)의 연구실. 관찰일지, 실험 보고서, 학회 논문, 직접 편찬한 사전 등'],
@@ -101,7 +100,7 @@ var KY = {
     ['좋아하는 로그 카테고리 만들기', 0],
     ['성향글 작성', 1],
     ['안내 문구 작성', 1],
-    ['수첩, 블로그, 메일, WIKI, 랭킹, 선수명감, OOC용 카테고리', 0],
+    ['수첩, 블로그, 메일, WIKI, 선수명감, OOC용 카테고리', 0],
     ['쿄헤이 폰 화면, 게임 및 부가기능', 0]
   ],
 
@@ -141,7 +140,7 @@ var KY = {
     blog:'/category/ブログ', seiDiary:'/category/ブログ/せいの日記', kyoDiary:'/category/ブログ/恭平の日記',
     note:'/category/手帳', lab:'/category/研究室', hitori:'/category/ひとりごと',
     club:'/category/同好会',
-    ch401:'/category/401ch', wiki:'/category/WIKI', news:'/category/にゃにゃニュース', hot:'/category/ランキング',
+    ch401:'/category/401ch', wiki:'/category/WIKI', news:'/category/にゃにゃニュース',
     diag:'/tag/診断書', budget:'/tag/家計簿', sched:'/tag/スケジュール',
     members:'/category/お知らせ', seiOnly:'/category/秘密',
     play:'', game:'', album:'', cs:'/guestbook',
@@ -160,7 +159,6 @@ var KY = {
     { t:'401채널',            link:'ch401',    ic:'https://i.imgur.com/Vho5TMv.jpg', tag:'HOT' },
     { t:'WIKI',               link:'wiki',     ic:'https://i.imgur.com/WDC9dU9.gif' },
     { t:'NEWS',               link:'news',     ic:'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/a_melhornota.gif', tag:'NEW' },
-    { t:'HOT 랭킹',           link:'hot',      ic:'https://i.imgur.com/XU8WpKV.gif' },
     { t:'놀아볼까?',          link:'play',     ic:'https://i.imgur.com/ZKogrD1.gif' },
     { t:'회원전용게시판',     link:'members',  ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true },
     { t:'고객센터',           link:'cs',       ic:'https://i.imgur.com/PG9b94a.gif' }
@@ -169,7 +167,7 @@ var KY = {
     { t:'ホーム', u:'/' },
     { t:'ログ', sub:[ {t:'아카이브',link:'archive'}, {t:'즐겨찾기',link:'fav'}, {t:'수첩',link:'note'}, {t:'연구실',link:'lab'}, {t:'쿄헤이 폰',link:'phone'} ] },
     { t:'コミュニティ', sub:[ {t:'401ch',link:'ch401'}, {t:'동호회',link:'club'}] },
-    { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'WIKI',link:'wiki'}, {t:'랭킹',link:'hot'} ] },
+    { t:'情報', sub:[ {t:'뉴스',link:'news'}, {t:'선수 명감',link:'players'}, {t:'WIKI',link:'wiki'} ] },
     { t:'あそびば', sub:[ {t:'게임',link:'game'}, {t:'앨범',link:'album'} ] },
     { t:'お問い合わせ', link:'cs' }
   ],
