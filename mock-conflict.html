@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 내면의 충돌</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+/* 🎨 색 = 크림 · 하늘 · 연분홍 · 모브 갈색 선 */
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;
+  --cr:#fdfae6;--cr2:#f7f1d2;--bl:#cfe5f5;--bl2:#a9cfeb;--pk:#f7d9e7;--pk2:#eeb9d1;--mv:#a8908f;--mv2:#c9b6b5;--tx:#5e4c3c;--mu:#a89a96}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.cf-bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #f0e6ee;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px}
+.cf-bar b{font-weight:normal;color:var(--mv)}
+.cf-sw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.cf-sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.cf-sw button.on{border-color:var(--mv);color:var(--tx);background:var(--cr)}
+.cf-wrap{padding:28px 16px 60px;display:flex;justify-content:center}
+.cf-note{max-width:540px;margin:0 auto 14px;font-size:11.5px;line-height:1.7;color:#8a7c70}
+.cf-pg{width:540px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 22px 30px;transition:width .3s}
+body.w-ph .cf-pg{width:360px;padding:18px 16px 26px}
+.cf-shh{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.cf-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.cf-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.cf-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.cf-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.cf-ws{text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+/* 크림 바탕 + 엇갈린 땡땡이 (분홍 · 하늘) */
+.cf-dot{background-color:var(--cr);background-image:radial-gradient(var(--pk) 3px,transparent 3.6px),radial-gradient(var(--bl) 3px,transparent 3.6px);background-size:22px 22px;background-position:0 0,11px 11px}
+
+.cf-it{margin-bottom:18px}
+.cf-it:last-child{margin-bottom:0}
+
+/* A 카드: 머리띠(크림 땡땡이) + WIN·LOSE 두 칸 + VS 동그라미 + 결과 */
+.vA .cf-it{border:1px solid var(--mv2);border-radius:8px;background:#fff;overflow:hidden;box-shadow:2px 2px 0 rgba(168,144,143,.12)}
+.vA .cf-hd{padding:5px 12px;border-bottom:1px solid var(--mv2);font-size:11px;letter-spacing:.1em;color:var(--mv);line-height:20px}
+.vA .cf-vs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 12px 4px}
+.vA .cf-s{border:1px solid var(--mv2);border-radius:6px;padding:9px 9px 8px;text-align:center;line-height:1.6;font-size:12.5px}
+.vA .cf-s.w{background:var(--pk);border-color:var(--pk2)}
+.vA .cf-s.l{background:var(--bl);border-color:var(--bl2);color:#7d7272}
+.vA .cf-s em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--mv);margin-bottom:2px}
+.vA .cf-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);width:26px;height:26px;border-radius:50%;background:var(--cr);border:1px solid var(--mv2);font-size:9.5px;line-height:24px;text-align:center;color:var(--mv);letter-spacing:.02em}
+.vA .cf-tx{padding:8px 12px 12px}
+.vA .cf-tx::before{content:"→ 결과 ";color:var(--mv);font-size:11px}
+
+/* B 줄다리기: 크림 카드 안에 이긴 쪽은 위로·진한 테두리, 진 쪽은 아래로·흐리게 */
+.vB .cf-it{border:1px solid var(--mv2);border-radius:10px;padding:14px 12px 12px;background:var(--cr)}
+.vB .cf-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:10px}
+.vB .cf-s{border-radius:8px;padding:10px 9px 9px;text-align:center;line-height:1.6;font-size:12.5px;background:#fff;border:1px solid var(--mv2)}
+.vB .cf-s.w{border-color:var(--pk2);box-shadow:2px 3px 0 var(--pk);transform:translateY(-4px) rotate(-1deg)}
+.vB .cf-s.l{color:#9b8f8c;border-style:dashed;border-color:var(--bl2);transform:translateY(4px) rotate(1deg)}
+.vB .cf-s em{display:table;margin-left:auto;margin-right:auto;font-style:normal;font-size:9.5px;letter-spacing:.12em;padding:0 7px;line-height:16px;border-radius:8px;margin-bottom:4px}
+.vB .cf-s.w em{background:var(--pk);color:var(--tx)} .vB .cf-s.l em{background:var(--bl);color:#7d7272}
+.vB .cf-mid{font-size:11px;color:var(--mv)}
+.vB .cf-hd{display:none}
+.vB .cf-tx{background:#fff;border-radius:6px;border:1px solid #ece4cf;padding:8px 10px}
+
+/* C 탭 카드 (핵심 심리랑 같은 짜임) · 머리띠 = 크림 땡땡이 · 안: WIN / LOSE 줄 */
+.vC .cf-tabs{display:flex;gap:3px;padding-left:10px;position:relative;z-index:1}
+.vC .cf-tab{font:10.5px EntergalK,Mona12,sans-serif;letter-spacing:.08em;padding:4px 12px 3px;border:1px solid var(--mv2);border-bottom:0;border-radius:6px 6px 0 0;color:var(--mu);background-color:#fff;cursor:pointer;margin:0 0 -1px}
+.vC .cf-tab.on{color:var(--tx);padding-bottom:4px;background-color:var(--cr);background-position:-11px -4px,0 7px}
+.vC .cf-deck{display:grid}
+.vC .cf-it{grid-area:1/1;margin:0;border:1px solid var(--mv2);border-radius:0 6px 6px 6px;background:#fff;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .25s}
+.vC .cf-it.on{visibility:visible;opacity:1}
+.vC .cf-hd{display:none}
+.vC .cf-vs{padding:10px 12px;border-bottom:1px solid var(--mv2)}
+.vC .cf-s{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline;line-height:1.6;font-size:12.5px;padding:3px 0}
+.vC .cf-s em{font-style:normal;font-size:10px;letter-spacing:.1em;text-align:center;border-radius:8px;line-height:17px}
+.vC .cf-s.w em{background:var(--pk)} .vC .cf-s.l em{background:var(--bl);color:#7d7272} .vC .cf-s.l{color:#8f8481}
+.vC .cf-mid{display:block;height:0;border-top:1px dashed var(--mv2);margin:5px 0 5px 52px;font-size:0}
+.vC .cf-tx{padding:10px 12px 12px}
+</style></head>
+<body class="vA">
+<div class="cf-bar">
+  <b>모양</b><span class="cf-sw" id="swV"><button data-v="vA" class="on">A 카드 + VS</button><button data-v="vB">B 줄다리기</button><button data-v="vC">C 탭 카드</button></span>
+  <b>폭</b><span class="cf-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
+</div>
+<div class="cf-wrap"><div>
+  <p class="cf-note">🎨 크림 · 하늘 · 연분홍 바탕에 모브 갈색 선 (보내 주신 사진 오른쪽 색감). WIN = 연분홍 · LOSE = 하늘. 실제 오른쪽 종이 폭이에요.</p>
+  <div class="cf-pg">
+    <div class="cf-shh"><b>내면의 충돌<small>Conflict</small></b></div>
+    <div id="list"></div>
+  </div>
+</div></div>
+<script>
+var D=[['상대가 놀라 도망치지 않도록 여유롭고 가벼운 태도를 유지하려는 마음','거짓 없이 진심을 털어놓고 당장 다가가 닿고 싶은 마음','상대가 진지하게 맞서자 결국 농담이라는 안전장치를 포기하고 진심을 고백했으며, 그 대가로 미팅 지각과 함께 상대에게 감정적 약점을 고스란히 내어줌.'],
+['잠든 상대의 뺨을 만지고 곁에 붙잡아두고 싶은 접촉 욕구','상대가 부담을 느끼거나 잠에서 깨지 않도록 지켜주려는 배려','수건 끝을 꽉 움켜쥐며 접촉을 참아내고 문고리에 풍선을 걸어두는 등 배려가 승리했으나, 그 대가로 내면의 애틋함과 갈증이 한층 더 짙어짐.']];
+var V='vA', AT=0;
+function card(d,i){ return '<div class="cf-it'+(i===AT?' on':'')+'"><div class="cf-hd cf-dot cf-ws">CONFLICT 0'+(i+1)+'</div><div class="cf-vs"><div class="cf-s w"><em>WIN</em>'+d[0]+'</div><span class="cf-mid">VS</span><div class="cf-s l"><em>LOSE</em>'+d[1]+'</div></div><p class="cf-tx">'+d[2]+'</p></div>'; }
+function draw(){ var L=document.getElementById('list');
+  if(V==='vC'){ L.innerHTML='<div class="cf-tabs">'+D.map(function(_,i){ return '<button class="cf-tab'+(i===AT?' on cf-dot cf-ws':'')+'" data-i="'+i+'">CONFLICT 0'+(i+1)+'</button>'; }).join('')+'</div><div class="cf-deck">'+D.map(card).join('')+'</div>';
+    L.querySelectorAll('.cf-it').forEach(function(x){ x.querySelector('.cf-vs').classList.add('cf-dot','cf-ws'); });
+    L.querySelector('.cf-tabs').onclick=function(e){ var b=e.target.closest('.cf-tab'); if(!b) return; AT=+b.dataset.i; draw(); };
+  } else L.innerHTML=D.map(card).join(''); }
+function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
+var W=''; function cls(){ document.body.className=[V,W].filter(Boolean).join(' '); }
+sw('swV',function(v){ V=v; cls(); draw(); }); sw('swW',function(v){ W=v; cls(); });
+draw();
+</script>
+</body></html>
