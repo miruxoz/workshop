@@ -1025,7 +1025,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var rx=repL.querySelector('.lf-rxp'), mo=repL.querySelector('.lf-op');
     var swapRx=function(){ repL.classList.toggle('rx-back'); var f=repL.classList.contains('rx-back')?mo:rx; f.classList.remove('lf-sw-in'); void f.offsetWidth; f.classList.add('lf-sw-in'); };   // 📱 폰: 누르면 소견 ↔ 처방전 앞뒤 바꾸기
     rx.addEventListener('click',function(){ if(!PH()) rx.classList.toggle('flip'); });
-    repL.addEventListener('click',function(e){ if(PH()&&e.target.closest('.lf-op,.lf-rxp,.lf-mclip')){ e.stopPropagation(); swapRx(); } });   // 📱 두 장 중 어디를 눌러도 바뀌어요
+    if(!repL._sw){ repL._sw=1; repL.addEventListener('click',function(e){ if(PH()&&e.target.closest('.lf-op,.lf-rxp,.lf-mclip')){ e.stopPropagation(); repL._swap(); } }); }   // 📱 맨 위 종이를 누르면 다른 종이가 위로 (다시 그려도 한 번만 걸어요)
+    repL._swap=swapRx;
     repL.insertAdjacentHTML('beforeend','<img class="lf-dc lf-mclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" alt="">');
     window.lfMclip=function(){ var c=repL.querySelector('.lf-mclip'); if(!c||!PH()) return; c.style.top=(mo.offsetTop-22)+'px'; c.style.left=(mo.offsetLeft+mo.offsetWidth-34)+'px'; };   // 📎 별 클립 = 소견 오른쪽 위 · 맨 앞
     setTimeout(lfMclip,0);   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
