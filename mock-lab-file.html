@@ -413,9 +413,9 @@ body.em-c .lf-em{color:#d6559a}
 /* 욕구·두려움 = 따로 나눈 두 상자 (핵심 심리 카드랑 같은 모양) · 머리띠 = 배경 그림 */
 .lf-nfw{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:23px}   /* 폰에서도 왼(욕구)·오(두려움) */
 .lf-nfh small{white-space:nowrap}
-@media (max-width:780px){ .lf-nfh{padding:7px 9px;gap:4px} .lf-nfh small{font-size:9.5px;letter-spacing:.03em} .lf-nfc>.lf-tx{padding:9px 9px 10px} }
+@media (max-width:780px){ .lf-nfh{padding:3px 9px;gap:4px} .lf-nfh small{font-size:9.5px;letter-spacing:.03em} .lf-nfc>.lf-tx{padding:9px 9px 10px} }
 .lf-nfc{border:1px solid #e1d8cf;border-radius:8px;background:#fff;box-shadow:2px 2px 0 rgba(94,76,60,.06);overflow:hidden}
-.lf-nfh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #d9d0c7;background:#f4f4f4 center/cover no-repeat;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-nfh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 12px;line-height:20px;border-bottom:1px solid #d9d0c7;background:#f4f4f4 center/cover no-repeat;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .lf-nfc.nd .lf-nfh{background-image:url("https://i.pinimg.com/736x/b9/68/7e/b9687efa4f440a179347744729bbdd05.jpg")}
 .lf-nfc.fr .lf-nfh{background-image:url("https://i.pinimg.com/736x/18/59/10/185910553644f1785972c67000a65f62.jpg")}
 .lf-nfh b{font-weight:normal;font-size:14px;color:var(--tx)}
@@ -903,8 +903,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '터닝포인트':['Turning Point',function(L){ return L.map(function(l,i){ var c=pipe(l), ti=(c[1]||'').replace(new RegExp('\\s*[(（]'+c[0].replace(/\s+/g,'')+'[)）]\\s*$'),''); return '<div class="lf-blk lf-tl'+(i===L.length-1?' end':'')+'"><span class="mk"><svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span><span class="lf-tln">'+E(c[0])+'</span><p class="lf-ttl">'+I(ti)+'</p><p class="lf-tx">'+I(c.slice(2).join(' '))+'</p></div>'; }); }],
     '핵심심리':['Core',function(L){ return ['<div class="lf-cr"><div class="lf-crt">'+L.map(function(l,i){ return '<button type="button" data-i="'+i+'"'+(i?'':' class="on"')+'>CORE '+nn(i)+'</button>'; }).join('')+'</div><div class="lf-crd">'+
       L.map(function(l,i){ var c=pipe(l); return '<div class="lf-crc'+(i?'':' on')+'"><div class="lf-crh"><span class="no">No.'+nn(i)+'</span><p class="lf-ttl">'+I(c[0])+'</p></div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }).join('')+'</div></div>']; }],
-    '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return ['<div class="lf-nfw"><div class="lf-nfc nd"><div class="lf-nfh"><b><img class="text-emoji" src="https://i.imgur.com/fq9sK03.gif" alt="">욕구</b><small>NEED ×1</small></div><p class="lf-tx">'+I(o['욕구']||'')+'</p></div>'+
-      '<div class="lf-nfc fr"><div class="lf-nfh"><b><img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery03/b08040e7.gif?v=667e73fe" alt="">두려움</b><small>FEAR ×1</small></div><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div>']; }],
+    '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return ['<div class="lf-nfw"><div class="lf-nfc nd"><div class="lf-nfh"><b><img class="text-emoji" src="https://i.imgur.com/NMEZj77.gif" alt="">욕구</b></div><p class="lf-tx">'+I(o['욕구']||'')+'</p></div>'+
+      '<div class="lf-nfc fr"><div class="lf-nfh"><b><img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery03/b08040e7.gif?v=667e73fe" alt="">두려움</b></div><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div>']; }],
     '내면의충돌':['Conflict',function(L){ return L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), wn=ab.map(function(x){ return /\[\s*WIN\s*\]/i.test(x); }), cl=function(x){ return (x||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim(); }; if(!wn[0]&&!wn[1]) wn[0]=true;
       var sd=function(k){ return '<div class="s'+(wn[k]?' w':'')+'"><em>'+(wn[k]?'WIN':'LOSE')+'</em>'+I(cl(ab[k]))+'</div>'; };
       return '<div class="lf-blk"><div class="lf-vc">'+sd(0)+sd(1)+'</div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
