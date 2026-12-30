@@ -68,13 +68,15 @@ body.w-ph .cp-pg{width:360px;padding:18px 16px 26px}
 .vF .cp-tx::before{content:"";position:absolute;left:-13px;top:-6px;width:13px;height:20px;border-left:1px solid var(--ac);border-bottom:1px solid var(--ac);border-radius:0 0 0 6px}
 /* G 진료 카드 + 인덱스 탭 (탭 누르면 카드 전환) · 머리띠 = 회색 + 흰 도트 엇갈림 */
 .vG .cp-tabs{display:flex;gap:3px;padding-left:10px;position:relative;z-index:1}
-.vG .cp-tab{font:10.5px EntergalK,Mona12,sans-serif;letter-spacing:.08em;padding:4px 12px 3px;border:1px solid #e1d8cf;border-bottom:0;border-radius:6px 6px 0 0;background:#fff;color:var(--mu);cursor:pointer;margin-bottom:-1px}
-.vG .cp-tab.on{color:var(--tx);border-color:#e1d8cf;--dot:var(--hl);background:var(--dot) radial-gradient(#fff 1.4px,transparent 1.9px) 0 0/10px 10px,var(--dot) radial-gradient(#fff 1.4px,transparent 1.9px) 5px 5px/10px 10px;background-color:var(--hl);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff;padding-bottom:4px}
+.vG{--dt:2px;--dg:14px;--gd:#e4e4e4}   /* 도트 크기 · 간격 · 안 누른 탭 도트 색 */
+.vG .cp-tab{font:10.5px EntergalK,Mona12,sans-serif;letter-spacing:.08em;padding:4px 12px 3px;border:1px solid #e1d8cf;border-bottom:0;border-radius:6px 6px 0 0;color:var(--mu);cursor:pointer;margin-bottom:-1px;
+  background-color:#fff;background-image:radial-gradient(var(--gd) var(--dt),transparent calc(var(--dt) + .5px)),radial-gradient(var(--gd) var(--dt),transparent calc(var(--dt) + .5px));background-size:var(--dg) var(--dg);background-position:0 0,calc(var(--dg)/2) calc(var(--dg)/2);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.vG .cp-tab.on{color:var(--tx);background-color:var(--hl);background-image:radial-gradient(#fff var(--dt),transparent calc(var(--dt) + .5px)),radial-gradient(#fff var(--dt),transparent calc(var(--dt) + .5px));padding-bottom:4px}
 .vG .cp-deck{display:grid}
 .vG .cp-it{grid-area:1/1;margin:0;border:1px solid #e1d8cf;border-radius:0 4px 4px 4px;background:#fff;box-shadow:2px 2px 0 rgba(94,76,60,.06);overflow:hidden;visibility:hidden;opacity:0;transition:opacity .25s}
 .vG .cp-it.on{visibility:visible;opacity:1}
 .vG .cp-hd{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-bottom:1px solid #d9d0c7;
-  background-color:var(--hl);background-image:radial-gradient(#fff 1.4px,transparent 1.9px),radial-gradient(#fff 1.4px,transparent 1.9px);background-size:10px 10px;background-position:0 0,5px 5px;
+  background-color:var(--hl);background-image:radial-gradient(#fff var(--dt),transparent calc(var(--dt) + .5px)),radial-gradient(#fff var(--dt),transparent calc(var(--dt) + .5px));background-size:var(--dg) var(--dg);background-position:0 0,calc(var(--dg)/2) calc(var(--dg)/2);
   text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .vG .cp-no{display:block;font-size:11px;letter-spacing:.06em;color:var(--ac2);white-space:nowrap}
 .vG .cp-t{margin:0;font-size:14.5px;line-height:22px}
