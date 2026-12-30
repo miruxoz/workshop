@@ -57,9 +57,7 @@ body{margin:0;padding:18px 14px 60px;background:#fff;color:#5e4c3c;font:13px/1.6
 .idk .bcw{text-align:right;flex:none}
 .idk .bc{width:62px;height:15px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.7}
 .idk .bcw small{display:block;font-size:7px;letter-spacing:.08em;color:#8a7c70}
-.idk .clef{position:absolute;right:-26px;top:36px;height:250px;transform:rotate(14deg);pointer-events:none;opacity:var(--co,.8)}
 .idk .top,.idk .bd,.idk .ft{position:relative;z-index:1}
-.idk.no-clef .clef{display:none}
 .idk .hl{position:absolute;left:-30%;top:-60%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg);pointer-events:none}
 .idk.no-hl .hl{display:none}
 /* 코팅: PNG 없이 CSS로 */
@@ -71,11 +69,10 @@ body{margin:0;padding:18px 14px 60px;background:#fff;color:#5e4c3c;font:13px/1.6
   radial-gradient(circle,rgba(255,200,235,.9) 0 .8px,transparent 1.3px) 2px 3px/17px 15px,
   radial-gradient(circle,rgba(190,230,255,.9) 0 .8px,transparent 1.3px) 7px 9px/19px 13px;
   mix-blend-mode:screen;-webkit-mask:linear-gradient(115deg,transparent 15%,#000 35%,transparent 55%,#000 75%,transparent 95%) 0 0/250% 250%;mask:linear-gradient(115deg,transparent 15%,#000 35%,transparent 55%,#000 75%,transparent 95%) 0 0/250% 250%;animation:idkGlit 5s linear infinite}
-.idk .kt.p{display:block;opacity:var(--po,.8);background:linear-gradient(120deg,#ff9fd0,#a9d8ff 30%,#c9b6ff 50%,#ffe39a 70%,#9ff0d8 85%,#ff9fd0) 0 0/300% 300%;-webkit-mask:var(--pi) center/cover no-repeat;mask:var(--pi) center/cover no-repeat;animation:idkHolo 6s ease-in-out infinite alternate}
-.idk .kt.p.q{display:none;opacity:var(--qo,.65);-webkit-mask-image:var(--qi);mask-image:var(--qi)}
+.idk .kt.p{display:block;opacity:var(--po,.8);background:var(--pc,linear-gradient(120deg,#ff9fd0,#a9d8ff 30%,#c9b6ff 50%,#ffe39a 70%,#9ff0d8 85%,#ff9fd0) 0 0/300% 300%);filter:var(--pf,none);-webkit-mask:var(--pi) center/cover no-repeat;mask:var(--pi) center/cover no-repeat;animation:idkHolo 6s ease-in-out infinite alternate}
+.idk .kt.p.q{display:none;opacity:var(--qo,.65);background:var(--qc,linear-gradient(120deg,#ff9fd0,#a9d8ff 30%,#c9b6ff 50%,#ffe39a 70%,#9ff0d8 85%,#ff9fd0) 0 0/300% 300%);filter:var(--qf,none);-webkit-mask-image:var(--qi);mask-image:var(--qi)}
 .idk.pq .kt.p.q{display:block}
 .idk.pq{--qi:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat4.png)}
-.idk.pw .kt.p{background:#fff;filter:drop-shadow(0 0 1px rgba(120,150,190,.6))}
 .idk.p1{--pi:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat1.png)}
 .idk.p2{--pi:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat2.png)}
 .idk.p3{--pi:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat3.png)}
@@ -91,14 +88,14 @@ body{margin:0;padding:18px 14px 60px;background:#fff;color:#5e4c3c;font:13px/1.6
 <span>사인</span><div class="sw" id="sI"><button data-v="" class="on"><i style="background:#1b1b1b"></i>검정</button><button data-v="ink-brown"><i style="background:#5e4c3c"></i>갈색</button><button data-v="ink-pink"><i style="background:#d6559a"></i>분홍</button><button data-v="ink-navy"><i style="background:#2b3a67"></i>남색</button></div>
 <span>코팅</span><div class="sw" id="sK"><button data-v="k-holo" class="on">홀로그램</button><button data-v="k-glit">반짝이 가루</button><button data-v="k-holo k-glit">둘 다</button><button data-v="">없음</button></div>
 <span>사진 코팅</span><div class="sw" id="sP"><button data-v="p2 pq" class="on">②80 + ④65</button><button data-v="p1">① 동그라미</button><button data-v="p2">② 네온 별</button><button data-v="p3">③ 별빛</button><button data-v="p4">④ 반짝 별</button><button data-v="p5">⑤ 도트 별</button><button data-v="">없음</button></div>
-<span>반짝이색</span><div class="sw" id="sW"><button data-v="" class="on">무지개</button><button data-v="pw">은색</button></div>
+<span>②색</span><div class="sw" data-l="p"><button data-c="rb" class="on"><i style="background:linear-gradient(90deg,#ff9fd0,#a9d8ff,#c9b6ff,#ffe39a)"></i>무지개</button><button data-c="sv"><i style="background:#fff"></i>은색</button><button data-c="pk"><i style="background:#f7a9cf"></i>분홍</button><button data-c="sk"><i style="background:#8cc8ef"></i>하늘</button><button data-c="lv"><i style="background:#c3b0ee"></i>라벤더</button><button data-c="gd"><i style="background:#f2cf63"></i>금색</button><button data-c="mt"><i style="background:#8fe0cf"></i>민트</button><label style="display:inline-flex;align-items:center;gap:3px;font-size:11px">직접 <input type="color" value="#ffffff" style="width:26px;height:18px;padding:0;border:1px solid #d9dde1"></label></div>
+<span>④색</span><div class="sw" data-l="q"><button data-c="rb" class="on"><i style="background:linear-gradient(90deg,#ff9fd0,#a9d8ff,#c9b6ff,#ffe39a)"></i>무지개</button><button data-c="sv"><i style="background:#fff"></i>은색</button><button data-c="pk"><i style="background:#f7a9cf"></i>분홍</button><button data-c="sk"><i style="background:#8cc8ef"></i>하늘</button><button data-c="lv"><i style="background:#c3b0ee"></i>라벤더</button><button data-c="gd"><i style="background:#f2cf63"></i>금색</button><button data-c="mt"><i style="background:#8fe0cf"></i>민트</button><label style="display:inline-flex;align-items:center;gap:3px;font-size:11px">직접 <input type="color" value="#ffffff" style="width:26px;height:18px;padding:0;border:1px solid #d9dde1"></label></div>
 <span>진하기</span><div class="sw"><input type="range" id="sV" min="10" max="100" value="80" style="width:130px"><b id="sVt" style="font-weight:normal;font-size:11px">80%</b> <small style="color:#a69a8e">(②)</small></div>
 <span>진하기④</span><div class="sw"><input type="range" id="sQ" min="10" max="100" value="65" style="width:130px"><b id="sQt" style="font-weight:normal;font-size:11px">65%</b></div>
-<span>높은음자리</span><div class="sw" id="sC"><button data-v="" class="on">있음</button><button data-v="no-clef">없음</button></div>
 <span>반짝</span><div class="sw" id="sH"><button data-v="" class="on">빛 줄기 있음</button><button data-v="no-hl">없음</button></div>
 </div>
 <div class="stage"><div class="idk g-vsky k-holo p2 pq" id="card">
-  <img class="clef" src="https://miruxoz.github.io/workshop/stickers/%EB%86%92%EC%9D%80%EC%9D%8C%EC%9E%90%EB%A6%AC%ED%91%9C_%EB%8F%84%ED%8A%B8.png" alt=""><i class="kt p"></i><i class="kt p q"></i><i class="kt h"></i><i class="kt g"></i><i class="hl"></i>
+  <i class="kt p"></i><i class="kt p q"></i><i class="kt h"></i><i class="kt g"></i><i class="hl"></i>
   <div class="top"><div class="ttl">ID Card</div><div class="tr">SUBJECT ID · 対象者証<b>No.0504</b></div></div>
   <div class="bd">
     <div class="ph"><img src="https://miruxoz.github.io/workshop/kimitsu/kyohei-id.jpg" alt=""></div>
@@ -119,11 +116,16 @@ body{margin:0;padding:18px 14px 60px;background:#fff;color:#5e4c3c;font:13px/1.6
 </div></div>
 </div>
 <script>
-var card=document.getElementById('card'), S={G:'g-vsky',T:'',I:'',H:'',K:'k-holo',P:'p2 pq',W:'',C:''};
-[['sC','C'],['sW','W'],['sP','P'],['sK','K'],['sG','G'],['sT','T'],['sI','I'],['sH','H']].forEach(function(x){ var el=document.getElementById(x[0]);
+var card=document.getElementById('card'), S={G:'g-vsky',T:'',I:'',H:'',K:'k-holo',P:'p2 pq'};
+[['sP','P'],['sK','K'],['sG','G'],['sT','T'],['sI','I'],['sH','H']].forEach(function(x){ var el=document.getElementById(x[0]);
   el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; S[x[1]]=b.dataset.v;
     [].forEach.call(el.querySelectorAll('button'),function(q){ q.classList.toggle('on',q===b); });
-    card.className='idk '+[S.G,S.T,S.I,S.H,S.K,S.P,S.W,S.C].join(' '); }; });
+    card.className='idk '+[S.G,S.T,S.I,S.H,S.K,S.P].join(' '); }; });
 document.getElementById('sV').oninput=function(){ card.style.setProperty('--po',this.value/100); document.getElementById('sVt').textContent=this.value+'%'; };
 document.getElementById('sQ').oninput=function(){ card.style.setProperty('--qo',this.value/100); document.getElementById('sQt').textContent=this.value+'%'; };
+var CL={rb:null,sv:'#fff',pk:'#f7a9cf',sk:'#8cc8ef',lv:'#c3b0ee',gd:'#f2cf63',mt:'#8fe0cf'};
+function setC(l,v){ if(v){ card.style.setProperty('--'+l+'c',v); card.style.setProperty('--'+l+'f', v==='#fff'?'drop-shadow(0 0 1px rgba(120,150,190,.6))':'none'); } else { card.style.removeProperty('--'+l+'c'); card.style.removeProperty('--'+l+'f'); } }
+[].forEach.call(document.querySelectorAll('[data-l]'),function(r){ var l=r.dataset.l;
+  r.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; [].forEach.call(r.querySelectorAll('button'),function(q){q.classList.toggle('on',q===b);}); setC(l,CL[b.dataset.c]); };
+  r.querySelector('input[type=color]').oninput=function(){ [].forEach.call(r.querySelectorAll('button'),function(q){q.classList.remove('on');}); setC(l,this.value); }; });
 </script></body></html>
