@@ -16,7 +16,7 @@ html.dk-fw.dk-fok body { opacity: 1; transition: opacity .18s ease; }
   --ink: #222; --ink-soft: #8a96a3; --line: #d3e4f3;
   --pink: #d987a8; --pink-bg: #fbe9f1; --pink-pale: #fff6fa;
   --blue: #6f9fc9; --blue-bg: #e7f1fa; --blue-pale: #f4f9fd;
-  --dk-font: MonaEmo, MongCherryMarmalade, MikiyuKanji, Mona12, sans-serif;
+  --dk-font: MonaEmo, MongIcecream, MikiyuKanji, Mona12, sans-serif;
   --title-font: var(--dk-font); --body-font: var(--dk-font);
   --outline: none;
   --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
