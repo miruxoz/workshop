@@ -93,17 +93,35 @@ body{--fd:#7c6855;--fd2:#6b5947;--fl:#5e4c3c;--ac:#f7a9cf;--ac2:#e57aae;--mt:#ef
 .lf-toc a i{order:2;font-style:normal;color:var(--mu);font-size:10px}
 .lf-toc a:hover,.lf-toc a.on{color:var(--ac2)}
 /* 신분증 */
-.lf-idc{padding:0;overflow:visible}
-.lf-idc .hd{display:flex;justify-content:space-between;background:var(--mt);padding:6px 14px;font-size:10px;letter-spacing:.12em;color:var(--fl)}
-.lf-idc .bd{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 14px 8px}
-.lf-idc .ph{border:1px solid rgba(0,0,0,.15);padding:0;background:#fff;align-self:start}
-.lf-idc .ph img{display:block;width:100%;aspect-ratio:3/3.9;object-fit:cover}
-.lf-idc .ph span{display:none;text-align:center;font-size:9px;color:var(--mu);letter-spacing:.08em;line-height:18px}
-.lf-idc table{width:100%;border-collapse:collapse;line-height:1.5;align-self:start}
-.lf-idc th{font-weight:normal;color:var(--mu);text-align:left;width:3.4em;vertical-align:top;padding:3px 0;border-bottom:1px solid var(--ln)}
-.lf-idc td{padding:3px 0;border-bottom:1px solid var(--ln)}
-.lf-idc tr:last-child>*{border-bottom:0}
-.lf-idc .bc{height:16px;margin:0 14px 10px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.55;width:45%}
+/* 🪪 프로필 = ID 카드 (위→아래 하늘 · 홀로그램 · 사진 코팅 ② 무지개 40% + ④ 은색 100% · 빛 줄기) */
+.lf-idc{padding:11px 13px 8px!important;border-radius:9px!important;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fff 35%,#e3f1fb 72%,#c4e2f7 100%)!important;border:1px solid rgba(0,0,0,.08)!important;box-shadow:3px 4px 0 rgba(94,76,60,.12)!important}
+.lf-idc .kt{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.lf-idc .kt.h{background:linear-gradient(125deg,rgba(255,170,220,0) 10%,rgba(255,170,220,.28) 25%,rgba(170,230,255,.28) 40%,rgba(200,255,220,.22) 52%,rgba(255,240,170,.25) 64%,rgba(210,180,255,.28) 78%,rgba(255,255,255,0) 92%);background-size:220% 220%;mix-blend-mode:overlay;animation:lfIdHolo 6s ease-in-out infinite alternate}
+.lf-idc .kt.p{opacity:.4;background:linear-gradient(120deg,#ff9fd0,#a9d8ff 30%,#c9b6ff 50%,#ffe39a 70%,#9ff0d8 85%,#ff9fd0) 0 0/300% 300%;-webkit-mask:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat2.png) center/cover no-repeat;mask:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat2.png) center/cover no-repeat;animation:lfIdHolo 6s ease-in-out infinite alternate}
+.lf-idc .kt.q{background:#fff;filter:drop-shadow(0 0 1px rgba(120,150,190,.6));-webkit-mask:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat4.png) center/cover no-repeat;mask:url(https://miruxoz.github.io/workshop/kimitsu/coat/coat4.png) center/cover no-repeat}
+.lf-idc .hl{position:absolute;left:-30%;top:-60%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg);pointer-events:none}
+@keyframes lfIdHolo{from{background-position:0% 0%}to{background-position:100% 100%}}
+.lf-idc .top,.lf-idc .bd,.lf-idc .ft{position:relative;z-index:1}
+.lf-idc .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.lf-idc .ttl{font:italic 700 18px/1 Georgia,"Times New Roman",serif;color:#fff;-webkit-text-stroke:1.2px #e57aae;paint-order:stroke fill;letter-spacing:.02em;transform:rotate(-3deg);transform-origin:left;margin-top:4px;text-shadow:1.5px 1.5px 0 #f7a9cf}
+.lf-idc .tr{text-align:right;font-size:8.5px;line-height:1.25;letter-spacing:.06em;color:#e57aae}
+.lf-idc .tr b{display:block;font-weight:normal;font-size:9.5px}
+.lf-idc .bd{display:grid;grid-template-columns:86px 1fr;gap:11px;align-items:start}
+.lf-idc .ph{background:#fff;padding:3px;border:1px solid rgba(0,0,0,.1);box-shadow:1px 2px 0 rgba(0,0,0,.05)}
+.lf-idc .ph img{display:block;width:100%;aspect-ratio:3/3.9;object-fit:cover;background:linear-gradient(#cfe6f7,#9ccbe9)}
+.lf-idc table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}
+.lf-idc th{font:10px/1.45 Mona12,monospace;letter-spacing:.06em;color:var(--tx);text-align:left;width:4.4em;padding:2px 0;vertical-align:top;font-weight:normal}
+.lf-idc td{padding:2px 0}
+.lf-idc .sg{display:flex;align-items:flex-end;gap:8px;margin-top:6px}
+.lf-idc .sg span{font:10px Mona12,monospace;letter-spacing:.06em}
+.lf-idc .sg i{flex:1;position:relative;height:28px;border-bottom:1px solid var(--tx)}
+.lf-idc .sg img{position:absolute;left:4px;bottom:-5px;height:42px;transform:rotate(-4deg)}
+.lf-idc .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;gap:8px}
+.lf-idc .fine{font-size:6.5px;line-height:1.35;color:#8a7c70}
+.lf-idc .fine em{font-style:normal;display:flex;gap:10px;margin-top:2px}
+.lf-idc .bcw{text-align:right;flex:none}
+.lf-idc .bc{width:58px;height:14px;background:repeating-linear-gradient(90deg,#3f3f47 0 1px,transparent 1px 3px,#3f3f47 3px 5px,transparent 5px 6px,#3f3f47 6px 7px,transparent 7px 10px);opacity:.7}
+.lf-idc .bcw small{display:block;font-size:7px;letter-spacing:.08em;color:#8a7c70}
 /* 소견 카드 (책장처럼 넘기기) */
 .lf-op.lf-memo{background-color:#fff}
 .lf-op{height:var(--h,300px);padding:12px 14px 10px;cursor:default}
@@ -933,10 +951,14 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var opin=I((REP.secs['분석관소견']||[]).join(' '));
     repL.innerHTML=
     '<div class="lf-base"><div class="lf-toc"><div class="tt">Table of contents <small>目次 · 목차</small></div><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k,n){ return '<li><a data-go="'+k+'"><span>'+E(nm(k))+'</span><i>'+nn(n)+'</i></a></li>'; }).join('')+'<li><a data-go="감정지표"><span>감정 지표 · 사랑 · 호감도</span><i>p.2</i></a></li></ol></div></div>'+
-    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:52%;--r:-2.5deg;--z:8"><div class="hd"><span>SUBJECT ID · 対象者証</span><span>No.'+MD.no+'</span></div><div class="bd">'+
-      '<div class="ph"><img src="kimitsu/kyohei-id.jpg" alt=""><span>SAKURABA K.</span></div><table>'+
-      '<tr><th>name</th><td>사쿠라바 쿄헤이</td></tr><tr><th>range</th><td>'+I(range[1]||'')+'<br><span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
-      '<tr><th>level</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>stage</th><td>'+I(stage)+'</td></tr></table></div><div class="bc"></div></div>'+
+    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:52%;--r:-2.5deg;--z:8"><i class="kt h"></i><i class="kt p"></i><i class="kt q"></i><i class="hl"></i>'+
+      '<div class="top"><div class="ttl">ID Card</div><div class="tr">SUBJECT ID · 対象者証<b>No.'+MD.no+'</b></div></div><div class="bd">'+
+      '<div class="ph"><img src="https://miruxoz.github.io/workshop/kimitsu/kyohei-id.jpg" alt=""></div><div><table>'+
+      '<tr><th>NAME</th><td>사쿠라바 쿄헤이</td></tr><tr><th>RANGE</th><td>'+I(range[1]||'')+' <span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
+      '<tr><th>LEVEL</th><td><span class="lf-lv">'+lvJ+' '+E(lv)+'</span></td></tr><tr><th>STAGE</th><td>'+I(stage)+'</td></tr></table>'+
+      '<div class="sg"><span>SIGN</span><i><img src="https://miruxoz.github.io/workshop/stickers/%EC%BF%84%ED%97%A4%EC%9D%B4%EC%82%AC%EC%9D%B8.png" alt=""></i></div></div></div>'+
+      '<div class="ft"><div class="fine">This card certifies the subject named above is under<br>observation of Kyonya Lab. If found, return to the Analysis Room.<em><span>Date of Issue: '+E(range[1]||'')+'</span><span>Valid: ∞</span></em></div>'+
+      '<div class="bcw"><div class="bc"></div><small>'+E((range[1]||'').replace(/\D/g,''))+' · KY</small></div></div></div>'+
     '<div class="lf-it lf-heart" style="--x:3%;--y:236px;--w:44%;--r:2deg;--z:9"><h4>感情指標 <small>감정지표</small></h4>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
       '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
