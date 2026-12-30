@@ -228,18 +228,18 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-gc p{margin:0 0 6px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-gc b{font-weight:normal;color:var(--ac2)}
 /* 💓 감정지표 = 클립보드 차트 (하트 70% · 선 75% · 연분홍 · 심전도 #fbd5e7) */
-.lf-heart{background:#c9ad8f!important;border:0!important;border-radius:8px;padding:16px 9px 9px!important;box-shadow:2px 3px 0 rgba(94,76,60,.15)!important}
+.lf-heart{--tx:#555;--mu:#999;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)),url("https://i.postimg.cc/rsk9Xdwz/tumblr_f2a20cfc6d9bfb73405a9b44503aecd1_4419cba3_100.webp") 0 0/45px auto repeat!important;border:0!important;border-radius:8px;padding:16px 9px 9px!important;box-shadow:2px 3px 0 rgba(94,76,60,.15)!important}   /* 판 배경 · 글자 = 회색 (--tx 진한 회색 · --mu 연한 회색) */
 .lf-heart::before{content:"";position:absolute;left:50%;top:-8px;width:62px;height:18px;margin-left:-31px;background:linear-gradient(#d9dde2,#b8bec6);border-radius:5px 5px 3px 3px;box-shadow:0 1px 0 rgba(0,0,0,.2);z-index:2}
 .lf-heart::after{display:none!important}
 .lf-heart .pp{background:#fff;padding:10px 10px 8px;border-radius:2px}
 .lf-heart .tt{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;border-bottom:1px solid var(--tx);padding-bottom:3px;margin-bottom:6px}
 .lf-heart .tt small{color:var(--mu);letter-spacing:0}
 .lf-heart .lf-hb{height:108px;border:0;background:none;margin:0}
-.lf-heart .lf-hb .bpm b{color:#5e4c3c}
-.lf-heart .ch{display:flex;align-items:flex-end;gap:5px;height:76px;margin-top:6px;padding:0 2px;border-bottom:1px solid var(--tx);background:repeating-linear-gradient(transparent 0 18px,#f1e8df 18px 19px)}
+.lf-heart .lf-hb .bpm b{color:var(--tx)}
+.lf-heart .ch{display:flex;align-items:flex-end;gap:5px;height:76px;margin-top:6px;padding:0 2px;border-bottom:1px solid var(--tx);background:repeating-linear-gradient(transparent 0 18px,#ececec 18px 19px)}
 .lf-heart .ch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.lf-heart .ch i{width:70%;height:var(--v);background:#d9c7b5;border-radius:3px 3px 0 0;position:relative}
-.lf-heart .ch .hot i{background:var(--ac)}
+.lf-heart .ch i{width:70%;height:var(--v);background:#ededed;border-radius:3px 3px 0 0;position:relative}
+.lf-heart .ch .hot i{background:#fce6f2}
 .lf-heart .ch i em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8.5px;color:var(--mu)}
 .lf-heart .lb{display:flex;gap:5px;padding:0 2px;margin-top:3px}
 .lf-heart .lb span{flex:1;text-align:center;font-size:9px;white-space:nowrap;letter-spacing:-.04em}
