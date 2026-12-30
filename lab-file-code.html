@@ -41,7 +41,7 @@ body{--fd:#7c6855;--fd2:#6b5947;--fl:#5e4c3c;--ac:#f7a9cf;--ac2:#e57aae;--mt:#ef
 .lf-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fd);border:1px solid var(--fl);border-radius:10px;padding:14px;height:740px}
 .lf-spread::after{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;background:var(--fl);opacity:.6}
 .lf-pg{position:relative}
-.lf-L{background-color:#fbf7f2;background-image:url("https://i.postimg.cc/Zntwb7Vb/tumblr_9c63eb07b9f06e2992a2d5d2ac335b54_22c0324f_100.jpg");background-repeat:repeat;background-size:71px auto;background-position:0 0;border:1px solid rgba(0,0,0,.06);border-radius:6px 0 0 6px;margin-right:8px;overflow:visible}
+.lf-L{background-color:#fbf7f2;background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)),url("https://i.postimg.cc/Zntwb7Vb/tumblr_9c63eb07b9f06e2992a2d5d2ac335b54_22c0324f_100.jpg");background-repeat:repeat;background-size:auto,71px auto;background-position:0 0;border:1px solid rgba(0,0,0,.06);border-radius:6px 0 0 6px;margin-right:8px;overflow:visible}
 .lf-R{margin-left:8px;padding:0}
 .lf-tabs{position:absolute;left:-54px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:60}
 .lf-tabs button{writing-mode:vertical-rl;text-orientation:upright;line-height:1.3;font:12px var(--lff);letter-spacing:.2em;font-size:13px;padding:18px 0;width:54px;text-align:center;border:1px solid var(--fl);border-right:0;border-radius:8px 0 0 8px;background:var(--fd2);color:#fff;cursor:pointer;transition:transform .2s;transform:translateX(6px)}
@@ -67,6 +67,8 @@ body{--fd:#7c6855;--fd2:#6b5947;--fl:#5e4c3c;--ac:#f7a9cf;--ac2:#e57aae;--mt:#ef
 .lf-dc{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.13));user-select:none}
 .lf-R{position:relative}
 .lf-R>.lf-dc{z-index:40}
+/* 🩷 왼쪽에 붙인 스티커 (위치 = 왼쪽 종이 기준 px) */
+.lf-sk{position:absolute;margin:0;pointer-events:none;user-select:none}
 /* 사진 */
 .lf-pol{padding:10px 10px 12px}
 .lf-pic{aspect-ratio:1/1;border:1px solid rgba(0,0,0,.25);background:repeating-linear-gradient(45deg,#d8f1f0 0 6px,#fff 6px 12px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a8a8a;font-size:11px;line-height:1.4;text-align:center}
@@ -660,6 +662,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-it{position:relative;left:auto;top:auto;width:auto;flex:none;margin:0 4px}
   .lf-it:hover{transform:rotate(var(--r))}
   .lf-stk{display:none}
+  .lf-sk{display:none}   /* 폰 배치는 나중에 */
   /* 감정지표 = 가로로: 하트 왼쪽 · 수치 오른쪽 */
   .lf-heart{display:block}
   .lf-heart h4{grid-column:1/-1}
@@ -989,6 +992,11 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         '<div class="ft"><span>'+E(range[1]||'')+'</span><span>쿄냐연구소 약국<i class="in">調剤<br>済</i></span></div></div>'+
         '</div>'+
       '<div class="bc"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l10.png" style="z-index:1;width:120px;left:655px;top:402px" alt="">'+
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/날개왼.png" style="z-index:50;width:44px;left:258px;top:221px" alt="">'+
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/날개오.png" style="z-index:50;width:42px;left:479px;top:230px" alt="">'+
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l5.png" style="image-rendering:pixelated;z-index:5;width:120px;left:442px;top:323px" alt="">'+
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l11.png" style="z-index:2;width:120px;left:279px;top:603px" alt="">'+
     '<div class="lf-it lf-stamp" style="--x:9%;--y:632px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
