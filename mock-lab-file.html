@@ -301,10 +301,10 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-ear{position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;cursor:pointer;z-index:3;transition:width .25s,height .25s;
   background:linear-gradient(315deg,#fff 0 49%,rgba(0,0,0,.06) 49% 51%,#fde3ef 51%);border-top-left-radius:4px;filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.12))}
 .lf-ear:hover{width:52px;height:52px}
-.lf-pgb{display:none;position:absolute;bottom:8px;z-index:30;width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lf-pgb{display:none;position:absolute;bottom:3px;z-index:30;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lf-pgb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;transition:transform .15s}
 .lf-pgb:active img{transform:scale(.88)}
-.lf-pgb.l{left:8px} .lf-pgb.r{right:8px}
+.lf-pgb.l{left:3px} .lf-pgb.r{right:3px}
 .lf-pgb[hidden]{display:none!important}
 .lf-pgn{position:absolute;right:62px;bottom:9px;z-index:3;color:var(--mu);font-size:10px;letter-spacing:.05em;pointer-events:none}
 .lf-pgn b{font-weight:normal;color:var(--ac2)}
@@ -687,7 +687,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   /* 📱 폰: 접힌 귀퉁이 대신 = 양쪽 아래 모서리에 고정한 쪽 버튼 (픽셀 그림) */
   .lf-ear,.lf-sht.cur:has(.lf-ear)::after{display:none!important}
   .lf-pgb{display:block!important}
-  .lf-pgn{right:auto;left:50%;transform:translateX(-50%);bottom:12px}
+  .lf-pgn{display:none!important}   /* 폰: 쪽 번호 · めくる 없음 */
   .lf-spread{grid-template-columns:1fr;grid-template-rows:1fr;padding:6px;height:calc(100svh - 44px);height:calc(100dvh - 44px);min-height:420px;border-radius:8px}
   .lf-spread::after{display:none}
   .lf-book:not([data-pp]) .lf-pane.on .lf-R,.lf-book[data-pp="0"] .lf-pane.on .lf-R{display:none}
@@ -1183,8 +1183,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   function ppGo(i){ var T=ppN(); i=(i+T)%T; var d=ppDeck(); if(i>0&&d&&d._at!==i-1) go(d,i-1,true); ppSet(i); }
   (function(){ var sp=book.querySelector('.lf-spread');   // 📱 쪽 버튼 (좌 = 앞 쪽 · 우 = 다음 쪽)
     sp.insertAdjacentHTML('beforeend','<button type="button" class="lf-pgb l" aria-label="앞 쪽"><img src="https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_682c474089c32488d7702edef6082a7e_94716759_75.png" alt=""></button><button type="button" class="lf-pgb r" aria-label="다음 쪽"><img src="https://file.garden/Z4-KIXj5okOfzeyR/STASH/Pixels/tumblr_91bef3fd33fedf0208e3d785f947b60c_7e91aa9f_75.png" alt=""></button>');
-    sp.addEventListener('click',function(e){ var b=e.target.closest('.lf-pgb'); if(!b) return; e.stopPropagation(); var at=+(book.dataset.pp||0), to=at+(b.classList.contains('r')?1:-1); if(to>=0&&to<ppN()) ppGo(to); }); })();
-  function pgbSet(){ var at=+(book.dataset.pp||0), T=ppN(), l=book.querySelector('.lf-pgb.l'), r=book.querySelector('.lf-pgb.r'); if(l) l.hidden=at<=0; if(r) r.hidden=at>=T-1; }
+    sp.addEventListener('click',function(e){ var b=e.target.closest('.lf-pgb'); if(!b) return; e.stopPropagation(); var at=+(book.dataset.pp||0), to=at+(b.classList.contains('r')?1:-1); if(to>=ppN()) to=0; if(to>=0) ppGo(to); });   /* 마지막 장 → 첫 장 */ })();
+  function pgbSet(){ var at=+(book.dataset.pp||0), T=ppN(), l=book.querySelector('.lf-pgb.l'), r=book.querySelector('.lf-pgb.r'); if(l) l.hidden=at<=0; if(r) r.hidden=false; }
   function ppDots(){ pgbSet(); var pp=document.getElementById('lfPp'); if(!pp) return; var T=ppN(), at=+(book.dataset.pp||0), unc=book.querySelector('.lf-pane.on').dataset.p==='unc';
     pp.querySelector('.dots').innerHTML=Array.from({length:T},function(_,k){ return '<i data-i="'+k+'" class="'+(k===at?'on':'')+'" title="'+(k?(unc?'열람 ':'보고서 ')+k+'쪽':'자료')+'"></i>'; }).join('');
     pp.querySelector('em').textContent=at?(unc?'열람 ':'보고서 ')+at+' / '+(T-1):'자료 모음'; }
