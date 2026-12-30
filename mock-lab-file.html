@@ -680,8 +680,10 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   /* 📎 폰: 소견 + 처방전 = 별 클립에 같이 끼운 두 장 · 누르면 앞뒤가 바뀌어요 */
   .lf-rxp{width:86%;align-self:flex-end;margin-top:-222px;margin-right:4px}
   .lf-rxp.flip .fl{transform:none}
-  .lf-rxp .rxclip{display:block;z-index:30}
-  .lf-op .lf-dc{z-index:30}
+  .lf-op>.lf-dc{display:none}   /* 별 클립 = 두 장 맨 앞에 따로 하나 (.lf-mclip) */
+  .lf-mclip{display:block!important;position:absolute;z-index:40;width:50px;transform:rotate(18deg)}
+  .lf-op,.lf-rxp{cursor:pointer;touch-action:manipulation}
+  .lf-base{display:none!important}   /* 폰: 목차 없음 */
   .lf-L.rx-back .lf-op{z-index:13}
   .lf-sw-in{animation:lfSwap .45s ease-out}
   .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;order:9;padding:6px 6px 0;transform:none}
@@ -708,7 +710,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-pane.on .lf-R,.lf-pane.on .lf-L{cursor:pointer}
 }
 @keyframes lfSwap{0%{transform:rotate(var(--r))}45%{transform:translate(22px,-30px) rotate(calc(var(--r) + 4deg))}100%{transform:rotate(var(--r))}}
-.lf-rxp .rxclip{display:none}
+.lf-rxp .rxclip,.lf-mclip{display:none}
 @keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
 @keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
 .lf-pp{display:none;align-items:center;justify-content:center;gap:14px;height:52px;color:var(--mu);font-size:11px}
@@ -1022,7 +1024,11 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
     var rx=repL.querySelector('.lf-rxp'), mo=repL.querySelector('.lf-op');
     var swapRx=function(){ repL.classList.toggle('rx-back'); var f=repL.classList.contains('rx-back')?mo:rx; f.classList.remove('lf-sw-in'); void f.offsetWidth; f.classList.add('lf-sw-in'); };   // 📱 폰: 누르면 소견 ↔ 처방전 앞뒤 바꾸기
-    rx.addEventListener('click',function(){ if(PH()) return swapRx(); rx.classList.toggle('flip'); }); mo.addEventListener('click',function(){ if(PH()) swapRx(); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
+    rx.addEventListener('click',function(){ if(!PH()) rx.classList.toggle('flip'); });
+    repL.addEventListener('click',function(e){ if(PH()&&e.target.closest('.lf-op,.lf-rxp,.lf-mclip')){ e.stopPropagation(); swapRx(); } });   // 📱 두 장 중 어디를 눌러도 바뀌어요
+    repL.insertAdjacentHTML('beforeend','<img class="lf-dc lf-mclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" alt="">');
+    window.lfMclip=function(){ var c=repL.querySelector('.lf-mclip'); if(!c||!PH()) return; c.style.top=(mo.offsetTop-22)+'px'; c.style.left=(mo.offsetLeft+mo.offsetWidth-34)+'px'; };   // 📎 별 클립 = 소견 오른쪽 위 · 맨 앞
+    setTimeout(lfMclip,0);   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL); if(window.lfSkApply) lfSkApply(repL);
   }
@@ -1152,8 +1158,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   document.getElementById('lfHf').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); document.body.style.setProperty('--hf',/Myoeun/.test(b.dataset.v)?'MikiyuKanji,'+b.dataset.v:b.dataset.v); setTimeout(again,60); };
   document.getElementById('lfSw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
     document.body.classList.remove('f-heul','f-ttob','f-star','f-ent'); if(b.dataset.f) document.body.classList.add(b.dataset.f); setTimeout(again,60); };
-  show('rep'); fit();
-  var again=function(){ built={}; var on=book.querySelector('.lf-tabs .on').dataset.tab; show(on,1); fit(); };   // 글꼴이 늦게 오거나 창 크기가 바뀌면 종이를 다시 나눠요
+  show('rep'); fit(); window.lfMclip&&lfMclip();
+  var again=function(){ built={}; var on=book.querySelector('.lf-tabs .on').dataset.tab; show(on,1); fit(); window.lfMclip&&lfMclip(); };   // 글꼴이 늦게 오거나 창 크기가 바뀌면 종이를 다시 나눠요
   document.fonts&&document.fonts.ready.then(again); addEventListener('myfonts',again);
   var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(again,250); });
 })();
