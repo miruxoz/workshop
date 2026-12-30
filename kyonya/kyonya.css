@@ -1181,6 +1181,10 @@ h2{font-family:entergal!important}
 textarea{font:12px entergal!important}
 #tickTx,#gbName,#updList,
 .hot,.npv .in,.gb,.gb h3,.cal h3,.poll,.poll h3{font-family:entergal}
+/* 📰 뉴스 띠(마퀴): 이모지만 Mona12 · 글자는 entergal 그대로 (이모지 칸만 쓰게 범위를 막아 둔 글꼴) */
+@font-face{font-family:KyTickEmo;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12ColorEmoji.woff2) format("woff2");font-display:swap;
+  unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-21AA,U+231A-23FF,U+24C2,U+25AA-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B55,U+3030,U+303D,U+3297,U+3299,U+FE0F,U+200D,U+1F000-1FAFF}
+#tickTx{font-family:KyTickEmo,entergal}
 
 #voteArea{background-image:url("https://decomail.space/bg/white/68.gif");background-size:127px auto;background-position:0px 0px}
 
