@@ -670,11 +670,13 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-heart::after{grid-column:1/-1}
   .lf-op{height:210px}
   /* 처방전 = 소견 오른쪽 아래에 겹쳐서 · 아래로 넘어가요 */
-  .lf-rxp{width:66%;align-self:flex-end;margin-top:-118px;margin-right:6px}
-  .lf-rxp .fl{transform-origin:50% 100%}
-  .lf-rxp.flip .fl{transform:rotateX(-178deg)}
-  .lf-rxp .bc{transform:rotateX(180deg)}
-  .lf-rxp.flip{margin-bottom:0}
+  /* 📎 폰: 소견 + 처방전 = 별 클립에 같이 끼운 두 장 · 누르면 앞뒤가 바뀌어요 */
+  .lf-rxp{width:86%;align-self:flex-end;margin-top:-222px;margin-right:4px}
+  .lf-rxp.flip .fl{transform:none}
+  .lf-rxp .rxclip{display:block;z-index:30}
+  .lf-op .lf-dc{z-index:30}
+  .lf-L.rx-back .lf-op{z-index:13}
+  .lf-sw-in{animation:lfSwap .45s ease-out}
   .lf-base{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;order:9;padding:6px 6px 0;transform:none}
   .lf-base .lf-toc{position:static;width:auto}
   .lf-L>.lf-stamp{align-self:flex-start;order:10;margin-left:14px}
@@ -698,6 +700,8 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-pp{display:none!important}
   .lf-pane.on .lf-R,.lf-pane.on .lf-L{cursor:pointer}
 }
+@keyframes lfSwap{0%{transform:rotate(var(--r))}45%{transform:translate(22px,-30px) rotate(calc(var(--r) + 4deg))}100%{transform:rotate(var(--r))}}
+.lf-rxp .rxclip{display:none}
 @keyframes lf-ppr{from{opacity:0;transform:translateX(26px)}}
 @keyframes lf-ppl{from{opacity:0;transform:translateX(-26px)}}
 .lf-pp{display:none;align-items:center;justify-content:center;gap:14px;height:52px;color:var(--mu);font-size:11px}
@@ -976,7 +980,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       '<div class="ch">'+G.map(function(g){ return '<div class="'+(g.v>=80?'hot':'')+'"><i style="--v:'+g.v+'%"><em>'+g.v+'</em></i></div>'; }).join('')+'</div>'+
       '<div class="lb">'+G.map(function(g){ return '<span>'+E(g.n)+'</span>'; }).join('')+'</div><span class="more">▸ 누르면 설명 (2쪽)</span></div></div>'+
     '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
-    '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
+    '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><img class="lf-dc rxclip" src="https://miruxoz.github.io/workshop/kimitsu/deco/clip-star.png" style="right:-16px;top:-27px;width:50px;transform:rotate(18deg)" alt=""><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
         '<div class="t"><i class="j">処 方 箋</i><i class="k">처 방 전</i><small>처방전</small></div><div class="nt"><i class="j">（どの心の薬局でも有効です）</i><i class="k">（어느 마음 약국에서든 쓸 수 있어요）</i></div>'+
         '<table><tr class="r1"><th><i class="j">患者</i><small>환자</small></th><td><b class="rxv">사쿠라바 쿄헤이</b> <i class="j">様</i><i class="k">님</i><span class="in"><i class="j">分析<br>済</i><i class="k">분석<br>완료</i></span></td></tr>'+
@@ -998,7 +1002,9 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '';   /* 極秘 도장 = 뺐어요 (CAUTION 스티커가 그 자리) */
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
-    var rx=repL.querySelector('.lf-rxp'); rx.addEventListener('click',function(){ rx.classList.toggle('flip'); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
+    var rx=repL.querySelector('.lf-rxp'), mo=repL.querySelector('.lf-op');
+    var swapRx=function(){ repL.classList.toggle('rx-back'); var f=repL.classList.contains('rx-back')?mo:rx; f.classList.remove('lf-sw-in'); void f.offsetWidth; f.classList.add('lf-sw-in'); };   // 📱 폰: 누르면 소견 ↔ 처방전 앞뒤 바꾸기
+    rx.addEventListener('click',function(){ if(PH()) return swapRx(); rx.classList.toggle('flip'); }); mo.addEventListener('click',function(){ if(PH()) swapRx(); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
     repL.querySelector('.lf-heart').addEventListener('click',function(){ go(rd,1); });   // 감정지표 메모 → 2쪽으로
     go(rd,rd._at,true); pick(repL);
   }
@@ -1111,7 +1117,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   document.getElementById('lfPp').addEventListener('click',function(e){ var b=e.target.closest('button'), d=e.target.closest('.dots i'), at=+(book.dataset.pp||0);
     if(b) ppGo(at+(+b.dataset.d)); else if(d) ppGo(+d.dataset.i); });
   book.querySelector('.lf-spread').addEventListener('click',function(e){ if(!PH()) return;
-    if(e.target.closest('.lf-rxp,.lf-heart,.lf-toc a,button,a,input,select,.lf-dots,.lf-big')) return;
+    if(e.target.closest('.lf-rxp,.lf-op,.lf-heart,.lf-toc a,button,a,input,select,.lf-dots,.lf-big')) return;
     var r=this.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, at=+(book.dataset.pp||0);
     if(x>.6){ e.stopPropagation(); e.preventDefault(); ppGo(at+1); } else if(x<.3&&at>0){ e.stopPropagation(); e.preventDefault(); ppGo(at-1); } },true);
   (function(){ var sp=book.querySelector('.lf-spread'), x0=0, y0=0, t0=0;   // 옆으로 밀어서 넘기기
