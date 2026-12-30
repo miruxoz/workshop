@@ -1003,8 +1003,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       '<div class="bc"><div class="k"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="lf-stamp">読了後破棄<small>읽은 뒤 폐기</small></div><span class="hint">↷ 되돌리기</span></div></div></div>'+
     '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l10.png" style="z-index:1;width:120px;left:393px;top:402px" alt="">'+
     '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l5.png" style="image-rendering:pixelated;z-index:5;width:120px;left:180px;top:323px" alt="">'+
-    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l11.png" style="z-index:2;width:120px;left:17px;top:603px" alt="">'+
-    '<div class="lf-it lf-stamp" style="--x:9%;--y:632px;--r:-9deg;--z:6">極秘<small>CONFIDENTIAL</small></div>';
+    '<img class="lf-sk" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/l11.png" style="z-index:6;width:120px;left:9%;top:612px" alt="">'+
+    '';   /* 極秘 도장 = 뺐어요 (CAUTION 스티커가 그 자리) */
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
     var rx=repL.querySelector('.lf-rxp'); rx.addEventListener('click',function(){ rx.classList.toggle('flip'); });   // 처방전 = 왼쪽으로 책장처럼 넘어가요 → 밑의 소견이 다 보여요
