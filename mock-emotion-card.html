@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>감정지표 카드 시안</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 14px 60px;background:#fff;color:#5e4c3c;font:13px/1.6 EntergalK,Mona12,sans-serif;--tx:#5e4c3c;--mu:#ab9c8d;--ac:#f7a9cf;--ac2:#e57aae;--br:#7c6855;--bl:#efe3d6}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.w{max-width:440px;margin:0 auto}
+.sw{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
+.sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #d9dde1;background:#fff;color:#555;border-radius:12px;padding:2px 10px;cursor:pointer}
+.sw button.on{border-color:var(--ac2);background:#fde3ef;color:#3f3f47}
+.pg{background:#fbf7f2 url("https://i.postimg.cc/Zntwb7Vb/tumblr_9c63eb07b9f06e2992a2d5d2ac335b54_22c0324f_100.jpg") 0 0/71px auto repeat;border:8px solid var(--br);border-radius:6px;padding:30px 20px;display:flex;justify-content:center}
+.v{display:none;width:262px;transform:rotate(2deg)}.v.on{display:block}
+.lf-hb{position:relative;height:118px}
+.lf-hb canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.bpm{position:absolute;right:7px;top:5px;color:var(--mu);font-size:9px;text-align:right;line-height:1.2}
+.bpm b{display:block;font-weight:normal;font-size:17px;color:var(--ac2)}
+.rot{position:absolute;left:7px;bottom:4px;color:var(--mu);font-size:9px}
+.more{display:block;margin-top:8px;color:var(--mu);font-size:10px;text-align:right}
+
+/* A 감정 검진표 */
+.vA .cd{background:#fff;border:1px solid #e3dad0;box-shadow:2px 3px 0 rgba(94,76,60,.1)}
+.vA .hd{display:flex;justify-content:space-between;align-items:baseline;background:var(--br);color:#fff;padding:5px 12px;font-size:12px;letter-spacing:.14em}
+.vA .hd small{font-size:9px;letter-spacing:.06em;opacity:.85}
+.vA .in{padding:10px 12px 10px}
+.vA .lf-hb{border:1px solid var(--bl);background:#fffdfb linear-gradient(#f6eee6 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#f6eee6 1px,transparent 1px) 0 0/10px 10px}
+.vA table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.vA th{font-weight:normal;text-align:left;width:3.6em;padding:3px 0;border-bottom:1px solid #f1e8df}
+.vA td{border-bottom:1px solid #f1e8df;padding:3px 0}
+.vA td.n{width:2em;text-align:right;color:var(--mu);font-size:10px}
+.vA .ru{position:relative;height:9px;background:repeating-linear-gradient(90deg,#d8ccc0 0 1px,transparent 1px 10%) 0 100%/100% 4px no-repeat,linear-gradient(#d8ccc0,#d8ccc0) 0 100%/100% 1px no-repeat}
+.vA .ru i{position:absolute;left:0;bottom:0;height:4px;width:var(--v);background:var(--c,#c7aa8d);border-radius:2px}
+.vA .ru i::after{content:"\25BC";position:absolute;right:-4px;top:-9px;font-size:7px;color:var(--c,#c7aa8d)}
+.vA .hot{--c:var(--ac2)}
+/* B 심전도 종이 */
+.vB .cd{background:#fff;padding:0 0 10px;border:1px solid #f0c9da;box-shadow:2px 3px 0 rgba(0,0,0,.06)}
+.vB .tp{display:flex;justify-content:space-between;padding:7px 12px 5px;font-size:11px;color:var(--ac2);letter-spacing:.1em;border-bottom:1px dashed #f0c9da}
+.vB .tp small{color:var(--mu);letter-spacing:0}
+.vB .lf-hb{height:126px;margin:0;background:#fff7fb linear-gradient(rgba(229,122,174,.13) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(229,122,174,.13) 1px,transparent 1px) 0 0/8px 8px}
+.vB .bpm b{font:22px Mona12,monospace}
+.vB .gs{padding:8px 12px 0;display:grid;grid-template-columns:3.4em 1fr 1.8em;gap:5px 7px;align-items:center;font-size:12px}
+.vB .seg{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:9px}
+.vB .seg i{background:#f1ebe6;border-radius:1px}
+.vB .seg i.f{background:#f7c2da}.vB .hot .seg i.f{background:var(--ac2)}
+.vB em{font-style:normal;color:var(--mu);font-size:10px;text-align:right}
+/* C 투명 포카 (ID 카드랑 맞춤) */
+.vC .cd{position:relative;overflow:hidden;border-radius:9px;padding:11px 13px 10px;background:linear-gradient(180deg,#fff 0%,#fff 35%,#e3f1fb 72%,#c4e2f7 100%);border:1px solid rgba(0,0,0,.08);box-shadow:3px 4px 0 rgba(94,76,60,.12)}
+.vC .tt{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.vC .tt b{font:italic 700 16px/1 Georgia,serif;color:#fff;-webkit-text-stroke:1.1px #7c6855;paint-order:stroke fill;text-shadow:1.5px 1.5px 0 #c7aa8d;transform:rotate(-3deg)}
+.vC .tt small{font-size:9px;color:#7c6855;letter-spacing:.06em}
+.vC .lf-hb{border-radius:8px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.vC .gs{margin-top:8px;display:grid;grid-template-columns:3.4em 1fr 1.8em;gap:5px 7px;align-items:center;font-size:12px}
+.vC .pl{height:10px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(124,104,85,.18);padding:2px}
+.vC .pl i{display:block;height:100%;width:var(--v);border-radius:4px;background:#c9e3f5 linear-gradient(rgba(255,255,255,.6) 0 40%,transparent 40%)}
+.vC .hot .pl i{background-color:#f7b8cf}
+.vC em{font-style:normal;color:var(--mu);font-size:10px;text-align:right}
+.vC .hl{position:absolute;left:-30%;top:-60%;width:50%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg);pointer-events:none}
+/* D 하트 스탬프 카드 */
+.vD .cd{background:#fff;border:1px solid #e3dad0;padding:12px 12px 10px;box-shadow:2px 3px 0 rgba(94,76,60,.1);position:relative}
+.vD .cd::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:18px;margin-left:-35px;background:rgba(247,169,207,.45);transform:rotate(-3deg)}
+.vD .tt{text-align:center;font:14px DosSammul,Mona12,sans-serif;color:var(--tx);margin-bottom:6px}
+.vD .tt small{display:block;font:9px EntergalK,Mona12,sans-serif;color:var(--mu);letter-spacing:.2em}
+.vD .lf-hb{border-radius:50% 50% 12px 12px/40% 40% 12px 12px;background:#fff5fa;border:1px dashed #f0c9da}
+.vD .gs{margin-top:8px}
+.vD .r{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dotted #e6dcd2;font-size:12px}
+.vD .r span{width:3.4em}
+.vD .r .h{flex:1;letter-spacing:1px;font-size:12px;color:#ecdfe4}
+.vD .r .h b{font-weight:normal;color:var(--ac)}
+.vD .r em{font-style:normal;color:var(--mu);font-size:10px}
+/* E 클립보드 차트 */
+.vE .cd{position:relative;background:#c9ad8f;border-radius:8px;padding:16px 9px 9px;box-shadow:2px 3px 0 rgba(94,76,60,.15)}
+.vE .cd::before{content:"";position:absolute;left:50%;top:-8px;width:62px;height:18px;margin-left:-31px;background:linear-gradient(#d9dde2,#b8bec6);border-radius:5px 5px 3px 3px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.vE .pp{background:#fff;padding:10px 10px 8px;border-radius:2px}
+.vE .tt{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;border-bottom:1px solid var(--tx);padding-bottom:3px;margin-bottom:6px}
+.vE .tt small{color:var(--mu);letter-spacing:0}
+.vE .lf-hb{height:108px}
+.vE .ch{display:flex;align-items:flex-end;gap:5px;height:76px;margin-top:6px;padding:0 2px;border-bottom:1px solid var(--tx);background:repeating-linear-gradient(transparent 0 18px,#f1e8df 18px 19px)}
+.vE .ch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vE .ch i{width:70%;height:var(--v);background:#d9c7b5;border-radius:3px 3px 0 0;position:relative}
+.vE .ch .hot i{background:var(--ac)}
+.vE .ch i em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8.5px;color:var(--mu)}
+.vE .lb{display:flex;gap:5px;padding:0 2px;margin-top:3px}
+.vE .lb span{flex:1;text-align:center;font-size:9px;white-space:nowrap;letter-spacing:-.04em}
+</style></head><body><div class="w">
+<div class="sw" id="sw"><button data-v="A" class="on">A 감정 검진표</button><button data-v="B">B 심전도 종이</button><button data-v="C">C 투명 포카</button><button data-v="D">D 하트 스탬프</button><button data-v="E">E 클립보드 차트</button></div>
+<div class="pg" id="pg"></div>
+</div>
+<script>
+var G=[['설렘',92],['애착',90],['보호욕',95],['자제력',78],['질투',45],['독점욕',82],['불안',60]], bpm=115;
+var HB='<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b>'+bpm+'</b></div><div class="rot lf-rotv"></div></div>';
+var hot=function(v){ return v>=80?' hot':''; }, MORE='<span class="more">▸ 누르면 설명 (2쪽)</span>';
+var R={
+A:function(){ return '<div class="cd"><div class="hd">感情検診票<small>감정 검진표 · No.0504</small></div><div class="in">'+HB+'<table>'+G.map(function(g){ return '<tr class="'+hot(g[1])+'"><th>'+g[0]+'</th><td><div class="ru"><i style="--v:'+g[1]+'%"></i></div></td><td class="n">'+g[1]+'</td></tr>'; }).join('')+'</table>'+MORE+'</div></div>'; },
+B:function(){ return '<div class="cd"><div class="tp">感情指標 <small>감정지표 · ECG</small></div>'+HB+'<div class="gs">'+G.map(function(g){ var n=Math.round(g[1]/10); return '<span>'+g[0]+'</span><div class="'+hot(g[1])+'"><div class="seg">'+Array.from({length:10},function(_,k){ return '<i class="'+(k<n?'f':'')+'"></i>'; }).join('')+'</div></div><em>'+g[1]+'</em>'; }).join('')+'</div>'+MORE.replace('more"','more" style="padding-right:12px"')+'</div>'; },
+C:function(){ return '<div class="cd"><i class="hl"></i><div class="tt"><b>Heart Rate</b><small>感情指標 · 감정지표</small></div>'+HB+'<div class="gs">'+G.map(function(g){ return '<span>'+g[0]+'</span><div class="'+hot(g[1])+'"><div class="pl"><i style="--v:'+g[1]+'%"></i></div></div><em>'+g[1]+'</em>'; }).join('')+'</div>'+MORE+'</div>'; },
+D:function(){ return '<div class="cd"><div class="tt"><small>EMOTION CHECK</small>感情指標 · 감정지표</div>'+HB+'<div class="gs">'+G.map(function(g){ var n=Math.round(g[1]/20); return '<div class="r"><span>'+g[0]+'</span><span class="h"><b>'+'♥'.repeat(n)+'</b>'+'♥'.repeat(5-n)+'</span><em>'+g[1]+'</em></div>'; }).join('')+'</div>'+MORE+'</div>'; },
+E:function(){ return '<div class="cd"><div class="pp"><div class="tt">感情指標 <small>감정지표 · 차트</small></div>'+HB+'<div class="ch">'+G.map(function(g){ return '<div class="'+hot(g[1])+'"><i style="--v:'+g[1]+'%"><em>'+g[1]+'</em></i></div>'; }).join('')+'</div><div class="lb">'+G.map(function(g){ return '<span>'+g[0]+'</span>'; }).join('')+'</div>'+MORE+'</div></div>'; }};
+function show(v){ document.getElementById('pg').innerHTML='<div class="v on v'+v+'">'+R[v]()+'</div>'; [].forEach.call(document.querySelectorAll('#sw button'),function(b){ b.classList.toggle('on',b.dataset.v===v); }); }
+document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(b) show(b.dataset.v); };
+show('A');
+  var WIRE=(function(){
+    function f(x,y,z){ var a=x*x+2.25*y*y+z*z-1; return a*a*a-x*x*z*z*z-.1125*y*y*z*z*z; }
+    function pt(th,ph){ var dx=Math.sin(th)*Math.cos(ph), dy=Math.sin(th)*Math.sin(ph), dz=Math.cos(th), lo=0, hi=1.7;
+      for(var k=0;k<24;k++){ var m=(lo+hi)/2; if(f(dx*m,dy*m,dz*m)<0) lo=m; else hi=m; }
+      var x=dx*lo, y=dy*lo, z=dz*lo, a=x*x+2.25*y*y+z*z-1, a2=3*a*a, nx=a2*2*x-2*x*z*z*z, ny=a2*4.5*y-.225*y*z*z*z, nz=a2*2*z-3*x*x*z*z-.3375*y*y*z*z, L=Math.hypot(nx,ny,nz)||1;
+      return [x,y,z,nx/L,ny/L,nz/L]; }
+    var lines=[], NL=15, NM=24;
+    for(var i=1;i<NL;i++){ var th=Math.PI*i/NL, ln=[]; for(var j=0;j<=80;j++) ln.push(pt(th,2*Math.PI*j/80)); lines.push({p:ln,hi:i===Math.round(NL*.45)}); }
+    for(var j2=0;j2<NM;j2++){ var ph=2*Math.PI*j2/NM, ln2=[]; for(var i2=1;i2<=48;i2++) ln2.push(pt(Math.PI*i2/49,ph)); lines.push({p:ln2,hi:false}); }
+    return lines; })();
+  var PINK='#e57aae', MINT='#c7aa8d';
+  var EG={ys:null,head:0}, last=0;
+  function wave(p){ var g=function(c,w,a){ return a*Math.exp(-Math.pow((p-c)/w,2)); }; return g(.1,.025,.1)+g(.2,.008,-.12)+g(.23,.011,1)+g(.255,.01,-.28)+g(.45,.045,.26); }
+  function size(cv){ var W=cv.clientWidth, Hh=cv.clientHeight, d=devicePixelRatio||1; if(cv.width!==Math.round(W*d)||cv.height!==Math.round(Hh*d)){ cv.width=Math.round(W*d); cv.height=Math.round(Hh*d); } var x=cv.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,Hh); return [x,W,Hh]; }
+  function frame(t){ requestAnimationFrame(frame); if(t-last<33) return; var dt=Math.min(.1,(t-last)/1000); last=t;
+    var wc=document.querySelector('.v.on .lf-wire'); if(!wc||!wc.clientWidth) return;
+    var beatT=(t/1000)*(bpm/60)%1, beat=Math.exp(-Math.pow((beatT-.23)/.05,2))+.5*Math.exp(-Math.pow((beatT-.45)/.06,2)), s=1+.07*beat;
+    var rot=-.365, c=Math.cos(rot), sn=Math.sin(rot), ct=Math.cos(.22), st=Math.sin(.22);
+    var r=size(wc), g=r[0], W=r[1], Hh=r[2], K=Math.min(W,Hh*1.3)*2.1, ox=W/2, oy=Hh/2+2;
+    function P(q){ var x=q[0]*s, y=q[1]*s, z=q[2]*s-.12, xr=x*c-y*sn, yr=x*sn+y*c, y2=yr*ct-z*st, z2=yr*st+z*ct, ooz=1/(y2+4), nyr=q[3]*sn+q[4]*c, ny2=nyr*ct-q[5]*st; return [ox+K*ooz*xr*.62, oy-K*ooz*z2*.62, ny2<.02]; }
+    ['back','front'].forEach(function(pass){ WIRE.forEach(function(L){ var pr=L.p.map(P); g.beginPath(); var on=false;
+      for(var i=0;i<pr.length;i++){ var vis=pass==='front'?pr[i][2]:!pr[i][2]; if(vis){ if(!on){ g.moveTo(pr[i][0],pr[i][1]); on=true; } else g.lineTo(pr[i][0],pr[i][1]); } else on=false; }
+      g.strokeStyle=L.hi?'#b3b6bd':PINK; g.lineWidth=L.hi?1.6:.8; if(pass==='back'){ g.setLineDash([2,3]); g.globalAlpha=.25; } else { g.setLineDash([]); g.globalAlpha=L.hi?1:.8; } g.stroke(); }); });
+    g.setLineDash([]); g.globalAlpha=1;
+    var ro=wc.parentNode.querySelector('.lf-rotv'); if(ro) ro.textContent='ROT '+(rot*57.3).toFixed(1)+'° · TILT +12.6°';
+    var ec=wc.parentNode.querySelector('.lf-ecgc'), e=size(ec), x=e[0], EW=Math.ceil(e[1]), EH=e[2];
+    if(EG.cv!==ec){EG.cv=ec;EG.ys=null;} if(!EG.ys||EG.ys.length!==EW){ EG.ys=new Float32Array(EW).fill(NaN); EG.head=0; }
+    var spd=EW/2.6*(bpm/60), n=Math.max(1,Math.round(spd*dt)), base=EH*.62, amp=EH*.3;
+    for(var i=0;i<n;i++){ var xx=(EG.head+i)%EW, tm=t/1000-(n-i)/spd, ph=(tm*(bpm/60))%1; EG.ys[xx]=base-wave(ph)*amp; }
+    EG.head=(EG.head+n)%EW; x.lineWidth=1.5; x.strokeStyle=MINT;
+    for(var s0=0;s0<EW;s0+=8){ var age=((EG.head-s0+EW)%EW)/EW; if(age<.03) continue; x.globalAlpha=(1-age)*.6; x.beginPath(); var on2=false;
+      for(var x2=s0;x2<=Math.min(EW-1,s0+8);x2++){ var y=EG.ys[x2]; if(isNaN(y)){ on2=false; continue; } if(!on2){ x.moveTo(x2,y); on2=true; } else x.lineTo(x2,y); } x.stroke(); }
+    x.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+
+</script></body></html>

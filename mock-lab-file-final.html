@@ -942,7 +942,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var opin=I((REP.secs['분석관소견']||[]).join(' '));
     repL.innerHTML=
     '<div class="lf-base"><div class="lf-toc"><div class="tt">Table of contents <small>目次 · 목차</small></div><ol>'+RK.filter(function(k){ return k!=='호감도'&&REP.secs[k]; }).map(function(k,n){ return '<li><a data-go="'+k+'"><span>'+E(nm(k))+'</span><i>'+nn(n)+'</i></a></li>'; }).join('')+'<li><a data-go="감정지표"><span>감정 지표 · 사랑 · 호감도</span><i>p.2</i></a></li></ol></div></div>'+
-    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:52%;--r:-2.5deg;--z:8"><i class="kt h"></i><i class="kt p"></i><i class="kt q"></i><i class="hl"></i>'+
+    '<div class="lf-it lf-idc" style="--x:2%;--y:14px;--w:320px;--r:-2.5deg;--z:1"><i class="kt h"></i><i class="kt p"></i><i class="kt q"></i><i class="hl"></i>'+
       '<div class="top"><div class="ttl">ID Card</div><div class="tr">SUBJECT ID · 対象者証<b>No.'+MD.no+'</b></div></div><div class="bd">'+
       '<div class="ph"><img src="https://miruxoz.github.io/workshop/kimitsu/kyohei-id.jpg" alt=""></div><div><table>'+
       '<tr><th>NAME</th><td>사쿠라바 쿄헤이</td></tr><tr><th>RANGE</th><td>'+I(range[1]||'')+' <span style="color:var(--mu)">'+E(range[2]||'')+'</span></td></tr>'+
