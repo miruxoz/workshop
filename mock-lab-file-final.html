@@ -12,7 +12,7 @@
 @font-face{font-family:BelovedMyoeunttobak;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Myoeunddobak-Rg.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{--lff:EntergalK,Mona12,sans-serif;--lfs:13px;margin:0;background:#fff;color:#000;font:13px EntergalK,Mona12,sans-serif}
+body{--lff:EntergalK,Mona12,sans-serif;--lfs:13px;margin:0;background:#fff;color:#7c6855;font:13px EntergalK,Mona12,sans-serif}
 body.f-heul{--lff:MikiyuKanji,NostalgicMyoeunHeullim,Mona12,sans-serif;--lfs:14px}
 body.f-ttob{--lff:MikiyuKanji,BelovedMyoeunttobak,Mona12,sans-serif;--lfs:14px}
 body.f-star{--lff:PfStardust30S,Mona12,sans-serif;--lfs:13px}
@@ -23,7 +23,7 @@ body.f-ent{--lff:entergal,Mona12,sans-serif;--lfs:12px}
 .lf-sw button.on{border-color:var(--ac2);color:var(--ac2);background:var(--hl)}
 .text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
 /* 🎨 민트 · 핑크 */
-body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bfeeec;--mt2:#5fc9c5;--tx:#3f3f47;--mu:#9aa0a8;--ln:#e6f3f3;--hl:#fde3ef;--yl:#fff6c9;
+body{--fd:#d8c3ad;--fd2:#c4ab92;--fl:#8f735b;--ac:#f7a9cf;--ac2:#e57aae;--mt:#efe3d6;--mt2:#c7aa8d;--tx:#7c6855;--mu:#ab9c8d;--ln:#f1e8df;--hl:#fde3ef;--yl:#fff6c9;
   --pat:repeating-linear-gradient(0deg,#e1f1f1 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,#e1f1f1 0 1px,#f8fcfc 1px 16px)}
 .lf-mb{position:fixed;left:14px;bottom:14px;z-index:200;width:36px;height:36px;border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 rgba(229,122,174,.25)}
 .lf-mb.on{background:var(--hl)}
@@ -41,7 +41,7 @@ body{--fd:#43d3cf;--fd2:#2fc2be;--fl:#22a9a5;--ac:#f7a9cf;--ac2:#e57aae;--mt:#bf
 .lf-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fd);border:1px solid var(--fl);border-radius:10px;padding:14px;height:740px}
 .lf-spread::after{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;background:var(--fl);opacity:.6}
 .lf-pg{position:relative}
-.lf-L{background:var(--pat);border:1px solid rgba(0,0,0,.06);border-radius:6px 0 0 6px;margin-right:8px;overflow:visible}
+.lf-L{background-color:#fbf7f2;background-image:url("https://i.postimg.cc/Zntwb7Vb/tumblr_9c63eb07b9f06e2992a2d5d2ac335b54_22c0324f_100.jpg");background-repeat:repeat;background-size:71px auto;background-position:0 0;border:1px solid rgba(0,0,0,.06);border-radius:6px 0 0 6px;margin-right:8px;overflow:visible}
 .lf-R{margin-left:8px;padding:0}
 .lf-tabs{position:absolute;left:-54px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:60}
 .lf-tabs button{writing-mode:vertical-rl;text-orientation:upright;line-height:1.3;font:12px var(--lff);letter-spacing:.2em;font-size:13px;padding:18px 0;width:54px;text-align:center;border:1px solid var(--fl);border-right:0;border-radius:8px 0 0 8px;background:var(--fd2);color:#fff;cursor:pointer;transition:transform .2s;transform:translateX(6px)}
@@ -343,12 +343,15 @@ body[data-hd=h9] .lf-shh b small{margin:0;font-size:9px;letter-spacing:.2em;text
 body.em-a .lf-em{background:rgba(247,169,207,.22);border-radius:2px;padding:0 1px}
 body.em-b .lf-em{text-decoration:underline wavy rgba(229,122,174,.75);text-decoration-thickness:1px;text-underline-offset:4px}
 body.em-c .lf-em{color:#d6559a}
-/* 터닝포인트 = 세로 타임라인 */
-.lf-tl{position:relative;padding-left:20px!important}
-.lf-tl::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--ac2)}
-.lf-tl::after{content:"";position:absolute;left:9px;top:20px;bottom:-4px;width:1px;background:var(--mt2)}
-.lf-tl.end::after{bottom:14px}
-.lf-tln{display:inline-block;font-size:10px;color:var(--fl);letter-spacing:.08em;line-height:16px}
+/* 터닝포인트 = 세로 타임라인 · 작은 하트 밑에 T번호 (하트·번호·줄 = 같은 세로선) */
+.lf-tl{position:relative;--ta:#f19cc3;--ta2:#e57aae;--tl:#f8d3e4;--tbg:#fff2f8;padding-left:50px!important}
+.lf-tl::after{content:"";position:absolute;left:20px;top:38px;bottom:-4px;width:2px;border-radius:2px;background:var(--tl)}
+.lf-tl.end::after{display:none}
+.lf-tl .mk{position:absolute;left:21px;top:2px;width:20px;height:20px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ta)}
+.lf-tl .mk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lf-tln{position:absolute;left:21px;top:23px;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;line-height:13px;color:var(--ta2);letter-spacing:.04em;background:#fff;z-index:1}
+.lf-tl .lf-ttl{background:linear-gradient(90deg,var(--tbg),transparent);padding:3px 8px;margin:0 0 6px!important}
+.lf-tl .lf-tx{padding:0 8px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -400,7 +403,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-qg .yl{position:absolute;left:-18px;top:50%;transform:translateY(-50%);font-size:9px;line-height:1.25;color:var(--mu);text-align:center;font-style:normal}
 .lf-qg .xl{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mu);white-space:nowrap;font-style:normal}
 .lf-qr b{display:table;font-weight:normal;font-size:19px;line-height:1.3;margin:0 0 8px;padding:3px 12px;border:1px solid currentColor;color:var(--tx)}
-.lf-qr p{margin:0;line-height:24px;color:#5d5a63;background:repeating-linear-gradient(transparent 0 23px,#e3e9ef 23px 24px);text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.lf-qr p{margin:0;line-height:24px;color:var(--tx);background:repeating-linear-gradient(transparent 0 23px,#e3e9ef 23px 24px);text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-dg{border:1px solid var(--mt2);background:#f6fcfc;padding:10px 12px 12px!important;margin-bottom:14px;text-align:center}
 .lf-dg .lb{display:block;font-size:9px;color:var(--fl);letter-spacing:.16em}
 .lf-dg b{display:block;font-weight:normal;font-size:19px;line-height:30px;margin:2px 0 8px;color:var(--tx)}
@@ -804,7 +807,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   var row=function(no,t,d){ return '<div class="lf-blk"><div class="lf-kt"><span class="no">'+no+'</span><b>'+I(t)+'</b></div><p class="lf-tx">'+I(d)+'</p></div>'; };
   var tb=function(k,v){ return '<div class="lf-blk lf-tb"><span>'+E(k)+'</span><p class="lf-tx">'+v+'</p></div>'; };
   var SEC={
-    '터닝포인트':['Turning Point',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-tl'+(i===L.length-1?' end':'')+'"><span class="lf-tln">'+E(c[0])+'</span><p class="lf-ttl">'+I(c[1]||'')+'</p><p class="lf-tx">'+I(c.slice(2).join(' '))+'</p></div>'; }); }],
+    '터닝포인트':['Turning Point',function(L){ return L.map(function(l,i){ var c=pipe(l), ti=(c[1]||'').replace(new RegExp('\\s*[(（]'+c[0].replace(/\s+/g,'')+'[)）]\\s*$'),''); return '<div class="lf-blk lf-tl'+(i===L.length-1?' end':'')+'"><span class="mk"><svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span><span class="lf-tln">'+E(c[0])+'</span><p class="lf-ttl">'+I(ti)+'</p><p class="lf-tx">'+I(c.slice(2).join(' '))+'</p></div>'; }); }],
     '핵심심리':['Core',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-bn"><span class="n">'+nn(i)+'</span><div><p class="lf-ttl">'+I(c[0])+'</p><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }); }],
     '핵심욕구와두려움':['Need · Fear',function(L){ var o=kv(L); return ['<div class="lf-blk lf-rc"><div class="cols"><div class="nd"><div class="it"><span>♡ 욕구</span><span>×1</span></div><p class="lf-tx">'+I(o['욕구']||'')+'</p></div><i class="vl"></i><div class="fr"><div class="it"><span>⚠ 두려움</span><span>×1</span></div><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div></div>']; }],
     '내면의충돌':['Conflict',function(L){ return L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), wn=ab.map(function(x){ return /\[\s*WIN\s*\]/i.test(x); }), cl=function(x){ return (x||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim(); }; if(!wn[0]&&!wn[1]) wn[0]=true;
