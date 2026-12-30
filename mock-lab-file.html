@@ -227,6 +227,23 @@ body.rx-b .lf-rxp .fc{background:#f3fbfa}
 .lf-gc{margin-top:10px;line-height:1.85;border-top:1px dashed var(--ln);padding-top:8px}
 .lf-gc p{margin:0 0 6px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-gc b{font-weight:normal;color:var(--ac2)}
+/* 💓 감정지표 = 클립보드 차트 (하트 70% · 선 75% · 연분홍 · 심전도 #fbd5e7) */
+.lf-heart{background:#c9ad8f!important;border:0!important;border-radius:8px;padding:16px 9px 9px!important;box-shadow:2px 3px 0 rgba(94,76,60,.15)!important}
+.lf-heart::before{content:"";position:absolute;left:50%;top:-8px;width:62px;height:18px;margin-left:-31px;background:linear-gradient(#d9dde2,#b8bec6);border-radius:5px 5px 3px 3px;box-shadow:0 1px 0 rgba(0,0,0,.2);z-index:2}
+.lf-heart::after{display:none!important}
+.lf-heart .pp{background:#fff;padding:10px 10px 8px;border-radius:2px}
+.lf-heart .tt{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;border-bottom:1px solid var(--tx);padding-bottom:3px;margin-bottom:6px}
+.lf-heart .tt small{color:var(--mu);letter-spacing:0}
+.lf-heart .lf-hb{height:108px;border:0;background:none;margin:0}
+.lf-heart .lf-hb .bpm b{color:#5e4c3c}
+.lf-heart .ch{display:flex;align-items:flex-end;gap:5px;height:76px;margin-top:6px;padding:0 2px;border-bottom:1px solid var(--tx);background:repeating-linear-gradient(transparent 0 18px,#f1e8df 18px 19px)}
+.lf-heart .ch div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.lf-heart .ch i{width:70%;height:var(--v);background:#d9c7b5;border-radius:3px 3px 0 0;position:relative}
+.lf-heart .ch .hot i{background:var(--ac)}
+.lf-heart .ch i em{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-style:normal;font-size:8.5px;color:var(--mu)}
+.lf-heart .lb{display:flex;gap:5px;padding:0 2px;margin-top:3px}
+.lf-heart .lb span{flex:1;text-align:center;font-size:9px;white-space:nowrap;letter-spacing:-.04em}
+.lf-heart .more{display:block;margin-top:6px;color:var(--mu);font-size:10px;text-align:right}
 /* 메모지 */
 .lf-memo{background:var(--yl);line-height:22px;background-image:repeating-linear-gradient(transparent 0 21px,rgba(0,0,0,.06) 21px 22px);background-position:0 9px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .lf-memo.hand{font-family:DonguriDuel,Mona12,sans-serif;background-color:#fff3f8}
@@ -643,9 +660,9 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-it:hover{transform:rotate(var(--r))}
   .lf-stk{display:none}
   /* 감정지표 = 가로로: 하트 왼쪽 · 수치 오른쪽 */
-  .lf-heart{display:grid;grid-template-columns:42% 1fr;column-gap:12px;align-items:center}
+  .lf-heart{display:block}
   .lf-heart h4{grid-column:1/-1}
-  .lf-heart .lf-hb{margin:0;height:130px}
+  .lf-heart .lf-hb{margin:0;height:120px}
   .lf-heart::after{grid-column:1/-1}
   .lf-op{height:210px}
   /* 처방전 = 소견 오른쪽 아래에 겹쳐서 · 아래로 넘어가요 */
@@ -959,9 +976,10 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       '<div class="sg"><span>SIGN</span><i><img src="https://miruxoz.github.io/workshop/stickers/%EC%BF%84%ED%97%A4%EC%9D%B4%EC%82%AC%EC%9D%B8.png" alt=""></i></div></div></div>'+
       '<div class="ft"><div class="fine">This card certifies the subject named above is under<br>observation of Kyonya Lab. If found, return to the Analysis Room.<em><span>Date of Issue: '+E(range[1]||'')+'</span><span>Valid: ∞</span></em></div>'+
       '<div class="bcw"><div class="bc"></div><small>'+E((range[1]||'').replace(/\D/g,''))+' · KY</small></div></div></div>'+
-    '<div class="lf-it lf-heart" style="--x:3%;--y:236px;--w:44%;--r:2deg;--z:9"><h4>感情指標 <small>감정지표</small></h4>'+
+    '<div class="lf-it lf-heart" style="--x:3%;--y:236px;--w:44%;--r:2deg;--z:9"><div class="pp"><div class="tt">感情指標 <small>감정지표 · 차트</small></div>'+
       '<div class="lf-hb"><canvas class="lf-ecgc"></canvas><canvas class="lf-wire"></canvas><div class="bpm">HEART RATE<b class="lf-bpmv">'+bpm+'</b></div><div class="rot lf-rotv"></div></div>'+
-      '<div class="lf-gauge">'+G.map(function(g){ return '<span>'+E(g.n)+'</span><i class="'+(g.v>=80?'hot':'')+'"><b style="width:'+g.v+'%"></b></i><em>'+g.v+'</em>'; }).join('')+'</div></div>'+
+      '<div class="ch">'+G.map(function(g){ return '<div class="'+(g.v>=80?'hot':'')+'"><i style="--v:'+g.v+'%"><em>'+g.v+'</em></i></div>'; }).join('')+'</div>'+
+      '<div class="lb">'+G.map(function(g){ return '<span>'+E(g.n)+'</span>'; }).join('')+'</div><span class="more">▸ 누르면 설명 (2쪽)</span></div></div>'+
     '<div class="lf-it lf-op lf-memo" style="--x:55%;--y:26px;--w:42%;--r:2.5deg;--z:7;--h:370px"><img class="lf-dc" src="kimitsu/deco/clip-star.png" style="right:-16px;top:-22px;width:50px;transform:rotate(18deg)" alt=""><div class="ti">分析官所見 <em>분석관 소견</em></div><div class="sc">'+opin+'</div></div>'+
     '<div class="lf-it lf-rxp" style="--x:52%;--y:132px;--w:37%;--r:-2deg;--z:12"><div class="fl">'+
       '<div class="fc"><div class="lf-rxA">'+
@@ -1026,18 +1044,18 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var wc=document.querySelector('.lf-big .lf-wire')||document.querySelector('.lf-pane.on .lf-wire'); if(!wc||!wc.clientWidth) return;
     var beatT=(t/1000)*(bpm/60)%1, beat=Math.exp(-Math.pow((beatT-.23)/.05,2))+.5*Math.exp(-Math.pow((beatT-.45)/.06,2)), s=1+.07*beat;
     var rot=-.365, c=Math.cos(rot), sn=Math.sin(rot), ct=Math.cos(.22), st=Math.sin(.22);
-    var r=size(wc), g=r[0], W=r[1], Hh=r[2], K=Math.min(W,Hh*1.3)*2.1, ox=W/2, oy=Hh/2+2;
+    var r=size(wc), g=r[0], W=r[1], Hh=r[2], K=Math.min(W,Hh*1.3)*2.1*.7, ox=W/2, oy=Hh/2+2;
     function P(q){ var x=q[0]*s, y=q[1]*s, z=q[2]*s-.12, xr=x*c-y*sn, yr=x*sn+y*c, y2=yr*ct-z*st, z2=yr*st+z*ct, ooz=1/(y2+4), nyr=q[3]*sn+q[4]*c, ny2=nyr*ct-q[5]*st; return [ox+K*ooz*xr*.62, oy-K*ooz*z2*.62, ny2<.02]; }
     ['back','front'].forEach(function(pass){ WIRE.forEach(function(L){ var pr=L.p.map(P); g.beginPath(); var on=false;
       for(var i=0;i<pr.length;i++){ var vis=pass==='front'?pr[i][2]:!pr[i][2]; if(vis){ if(!on){ g.moveTo(pr[i][0],pr[i][1]); on=true; } else g.lineTo(pr[i][0],pr[i][1]); } else on=false; }
-      g.strokeStyle=L.hi?'#b3b6bd':PINK; g.lineWidth=L.hi?1.6:.8; if(pass==='back'){ g.setLineDash([2,3]); g.globalAlpha=.25; } else { g.setLineDash([]); g.globalAlpha=L.hi?1:.8; } g.stroke(); }); });
+      g.strokeStyle='#f7a9cf'; g.lineWidth=(L.hi?1.6:.8)*.75; if(pass==='back'){ g.setLineDash([2,3]); g.globalAlpha=.25; } else { g.setLineDash([]); g.globalAlpha=L.hi?1:.8; } g.stroke(); }); });
     g.setLineDash([]); g.globalAlpha=1;
     var ro=wc.parentNode.querySelector('.lf-rotv'); if(ro) ro.textContent='ROT '+(rot*57.3).toFixed(1)+'° · TILT +12.6°';
     var ec=wc.parentNode.querySelector('.lf-ecgc'), e=size(ec), x=e[0], EW=Math.ceil(e[1]), EH=e[2];
     if(!EG.ys||EG.ys.length!==EW){ EG.ys=new Float32Array(EW).fill(NaN); EG.head=0; }
     var spd=EW/2.6*(bpm/60), n=Math.max(1,Math.round(spd*dt)), base=EH*.62, amp=EH*.3;
     for(var i=0;i<n;i++){ var xx=(EG.head+i)%EW, tm=t/1000-(n-i)/spd, ph=(tm*(bpm/60))%1; EG.ys[xx]=base-wave(ph)*amp; }
-    EG.head=(EG.head+n)%EW; x.lineWidth=1.5; x.strokeStyle=MINT;
+    EG.head=(EG.head+n)%EW; x.lineWidth=1.5; x.strokeStyle='#fbd5e7';
     for(var s0=0;s0<EW;s0+=8){ var age=((EG.head-s0+EW)%EW)/EW; if(age<.03) continue; x.globalAlpha=(1-age)*.6; x.beginPath(); var on2=false;
       for(var x2=s0;x2<=Math.min(EW-1,s0+8);x2++){ var y=EG.ys[x2]; if(isNaN(y)){ on2=false; continue; } if(!on2){ x.moveTo(x2,y); on2=true; } else x.lineTo(x2,y); } x.stroke(); }
     x.globalAlpha=1;
