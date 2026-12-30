@@ -684,7 +684,7 @@ body.st-o .lf-cover .lf-stw{top:14px;left:40%}
   .lf-mclip{display:block!important;position:absolute;z-index:40;width:50px;transform:rotate(18deg)}
   .lf-op,.lf-rxp{cursor:pointer;touch-action:manipulation}
   .lf-base{display:none!important}   /* 폰: 목차 없음 */
-  .lf-L.rx-back .lf-op{z-index:13!important}
+  .lf-op,.lf-rxp{z-index:8!important}   /* 폰: 같은 높이 · 뒤에 놓인(나중) 종이가 위 */
   /* 아이폰(사파리)은 3D로 뒤집는 종이를 z-index 무시하고 늘 위에 그려요 → 폰에서는 3D 끄기 */
   .lf-rxp{perspective:none}
   .lf-rxp .fl{transform-style:flat!important;transform:none!important;transition:none}
@@ -1029,7 +1029,12 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var ST=function(t,x,y,w,r,c){ var sh={star:'<path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z"/>',heart:'<path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.8 0 3.4 1 4.4 2.5C13 5 14.6 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/>',spark:'<path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/>'}[t];
       return '<svg class="lf-stk" viewBox="0 0 24 24" style="left:'+x+';top:'+y+';width:'+w+'px;transform:rotate('+r+'deg);fill:'+c+'">'+sh+'</svg>'; };
     var rx=repL.querySelector('.lf-rxp'), mo=repL.querySelector('.lf-op');
-    var swapRx=function(){ repL.classList.toggle('rx-back'); var f=repL.classList.contains('rx-back')?mo:rx; f.classList.remove('lf-sw-in'); void f.offsetWidth; f.classList.add('lf-sw-in'); };   // 📱 폰: 누르면 소견 ↔ 처방전 앞뒤 바꾸기
+    repL.classList.remove('rx-back');
+    var swapRx=function(){ var back=!repL.classList.contains('rx-back'), g=parseFloat(getComputedStyle(repL).rowGap)||0; repL.classList.toggle('rx-back',back);
+      /* 📱 폰: 종이 순서를 실제로 바꿔요 (아이폰·네이버 앱은 z-index를 바꿔도 다시 안 그려줘서) · 나중 종이 = 위 */
+      if(back){ repL.insertBefore(rx,mo); rx.style.marginTop='6px'; mo.style.marginTop=-(rx.offsetHeight+g+6)+'px'; mo.style.marginBottom=Math.max(0,rx.offsetHeight+6-mo.offsetHeight)+'px'; }
+      else { repL.insertBefore(mo,rx); rx.style.marginTop=''; mo.style.marginTop=''; mo.style.marginBottom=''; }
+      var f=back?mo:rx; f.classList.remove('lf-sw-in'); void f.offsetWidth; f.classList.add('lf-sw-in'); window.lfMclip&&lfMclip(); };
     rx.addEventListener('click',function(){ if(!PH()) rx.classList.toggle('flip'); });
     if(!repL._sw){ repL._sw=1; repL.addEventListener('click',function(e){ if(PH()&&e.target.closest('.lf-op,.lf-rxp,.lf-mclip')){ e.stopPropagation(); repL._swap(); } }); }   // 📱 맨 위 종이를 누르면 다른 종이가 위로 (다시 그려도 한 번만 걸어요)
     repL._swap=swapRx;
