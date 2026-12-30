@@ -404,7 +404,9 @@ body.em-c .lf-em{color:#d6559a}
 .lf-crh .lf-ttl{margin:0!important}
 .lf-crc>.lf-tx{padding:10px 12px 12px;margin:0}
 /* 욕구·두려움 = 따로 나눈 두 상자 (핵심 심리 카드랑 같은 모양) · 머리띠 = 배경 그림 */
-.lf-nfw{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding-bottom:23px}
+.lf-nfw{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:23px}   /* 폰에서도 왼(욕구)·오(두려움) */
+.lf-nfh small{white-space:nowrap}
+@media (max-width:780px){ .lf-nfh{padding:7px 9px;gap:4px} .lf-nfh small{font-size:9.5px;letter-spacing:.03em} .lf-nfc>.lf-tx{padding:9px 9px 10px} }
 .lf-nfc{border:1px solid #e1d8cf;border-radius:8px;background:#fff;box-shadow:2px 2px 0 rgba(94,76,60,.06);overflow:hidden}
 .lf-nfh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #d9d0c7;background:#f4f4f4 center/cover no-repeat;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .lf-nfc.nd .lf-nfh{background-image:url("https://i.pinimg.com/736x/b9/68/7e/b9687efa4f440a179347744729bbdd05.jpg")}
