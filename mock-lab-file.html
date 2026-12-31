@@ -725,6 +725,27 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-srch .r svg{width:13px;height:13px;flex:none;margin-top:4px;color:#c4bbb2}
 .lf-srch .r span{flex:1} .lf-srch .r em{font-style:normal;font-size:10px;color:var(--mu)} .lf-srch .r b{font-weight:normal;color:#c4bbb2}
 .lf-heart .lb span{color:#b3a79c}
+/* 💬 미발송 메시지 = 대화방 초안 */
+.lf-it.lf-uns{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.lf-uns .ph{border:1px solid #e1d8cf;border-radius:22px;background:#fff;overflow:hidden;margin-bottom:14px}
+.lf-uns .ph:last-child{margin-bottom:0}
+.lf-uns .hd{display:flex;align-items:center;gap:8px;padding:9px 14px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid #e1d8cf;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-uns .hd i{width:24px;height:24px;border-radius:50%;background:#fdf1f8;border:1px solid #e1d8cf;display:grid;place-items:center;font-style:normal;font-size:11px}
+.lf-uns .hd small{margin-left:auto;font-size:10px;color:var(--mu)}
+.lf-uns .bd{padding:14px 12px 4px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.lf-uns .b{max-width:84%;border:1px solid #e1d8cf;border-radius:16px 16px 4px 16px;padding:7px 12px;line-height:20px;font-size:12.5px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.lf-uns .b.tmp{background:#fdf1f8} .lf-uns .b.del{background:#f6f6f6;color:#a89c91} .lf-uns .b.cn{background:#e5f5fe}
+.lf-uns .st{font-size:10px;color:var(--mu);margin-bottom:10px;display:flex;gap:4px;align-items:center}
+.lf-uns .st b{font-weight:normal;padding:0 6px;border-radius:8px;border:1px solid #e1d8cf;background:#fff;line-height:15px}
+.lf-uns .st b.tmp{color:#c97fa5} .lf-uns .st b.cn{color:#6fa6c6}
+.lf-uns .in{display:flex;gap:6px;padding:6px 12px 12px} .lf-uns .in span{flex:1;border:1px solid #e1d8cf;border-radius:14px;line-height:26px;padding:0 12px;color:#c4bbb2;font-size:12px} .lf-uns .in b{font-weight:normal;border:1px solid #e1d8cf;border-radius:14px;padding:0 10px;line-height:26px;font-size:11px;color:#c4bbb2}
+/* 🧠 무의식 왼쪽 = 두 줄로 쌓기 (PC는 스크롤) · 폰은 한 줄 */
+#uncL{overflow-y:auto;scrollbar-width:none}
+#uncL::-webkit-scrollbar{display:none}
+.lf-ucw{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:28px 22px 30px;align-items:start}
+.lf-ucol>.lf-it{position:relative!important;left:auto!important;top:auto!important;width:auto!important;margin:0 0 26px!important}
+.lf-ucol>.lf-it:last-child{margin-bottom:0!important}
+@media (max-width:780px){ .lf-ucw,.lf-ucol{display:contents} .lf-ucol>.lf-it{margin:0 4px!important} .lf-mms{order:1} .lf-plt{order:2} .lf-srch{order:3} .lf-uns{order:4} }
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1406,15 +1427,19 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   var memo=(UNC.secs['메모']||[]).map(function(l){ var c=pipe(l); return '<div class="lf-mm"><div class="ti">'+I(c[0])+' <em>'+E(c[1]||'')+'</em></div><div class="lf-cl" style="--cl:2">'+I(c.slice(2).join(' '))+'</div></div>'; }).join('');
   var plan=(UNC.secs['계획']||[]).map(function(l){ var c=pipe(l), d=c[0].replace(/(일)\s+/,'$1 · '); return '<div class="it"><span class="tm">'+E(d)+'</span><div class="bx">'+I(c.slice(1).join(' '))+'</div></div>'; }).join('');
   var srch=(UNC.secs['검색기록']||[]).slice().reverse().map(function(l){ var c=pipe(l); return '<div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>'+I(c.slice(1).join(' '))+'</span><em>'+E(c[0])+'</em><b>×</b></div>'; }).join('');
-  var msgs=(UNC.secs['미발송메시지']||[]).filter(function(l){ return l.indexOf('|')>-1; }).map(function(l){ var c=pipe(l), st=c[2]||''; return '<div class="lf-ms '+(/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'')+'"><p class="lf-cl" style="--cl:1">'+I(c[1]||'')+'</p><small>'+E(c[0])+' · '+E(st)+'</small></div>'; }).join('');
+  var msgs=(function(){ var R={}, ord=[]; (UNC.secs['미발송메시지']||[]).forEach(function(l){ if(l.indexOf('|')<0) return; var c=pipe(l), to='세이', m=c[0].match(/^그\s*외\s*[:：]\s*(.+)$/); if(m){ to=m[1].trim(); c=c.slice(1); } if(!R[to]){ R[to]=[]; ord.push(to); } R[to].push(c); });
+    var k=function(s){ return /삭제/.test(s)?'del':/임시/.test(s)?'tmp':'cn'; };
+    return ord.map(function(to){ return '<div class="ph"><div class="hd"><i>'+E(to.charAt(0))+'</i>'+E(to)+'<small>미발송 '+R[to].length+'</small></div><div class="bd">'+R[to].map(function(c){ var st=c[2]||''; return '<div class="b '+k(st)+'">'+I(c[1]||'')+'</div><div class="st">'+E(c[0])+(st?' <b class="'+k(st)+'">'+E(st)+'</b>':'')+'</div>'; }).join('')+'</div><div class="in"><span>메시지 입력</span><b>전송</b></div></div>'; }).join(''); })();
   var uncL=document.getElementById('uncL');
   function buildUnc(){
     deck(ud,[uncCov+sects(UK,UNC)]);
-    uncL.innerHTML=
+    uncL.innerHTML='<div class="lf-ucw"><div class="lf-ucol">'+
     '<div class="lf-it lf-mms" style="--x:4%;--y:26px;--w:44%;--r:0deg;--z:8">'+memo+'</div>'+
+    '<div class="lf-it lf-uns" style="--x:4%;--y:478px;--w:44%;--r:0deg;--z:8">'+msgs+'</div>'+
+    '</div><div class="lf-ucol">'+
     '<div class="lf-it lf-plt" style="--x:53%;--y:30px;--w:43%;--r:0deg;--z:6"><div class="hd"><span>PLAN · 계획</span><span>'+MD.ym+'</span></div><div class="tl">'+plan+'</div></div>'+
     '<div class="lf-it lf-srch" style="--x:53%;--y:300px;--w:43%;--r:0deg;--z:7"><div class="nt"></div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 검색</div><div class="ti"><span>최근 검색어</span><span>전체 삭제</span></div>'+srch+'</div>'+
-    '<div class="lf-it lf-phone" style="--x:4%;--y:478px;--w:44%;--r:0deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
+    '</div></div>'+
     '';
     pick(uncL);
   }
