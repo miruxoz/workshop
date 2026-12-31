@@ -685,6 +685,38 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-mms .ti em{font-style:normal;color:var(--mu);font-size:11px}
 .lf-mms .lf-cl{font-family:'NostalgicMyoeunHeullim',EntergalK,sans-serif;font-size:14px;line-height:22px;text-align:justify;word-break:break-word;overflow-wrap:anywhere;-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important}
 .lf-uwn h5 .text-emoji[src*="gift_red"]{height:11px}
+/* ✒ 분석관 소견 = 또박 손글씨 */
+@font-face{font-family:'BelovedMyoeunttobak';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Myoeunddobak-Rg.woff2') format('woff2');font-weight:normal;font-display:swap}
+.lf-op .sc{font-family:'BelovedMyoeunttobak',EntergalK,sans-serif}
+/* 감정지표 카드: 회색 막대 흐리게 · 제목 한자 = Mona12 · 한글이랑 높이 맞춤 */
+.lf-heart .ch div:not(.hot) i{background:#f3f2f1!important}
+.lf-heart .tt{align-items:baseline;font-family:Mona12,EntergalK,sans-serif;line-height:16px}
+.lf-heart .tt small{font-family:var(--lff);line-height:16px}
+/* 🟦 무의식 메모 = 흰 종이 + 파란 줄 · 테이프 없음 · 제목 회색 */
+.lf-mms .lf-mm{background:#fff repeating-linear-gradient(transparent 0 21px,#d4e4f5 21px 22px)!important;background-origin:padding-box!important;background-position:0 9px!important}
+.lf-mms .lf-mm::before{display:none!important}
+.lf-mms .ti{color:var(--mu)!important;line-height:22px;margin-bottom:0}
+.lf-mms .lf-cl{line-height:22px}
+@media (max-width:780px){ .lf-it.lf-mms{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start} .lf-mms .lf-mm{margin:0!important} .lf-mms .lf-mm:nth-child(3n){grid-column:1/-1} }
+/* 📅 계획 = 타임라인 */
+.lf-it.lf-plt{padding:12px 14px 4px!important}
+.lf-plt .hd{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--mu);margin-bottom:10px}
+.lf-plt .tl{position:relative;padding-left:24px}
+.lf-plt .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:14px;border-left:1px solid #e1d8cf}
+.lf-plt .it{position:relative;margin-bottom:12px}
+.lf-plt .it::before{content:"";position:absolute;left:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:#fdf1f8;border:1px solid #e1d8cf}
+.lf-plt .tm{display:inline-block;padding:0 10px;border-radius:11px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid #d9d0c7;font-size:11px;line-height:20px;margin-bottom:6px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-plt .bx{border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:8px 11px;line-height:21px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+/* 🔍 검색 기록 = 폰 최근 검색 */
+.lf-it.lf-srch{border-radius:22px!important;padding:14px 14px 12px!important}
+.lf-srch .nt{width:60px;height:6px;border-radius:3px;background:#efe8e1;margin:0 auto 12px}
+.lf-srch .sb{display:flex;align-items:center;gap:6px;border:1px solid #e1d8cf;border-radius:14px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;line-height:26px;padding:0 12px;font-size:12px;color:var(--mu);margin-bottom:10px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-srch svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lf-srch .sb svg{width:13px;height:13px}
+.lf-srch .ti{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-bottom:2px}
+.lf-srch .r{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid #f1e8df;line-height:20px;font-size:12.5px}
+.lf-srch .r svg{width:13px;height:13px;flex:none;margin-top:4px;color:#c4bbb2}
+.lf-srch .r span{flex:1} .lf-srch .r em{font-style:normal;font-size:10px;color:var(--mu)} .lf-srch .r b{font-weight:normal;color:#c4bbb2}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1353,16 +1385,16 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   var UK=['무의식관계키워드','머릿속점유율','몸이기억하는것','무의식신호','세이사용설명서','위시리스트','수면기록','꿈기록'];
   var ud=document.getElementById('uncD'), uncCov=cov('UNCONSCIOUS ACCESS','無意識閲覧','사쿠라바 쿄헤이 무의식 열람',(UNC.secs['한줄총평']||[''])[0],'');
   var memo=(UNC.secs['메모']||[]).map(function(l){ var c=pipe(l); return '<div class="lf-mm"><div class="ti">'+I(c[0])+' <em>'+E(c[1]||'')+'</em></div><div class="lf-cl" style="--cl:2">'+I(c.slice(2).join(' '))+'</div></div>'; }).join('');
-  var plan=(UNC.secs['계획']||[]).map(function(l){ var c=pipe(l), d=(c[0].match(/\.(\d+)\.(\d+)\s+(\S+)/)||[]); return '<div class="lf-pl"><b>'+(+d[2]||'')+'<small>'+E(d[3]||'')+'</small></b><div class="lf-cl" style="--cl:3">'+I(c.slice(1).join(' '))+'</div></div>'; }).join('');
-  var srch=(UNC.secs['검색기록']||[]).map(function(l){ var c=pipe(l); return '<div class="lf-sl"><em>'+E(c[0])+'</em><span>'+I(c.slice(1).join(' '))+'</span></div>'; }).join('');
+  var plan=(UNC.secs['계획']||[]).map(function(l){ var c=pipe(l), d=c[0].replace(/(일)\s+/,'$1 · '); return '<div class="it"><span class="tm">'+E(d)+'</span><div class="bx">'+I(c.slice(1).join(' '))+'</div></div>'; }).join('');
+  var srch=(UNC.secs['검색기록']||[]).slice().reverse().map(function(l){ var c=pipe(l); return '<div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>'+I(c.slice(1).join(' '))+'</span><em>'+E(c[0])+'</em><b>×</b></div>'; }).join('');
   var msgs=(UNC.secs['미발송메시지']||[]).filter(function(l){ return l.indexOf('|')>-1; }).map(function(l){ var c=pipe(l), st=c[2]||''; return '<div class="lf-ms '+(/삭제/.test(st)?'del':/임시/.test(st)?'tmp':'')+'"><p class="lf-cl" style="--cl:1">'+I(c[1]||'')+'</p><small>'+E(c[0])+' · '+E(st)+'</small></div>'; }).join('');
   var uncL=document.getElementById('uncL');
   function buildUnc(){
     deck(ud,[uncCov+sects(UK,UNC)]);
     uncL.innerHTML=
     '<div class="lf-it lf-mms" style="--x:4%;--y:26px;--w:44%;--r:0deg;--z:8">'+memo+'</div>'+
-    '<div class="lf-it lf-cal" style="--x:53%;--y:30px;--w:43%;--r:1.5deg;--z:6"><div class="lf-calh">PLAN · 계획<span>'+MD.ym+'</span></div>'+plan+'</div>'+
-    '<div class="lf-it lf-slip" style="--x:52%;--y:262px;--w:44%;--r:-1.5deg;--z:7"><div class="k"><span>SEARCH LOG · 검색 기록</span><span>#'+MD.no+'</span></div>'+srch+'</div>'+
+    '<div class="lf-it lf-plt" style="--x:53%;--y:30px;--w:43%;--r:1.5deg;--z:6"><div class="hd"><span>PLAN · 계획</span><span>'+MD.ym+'</span></div><div class="tl">'+plan+'</div></div>'+
+    '<div class="lf-it lf-srch" style="--x:52%;--y:300px;--w:44%;--r:-1.5deg;--z:7"><div class="nt"></div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 검색</div><div class="ti"><span>최근 검색어</span><span>전체 삭제</span></div>'+srch+'</div>'+
     '<div class="lf-it lf-phone" style="--x:7%;--y:478px;--w:40%;--r:1.5deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
     '';
     pick(uncL);
