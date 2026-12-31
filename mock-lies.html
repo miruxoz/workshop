@@ -23,30 +23,46 @@ body.pc .d-pg{width:516px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 
-body{--lv:#c4b2f0;--lv2:#9c86d9;--lvp:#ece4fc;--yl:#fbf7d3;--gd:#d9c27c}
-.d-v{display:none} .v1 .l1,.v2 .l2,.v3 .l3{display:block}
-/* 깅엄 액자 (연보라 체크) · 안쪽 노란 카드 · 흰 물결 테두리 */
-.gm{background-color:#fff;background-image:linear-gradient(90deg,rgba(196,178,240,.45) 50%,transparent 50%),linear-gradient(rgba(196,178,240,.45) 50%,transparent 50%);background-size:12px 12px;padding:10px;border-radius:6px;box-shadow:0 0 0 1px #e4dcf5}
-.cd{position:relative;background:var(--yl);border-radius:14px;padding:16px 16px 18px;box-shadow:0 0 0 3px #fff,0 0 0 4px #e9e1f7}
-.lb{display:table;margin:0 auto 8px;padding:0 10px;line-height:18px;border-radius:4px;background:var(--lvp);color:var(--lv2);font-size:10px;letter-spacing:.14em}
-.lie{margin:0;text-align:center;color:#9a8fa8;line-height:1.7;font-size:13px}
-.lie s{text-decoration-color:var(--lv);text-decoration-thickness:1.5px}
-.orn{display:flex;align-items:center;gap:8px;margin:12px 4px;color:var(--gd);font-size:11px}
-.orn::before,.orn::after{content:"";flex:1;border-top:1px solid #e8d9a8}
-.tl{display:table;margin:0 auto 6px;padding:0 14px;line-height:20px;font-size:11px;color:#7b68b8;background:var(--lvp) repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.55) 9px 10px);border:1px solid #d8cbf4;border-radius:3px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
-.tru{margin:0}
-.tru p{margin:0}
+body{--lv:#ddd2f6;--lvl:#f3effd;--lvt:#a99bd3;--yl:#fefce9;--yll:#f3ecc4;--gd:#e6d6a3}
+.d-v{display:none} .v1 .l1,.v2 .l2,.v3 .l3,.v4 .l4{display:block}
+.it+.it{margin-top:20px}
+.lie s{text-decoration-color:#cbbdf0;text-decoration-thickness:1.5px;color:#a49dae}
 
-/* ① 한 장: 거짓말 두 개가 노란 카드 하나에 */
-.l1 .pair+.pair{margin-top:18px;padding-top:18px;border-top:1px dashed #e8d9a8}
-/* ② 따로: 거짓말마다 깅엄 액자 한 장 */
-.l2 .gm+.gm{margin-top:14px}
-/* ③ 액자 없이: 노란 카드 + 연보라 1px 테두리 + 모서리 체크 리본 */
-.l3 .cd{box-shadow:none;border:1px solid #d8cbf4;border-radius:10px;overflow:hidden;padding-top:26px}
-.l3 .cd::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background-color:#fff;background-image:linear-gradient(90deg,rgba(196,178,240,.45) 50%,transparent 50%),linear-gradient(rgba(196,178,240,.45) 50%,transparent 50%);background-size:12px 12px}
-.l3 .cd+.cd{margin-top:14px}
+/* ① 포스트잇 + LIE 도장 · 아래 노란 메모가 살짝 겹침 */
+.l1 .it{position:relative;padding:0 6px}
+.l1 .a{position:relative;background:#fff;border:1px solid var(--lv);border-radius:3px;padding:12px 56px 12px 14px;line-height:1.7;font-size:13px;transform:rotate(-1deg);z-index:2}
+.l1 .a::before{content:"";position:absolute;left:50%;top:-7px;width:56px;height:14px;margin-left:-28px;background:rgba(221,210,246,.6);transform:rotate(2deg)}
+.l1 .stp{position:absolute;right:9px;top:50%;margin-top:-19px;width:38px;height:38px;border:1px solid #c7b8ef;border-radius:50%;color:#b2a2e6;font-size:10px;letter-spacing:.08em;display:grid;place-items:center;transform:rotate(-12deg);background:rgba(255,255,255,.6)}
+.l1 .b{position:relative;margin:-6px 10px 0 18px;background:var(--yl);border:1px solid var(--yll);border-radius:3px;padding:16px 14px 12px;transform:rotate(.8deg);z-index:1}
+.l1 .b em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--lvt);margin-bottom:2px}
+
+/* ② 말풍선: 겉으로 하는 말(연보라 깅엄) → 속마음(노란 생각 구름) */
+.l2 .a{position:relative;margin-right:40px;background:#fff;background-image:linear-gradient(90deg,rgba(205,190,245,.22) 50%,transparent 50%),linear-gradient(rgba(205,190,245,.22) 50%,transparent 50%);background-size:10px 10px;border:1px solid var(--lv);border-radius:14px 14px 14px 3px;padding:10px 14px;line-height:1.7;font-size:13px}
+.l2 .a i{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--lvt)}
+.l2 .a span{background:rgba(255,255,255,.85)}
+.l2 .b{position:relative;margin:16px 0 0 40px;background:var(--yl);border:1px solid var(--yll);border-radius:18px;padding:10px 14px}
+.l2 .b i{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:#c2ad6a;text-align:right}
+.l2 .b::before,.l2 .b::after{content:"";position:absolute;border:1px solid var(--yll);background:var(--yl);border-radius:50%}
+.l2 .b::before{width:10px;height:10px;left:-14px;top:-6px} .l2 .b::after{width:6px;height:6px;left:-22px;top:-14px}
+
+/* ③ 트레이싱지: 거짓말이 적힌 비치는 종이가 진짜 속마음 위에 덮여 있음 */
+.l3 .it{position:relative;background:var(--yl);border:1px solid var(--yll);border-radius:6px;padding:0 14px 12px}
+.l3 .a{position:relative;margin:-1px -15px 10px;background:rgba(243,239,253,.82);border:1px solid var(--lv);border-radius:6px 6px 0 0;padding:9px 14px 10px;line-height:1.6;font-size:12.5px;backdrop-filter:blur(1px);box-shadow:0 2px 0 rgba(205,190,245,.25)}
+.l3 .a i{font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--lvt);margin-right:6px}
+.l3 .b em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:#c2ad6a;margin-bottom:2px}
+
+/* ④ 메뉴판 표: 왼쪽 라벨 칸(깅엄) · 오른쪽 내용 */
+.l4 .it{display:grid;grid-template-columns:46px 1fr;border:1px solid var(--lv);border-radius:8px;overflow:hidden;background:#fff}
+.l4 .k{display:grid;place-items:center;font-size:10px;letter-spacing:.12em;color:var(--lvt);writing-mode:vertical-rl}
+.l4 .k.a{background:var(--lvl);background-image:linear-gradient(90deg,rgba(205,190,245,.22) 50%,transparent 50%),linear-gradient(rgba(205,190,245,.22) 50%,transparent 50%);background-size:10px 10px;border-bottom:1px solid var(--lv)}
+.l4 .k.b{background:var(--yl);color:#c2ad6a}
+.l4 .v{padding:9px 12px;line-height:1.7;font-size:13px}
+.l4 .v.a{border-bottom:1px solid var(--lv)}
+.l4 .v.b{background:var(--yl)}
+.l4 .k,.l4 .v{border-left:0}
+.l4 .k+.v{border-left:1px solid var(--lv)}
 </style></head><body class="v1">
-<div class="d-bar" id="sw"><button data-v="v1" class="on">① 액자 한 장</button><button data-v="v2">② 액자 따로</button><button data-v="v3">③ 노란 카드만</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
+<div class="d-bar" id="sw"><button data-v="v1" class="on">① 포스트잇 + 도장</button><button data-v="v2">② 말풍선</button><button data-v="v3">③ 트레이싱지</button><button data-v="v4">④ 메뉴판 표</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
 <div class="d-pg">
   <div class="d-shh"><b>스스로에게 하는 거짓말<small>Lies</small></b></div>
   <div id="list"></div>
@@ -54,11 +70,13 @@ body{--lv:#c4b2f0;--lv2:#9c86d9;--lvp:#ece4fc;--yl:#fbf7d3;--gd:#d9c27c}
 <script>
 var D=[['오너 대리가 편식하지 않고 잘 먹는지, 방까지 무사히 가는지 주장으로서 감독하고 배달할 뿐이다','시야에서 1초도 놓치고 싶지 않고, 단둘이 있을 구실을 만들어 어떻게든 곁을 지키고 싶다.'],
 ['나는 뻔뻔하고 성격 나쁜 캡틴이라 네가 저리 가라고 해도 상처받지 않는다','네가 나를 진심으로 밀어내면 감당할 자신이 없을 만큼 이미 너에게 약점을 잡혔다.']];
-function pair(d,i){ return '<div class="pair"><span class="lb">LIE 0'+(i+1)+'</span><p class="lie"><s>'+d[0]+'</s></p><div class="orn">♡</div><span class="tl">♡ 진짜 속마음 ♡</span><p class="d-tx">'+d[1]+'</p></div>'; }
-document.getElementById('list').innerHTML=
- '<div class="d-v l1"><div class="gm"><div class="cd">'+D.map(pair).join('')+'</div></div></div>'+
- '<div class="d-v l2">'+D.map(function(d,i){ return '<div class="gm"><div class="cd">'+pair(d,i)+'</div></div>'; }).join('')+'</div>'+
- '<div class="d-v l3">'+D.map(function(d,i){ return '<div class="cd">'+pair(d,i)+'</div>'; }).join('')+'</div>';
+function T(t){ return '<p class="d-tx">'+t+'</p>'; }
+var V={
+ l1:function(d){ return '<div class="it"><div class="a lie"><s>'+d[0]+'</s><span class="stp">LIE</span></div><div class="b"><em>진짜 속마음</em>'+T(d[1])+'</div></div>'; },
+ l2:function(d){ return '<div class="it"><div class="a lie"><i>겉으로 하는 말</i><span><s>'+d[0]+'</s></span></div><div class="b">'+T(d[1])+'<i>…진짜 속마음</i></div></div>'; },
+ l3:function(d){ return '<div class="it"><div class="a lie"><i>LIE</i><s>'+d[0]+'</s></div><div class="b"><em>비쳐 보이는 진짜 속마음</em>'+T(d[1])+'</div></div>'; },
+ l4:function(d){ return '<div class="it"><span class="k a">LIE</span><div class="v a lie"><s>'+d[0]+'</s></div><span class="k b">TRUE</span><div class="v b">'+T(d[1])+'</div></div>'; }};
+document.getElementById('list').innerHTML=Object.keys(V).map(function(k){ return '<div class="d-v '+k+'">'+D.map(V[k]).join('')+'</div>'; }).join('');
 var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
  this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
 </script>
