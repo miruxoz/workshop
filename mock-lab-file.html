@@ -764,6 +764,15 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-bdw .lst .r:first-child{border-top:0}
 .lf-bdw .lst .r>span{width:20px;height:20px;border-radius:50%;border:1px solid #e1d8cf;background:#fff;display:grid;place-items:center;font-size:10px;margin-top:1px} .lf-bdw .lst .r.on>span{background:#fbd7e7}
 .lf-bdw .lst .r b{font-weight:normal;color:#c97fa5;display:block} .lf-bdw .lst .r p{margin:0;line-height:21px}
+/* 💬 몸 하트 팝업 */
+.lf-bdw{position:relative}
+.lf-bpop{position:absolute;z-index:5;width:220px;max-width:calc(100% - 16px);background:#fff;border:1px solid #e1d8cf;border-radius:10px;padding:8px 12px 9px;box-shadow:2px 3px 0 rgba(0,0,0,.06);font-size:12.5px;line-height:20px;display:none;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.lf-bpop.on{display:block;animation:lf-bpop .18s ease-out}
+.lf-bpop b{display:block;font-weight:normal;color:#c97fa5;font-size:12px;margin-bottom:2px}
+.lf-bpop p{margin:0}
+.lf-bpop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;margin-left:-6px;background:#fff;border:solid #e1d8cf;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.lf-bpop.dn::after{bottom:auto;top:-6px;border-width:1px 0 0 1px}
+@keyframes lf-bpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1280,7 +1289,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">From. 쿄헤이의 무의식</div></div>']:[]); }],
     '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; }).sort(function(a,b){ return b.v-a.v; });
       return ['<div class="lf-blk lf-brw">'+brainSVG(it)+'<div class="lg">'+it.map(function(x,i){ return '<div class="r'+(i?'':' on')+'" data-bi="'+i+'"><i></i><span>'+I(x.n)+'</span><em>'+x.v+'%</em></div><div class="c lf-tx">'+I(x.c)+'</div>'; }).join('')+'</div></div>']; }],
-    '몸이기억하는것':['Body',function(L){ return ['<div class="lf-blk lf-bdw">'+bodySVG(L)+'<div class="lst">'+L.map(function(l,j){ var c=pipe(l); return '<div class="r'+(j?'':' on')+'" data-bi="'+j+'"><span>'+(j+1)+'</span><div><b>'+I(c[0])+'</b><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }).join('')+'</div></div>']; }],
+    '몸이기억하는것':['Body',function(L){ return ['<div class="lf-blk lf-bdw">'+bodySVG(L)+'<div class="lf-bpop"></div>'+'<div class="lst">'+L.map(function(l,j){ var c=pipe(l); return '<div class="r'+(j?'':' on')+'" data-bi="'+j+'"><span>'+(j+1)+'</span><div><b>'+I(c[0])+'</b><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }).join('')+'</div></div>']; }],
     '세이사용설명서':['Manual',function(L){ return ['<div class="lf-blk lf-uman">'+L.map(function(l,i){ var c=arrow(l); return '<div class="it"><span class="no">'+(i+1)+'.</span><p class="lf-tx sg">'+I(c[0])+'</p><div class="mn"><p class="lf-tx">'+I(c.slice(1).join(' → '))+'</p></div></div>'; }).join('')+'</div>']; }],
     '위시리스트':['Wish',function(L){ var WE=['https://i.imgur.com/NMEZj77.gif', 'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/gift_red.gif', 'https://64.media.tumblr.com/dcb8c1b66015a3dac1c8450d574d34f1/1d7dff280dffe7e9-07/s75x75_c1/cb0948a18e86b2a56e10f6c56a5ce0ba328d9e45.gifv']; return ['<div class="lf-blk lf-uwn">'+L.map(function(l,i){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/)||[0,'',l], e=/해\s*줬으면/.test(m[1])?WE[2]:/사\s*주고/.test(m[1])?WE[1]:/해\s*주고/.test(m[1])?WE[0]:''; return '<h5>'+(e?'<img class="text-emoji" src="'+e+'" alt="">':'')+I(m[1])+'</h5><ul>'+m[2].split(/\s*,\s*/).filter(Boolean).map(function(x){ return '<li class="lf-tx">'+I(x)+'</li>'; }).join('')+'</ul>'; }).join('')+'</div>']; }],
     '수면기록':['Sleep',function(L){ var o={}, ks=[]; var SL=['잠든 시각','뒤척임 횟수','깬 횟수와 이유']; pipe(L.join(' | ')).forEach(function(p,j){ var m=p.match(/^([^\d:：(][^:：(]{0,11}?)\s*[:：]\s*(.*)$/), k=m?m[1]:SL[j]||('기타'+j); o[k]=m?m[2]:p; ks.push(k); }); var q=o['수면 질']||'';
@@ -1459,7 +1468,15 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         (x===120?[x]:side===2?[x,240-x]:side===1?[240-x]:[x]).forEach(function(X){ if(dots.some(function(d){ return d.j===j&&d.x0===X&&d.y0===y; })) return;
           var k=dots.filter(function(d){ return Math.abs(d.x0-X)<20&&Math.abs(d.y-y)<40; }).length; dots.push({j:j,x0:X,y0:y,x:X,y:y-k*42}); }); }); });
     return '<svg class="lf-bds" viewBox="0 0 240 764"><image href="'+KIMG+'kvb-body.png" width="240" height="764"/>'+dots.map(function(d){ return '<g class="ht'+(d.j?'':' on')+'" data-bi="'+d.j+'" transform="translate('+(d.x-22)+','+(d.y-22)+') scale(1.8)"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><text x="12" y="15.5">'+(d.j+1)+'</text></g>'; }).join('')+'</svg>'; }
-  document.addEventListener('click',function(e){ var t=e.target.closest('.lf-brw [data-bi],.lf-bdw [data-bi]'); if(!t) return; var w=t.closest('.lf-brw,.lf-bdw'), i=t.dataset.bi; w.querySelectorAll('[data-bi]').forEach(function(x){ x.classList.toggle('on',x.dataset.bi===i); }); });
+  document.addEventListener('click',function(e){ var bw=e.target.closest('.lf-bdw'), t=e.target.closest('.lf-brw [data-bi],.lf-bdw [data-bi]');
+    document.querySelectorAll('.lf-bpop.on').forEach(function(p){ if(!t||p.parentNode!==bw) p.classList.remove('on'); });
+    if(!t) return; var w=t.closest('.lf-brw,.lf-bdw'), i=t.dataset.bi; w.querySelectorAll('[data-bi]').forEach(function(x){ x.classList.toggle('on',x.dataset.bi===i); });
+    if(w.classList.contains('lf-bdw')){ e.stopPropagation(); var pop=w.querySelector('.lf-bpop'), h=t.classList.contains('ht')?t:w.querySelector('.ht[data-bi="'+i+'"]'), r=w.querySelector('.lst .r[data-bi="'+i+'"]');   // 💬 하트 위에 팝업
+      if(!h||!r) return; if(pop.classList.contains('on')&&pop.dataset.bi===i&&t.classList.contains('ht')){ pop.classList.remove('on'); return; }
+      pop.dataset.bi=i; pop.innerHTML='<b>'+r.querySelector('b').innerHTML+'</b><p>'+r.querySelector('p').innerHTML+'</p>';
+      var W=w.getBoundingClientRect(), H=h.getBoundingClientRect(); pop.classList.add('on'); var pw=pop.offsetWidth, ph=pop.offsetHeight, cx=H.left+H.width/2-W.left;
+      var x=Math.max(8,Math.min(W.width-pw-8,cx-pw/2)), y=H.top-W.top-ph-10; if(y<6) y=H.bottom-W.top+10;
+      pop.style.left=x+'px'; pop.style.top=y+'px'; pop.style.setProperty('--ax',(cx-x)+'px'); pop.classList.toggle('dn',y>H.top-W.top); } });
   /* ---------- 🧠 무의식 ---------- */
   var UK=['무의식관계키워드','머릿속점유율','몸이기억하는것','무의식신호','세이사용설명서','위시리스트','수면기록','꿈기록'];
   var ud=document.getElementById('uncD'), uncCov=cov('UNCONSCIOUS ACCESS','無意識閲覧','사쿠라바 쿄헤이 무의식 열람',(UNC.secs['한줄총평']||[''])[0],'');
