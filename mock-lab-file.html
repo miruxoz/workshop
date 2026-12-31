@@ -673,7 +673,7 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-uwn li{position:relative;line-height:26px!important;margin:0!important}
 .lf-uwn li::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border:1px solid #d9b3c6;background:#fff}
 /* 🧠 무의식 관계 키워드 = 마인드맵 + 편지 */
-.lf-ukm{position:relative;height:250px;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:0!important;margin-bottom:22px}
+.lf-ukm{position:relative;height:270px;overflow:hidden;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:0!important;margin-bottom:22px}
 .lf-ukm svg{position:absolute;inset:0;width:100%;height:100%;stroke:#d9d0c7;stroke-width:1;fill:none}
 .lf-ukm .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid #e1d8cf;background-color:#fdf1f8;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:12px 12px;background-position:0 0,6px 6px;display:grid;place-items:center;text-align:center;line-height:16px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .lf-ukm .c small{display:block;font-size:9px;color:var(--mu)}
@@ -774,6 +774,11 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-bpop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;margin-left:-6px;background:#fff;border:solid #e1d8cf;border-width:0 1px 1px 0;transform:rotate(45deg)}
 .lf-bpop.dn::after{bottom:auto;top:-6px;border-width:1px 0 0 1px}
 @keyframes lf-bpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* VS 하트 = 두 칸 사이 틈 (위 칸이 몇 줄이어도) · 마인드맵 키워드 = 두 줄까지 */
+.lf-cfv{gap:0!important}
+.lf-cfv .hrt{position:relative!important;left:auto!important;top:auto!important;transform:none!important;justify-self:center;margin:-9px 0}
+.lf-ukm .w{text-align:center;line-height:19px!important;padding:4px 14px 3px!important}
+.lf-ukm .w:has(br){border-radius:12px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1267,7 +1272,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       '<div class="lf-nfc fr"><div class="lf-nfh"><b><img class="text-emoji" src="https://mocha.crd.co/assets/images/gallery03/b08040e7.gif?v=667e73fe" alt="">두려움</b></div><p class="lf-tx">'+I(o['두려움']||'')+'</p></div></div>']; }],
     '내면의충돌':['Conflict',function(L){ return [L.map(function(l){ var c=pipe(l), ab=c[0].split(/\s+vs\.?\s+/i), wn=ab.map(function(x){ return /\[\s*WIN\s*\]/i.test(x); }), cl=function(x){ return (x||'').replace(/\s*\[\s*WIN\s*\]\s*/ig,' ').trim(); }; if(!wn[0]&&!wn[1]) wn[0]=true;
       var w=wn[0]?0:1, sd=function(k,win){ return '<div class="s '+(win?'w':'l')+'"><em>'+(win?'WIN':'LOSE')+'</em>'+I(cl(ab[k]))+'</div>'; };   // 이긴 마음 = 늘 위
-      return '<div class="lf-cfo"><div class="lf-cfv">'+sd(w,1)+sd(1-w,0)+'<span class="hrt"><svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>VS</span></span></div><p class="lf-tx lf-cfr"><i>→</i>'+I(c.slice(1).join(' '))+'</p></div>'; })
+      return '<div class="lf-cfo"><div class="lf-cfv">'+sd(w,1)+'<span class="hrt"><svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>VS</span></span>'+sd(1-w,0)+'</div><p class="lf-tx lf-cfr"><i>→</i>'+I(c.slice(1).join(' '))+'</p></div>'; })
       .join('').replace(/^/,'<div class="lf-blk"><div class="lf-cf"><img class="bear a" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear.png" alt=""><img class="bear b" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear3.png" alt="">')+'</div></div>']; }],   /* 🧸 곰 카드 한 장에 충돌 전부 */
     '방어기제':['Defense',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-dfc"><span class="tg"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'+I(c[0])+'</span><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],   /* 🔒 자물쇠 이름표 */
     '애착유형':['Attach',function(L){ var c=pipe(L[0]||''), ty=['안정형','불안형','회피형','혼란형'].filter(function(t){ return c[0].indexOf(t)>-1; })[0]||'';   /* 📈 그래프 → 이름 알약 → 내용 (유형 짧은 설명 없음) */
@@ -1286,8 +1291,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         '<div class="lf-blk lf-afc m"><span class="tag">다음 계기</span><p class="lf-tx">'+gs(o['다음계기']||'')+'</p></div>']; }],
     '무의식관계키워드':['Keyword',function(L){ var q=L.filter(function(l){ return /하고\s*싶은\s*말/.test(l); })[0]||'', kw=L.filter(function(l){ return l!==q; }).join(' / ').split(/\s*\/\s*/);
       var say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^「|」$/g,'');
-      kw=kw.filter(Boolean); var PS=[[[50,50]],[[50,18],[50,82]],[[50,16],[20,80],[80,80]],[[22,18],[78,18],[22,82],[78,82]]][Math.min(kw.length,4)-1]||[];
-      return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">From. 쿄헤이의 무의식</div></div>']:[]); }],
+      kw=kw.filter(Boolean); var PS=[[[50,50]],[[50,18],[50,82]],[[50,16],[27,80],[73,80]],[[27,18],[73,18],[27,82],[73,82]]][Math.min(kw.length,4)-1]||[];
+      return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+wrapK(k,8,2).map(I).join('<br>')+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">From. 쿄헤이의 무의식</div></div>']:[]); }],
     '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; }).sort(function(a,b){ return b.v-a.v; });
       return ['<div class="lf-blk lf-brw">'+brainSVG(it)+'<div class="lg">'+it.map(function(x,i){ return '<div class="r'+(i?'':' on')+'" data-bi="'+i+'"><i></i><span>'+I(x.n)+'</span><em>'+x.v+'%</em></div><div class="c lf-tx">'+I(x.c)+'</div>'; }).join('')+'</div></div>']; }],
     '몸이기억하는것':['Body',function(L){ return ['<div class="lf-blk lf-bdw">'+bodySVG(L)+'<div class="lf-bpop"></div>'+'<div class="lst">'+L.map(function(l,j){ var c=pipe(l); return '<div class="r'+(j?'':' on')+'" data-bi="'+j+'"><span>'+(j+1)+'</span><div><b>'+I(c[0])+'</b><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }).join('')+'</div></div>']; }],
@@ -1451,6 +1456,10 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
 
 
   /* 🧠 뇌구조 (구름 칸 · 등수대로 크기) + 🫀 몸 하트 */
+  function wrapK(t,k,mx){ t=String(t).replace(/\s+/g,' ').trim(); var ln;   /* 한 줄 k자 · 최대 mx줄 (띄어쓰기에서 나눠요 · 넘치면 한 줄 글자를 늘려요) */
+    for(var kk=k;kk<=Math.max(k,t.length);kk++){ ln=[]; t.split(' ').forEach(function(w){ while(w.length>kk){ ln.push(w.slice(0,kk)); w=w.slice(kk); }
+      if(!w) return; if(ln.length&&ln[ln.length-1].length+1+w.length<=kk) ln[ln.length-1]+=' '+w; else ln.push(w); }); if(ln.length<=mx) break; }
+    return ln; }
   var KIMG='https://miruxoz.github.io/workshop/kyonya/img/';
   var BC=[186,160,76,58,9], BBD={top:[-154,-26,48],front:[-18,44,44],back:[136,198,44],bot:[54,126,36]}, BOR={1:[],2:['top'],3:['top','front'],4:['top','front','back'],5:['top','front','back','bot']};
   function bP(a,rx,ry){ var r=a*Math.PI/180; return [BC[0]+rx*Math.cos(r),BC[1]+ry*Math.sin(r)]; }
@@ -1464,9 +1473,11 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   function bChunks(nm,k){ var out=[]; nm.split(' ').forEach(function(w){ while(w.length>k){ out.push(w.slice(0,k)); w=w.slice(k); } if(out.length&&out[out.length-1].length+1+w.length<=k) out[out.length-1]+=' '+w; else if(w) out.push(w); }); return out; }
   function brainSVG(it){ var n=Math.min(5,Math.max(1,it.length));
     return '<svg class="lf-brs" viewBox="0 0 400 493"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+it.slice(0,5).map(function(x,i){ var nm=x.n.replace(/<[^>]+>/g,''), cx, cy, fs, ln, path;
-      if(!i){ cx=BC[0]; cy=BC[1]; fs=22; ln=[nm]; path='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+BC[2]+'" ry="'+BC[3]+'"/>'; }
+      var Z;   /* 칸마다 [한 줄 글자, 최대 줄, 가장 큰 글자, 쓸 수 있는 폭] */
+      if(!i){ cx=BC[0]; cy=BC[1]; Z=[6,2,20,128]; path='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+BC[2]+'" ry="'+BC[3]+'"/>'; }
       else { var bn=BOR[n][i-1], b=BBD[bn], p=bP((b[0]+b[1])/2,BC[2]+BC[4]+b[2]/2,BC[3]+BC[4]+b[2]/2); cx=p[0]; cy=p[1]; path='<path d="'+bandD(bn)+'"/>';
-        if(bn==='top'||bn==='bot'){ ln=nm.length>9?bChunks(nm,9):[nm]; fs=ln.length>1?15:16; } else { ln=bChunks(nm,3); fs=13; } }
+        Z=bn==='top'?[9,2,16,150]:bn==='bot'?[9,2,15,120]:[4,4,13,44]; }
+      ln=wrapK(nm,Z[0],Z[1]); fs=Math.max(8,Math.min(Z[2],Math.floor(Z[3]/Math.max.apply(null,ln.map(function(t){ return t.length; })))));
       return '<g class="rg'+(i?'':' on')+'" data-bi="'+i+'">'+path+ln.map(function(t,k){ return '<text x="'+cx.toFixed(1)+'" y="'+(cy+fs*.35+(k-(ln.length-1)/2)*fs*1.12).toFixed(1)+'" style="font-size:'+fs+'px">'+E(t)+'</text>'; }).join('')+'</g>'; }).join('')+'</svg>'; }
   var KSP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
   function bodySVG(L){ var dots=[];
