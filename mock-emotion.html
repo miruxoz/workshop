@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 감정 지표</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;--tx:#5e4c3c;--mu:#ab9c8d;--ln:#e1d8cf;--ln2:#d9d0c7;--pk:#fdf1f8;--pk2:#e57aae;--bl:#e5f5fe;--cr:#fdfae6}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.d-bar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 10px;border-bottom:1px solid #f0e6ee;position:sticky;top:0;background:#fff;z-index:9;scrollbar-width:none}
+.d-bar button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;color:#777;flex:none}
+.d-bar button.on{border-color:#a8908f;color:var(--tx);background:var(--cr)}
+.d-bar i{flex:none;width:1px;background:#eee;margin:0 4px}
+.d-pg{width:342px;margin:0 auto;padding:22px 0 60px}
+body.pc .d-pg{width:516px}
+.d-shh{display:flex;justify-content:center;margin-bottom:22px}
+.d-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.d-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.d-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.d-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.d-v{display:none} .v1 .d1,.v2 .d2,.v3 .d3,.v4 .d4,.v5 .d5,.v6 .d6{display:block}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+
+body{--bd:#e1d8cf;--bd2:#d9d0c7}
+.d-v{display:none} .v1 .e1,.v2 .e2,.v3 .e3,.v4 .e4{display:block}
+.e2.d-v{display:none} .v2 .e2{display:grid}
+/* 묶음 색 (연하게): 설렘·애착 = 분홍 / 보호욕·자제력 = 하늘 / 질투·독점욕·불안 = 연보라 */
+.k-p{--c:#f9cfe0;--cl:#fdf1f8;--ct:#c97fa5} .k-b{--c:#c6e6f6;--cl:#eef7fd;--ct:#6fa6c6} .k-l{--c:#dccdf6;--cl:#f4f0fd;--ct:#9a85cf}
+.txt{margin:0;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:#fff;font-size:12.5px;line-height:1.7;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.e1 details>.txt,.e3 details>.txt{margin:2px 0 10px}
+
+/* ① 크림 땡땡이 카드 · 회색 땡땡이 머리 · 젤리 막대 */
+.e1{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.e1 .hd{background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid var(--bd2);padding:3px 12px;font-size:11px;letter-spacing:.14em;display:flex;justify-content:space-between;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.e1 .bd{background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;padding:6px 12px 10px}
+.e1 summary{list-style:none;display:grid;grid-template-columns:3.6em 1fr 2.4em;gap:8px;align-items:center;padding:6px 0;cursor:pointer;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.e1 summary::-webkit-details-marker{display:none}
+.e1 .br{display:block;height:12px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px var(--bd)}
+.e1 .br i{display:block;height:100%;width:var(--v);border-radius:7px;background:var(--c) linear-gradient(rgba(255,255,255,.6) 0 35%,transparent 35%)}
+.e1 em{font-style:normal;text-align:right;font-size:12px}
+
+/* ② 카드 2열: 이름 · 큰 숫자 · 작은 막대 (누르면 아래에 설명) */
+.e2{grid-template-columns:1fr 1fr;gap:8px}
+.e2 .c{border:1px solid var(--bd);border-radius:8px;background:var(--cl);padding:8px 10px 9px;cursor:pointer;position:relative;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.e2 .c.on{box-shadow:0 0 0 2px var(--c)}
+.e2 .c b{font-weight:normal;font-size:12px;color:var(--ct)}
+.e2 .c strong{display:block;font-weight:normal;font-size:22px;line-height:28px}
+.e2 .c strong small{font-size:10px;color:var(--mu)}
+.e2 .c .br{display:block;height:5px;border-radius:3px;background:#fff;margin-top:4px}
+.e2 .c .br i{display:block;height:100%;width:var(--v);border-radius:3px;background:var(--c)}
+.e2 .tx{grid-column:1/-1}
+
+/* ③ 하트 10칸 (픽셀 느낌) · 줄 사이 점선 */
+.e3 details{border-bottom:1px dashed var(--bd2)}
+.e3 summary{list-style:none;display:grid;grid-template-columns:3.6em 1fr 2.2em;gap:8px;align-items:center;padding:7px 0;cursor:pointer}
+.e3 summary::-webkit-details-marker{display:none}
+.e3 .hs{display:flex;gap:2px}
+.e3 .hs i{width:14px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23ece8ea'/%3E%3C/svg%3E") center/contain no-repeat}
+.e3 .hs i.f{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23f3a9c8'/%3E%3C/svg%3E")}
+.e3 .k-b .hs i.f{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23a9d4ec'/%3E%3C/svg%3E")}
+.e3 .k-l .hs i.f{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23c9b6ef'/%3E%3C/svg%3E")}
+.e3 em{font-style:normal;text-align:right;font-size:12px}
+
+/* ④ 탭 카드 (핵심 심리처럼): 감정 이름 탭 → 카드에 숫자 · 막대 · 설명 */
+.e4 .tb{display:flex;flex-wrap:wrap;gap:3px;padding-left:6px}
+.e4 .tb button{font:11px EntergalK,Mona12,sans-serif;border:1px solid var(--bd);border-bottom:0;border-radius:6px 6px 0 0;background:#fff;color:var(--mu);padding:2px 8px;cursor:pointer}
+.e4 .tb button.on{background:var(--cl);color:var(--tx)}
+.e4 .cd{border:1px solid var(--bd);border-radius:0 8px 8px 8px;padding:12px 14px;background:var(--cl);background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.e4 .cd .tp{display:flex;align-items:baseline;gap:8px}
+.e4 .cd .tp b{font-weight:normal;font-size:14px}
+.e4 .cd .tp strong{margin-left:auto;font-weight:normal;font-size:24px}
+.e4 .cd .tp small{font-size:10px;color:var(--mu)}
+.e4 .cd .br{display:block;height:10px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px var(--bd);margin:6px 0 10px}
+.e4 .cd .br i{display:block;height:100%;width:var(--v);border-radius:6px;background:var(--c)}
+.e4 .cd p{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+</style></head><body class="v1">
+<div class="d-bar" id="sw"><button data-v="v1" class="on">① 크림 카드 + 젤리 막대</button><button data-v="v2">② 숫자 카드 2열</button><button data-v="v3">③ 픽셀 하트 10칸</button><button data-v="v4">④ 탭 카드</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
+<div class="d-pg">
+  <div class="d-shh"><b>감정 지표<small>Emotion</small></b></div>
+  <div id="list"></div>
+  <p style="text-align:right;color:var(--mu);font-size:10px;margin:6px 0 0">▸ 누르면 설명이 나와요</p>
+</div>
+<script>
+var D=[["설렘", 92, "잠든 얼굴과 눈이 마주친 순간 숨이 턱 막히고, 뺨의 단추 자국을 만지고 싶어 주먹을 쥘 만큼 신체적·정서적 반응이 극대화됨."], ["애착", 90, "경기 중에도 내내 2층 창문을 올려다보고, 수훈선수 인터뷰까지 동료에게 떠넘긴 채 샤워만 대충 하고 달려올 만큼 최우선 순위에 둠."], ["보호욕", 95, "식사량과 반창고를 챙기는 것을 넘어, 상대가 인간관계의 셈법에서 해방되어 아무런 부담 없이 쉬기를 바라는 전방위적 비호 성향을 보임."], ["자제력", 78, "손목 대신 문고리에 풍선을 묶고 잠든 뺨에 손을 대지 않으려 수건을 움켜쥐는 등, 상대의 속도에 맞추기 위해 욕구를 강하게 통제함."], ["질투", 45, "전 남자친구를 쫓아내는 자리에 자신이 없었던 것을 식은 카레처럼 껄끄러워하나, 동료들의 도움에는 고마워하는 건강한 수준에 머묾."], ["독점욕", 82, "밥 먹는 모습과 잠든 얼굴을 \"특등석에서 독차지\"(T860)하고 싶어 하며, 라커룸 합류 시간을 늦춰서라도 단둘이 있는 시간을 확보하려 함."], ["불안", 60, "상대가 진심으로 자신을 미워하며 밀어낼 경우를 상상하는 것만으로 명치끝이 식는 등, 감정적 약점을 완전히 잡힌 데서 오는 취약성이 존재함."]];
+function K(n){ return ['설렘','애착'].indexOf(n)>-1?'k-p':['보호욕','자제력'].indexOf(n)>-1?'k-b':'k-l'; }
+function e1(){ return '<div class="d-v e1"><div class="hd"><span>EMOTION</span><span>/ 100</span></div><div class="bd">'+D.map(function(d,i){ return '<details class="'+K(d[0])+'" style="--v:'+d[1]+'%"'+(i?'':' open')+'><summary><span>'+d[0]+'</span><span class="br"><i></i></span><em>'+d[1]+'</em></summary><p class="txt">'+d[2]+'</p></details>'; }).join('')+'</div></div>'; }
+var sel=0;
+function e2(){ return '<div class="d-v e2">'+D.map(function(d,i){ return '<div class="c '+K(d[0])+(i===sel?' on':'')+'" data-i="'+i+'" style="--v:'+d[1]+'%"><b>'+d[0]+'</b><strong>'+d[1]+'<small> / 100</small></strong><span class="br"><i></i></span></div>'+((i%2===1||i===D.length-1)&&Math.floor(sel/2)===Math.floor(i/2)?'<p class="txt tx">'+D[sel][2]+'</p>':''); }).join('')+'</div>'; }
+function e3(){ return '<div class="d-v e3">'+D.map(function(d,i){ var f=Math.round(d[1]/10); return '<details class="'+K(d[0])+'"'+(i?'':' open')+'><summary><span>'+d[0]+'</span><span class="hs">'+Array.from({length:10},function(_,j){ return '<i class="'+(j<f?'f':'')+'"></i>'; }).join('')+'</span><em>'+d[1]+'</em></summary><p class="txt">'+d[2]+'</p></details>'; }).join('')+'</div>'; }
+var tsel=0;
+function e4(){ var d=D[tsel]; return '<div class="d-v e4"><div class="tb">'+D.map(function(x,i){ return '<button class="'+K(x[0])+(i===tsel?' on':'')+'" data-t="'+i+'">'+x[0]+'</button>'; }).join('')+'</div><div class="cd '+K(d[0])+'" style="--v:'+d[1]+'%"><div class="tp"><b>'+d[0]+'</b><strong>'+d[1]+'<small> / 100</small></strong></div><span class="br"><i></i></span><p>'+d[2]+'</p></div></div>'; }
+function draw(){ document.getElementById('list').innerHTML=e1()+e2()+e3()+e4(); }
+draw();
+document.getElementById('list').onclick=function(e){ var c=e.target.closest('.e2 .c'); if(c){ sel=+c.dataset.i; draw(); } var t=e.target.closest('.e4 button'); if(t){ tsel=+t.dataset.t; draw(); } };
+var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
+ this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
+</script>
+</body></html>
