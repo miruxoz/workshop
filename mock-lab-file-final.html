@@ -717,6 +717,7 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-srch .r{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid #f1e8df;line-height:20px;font-size:12.5px}
 .lf-srch .r svg{width:13px;height:13px;flex:none;margin-top:4px;color:#c4bbb2}
 .lf-srch .r span{flex:1} .lf-srch .r em{font-style:normal;font-size:10px;color:var(--mu)} .lf-srch .r b{font-weight:normal;color:#c4bbb2}
+.lf-heart .lb span{color:#b3a79c}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1393,9 +1394,9 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     deck(ud,[uncCov+sects(UK,UNC)]);
     uncL.innerHTML=
     '<div class="lf-it lf-mms" style="--x:4%;--y:26px;--w:44%;--r:0deg;--z:8">'+memo+'</div>'+
-    '<div class="lf-it lf-plt" style="--x:53%;--y:30px;--w:43%;--r:1.5deg;--z:6"><div class="hd"><span>PLAN · 계획</span><span>'+MD.ym+'</span></div><div class="tl">'+plan+'</div></div>'+
-    '<div class="lf-it lf-srch" style="--x:52%;--y:300px;--w:44%;--r:-1.5deg;--z:7"><div class="nt"></div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 검색</div><div class="ti"><span>최근 검색어</span><span>전체 삭제</span></div>'+srch+'</div>'+
-    '<div class="lf-it lf-phone" style="--x:7%;--y:478px;--w:40%;--r:1.5deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
+    '<div class="lf-it lf-plt" style="--x:53%;--y:30px;--w:43%;--r:0deg;--z:6"><div class="hd"><span>PLAN · 계획</span><span>'+MD.ym+'</span></div><div class="tl">'+plan+'</div></div>'+
+    '<div class="lf-it lf-srch" style="--x:53%;--y:300px;--w:43%;--r:0deg;--z:7"><div class="nt"></div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 검색</div><div class="ti"><span>최근 검색어</span><span>전체 삭제</span></div>'+srch+'</div>'+
+    '<div class="lf-it lf-phone" style="--x:4%;--y:478px;--w:44%;--r:0deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
     '';
     pick(uncL);
   }
