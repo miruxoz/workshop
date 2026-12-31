@@ -595,24 +595,51 @@ function mountKimitsu(box){ box.addEventListener('click',function(e){
   var b=e.target.closest('.ktabs button'); if(!b) return;
   box.querySelectorAll('.ktabs button,.kpane').forEach(function(x){ x.classList.toggle('on',x.dataset.k===b.dataset.k); }); }); }
 
-  // 🔒 기밀 문서: 새 양식이면 ① 직접 꾸민 틀(kimitsu/main.html, "use": true 일 때) ② 아니면 기본 디자인 · 옛 양식은 옛 모양
+  // 🔒 기밀 문서: 새 양식이면 ① 직접 꾸민 틀(kimitsu/main.html, "use": true 일 때) ② 새 디자인 책(kimitsu/lab-file.html · 액자 안) ③ 기본 디자인 · 옛 양식은 옛 모양
   //   틀은 이 브라우저에 저장해 두고 바로 그린 다음, 새로 받아 와서 바뀌었으면 다시 그려요
-  var KTK = 'lab.ktpl';
+  var KTK = 'lab.ktpl', LFK = 'lab.lff';
   function drawKim(pre) {
-    var box = document.createElement('div'), o, nw; box.className = 'lb-kim';
-    try { o = parseKimitsu(pre.textContent); nw = isKimNew(o); } catch (e) { return; }
+    var box = document.createElement('div'), o, nw, raw = pre.textContent; box.className = 'lb-kim';
+    try { o = parseKimitsu(raw); nw = isKimNew(o); } catch (e) { return; }
     pre.parentNode.insertBefore(box, pre); pre.remove();
-    var post = box.closest('.lb-post');
-    function builtin() { box.innerHTML = nw ? kimitsuNewHTML(o) : kimitsuHTML(o); if (!box._m) { box._m = 1; mountKimitsu(box); } if (nw && post) post.classList.add('lb-wide'); }
-    function paint(html) { var t = html && kimTplParse(html); if (!nw || !t || !t.data.use) return false;
-      var h = document.createElement('div'); h.className = 'lb-kimt'; box.innerHTML = ''; box.appendChild(h); kimTplDraw(h, t, o); if (post) post.classList.add('lb-wide'); return true; }
-    var cached = null; try { cached = localStorage.getItem(KTK); } catch (e) {}
-    try { if (!paint(cached)) builtin(); } catch (e) { try { builtin(); } catch (e2) {} }
-    if (!nw) return;
-    getText(ROOT + 'kimitsu/main.html?t=' + Date.now()).then(function (html) {
-      if (html === cached) return; try { localStorage.setItem(KTK, html); } catch (e) {}
-      try { if (!paint(html)) builtin(); } catch (e) { try { builtin(); } catch (e2) {} }
-    }).catch(function () {});
+    var post = box.closest('.lb-post'), T = { main: null, lf: null }, now = '';
+    try { T.main = localStorage.getItem(KTK); T.lf = localStorage.getItem(LFK); } catch (e) {}
+    function wide(on) { if (post) { post.classList.add('lb-wide'); post.classList.toggle('lb-lfw', !!on); } }
+    function builtin() { box.innerHTML = nw ? kimitsuNewHTML(o) : kimitsuHTML(o); if (!box._m) { box._m = 1; mountKimitsu(box); } if (nw) wide(0); }
+    function main(html) { var t = html && kimTplParse(html); if (!t || !t.data.use) return false;
+      var h = document.createElement('div'); h.className = 'lb-kimt'; box.innerHTML = ''; box.appendChild(h); kimTplDraw(h, t, o); wide(0); return true; }
+    function draw() {   // 고른 틀이 그대로면 다시 안 그려요 (액자를 새로 만들면 보던 쪽이 처음으로 돌아가서)
+      var t = T.main && kimTplParse(T.main), k = t && t.data.use ? 'main:' + T.main : T.lf && T.lf.indexOf('id="lfRaw"') > -1 ? 'lf:' + T.lf : 'in';
+      if (k === now) return; now = k;
+      try { if (k.charAt(0) === 'm') main(T.main); else if (k.charAt(0) === 'l') lfDraw(box, raw, T.lf, wide); else builtin(); } catch (e) { now = 'in'; try { builtin(); } catch (e2) {} } }
+    if (!nw) { try { builtin(); } catch (e) {} return; }
+    draw();
+    [['main', 'kimitsu/main.html', KTK], ['lf', 'kimitsu/lab-file.html', LFK]].forEach(function (q) {
+      getText(ROOT + q[1] + '?t=' + Date.now()).then(function (html) { if (html === T[q[0]]) return; T[q[0]] = html; try { localStorage.setItem(q[2], html); } catch (e) {} draw(); }).catch(function () {}); });
+  }
+
+  /* 📕 새 디자인 책 = 액자(iframe) 안에 그려요 · 블로그 꾸밈이랑 안 섞이게
+     PC: 책을 넓은 폭(1000px 이상)으로 그리고 글 폭·화면 높이에 맞게 줄여요 · 📱 폰(780px 이하): 화면 높이만큼 */
+  function lfDraw(box, raw, tpl, wide) {
+    var i = tpl.indexOf('<script type="text/plain" id="lfRaw">'), j = tpl.indexOf('</script>', i), RAW = i + 37;
+    var txt = raw.replace(/\r/g, '').split('\n').filter(function (l) { return !/^\s*```/.test(l); }).join('\n').replace(/<\/script/gi, '<\\/script');
+    box.innerHTML = ''; wide(1);
+    var w = document.createElement('div'), f = document.createElement('iframe'); w.className = 'lb-lfw'; f.className = 'lb-lff'; f.title = '기밀 문서';
+    f.srcdoc = tpl.slice(0, RAW) + '\n' + txt + '\n' + tpl.slice(j); w.appendChild(f); box.appendChild(w);
+    var lastW = 0, lastH = 0, ro = null;
+    function size() { var cw = w.clientWidth; if (!cw) return; var d = f.contentDocument, b = d && d.querySelector('.lf-book');
+      if (cw <= 780) {   // 📱 폰: 화면 높이 (주소창이 들어갔다 나왔다 할 때마다 바뀌지 않게 = 폭이 바뀌거나 높이가 많이 바뀔 때만)
+        var H = Math.max(480, innerHeight - 16); if (cw === lastW && Math.abs(H - lastH) < 120) return; lastW = cw; lastH = H;
+        f.style.cssText = 'width:100%;height:' + H + 'px;transform:none'; w.style.height = H + 'px'; w.style.paddingLeft = '';
+        return; }
+      lastW = 0; var IW = Math.max(cw, 1000); f.style.cssText = 'width:' + IW + 'px;height:' + (lastH || 820) + 'px';
+      var bh = b ? Math.ceil(d.querySelector('.lf-wrap').getBoundingClientRect().height) + 4 : 0; if (!bh) return; lastH = bh;
+      var k = Math.min(cw / IW, Math.max(.55, (innerHeight - 24) / bh));
+      f.style.cssText = 'width:' + IW + 'px;height:' + bh + 'px;transform:scale(' + k + ');transform-origin:0 0';
+      w.style.height = Math.ceil(bh * k) + 'px'; w.style.paddingLeft = Math.max(0, (cw - IW * k) / 2) + 'px'; }
+    f.addEventListener('load', function () { size(); setTimeout(size, 300); setTimeout(size, 1500);
+      try { var d = f.contentDocument; if (window.ResizeObserver) { ro = new ResizeObserver(function () { size(); }); ro.observe(d.querySelector('.lf-book') || d.body); } } catch (e) {} });
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
   }
 
 

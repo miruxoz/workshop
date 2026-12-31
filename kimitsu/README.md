@@ -1,5 +1,7 @@
 # 🎀 기밀문서 틀 (kimitsu 폴더)
 
+> 📕 12/31~ 새 양식 글은 **`lab-file.html`** (책 모양 새 디자인)로 그려요. 저장소 맨 위 `lab-file-code.html` 을 고친 뒤 `python3 tools/build-lab-file.py` 로 만들어요. 아래 `main.html` 을 `"use": true` 로 저장하면 그게 먼저예요.
+
 블로그 연구실 › 機密文書(새 양식 글)를 내 마음대로 꾸미는 틀이에요. 관찰일지 틀(journals 폴더)과 같은 방식이에요.
 
 - 고치는 곳: 작업대 **🎀 기밀문서 틀** (`kim-tpl.html`). 고치면 예시 보고서로 바로 미리 보여요.

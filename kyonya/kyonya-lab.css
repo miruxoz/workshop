@@ -321,6 +321,11 @@ body.lab-mode>:not(#labScreen):not(.pop-bg):not(.ky-yt):not(script):not(style):n
    · 새 양식 글은 PC에서 글 폭을 820px 로 넓혀요 (.lb-post.lb-wide)
    ========================================================= */
 .lb-post.lb-wide .lb-bar,.lb-post.lb-wide .lb-body{max-width:820px}
+/* 📕 기밀 문서 새 디자인 책 (kimitsu/lab-file.html 을 액자 안에) · PC는 글 폭을 더 넓게 */
+.lb-post.lb-lfw .lb-bar,.lb-post.lb-lfw .lb-body{max-width:1180px}
+.lb-lfw{position:relative;overflow:hidden;width:100%;box-sizing:border-box}
+.lb-lff{display:block;border:0;background:transparent;max-width:none}
+@media (max-width:780px){ .lb-post.lb-lfw{padding-left:6px;padding-right:6px} }
 @font-face{font-family:DenkiChip;src:url(https://cdn.jsdelivr.net/gh/hicchicc/x8y12pxDenkiChip@main/fonts/woff2/x8y12pxDenkiChip.woff2) format("woff2");font-display:swap}
 /* 색은 변수로만 · 하늘색 + 검정 · 흰 바탕 · Mona12 (12/18 시안 mock-kim.html 에서 고름) */
 .kvb{--f:Mona12,monospace;--ink:#111;--mute:#8a8a8a;--sep:#e4e4e4;

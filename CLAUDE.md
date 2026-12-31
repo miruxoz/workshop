@@ -21,6 +21,7 @@
 - `kyonya-data.js` : 사용자가 직접 고치는 설정·데이터 (메뉴, 뉴스 띠 TICKER, 캘린더 CAL_EV, 업데이트 로그, KY.QUICK 키패드 등)
 - `kyonya-mob.css` / `kyonya-mob.js` : 📱 폰 화면(폭 780px 이하). 왼쪽 단을 「♡ 메뉴」 서랍으로 옮기고 홈 순서를 바꿔요. PC로 돌아가면 원래대로 되돌림
 - `kyonya-mail.*`(메일함) · `kyonya-cal.*`(캘린더) · `kyonya-club.*`(동호회) · `kyonya-lab.*`(연구실) · `kyonya-2ch.*`(401ch) · `kyonya-news.*`(뉴스) · `kyonya-omikuji.js`(くじ)
+- 🔒 기밀문서 새 디자인 = `kimitsu/lab-file.html` (책 모양 틀 · `kyonya-lab.js` 가 글 원문을 넣어 액자(iframe) 안에 그려요). 시안 원본은 `lab-file-code.html` → 고친 뒤 `python3 tools/build-lab-file.py` 로 틀을 다시 만들기 (틀 파일을 직접 고치지 않기)
 - 작업대가 GitHub API로 직접 쓰는 공개 파일: `kyonya-fav.js`(これ好き), `kyonya-chat.js`(CHAT 대사 봉인), `kyonya-deco.js`
 
 ## 지켜야 할 것 (보안)

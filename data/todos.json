@@ -1,6 +1,7 @@
 {
 "note":"📝 쿄냐통신 할일노트 — 작업대 todo.html 이 읽고 써요. 클로드 코드도 이 파일을 직접 고쳐요. sec: blog(블로그·스킨) / log(로그·OOC) / site(작업대) / etc(기타·내가 할 일) · pri: 1 먼저 / 2 다음 / 3 나중 · code: 코드 작업 필요 · at/doneAt/up: 밀리초 시각",
 "items": [
+{"id":"lab-lf-blog-1231","sec":"blog","pri":1,"code":true,"done":true,"at":1798720523262,"up":1798720523262,"doneAt":1798720523262,"text":"📕 기밀문서 새 디자인 블로그(스킨)에 올리기","why":"lab-file-code.html 시안 → kimitsu/lab-file.html 틀 · kyonya-lab.js 가 액자 안에 그려요","cl":"12/31 끝: 새 디자인 책으로 바뀜 · 예전 글 칸(분기점 등)·옛 미발송 메시지 모양도 나옴"},
 {"id":"lab-stk-mob-1231","sec":"blog","pri":1,"code":true,"done":false,"at":1798717787602,"up":1798717787602,"text":"🧷 기밀문서 스티커 폰에서 붙이는 자리 정하기","why":"폰 화면에서 스티커가 어디에 어떻게 붙을지 (시안 먼저)","cl":""},
 {"id":"lab-uncl-pc-1231","sec":"blog","pri":1,"code":true,"done":false,"at":1798717787602,"up":1798717787602,"text":"🎨 기밀문서 무의식 왼쪽 영역 PC 색감·레이아웃","why":"메모·계획·검색·미발송 메시지 PC 배치와 색 다듬기 (시안 먼저)","cl":""},
 {"id":"lab-uncl-stk-1231","sec":"blog","pri":1,"code":true,"done":false,"at":1798717787602,"up":1798717787602,"text":"🧷 기밀문서 무의식 왼쪽 영역 스티커","why":"무의식 왼쪽 영역에 스티커 붙이기 (시안 먼저)","cl":""},
