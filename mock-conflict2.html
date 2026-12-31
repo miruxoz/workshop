@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 내면의 충돌 2</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;
+  --cr:#fdfae6;--bl:#d6e9f7;--pk:#f9dde9;--ln:#b9a3a1;--tx:#5e4c3c;--mu:#a89a96;--dt:#fff}
+body.ln-gr{--ln:#9a9a9a}
+body.bx-w{--bl:#fff;--pk:#fff}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.c2-bar{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid #f0e6ee;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px}
+.c2-bar b{font-weight:normal;color:#a8908f}
+.c2-sw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.c2-sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.c2-sw button.on{border-color:#a8908f;color:var(--tx);background:#fdfae6}
+.c2-wrap{padding:28px 16px 60px;display:flex;justify-content:center}
+.c2-note{max-width:540px;margin:0 auto 14px;font-size:11.5px;line-height:1.7;color:#8a7c70}
+.c2-pg{width:540px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 30px 40px;transition:width .3s}
+body.w-ph .c2-pg{width:360px;padding:18px 22px 34px}
+.c2-shh{display:flex;justify-content:center;margin-bottom:22px}
+.c2-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.c2-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.c2-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.c2-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+
+/* 🧸 큰 카드 · 곰 스티커 = 왼쪽 위 / 오른쪽 아래 모서리에 걸쳐서 */
+.c2-card{position:relative;border:1px solid var(--ln);border-radius:12px;background:var(--cr);padding:26px 18px 34px;margin:18px 6px 26px}
+body.dt-on .c2-card{background-image:radial-gradient(var(--dt) 2px,transparent 2.6px),radial-gradient(var(--dt) 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px}
+.c2-bear{position:absolute;pointer-events:none;z-index:3}
+.c2-bear.a{width:64px;left:-26px;top:-30px;transform:rotate(-8deg)}
+.c2-bear.b{width:66px;right:-24px;bottom:-26px;transform:rotate(6deg)}
+body.w-ph .c2-bear.a{width:52px;left:-20px;top:-24px} body.w-ph .c2-bear.b{width:54px;right:-18px;bottom:-22px}
+.c2-one+.c2-one{margin-top:22px;padding-top:22px;border-top:1px dashed var(--ln)}
+
+/* WIN · LOSE 두 칸이 딱 붙어 있고 · 가운데 하트(VS)가 이음새 위에 */
+.c2-vs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}
+.c2-s{border:1px solid var(--ln);background:#fff;padding:22px 12px 12px;text-align:center;line-height:1.6;font-size:12.5px;min-height:96px}
+.c2-s.w{border-radius:10px 0 0 10px;background:var(--pk)}
+.c2-s.l{border-radius:0 10px 10px 0;background:var(--bl);border-left:0;color:#857977}
+.c2-s em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--mu);margin-bottom:3px}
+.c2-s.w em{color:#d77aa3}
+.c2-hrt{position:absolute;left:50%;top:-14px;width:46px;height:42px;transform:translateX(-50%);z-index:2}
+.c2-hrt svg{display:block;width:100%;height:100%;overflow:visible}
+.c2-hrt path{fill:#fff;stroke:var(--ln);stroke-width:1.3;stroke-linejoin:round}
+.c2-hrt span{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--tx);line-height:14px}
+body.w-ph .c2-s{padding:22px 8px 10px;font-size:12px}
+.c2-res{color:var(--tx)} .c2-one:last-child .c2-res{padding-right:22px}
+.c2-res i{font-style:normal;font-size:10.5px;color:var(--mu);margin-right:4px}
+</style></head>
+<body class="dt-on">
+<div class="c2-bar">
+  <b>카드</b><span class="c2-sw" id="swK"><button data-v="" class="on">한 장에 같이</button><button data-v="sep">충돌마다 따로</button></span>
+  <b>땡땡이</b><span class="c2-sw" id="swD"><button data-v="dt-on" class="on">흰 땡땡이</button><button data-v="">없음</button></span>
+  <b>선</b><span class="c2-sw" id="swL"><button data-v="" class="on">모브 갈색</button><button data-v="ln-gr">회색 (곰 선이랑)</button></span>
+  <b>두 칸</b><span class="c2-sw" id="swB"><button data-v="" class="on">분홍 · 하늘</button><button data-v="bx-w">흰색</button></span>
+  <b>폭</b><span class="c2-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
+</div>
+<div class="c2-wrap"><div>
+  <p class="c2-note">✏️ 그려 주신 시안대로: 큰 카드 · 왼쪽 위·오른쪽 아래에 곰 · 위에 WIN·LOSE 두 칸이 딱 붙어 있고 이음새 위에 VS 하트 (Lucide 하트 SVG) · 아래 내용. 땡땡이는 한 색(흰색)만.</p>
+  <div class="c2-pg">
+    <div class="c2-shh"><b>내면의 충돌<small>Conflict</small></b></div>
+    <div id="list"></div>
+  </div>
+</div></div>
+<script>
+var D=[['상대가 놀라 도망치지 않도록 여유롭고 가벼운 태도를 유지하려는 마음','거짓 없이 진심을 털어놓고 당장 다가가 닿고 싶은 마음','상대가 진지하게 맞서자 결국 농담이라는 안전장치를 포기하고 진심을 고백했으며, 그 대가로 미팅 지각과 함께 상대에게 감정적 약점을 고스란히 내어줌.'],
+['잠든 상대의 뺨을 만지고 곁에 붙잡아두고 싶은 접촉 욕구','상대가 부담을 느끼거나 잠에서 깨지 않도록 지켜주려는 배려','수건 끝을 꽉 움켜쥐며 접촉을 참아내고 문고리에 풍선을 걸어두는 등 배려가 승리했으나, 그 대가로 내면의 애틋함과 갈증이 한층 더 짙어짐.']];
+var HEART='<svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>';
+var BEAR='<img class="c2-bear a" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear.png" alt=""><img class="c2-bear b" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear3.png" alt="">';
+var K='';
+function one(d){ return '<div class="c2-one"><div class="c2-vs"><div class="c2-s w"><em>WIN</em>'+d[0]+'</div><div class="c2-s l"><em>LOSE</em>'+d[1]+'</div><div class="c2-hrt">'+HEART+'<span>VS</span></div></div><p class="c2-tx c2-res"><i>→</i>'+d[2]+'</p></div>'; }
+function draw(){ document.getElementById('list').innerHTML = K==='sep' ? D.map(function(d){ return '<div class="c2-card">'+BEAR+one(d)+'</div>'; }).join('') : '<div class="c2-card">'+BEAR+D.map(one).join('')+'</div>'; }
+var S={D:'dt-on',L:'',B:'',W:''};
+function cls(){ document.body.className=[S.D,S.L,S.B,S.W].filter(Boolean).join(' '); }
+function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
+sw('swK',function(v){ K=v; draw(); }); sw('swD',function(v){ S.D=v; cls(); }); sw('swL',function(v){ S.L=v; cls(); }); sw('swB',function(v){ S.B=v; cls(); }); sw('swW',function(v){ S.W=v; cls(); });
+draw();
+</script>
+</body></html>
