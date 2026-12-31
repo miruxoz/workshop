@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 감정 지표 · 인바디 유형</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;--tx:#5e4c3c;--mu:#ab9c8d;--ln:#e1d8cf;--ln2:#d9d0c7;--pk:#fdf1f8;--pk2:#e57aae;--bl:#e5f5fe;--cr:#fdfae6}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.d-bar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 10px;border-bottom:1px solid #f0e6ee;position:sticky;top:0;background:#fff;z-index:9;scrollbar-width:none}
+.d-bar button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;color:#777;flex:none}
+.d-bar button.on{border-color:#a8908f;color:var(--tx);background:var(--cr)}
+.d-bar i{flex:none;width:1px;background:#eee;margin:0 4px}
+.d-pg{width:342px;margin:0 auto;padding:22px 0 60px}
+body.pc .d-pg{width:516px}
+.d-shh{display:flex;justify-content:center;margin-bottom:22px}
+.d-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.d-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.d-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.d-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.d-v{display:none} .v1 .d1,.v2 .d2,.v3 .d3,.v4 .d4,.v5 .d5,.v6 .d6{display:block}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+
+body{--bd:#e1d8cf;--bd2:#d9d0c7}
+.k-p{--c:#f9cfe0;--cl:#fdf1f8;--ct:#c97fa5} .k-b{--c:#c6e6f6;--cl:#eef7fd;--ct:#6fa6c6} .k-l{--c:#dccdf6;--cl:#f4f0fd;--ct:#9a85cf}
+.ib{border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:22px;background:#fff}
+.ib .hd{background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid var(--bd2);padding:3px 12px;font-size:11px;letter-spacing:.12em;display:flex;justify-content:space-between;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.ib .hd small{letter-spacing:0;color:var(--mu)}
+/* 결과지 3줄: 0~100 눈금 · 표준 띠(60~80) */
+.ch{padding:10px 12px 6px}
+.ch .sc{display:grid;grid-template-columns:5em 1fr 2.4em;gap:6px;font-size:9px;color:var(--mu);margin-bottom:2px}
+.ch .sc span{position:relative;height:11px}
+.ch .sc span i{position:absolute;font-style:normal;transform:translateX(-50%)}.ch .sc span i:nth-child(1){left:0}.ch .sc span i:nth-child(2){left:50%}.ch .sc span i:nth-child(3){left:100%}
+.ch .rw{display:grid;grid-template-columns:5em 1fr 2.4em;gap:6px;align-items:center;padding:5px 0}
+.ch .rw b{font-weight:normal;font-size:12.5px}
+.ch .rw b small{display:block;white-space:nowrap;letter-spacing:-.03em;font-size:9px;color:var(--mu);line-height:11px}
+.ch .tr{position:relative;height:14px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#eee calc(10% - 1px) 10%);border-left:1px solid var(--bd2);border-right:1px solid var(--bd2)}
+.ch .tr::before{content:"";position:absolute;left:60%;width:20%;top:-3px;bottom:-3px;background:rgba(244,244,244,.9);border-left:1px dashed var(--bd2);border-right:1px dashed var(--bd2)}
+.ch .tr i{position:absolute;left:0;top:2px;bottom:2px;width:var(--v);border-radius:0 6px 6px 0;background:var(--c) linear-gradient(rgba(255,255,255,.55) 0 35%,transparent 35%);transition:width .4s}
+.ch .rw em{font-style:normal;text-align:right;font-size:12px}
+.ch .lg{font-size:9px;color:var(--mu);text-align:right;margin-top:2px}
+.ch .lg i{display:inline-block;width:14px;height:8px;background:#f4f4f4;border:1px dashed var(--bd2);vertical-align:-1px;margin-right:3px}
+/* 결과 칸 */
+.rs{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;border-top:1px dashed var(--bd2);padding:12px;background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.rs svg rect{stroke:none}
+.rs svg{width:62px;height:62px;display:block;background:#fff;border:1px solid var(--bd);border-radius:8px}
+.rs .tp{display:inline-block;padding:1px 14px;border-radius:12px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid var(--bd2);font-size:13.5px;letter-spacing:.06em}
+.rs p{margin:6px 0 0;font-size:12.5px;line-height:1.6}
+.rs .hot{display:inline-block;margin-left:6px;padding:0 7px;line-height:16px;font-size:10px;border-radius:8px;background:#fdf1f8;color:#c97fa5;text-shadow:none;vertical-align:2px}
+.rs .hot.w{background:#fdf6e6;color:#c29a55} .rs .hot.c{background:#eef7fd;color:#6fa6c6}
+/* ② 결과 먼저: 큰 모양 + 이름 위 · 3줄 아래 */
+.L2 .rs{grid-template-columns:1fr;text-align:center;border-top:0;border-bottom:1px dashed var(--bd2)}
+.L2 .rs svg{width:84px;height:84px;margin:0 auto}
+.L2 .ib .hd{display:none}
+.L2 .ch{order:2}
+.L2 .ib{display:flex;flex-direction:column}
+/* 7줄 (지금 모양 · 막대만 연하게) */
+.gd{border-bottom:1px dashed #f1e8df}
+.gd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.2em 1fr 3.4em;align-items:center;gap:10px;padding:9px 2px}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary .nm::before{content:"▸";display:inline-block;width:1em;color:var(--mu);font-size:9px;transition:transform .2s}
+.gd[open] summary .nm::before{transform:rotate(90deg);color:#e57aae}
+.gd summary em{font-style:normal;text-align:right;font-size:12px} .gd summary em small{font-size:9px;color:var(--mu)}
+.gd .br{display:block;height:14px;padding:2px;border-radius:10px;background:#f6f4f1;box-shadow:inset 0 0 0 1px rgba(185,179,175,.55)}
+.gd .br i{display:block;width:var(--v);height:100%;border-radius:8px;background:var(--c) linear-gradient(rgba(255,255,255,.65) 0 35%,transparent 35%);box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+.gd>p{margin:0 0 12px;padding:8px 10px;background:#fff;border:1px solid var(--bd);border-radius:4px;font-size:12.5px;line-height:1.7;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.tbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:30px}
+.tbl td,.tbl th{border:1px solid var(--bd);padding:4px 6px;text-align:left;font-weight:normal;vertical-align:top}
+.tbl th{background:#f8f6f3;white-space:nowrap}
+</style></head><body class="L1">
+<div class="d-bar" id="sw"><button data-l="L1" class="on">① 결과지 → 유형</button><button data-l="L2">② 유형 먼저</button><i></i><button data-p="0" class="on">지금 결과</button><button data-p="1">I 예시</button><button data-p="2">△ 예시</button><button data-p="3">D 예시</button><button data-p="4">C 예시</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
+<div class="d-pg">
+  <div class="d-shh"><b>감정 지표<small>Emotion</small></b></div>
+  <div id="out"></div>
+  <table class="tbl"><tr><th>세 줄</th><td>끌림 = 설렘·애착 / 지킴 = 보호욕·자제력 / 흔들림 = 질투·독점욕·불안 (평균)</td></tr>
+  <tr><th>모양</th><td>제일 긴 줄 − 짧은 줄 &lt; 10 → I형 · 지킴이 양쪽보다 5↑ 길면 D형 · 5↑ 짧으면 C형 · 그 밖엔 끌림 &gt; 흔들림 ▽형 / 반대 △형</td></tr>
+  <tr><th>세기</th><td>7개 평균 ~59 미열 · 60~79 따뜻함 · 80~ 과열</td></tr></table>
+</div>
+<script>
+var D0=[["설렘", 92, "잠든 얼굴과 눈이 마주친 순간 숨이 턱 막히고, 뺨의 단추 자국을 만지고 싶어 주먹을 쥘 만큼 신체적·정서적 반응이 극대화됨."], ["애착", 90, "경기 중에도 내내 2층 창문을 올려다보고, 수훈선수 인터뷰까지 동료에게 떠넘긴 채 샤워만 대충 하고 달려올 만큼 최우선 순위에 둠."], ["보호욕", 95, "식사량과 반창고를 챙기는 것을 넘어, 상대가 인간관계의 셈법에서 해방되어 아무런 부담 없이 쉬기를 바라는 전방위적 비호 성향을 보임."], ["자제력", 78, "손목 대신 문고리에 풍선을 묶고 잠든 뺨에 손을 대지 않으려 수건을 움켜쥐는 등, 상대의 속도에 맞추기 위해 욕구를 강하게 통제함."], ["질투", 45, "전 남자친구를 쫓아내는 자리에 자신이 없었던 것을 식은 카레처럼 껄끄러워하나, 동료들의 도움에는 고마워하는 건강한 수준에 머묾."], ["독점욕", 82, "밥 먹는 모습과 잠든 얼굴을 \"특등석에서 독차지\"(T860)하고 싶어 하며, 라커룸 합류 시간을 늦춰서라도 단둘이 있는 시간을 확보하려 함."], ["불안", 60, "상대가 진심으로 자신을 미워하며 밀어낼 경우를 상상하는 것만으로 명치끝이 식는 등, 감정적 약점을 완전히 잡힌 데서 오는 취약성이 존재함."]];
+var PR=[null,[75,72,78,70,74,73,71],[70,74,72,70,84,90,88],[70,64,96,94,48,60,52],[94,92,58,50,88,92,86]];
+var GRP=[['끌림','설렘·애착',['설렘','애착'],'k-p'],['지킴','보호욕·자제력',['보호욕','자제력'],'k-b'],['흔들림','질투·독점욕·불안',['질투','독점욕','불안'],'k-l']];
+var TY={I:['I형','균형형','끌림·지킴·흔들림이 고르게 섞인 안정된 상태.'],V:['▽형','직진 순정형','좋아하는 마음이 크고 흔들림은 적어, 곧게 다가가는 중.'],A:['△형','불안 과잉형','좋아하는 마음보다 질투와 불안이 앞서 마음이 바쁜 상태.'],D:['D형','수호자형','다가가기보다 지키고 참는 쪽이 커, 한 발 뒤에서 버팀.'],C:['C형','폭주 주의형','끌림도 흔들림도 큰데 브레이크가 약해 아슬아슬함.']};
+function K(n){ return ['설렘','애착'].indexOf(n)>-1?'k-p':['보호욕','자제력'].indexOf(n)>-1?'k-b':'k-l'; }
+function avg(a){ return a.reduce(function(s,x){ return s+x; },0)/a.length; }
+function shape(g){ var a=g[0],b=g[1],c=g[2],mx=Math.max(a,b,c),mn=Math.min(a,b,c);
+  if(mx-mn<10) return 'I'; if(b>=Math.max(a,c)+5) return 'D'; if(b<=Math.min(a,c)-5) return 'C'; return a>c?'V':'A'; }
+function icon(g){ return '<svg viewBox="0 0 60 60">'+g.map(function(v,i){ var w=Math.max(6,v*.46); return '<rect x="'+(30-w/2)+'" y="'+(10+i*15)+'" width="'+w+'" height="10" rx="5" fill="'+['#f9cfe0','#c6e6f6','#dccdf6'][i]+'"/>'; }).join('')+'</svg>'; }
+var P=0,L='L1',W='';
+function draw(){ var D=D0.map(function(d,i){ return [d[0],PR[P]?PR[P][i]:d[1],d[2]]; });
+  var g=GRP.map(function(G){ return Math.round(avg(D.filter(function(d){ return G[2].indexOf(d[0])>-1; }).map(function(d){ return d[1]; }))*10)/10; });
+  var t=TY[shape(g)], all=Math.round(avg(D.map(function(d){ return d[1]; }))), hot=all>=80?['과열',' ']:all>=60?['따뜻함',' w']:['미열',' c'];
+  var ch='<div class="ch"><div class="sc"><span></span><span><i>0</i><i>50</i><i>100</i></span><span></span></div>'+GRP.map(function(G,i){ return '<div class="rw '+G[3]+'" style="--v:'+g[i]+'%"><b>'+G[0]+'<small>'+G[1]+'</small></b><span class="tr"><i></i></span><em>'+Math.round(g[i])+'</em></div>'; }).join('')+'<div class="lg"><i></i>표준 60~80</div></div>';
+  var rs='<div class="rs">'+icon(g)+'<div><span class="tp">'+t[0]+' · '+t[1]+'</span><span class="hot'+hot[1]+'">'+hot[0]+' '+all+'</span><p>'+t[2]+'</p></div></div>';
+  var ib='<div class="ib"><div class="hd"><span>EMOTION BODY</span><small>감정 체성분 · 세 줄 모양</small></div>'+(L=='L2'?rs+ch:ch+rs)+'</div>';
+  var li=D.map(function(d,i){ return '<details class="gd '+K(d[0])+'" style="--v:'+d[1]+'%"'+(i?'':' open')+'><summary><span class="nm">'+d[0]+'</span><span class="br"><i></i></span><em>'+d[1]+'<small> / 100</small></em></summary><p>'+d[2]+'</p></details>'; }).join('');
+  document.getElementById('out').innerHTML=ib+li; document.body.className=[L,W].filter(Boolean).join(' '); }
+draw();
+document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=['l','p','w'].filter(function(k){ return b.dataset[k]!==undefined; })[0];
+  this.querySelectorAll('button').forEach(function(x){ if(x.dataset[key]!==undefined) x.classList.toggle('on',x===b); });
+  if(key=='l') L=b.dataset.l; if(key=='p') P=+b.dataset.p; if(key=='w') W=b.dataset.w; draw(); };
+</script>
+</body></html>
