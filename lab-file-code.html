@@ -520,6 +520,23 @@ body.em-c .lf-em{color:#d6559a}
 .lf-lvt .tg u{text-decoration:none;font-size:10px;color:var(--mu)}
 .lf-lvt .k{position:absolute;top:-10px;right:12px;padding:0 10px;line-height:20px;border-radius:10px;font-size:11px;border:1px solid #e1d8cf;background:#fff}
 .lf-lvt .k.on{background:#fdf1f8;border-color:#f3c4da;color:#c97fa5} .lf-lvt .k.sub{background:#e5f5fe;border-color:#c2e2f4;color:#6fa6c6} .lf-lvt .k.surf{background:#f3effc;border-color:#ddd3f3;color:#a99bd3}
+/* 🔺 사랑의 삼각형 = 애착 유형이랑 같은 흰 카드 + 곰 */
+.lf-tc{position:relative;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:18px 20px 16px!important;margin-top:44px}
+.lf-tc .bear{position:absolute;right:22px;top:-42px;width:58px;pointer-events:none;z-index:3;margin:0}
+@media (max-width:780px){ .lf-tc .bear{width:54px;right:18px;top:-40px} }
+.lf-tc .g{position:relative;width:168px;height:154px;margin:18px auto 0}
+.lf-tc .g svg{position:absolute;left:0;top:0;width:168px;height:140px;overflow:visible}
+.lf-tc .lb{position:absolute;z-index:1;font-size:9.5px;line-height:12px;color:var(--mu);white-space:nowrap;font-style:normal;transform:translateX(-50%)}
+.lf-tc .lb b{font-weight:normal;color:var(--tx)} .lf-tc .lb.hi{color:#e57aae}
+.lf-tc .nm{margin:12px 0 12px;text-align:center}
+.lf-tc .nm small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--mu);margin-bottom:4px}
+.lf-tc .nm b{display:table;margin:0 auto;padding:2px 26px;font-weight:normal;font-size:14px;line-height:24px;letter-spacing:.2em;border-radius:14px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid #d9d0c7;color:var(--tx);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-tc .fm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:-2px 0 14px}
+.lf-tc .fm span{font-size:10px;line-height:17px;padding:0 7px;border-radius:9px;border:1px solid #eee;color:#c4bbb2}
+.lf-tc .fm span.on{background:#fdf1f8;border-color:#f3c4da;color:#c97fa5}
+.lf-tc .ln{border-top:1px solid #f1e8df;padding-top:10px}
+.lf-tc .ln .ti{display:block;font-size:10.5px;color:var(--mu);letter-spacing:.1em;margin-bottom:2px}
+.lf-sec:has(.lf-tc){padding-bottom:22px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1073,22 +1090,23 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     var has=function(t,x){ return x.split(/\s*[,，、/]\s*/).indexOf(t)>-1; };
     var tri={}; (o['사랑의삼각형']||'').split(/\s*·\s*/).forEach(function(x){ var m=x.match(/^(\S+)\s*(\d+)/); if(m) tri[m[1]]=+m[2]; });
     var I1=tri['친밀감']||0, P1=tri['열정']||0, C1=tri['헌신']||0, cx=90, cy=86, R=66;
-    var pt=function(a,v){ var r=R*v/100, t=(a-90)*Math.PI/180; return (cx+r*Math.cos(t)).toFixed(1)+','+(cy+r*Math.sin(t)).toFixed(1); };   // 위 = 친밀감 · 왼쪽 아래 = 열정 · 오른쪽 아래 = 헌신
-    var A=[0,240,120], svg='<svg class="lf-tri" viewBox="0 0 180 160">'+[100,66,33].map(function(v){ return '<polygon points="'+A.map(function(a){ return pt(a,v); }).join(' ')+'" fill="none" stroke="#d7dbe0" stroke-dasharray="'+(v===100?'0':'2 3')+'"/>'; }).join('')+
-      '<polygon points="'+[pt(0,I1),pt(240,P1),pt(120,C1)].join(' ')+'" fill="rgba(247,169,207,.45)" stroke="#e57aae" stroke-width="1.2"/>'+
-      [[0,I1],[240,P1],[120,C1]].map(function(q){ return '<circle cx="'+pt(q[0],q[1]).split(',')[0]+'" cy="'+pt(q[0],q[1]).split(',')[1]+'" r="2.6" fill="#fff" stroke="#e57aae"/>'; }).join('')+
-      '<text x="90" y="12" text-anchor="middle">친밀감 '+I1+'</text><text x="8" y="150">열정 '+P1+'</text><text x="172" y="150" text-anchor="end">헌신 '+C1+'</text></svg>';
+    var TP=[[84,14],[14,126],[154,126]], TC=[84,(14+126+126)/3], TV=[I1,P1,C1], TK=['친밀감','열정','헌신'], TM=Math.max(I1,P1,C1);   // 위 = 친밀감 · 왼쪽 아래 = 열정 · 오른쪽 아래 = 헌신
+    var tat=function(i,v){ return [TC[0]+(TP[i][0]-TC[0])*v/100, TC[1]+(TP[i][1]-TC[1])*v/100]; }, tps=TV.map(function(v,i){ return tat(i,v); });
+    var svg='<svg viewBox="0 0 168 140"><polygon points="'+TP.map(function(p){ return p.join(','); }).join(' ')+'" fill="none" stroke="#d9d0c7"/>'+
+      TP.map(function(p){ return '<line x1="'+TC[0]+'" y1="'+TC[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#d9d0c7"/>'; }).join('')+
+      '<polygon points="'+tps.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="rgba(247,190,214,.5)" stroke="#f0a6c8" stroke-width="1.2"/>'+
+      tps.map(function(p,i){ return TV[i]===TM&&TM>0?'<path transform="translate('+(p[0]-7).toFixed(1)+','+(p[1]-7).toFixed(1)+') scale(.58)" d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#fff" stroke="#e57aae" stroke-width="1.8"/>':'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#fff" stroke="#f0a6c8"/>'; }).join('')+'</svg>'+
+      [[84,-16],[14,132],[154,132]].map(function(l,i){ return '<i class="lb'+(TV[i]===TM&&TM>0?' hi':'')+'" style="left:'+l[0]+'px;top:'+l[1]+'px">'+TK[i]+' <b>'+TV[i]+'</b></i>'; }).join('');
     var form=(o['현재형태']||'').trim();
     return '<div class="lf-shh"><b>사랑의 유형<small>Love Style</small></b><em>page 2</em></div>'+
       '<div class="lf-blk lf-lvt">'+[['on','주 유형',mn],['sub','보조 유형',sb],['surf','겉모습',sf]].map(function(q){ var ns=q[2].t.split(/\s*[,，、/]\s*/).filter(Boolean); if(!ns.length) return '';
           var mean=ns.map(function(x){ var t=LT.filter(function(y){ return y[0]===x; })[0]; return t?t[1]:''; }).filter(Boolean).join(' · ');
           return '<div class="c '+q[0]+'"><span class="tg"><span class="ic">'+(LIC[ns[0]]?'<svg viewBox="0 0 24 24">'+LIC[ns[0]]+'</svg>':'')+'</span>'+ns.map(E).join(' · ')+(mean?' <u>'+mean+'</u>':'')+'</span><span class="k '+q[0]+'">'+q[1]+'</span><p class="lf-tx">'+I(q[2].d)+'</p></div>'; }).join('')+'</div>'+
       '<div class="lf-shh" style="margin-top:4px"><b>사랑의 삼각형<small>Triangle</small></b><em>page 2</em></div>'+
-      '<div class="lf-blk lf-trw">'+svg+'<div class="lf-frm"><span class="cap">現在の形 · 현재 형태</span><b class="now">♡ '+E(form)+'</b>'+
-        '<div class="lf-fl"><span class="hd"></span><span class="hd">친밀감</span><span class="hd">열정</span><span class="hd">헌신</span>'+LF.map(function(t,k){ var f=LFC[k];
-          return '<span class="n'+(t===form?' on':'')+'">'+t+'</span>'+f.map(function(x){ return '<span class="d'+(t===form?' on':'')+'">'+(x?'●':'·')+'</span>'; }).join(''); }).join('')+'</div>'+
-        '</div></div>'+
-      '<div class="lf-blk lf-nt"><span class="ti">✎ 종합 분석</span><p class="lf-tx">'+I(o['종합분석']||'')+'</p></div>';
+      '<div class="lf-blk lf-tc"><img class="bear" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear2.png" alt=""><div class="g">'+svg+'</div>'+
+        '<div class="nm"><small>現在の形 · 현재 형태</small><b>'+E(form)+'</b></div>'+
+        '<div class="fm">'+LF.map(function(t){ return '<span class="'+(t===form?'on':'')+'">'+t+'</span>'; }).join('')+'</div>'+
+        '<div class="ln"><span class="ti">✎ 종합 분석</span><p class="lf-tx">'+I(o['종합분석']||'')+'</p></div></div>';
   }
 
   /* ---------- 📄 보고서 ---------- */

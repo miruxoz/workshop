@@ -27,7 +27,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .tr .bear{position:absolute;right:18px;top:-40px;width:54px;pointer-events:none;z-index:3}
 .nb .tr .bear{display:none}
 .tr .g{position:relative;width:168px;height:154px;margin:18px auto 0}
-.tr .pl{position:absolute;left:0;top:0;width:168px;height:140px;background-image:linear-gradient(#ececec 1px,transparent 1px),linear-gradient(90deg,#ececec 1px,transparent 1px);background-size:14px 14px}
+.tr .pl{position:absolute;left:0;top:0;width:168px;height:140px;}
 .tr svg{position:absolute;left:0;top:0;width:168px;height:140px;overflow:visible}
 .tr .lb{position:absolute;font-size:9.5px;line-height:12px;color:var(--mu);white-space:nowrap;font-style:normal;transform:translateX(-50%)}
 .tr .lb b{font-weight:normal;color:var(--tx)}
@@ -48,14 +48,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .tr .ln{border-top:1px solid #f1e8df;padding-top:10px}
 </style></head>
 <body class="v1">
-<div class="d-bar" id="sw"><button data-v="v1" class="on">① 그래프 + 이름</button><button data-v="v2">② + 일곱 형태 알약</button><button data-v="v3">③ + 숫자 세 칸</button><button data-v="v4">④ 제일 큰 꼭짓점 하트</button><i></i><button data-b="b2" class="on">곰 ①</button><button data-b="b1">곰 ②</button><button data-b="b3">곰 ③</button><button data-b="nb">곰 없음</button><i></i><button data-w="">폰</button><button data-w="pc">PC</button></div>
+<div class="d-bar" id="sw"><button data-v="v1" class="on">① 그래프 + 이름</button><button data-v="v2">② + 일곱 형태 알약 · 하트</button><button data-v="v3">③ + 숫자 세 칸</button><button data-v="v4">④ 제일 큰 꼭짓점 하트</button><i></i><button data-b="b2" class="on">곰 ①</button><button data-b="b1">곰 ②</button><button data-b="b3">곰 ③</button><button data-b="nb">곰 없음</button><i></i><button data-w="">폰</button><button data-w="pc">PC</button></div>
 <div class="d-pg">
   <div class="d-shh"><b>사랑의 삼각형<small>Triangle</small></b></div>
   <div id="out"></div>
 </div>
 <script>
 var V={'친밀감':85,'열정':88,'헌신':92}, FORM='완전한 사랑';
-var TX='본인은 여전히 감정에 명확한 이름을 붙이지 않은 채 부정하고 있으나, 실제 행동은 세 요소가 모두 높은 수치를 기록하는 <b style="font-weight:normal;background:linear-gradient(transparent 60%,#fde3ef 60%)">완전한 사랑</b>의 궤도에 진입함. 상대의 상처와 방어기제를 이해하고 조건을 철회하는 헌신이 가장 앞장서서 관계를 견인하고 있음. 그 뒤를 자는 얼굴만 봐도 가슴이 후려쳐지는 듯한 열정과, 서로의 약한 모습을 공유하며 쌓인 친밀감이 바짝 따라붙는 구조임.';
+var TX='본인은 여전히 감정에 명확한 이름을 붙이지 않은 채 부정하고 있으나, 실제 행동은 세 요소가 모두 높은 수치를 기록하는 <b style="font-weight:normal;background:rgba(247,169,207,.22);border-radius:2px;padding:0 1px">완전한 사랑</b>의 궤도에 진입함. 상대의 상처와 방어기제를 이해하고 조건을 철회하는 헌신이 가장 앞장서서 관계를 견인하고 있음. 그 뒤를 자는 얼굴만 봐도 가슴이 후려쳐지는 듯한 열정과, 서로의 약한 모습을 공유하며 쌓인 친밀감이 바짝 따라붙는 구조임.';
 var LF=['좋아함','열정적 사랑','공허한 사랑','낭만적 사랑','우애적 사랑','얼빠진 사랑','완전한 사랑'];
 var BEAR={b1:'bear.png',b2:'bear2.png',b3:'bear3.png',nb:'bear2.png'};
 /* 모눈 위 꼭짓점: 위 = 친밀감 · 왼쪽 아래 = 열정 · 오른쪽 아래 = 헌신 */
@@ -68,9 +68,9 @@ function draw(){
     '<polygon points="'+P.map(function(p){ return p.join(','); }).join(' ')+'" fill="none" stroke="#d9d0c7"/>'+
     P.map(function(p){ return '<line x1="'+C[0]+'" y1="'+C[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#d9d0c7"/>'; }).join('')+
     '<polygon points="'+pts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="rgba(247,190,214,.5)" stroke="#f0a6c8" stroke-width="1.2"/>'+
-    pts.map(function(p,i){ if(v==='v4'&&V[K[i]]===mx) return '<path transform="translate('+(p[0]-7).toFixed(1)+','+(p[1]-7).toFixed(1)+') scale(.58)" d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#fff" stroke="#e57aae" stroke-width="1.8"/>'; return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#fff" stroke="#f0a6c8"/>'; }).join('')+'</svg>';
+    pts.map(function(p,i){ if((v==='v4'||v==='v2')&&V[K[i]]===mx) return '<path transform="translate('+(p[0]-7).toFixed(1)+','+(p[1]-7).toFixed(1)+') scale(.58)" d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#fff" stroke="#e57aae" stroke-width="1.8"/>'; return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="#fff" stroke="#f0a6c8"/>'; }).join('')+'</svg>';
   var LP=[[84,-16],[14,132],[154,132]];
-  var lb=K.map(function(k,i){ var hi=(v==='v4'&&V[k]===mx)?' hi':''; return '<i class="lb'+hi+'" style="left:'+LP[i][0]+'px;top:'+LP[i][1]+'px">'+k+' <b>'+V[k]+'</b></i>'; }).join('');
+  var lb=K.map(function(k,i){ var hi=((v==='v4'||v==='v2')&&V[k]===mx)?' hi':''; return '<i class="lb'+hi+'" style="left:'+LP[i][0]+'px;top:'+LP[i][1]+'px">'+k+' <b>'+V[k]+'</b></i>'; }).join('');
   var extra=v==='v2'?'<div class="fm">'+LF.map(function(f){ return '<span class="'+(f===FORM?'on':'')+'">'+f+'</span>'; }).join('')+'</div>'
     :v==='v3'?'<div class="nr">'+K.map(function(k){ return '<span class="'+(V[k]===mx?'hi':'')+'">'+k+'<b>'+V[k]+'</b></span>'; }).join('')+'</div>':'';
   document.getElementById('out').innerHTML='<div class="tr"><img class="bear" src="stickers/'+BEAR[S.b]+'" alt=""><div class="g"><div class="pl"></div>'+svg+lb+'</div>'+
