@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 호감도 정리</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;--tx:#5e4c3c;--mu:#ab9c8d;--ln:#e1d8cf;--ln2:#d9d0c7;--pk:#fdf1f8;--pk2:#e57aae;--bl:#e5f5fe;--cr:#fdfae6}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.d-bar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 10px;border-bottom:1px solid #f0e6ee;position:sticky;top:0;background:#fff;z-index:9;scrollbar-width:none}
+.d-bar button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;color:#777;flex:none}
+.d-bar button.on{border-color:#a8908f;color:var(--tx);background:var(--cr)}
+.d-bar i{flex:none;width:1px;background:#eee;margin:0 4px}
+.d-pg{width:342px;margin:0 auto;padding:22px 0 60px}
+body.pc .d-pg{width:516px}
+.d-shh{display:flex;justify-content:center;margin-bottom:22px}
+.d-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.d-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.d-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.d-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.d-v{display:none} .v1 .d1,.v2 .d2,.v3 .d3,.v4 .d4,.v5 .d5,.v6 .d6{display:block}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+
+.pl{display:inline-block;padding:2px 22px;border-radius:14px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid #d9d0c7;font-size:14px;line-height:24px;letter-spacing:.14em;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.cap{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--mu)}
+.tag{position:absolute;top:-12px;left:12px;padding:0 10px;line-height:22px;background:#fff;border:1px solid var(--ln);border-radius:11px;font-size:12px}
+.tag.m{background:#eff9f4;border-color:#cfeadc}
+.gs{font-style:normal;display:inline-block;margin-left:4px;padding:0 6px;line-height:15px;font-size:9.5px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:1px;text-shadow:none}
+/* ① 상태 카드 + 이름표 두 장 */
+.d1 .st{border-style:solid;border-width:7px;border-color:transparent;border-image:url('https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png') 8 / 7px / 0 round;background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-align:center;padding:14px 12px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d1 .st .em{display:block;font-size:30px;line-height:38px;margin:4px 0 6px}
+.d1 .c{position:relative;border:1px solid var(--ln);border-radius:8px;background:#fff;padding:20px 14px 12px;margin-top:24px}
+.d1 .c.m{background-color:#eff9f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+/* ② 진단표 */
+.d2 .tb{border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}
+.d2 .r{display:grid;grid-template-columns:76px 1fr}
+.d2 .r+.r{border-top:1px solid var(--ln)}
+.d2 .r>span{background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-right:1px solid var(--ln);display:grid;place-items:center;font-size:11.5px;text-align:center;line-height:16px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d2 .r>div{padding:9px 12px}
+.d2 .r .now{display:flex;align-items:center;gap:8px;font-size:15px} .d2 .now i{font-style:normal;font-size:22px}
+/* ③ 흐름 (만약에처럼) */
+.d3 .now{position:relative;border:1px solid var(--ln);border-radius:8px;background:#fff;padding:20px 14px 12px}
+.d3 .now .h{display:flex;align-items:center;gap:8px;margin-bottom:6px} .d3 .now .h i{font-style:normal;font-size:24px}
+.d3 .ar{height:44px;position:relative;margin-left:28px}
+.d3 .ar::before{content:"";position:absolute;left:0;top:0;bottom:4px;border-left:1px solid #d9d0c7}
+.d3 .ar::after{content:"";position:absolute;left:-3px;bottom:3px;width:5px;height:5px;border:solid #d9d0c7;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.d3 .ar span{position:absolute;left:12px;top:8px;font-size:10px;color:var(--mu);letter-spacing:.1em}
+.d3 .nx{position:relative;border:1px solid #e1d8cf;border-radius:18px;background-color:#eff9f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;padding:20px 14px 11px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+/* ④ 단계 사다리 (단계 이름은 예시) */
+.d4 .lad{display:flex;justify-content:space-between;position:relative;margin:6px 4px 18px}
+.d4 .lad::before{content:"";position:absolute;left:14px;right:14px;top:14px;border-top:1px solid #d9d0c7}
+.d4 .lad span{position:relative;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c4bbb2;width:44px;text-align:center;line-height:14px}
+.d4 .lad i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #e1d8cf;display:grid;place-items:center;font-size:14px;margin-bottom:4px;filter:grayscale(1);opacity:.55}
+.d4 .lad .dn i{filter:none;opacity:1} .d4 .lad .dn{color:var(--mu)}
+.d4 .lad .on i{filter:none;opacity:1;width:34px;height:34px;margin-top:-3px;background:#fdf1f8;border-color:#f3c4da;font-size:18px} .d4 .lad .on{color:#c97fa5}
+.d4 .lad .on::after{content:"지금";position:absolute;top:-17px;font-size:9px;line-height:14px;padding:0 6px;border-radius:7px;background:#e57aae;color:#fff}
+.d4 .c{position:relative;border:1px solid var(--ln);border-radius:8px;background:#fff;padding:20px 14px 12px;margin-top:22px}
+.d4 .c.m{background-color:#eff9f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d4 .nt{font-size:10px;color:var(--mu);text-align:center;margin-top:12px}
+</style></head>
+<body class="v1">
+<div class="d-bar" id="sw"><button data-v="v1" class="on">① 상태 카드 + 이름표</button><button data-v="v2">② 진단표</button><button data-v="v3">③ 흐름</button><button data-v="v4">④ 단계 사다리</button><i></i><button data-w="">폰</button><button data-w="pc">PC</button></div>
+<div class="d-pg">
+  <div class="d-shh"><b>호감도 정리<small>Affection</small></b></div>
+  <div id="list"></div>
+</div>
+<script>
+var ST=['🫠','부정'], FIT='수훈선수 인터뷰를 버리고 달려와 잠든 얼굴을 보며 숨을 멈추고 사랑스럽다고 느끼는 등, 행동과 내면 묘사는 이미 자각 단계에 도달해 있음. 스스로 그 감정을 연애 감정이라 명명하지 않고 주장으로서의 챙김이나 징크스로 둘러대고 있어 단계 자체는 부정에 걸쳐 있으나, 사실상 임계점에 다다른 상태임.';
+var NX='세이가 의무감이 아니라 자발적으로 쿄헤이를 찾거나, 푸딩 뚜껑을 따주며 먼저 다가오는 사소한 수용의 행동을 보일 때 즉각 자각으로 넘어갈 것으로 보임<i class="gs">추측</i>';
+var LAD=[['🙂','호감'],['👀','관심'],['🫠','부정'],['💡','자각'],['💗','인정'],['💍','고백']];
+function T(t){ return '<p class="d-tx">'+t+'</p>'; }
+var V={
+ d1:'<div class="st"><span class="cap">現在の段階 · 현재 단계</span><span class="em">'+ST[0]+'</span><span class="pl">'+ST[1]+'</span></div>'+
+   '<div class="c"><span class="tag">정합성</span>'+T(FIT)+'</div><div class="c m"><span class="tag m">다음 계기</span>'+T(NX)+'</div>',
+ d2:'<div class="tb"><div class="r"><span>현재<br>단계</span><div class="now"><i>'+ST[0]+'</i>'+ST[1]+'</div></div><div class="r"><span>정합성</span><div>'+T(FIT)+'</div></div><div class="r"><span>다음<br>계기</span><div>'+T(NX)+'</div></div></div>',
+ d3:'<div class="now"><span class="tag">지금</span><div class="h"><i>'+ST[0]+'</i><span class="pl">'+ST[1]+'</span></div>'+T(FIT)+'</div><div class="ar"><span>NEXT</span></div><div class="nx"><span class="tag m">다음 계기</span>'+T(NX)+'</div>',
+ d4:'<div class="lad">'+LAD.map(function(l,i){ var k=LAD.map(function(x){ return x[1]; }).indexOf(ST[1]); return '<span class="'+(i<k?'dn':i===k?'on':'')+'"><i>'+l[0]+'</i>'+l[1]+'</span>'; }).join('')+'</div>'+
+   '<div class="c"><span class="tag">정합성</span>'+T(FIT)+'</div><div class="c m"><span class="tag m">다음 계기</span>'+T(NX)+'</div><p class="nt">※ 단계 이름은 예시예요 (정해 주시면 바꿔요)</p>'};
+document.getElementById('list').innerHTML=Object.keys(V).map(function(k){ return '<div class="d-v '+k+'">'+V[k]+'</div>'; }).join('');
+var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
+ this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
+</script>
+</body></html>
