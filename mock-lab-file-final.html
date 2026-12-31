@@ -519,7 +519,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-lvt .on .tg .ic{background:#fdf1f8;color:#e57aae} .lf-lvt .sub .tg .ic{background:#e5f5fe;color:#6fa6c6} .lf-lvt .surf .tg .ic{background:#f3effc;color:#a99bd3}
 .lf-lvt .tg u{text-decoration:none;font-size:10px;color:var(--mu)}
 .lf-lvt .k{position:absolute;top:-10px;right:12px;padding:0 10px;line-height:20px;border-radius:10px;font-size:11px;border:1px solid #e1d8cf;background:#fff}
-.lf-lvt .k.on{background:#fdf1f8;border-color:#f3c4da;color:#c97fa5} .lf-lvt .k.sub{background:#e5f5fe;border-color:#c2e2f4;color:#6fa6c6} .lf-lvt .k.surf{background:#f3effc;border-color:#ddd3f3;color:#a99bd3}
+.lf-lvt .k.on{background:#fdf1f8;color:#c97fa5} .lf-lvt .k.sub{background:#e5f5fe;color:#6fa6c6} .lf-lvt .k.surf{background:#f3effc;color:#a99bd3}
 /* 🔺 사랑의 삼각형 = 애착 유형이랑 같은 흰 카드 + 곰 */
 .lf-tc{position:relative;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:18px 20px 16px!important;margin-top:44px}
 .lf-tc .bear{position:absolute;right:22px;top:-42px;width:58px;pointer-events:none;z-index:3;margin:0}
@@ -537,6 +537,21 @@ body.em-c .lf-em{color:#d6559a}
 .lf-tc .ln{border-top:1px solid #f1e8df;padding-top:10px}
 .lf-tc .ln .ti{display:block;font-size:10.5px;color:var(--mu);letter-spacing:.1em;margin-bottom:2px}
 .lf-sec:has(.lf-tc){padding-bottom:22px}
+/* 💓 호감도 = 단계 사다리 + 이름표 */
+.lf-afl{display:flex;justify-content:space-between;position:relative;margin:22px 4px 20px!important}
+.lf-afl::before{content:"";position:absolute;left:14px;right:14px;top:14px;border-top:1px solid #d9d0c7}
+.lf-afl span{position:relative;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#c4bbb2;width:44px;text-align:center;line-height:14px}
+.lf-afl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #e1d8cf;display:grid;place-items:center;font-size:14px;margin-bottom:4px}
+.lf-afl i b{font-weight:normal;filter:grayscale(1);opacity:.55}
+.lf-afl .dn i b,.lf-afl .on i b{filter:none;opacity:1} .lf-afl .dn{color:var(--mu)}
+.lf-afl .on i{width:34px;height:34px;margin-top:-3px;background:#fdf1f8;border-color:#e1d8cf;font-size:18px} .lf-afl .on{color:#c97fa5}
+.lf-afl .on::after{content:"지금";position:absolute;top:-17px;font-size:9px;line-height:14px;padding:0 6px;border-radius:7px;background:#e57aae;color:#fff}
+.lf-afc{position:relative;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:20px 14px 12px!important;margin-top:24px}
+.lf-afc.m{background-color:#e5f5fe;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-afc .tag{position:absolute;top:-12px;left:12px;padding:0 10px;line-height:22px;background:#fff;border:1px solid #e1d8cf;border-radius:11px;font-size:12px;text-shadow:none}
+.lf-afc.m .tag{background:#e5f5fe}
+.lf-afc .gs{font-style:normal;display:inline-block;margin-left:4px;padding:0 6px;line-height:15px;font-size:9.5px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:1px;text-shadow:none}
+.lf-sec:has(.lf-afc){padding-bottom:22px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1029,7 +1044,13 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '스스로에게하는거짓말':['Lies',function(L){ return L.map(function(l,i){ var c=arrow(l); return '<div class="lf-blk lf-lyp"><div class="a"><s>'+I(c[0].replace(/^["「“]|["」”]$/g,''))+'</s><span class="stp">LIE</span></div><div class="b"><em>진짜 속마음</em><p class="lf-tx">'+I(c.slice(1).join(' → '))+'</p></div></div>'; }); }],   /* 📝 포스트잇 + 노란 메모 */
     '만약':['IF',function(L){ return L.map(function(l){ var c=arrow(l), r=c.slice(1).join(' → '), g=/\(\s*추측\s*\)\.?\s*$/.test(r); r=r.replace(/\s*\(\s*추측\s*\)\.?\s*$/,'');   /* 🔀 흐름도 · (추측) = 분홍 태그 */
       return '<div class="lf-blk lf-ifw"><div class="q"><i>IF</i>'+I(c[0])+'</div><div class="ar"></div><div class="a"><p class="lf-tx">'+I(r)+(g?'<i class="gs">추측</i>':'')+'</p></div></div>'; }); }],
-    '호감도':['Affection',function(L){ var o=kv(L); return [tb('현재 단계',I(o['현재단계']||'')),tb('정합성',I(o['정합성']||'')),tb('다음 계기',I(o['다음계기']||''))]; }],
+    '호감도':['Affection',function(L){ var o=kv(L), now=o['현재단계']||'';
+      var LAD=[['😒','경계'],['🤝','인정'],['🫣','동요'],['🫠','부정'],['💓','자각'],['💗','진심']], k=-1;
+      LAD.forEach(function(l,i){ if(now.indexOf(l[1])>-1) k=i; });
+      var gs=function(t){ return I(t.replace(/\s*[(（]추측[)）]\s*\.?\s*$/,''))+(/[(（]추측[)）]\s*\.?\s*$/.test(t)?'<i class="gs">추측</i>':''); };
+      return [(k>-1?'<div class="lf-blk lf-afl">'+LAD.map(function(l,i){ return '<span class="'+(i<k?'dn':i===k?'on':'')+'"><i><b>'+l[0]+'</b></i>'+l[1]+'</span>'; }).join('')+'</div>':tb('현재 단계',I(now))),
+        '<div class="lf-blk lf-afc"><span class="tag">정합성</span><p class="lf-tx">'+I(o['정합성']||'')+'</p></div>',
+        '<div class="lf-blk lf-afc m"><span class="tag">다음 계기</span><p class="lf-tx">'+gs(o['다음계기']||'')+'</p></div>']; }],
     '무의식관계키워드':['Keyword',function(L){ var q=L.filter(function(l){ return /하고\s*싶은\s*말/.test(l); })[0]||'', kw=L.filter(function(l){ return l!==q; }).join(' / ').split(/\s*\/\s*/);
       var say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^「|」$/g,'');
       return ['<div class="lf-blk"><div class="lf-chips">'+kw.map(function(k){ return '<span class="on">'+I(k)+'</span>'; }).join('')+'</div></div>'].concat(say?['<div class="lf-blk"><p class="lf-tx" style="color:var(--mu);font-size:11px">무의식이 세이에게 하고 싶은 말</p><p class="lf-quote lf-tx">「'+I(say)+'」</p></div>']:[]); }],
