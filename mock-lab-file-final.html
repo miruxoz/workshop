@@ -493,6 +493,22 @@ body.em-c .lf-em{color:#d6559a}
 .lf-ifw .a .lf-tx{margin:0}
 .lf-ifw .gs{font-style:normal;display:inline-block;margin-left:4px;padding:0 6px;line-height:15px;font-size:9.5px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:1px;text-shadow:none}
 .lf-sec:has(.lf-ifw){padding-bottom:22px}
+/* 🗂 감정 모양 TYPE (세 줄 → I·▽·△·D·C형) */
+.lf-ety{margin:20px 0 4px;border:1px solid #e1d8cf;border-radius:8px;overflow:hidden;background:#fff}
+.lf-ety .hd{background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid #d9d0c7;padding:3px 12px;font-size:11px;letter-spacing:.14em;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-ety .bd{padding:10px 12px}
+.lf-ety .mb{display:grid;grid-template-columns:3em 1fr 2em;gap:6px;align-items:center;font-size:11.5px;padding:2px 0}
+.lf-ety .mb .t{display:block;height:8px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px #e1d8cf}
+.lf-ety .mb .t i{display:block;height:100%;width:var(--v);border-radius:5px;background:var(--c)}
+.lf-ety .mb em{font-style:normal;text-align:right;color:var(--mu)}
+.lf-ety .ft{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #f1e8df}
+.lf-ety .ic svg{display:block;width:52px;height:52px;background:#fff;border:1px solid #e1d8cf;border-radius:8px}
+.lf-ety .ic rect{stroke:none;fill:var(--c)}
+.lf-ety .k-p{--c:#f6bfd6} .lf-ety .k-b{--c:#f9d3e3} .lf-ety .k-l{--c:#fce6ef}
+.lf-ety .tp{display:inline-block;padding:1px 14px;border-radius:12px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid #d9d0c7;font-size:13.5px;letter-spacing:.06em;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-ety .hot{display:inline-block;margin-left:6px;padding:0 7px;line-height:16px;font-size:10px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:2px}
+.lf-ety .hot.w{background:#fdf6e6;color:#c29a55} .lf-ety .hot.c{background:#eef7fd;color:#6fa6c6}
+.lf-ety .ds{margin:6px 0 0!important;font-size:12.5px;line-height:1.6}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -586,7 +602,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-frm .lf-chips span{font-size:10px;line-height:18px;padding:0 6px}
 .lf-none{color:var(--mu);text-align:center;padding:40px 0}
 /* ---- 2쪽: 감정 지표 (누르면 설명) ---- */
-.lf-gd{border-bottom:1px dashed var(--ln)}
+.lf-gd{border-bottom:1px solid var(--ln)}
 .lf-gd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.2em 1fr 3.4em;align-items:center;gap:10px;padding:9px 2px}
 .lf-gd summary::-webkit-details-marker{display:none}
 .lf-gd summary .nm::before{content:"▸";display:inline-block;width:1em;color:var(--mu);font-size:9px;transition:transform .2s}
@@ -1073,14 +1089,25 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   var bpm=Math.round(60+((G.filter(function(g){ return g.n==='설렘'; })[0]||{v:50}).v)*.6);   // 💓 설렘 0 → 60bpm · 100 → 120bpm
   /* 막대 색: ① 무지개 ② 묶음 같은 색 ③ 묶음 안에서 진하기만 다르게 */
   var RB=['#f7b8cf','#f8cba6','#f6df8e','#c6e7a8','#a9dcf0','#b7c4f4','#d4bdf2'];
-  var GR=[[['설렘','애착'],'#f7b8cf',['#fbd3e2','#f29abd']],[['보호욕','자제력'],'#a9dcf0',['#c8e9f6','#86c9e6']],[['질투','독점욕','불안'],'#d4bdf2',['#e6d9f8','#cbaef0','#b293e6']]];
+  var GR=[[['설렘','애착'],'#f6bfd6',['#fbd3e2','#f29abd']],[['보호욕','자제력'],'#f9d3e3',['#c8e9f6','#86c9e6']],[['질투','독점욕','불안'],'#fce6ef',['#e6d9f8','#cbaef0','#b293e6']]];
   function gcol(n,k){ for(var i=0;i<GR.length;i++){ var j=GR[i][0].indexOf(n); if(j>-1) return [RB[k%7],GR[i][1],GR[i][2][j]]; } return [RB[k%7],'#e6dfe3','#e6dfe3']; }
+  /* 🗂 감정 모양: 끌림(설렘·애착) · 지킴(보호욕·자제력) · 흔들림(질투·독점욕·불안) 평균으로 유형 */
+  function etype(G){ if(!G.length) return '';
+    var GP=[['끌림',['설렘','애착'],'k-p'],['지킴',['보호욕','자제력'],'k-b'],['흔들림',['질투','독점욕','불안'],'k-l']];
+    function av(a){ return a.length?a.reduce(function(s,x){ return s+x; },0)/a.length:0; }
+    var g=GP.map(function(P){ return Math.round(av(G.filter(function(x){ return P[1].indexOf(x.n)>-1; }).map(function(x){ return x.v; }))); }), mx=Math.max.apply(null,g), mn=Math.min.apply(null,g);
+    var TY={I:['I형','균형형','끌림·지킴·흔들림이 고르게 섞인 안정된 상태.'],V:['▽형','직진 순정형','좋아하는 마음이 크고 흔들림은 적어, 곧게 다가가는 중.'],A:['△형','불안 과잉형','좋아하는 마음보다 질투와 불안이 앞서 마음이 바쁜 상태.'],D:['D형','수호자형','다가가기보다 지키고 참는 쪽이 커, 한 발 뒤에서 버팀.'],C:['C형','폭주 주의형','끌림도 흔들림도 큰데 브레이크가 약해 아슬아슬함.']};
+    var s=mx-mn<10?'I':g[1]>=Math.max(g[0],g[2])+5?'D':g[1]<=Math.min(g[0],g[2])-5?'C':g[0]>g[2]?'V':'A', t=TY[s];
+    var all=Math.round(av(G.map(function(x){ return x.v; }))), hot=all>=80?['과열','']:all>=60?['따뜻함',' w']:['미열',' c'];
+    var ic='<svg viewBox="0 0 60 60">'+g.map(function(v,i){ var w=Math.max(6,v*.46); return '<rect class="'+GP[i][2]+'" x="'+(30-w/2)+'" y="'+(10+i*15)+'" width="'+w+'" height="10" rx="5"/>'; }).join('')+'</svg>';
+    return '<div class="lf-ety"><div class="hd">TYPE · 감정 모양</div><div class="bd">'+GP.map(function(P,i){ return '<div class="mb '+P[2]+'" style="--v:'+g[i]+'%"><span>'+P[0]+'</span><span class="t"><i></i></span><em>'+g[i]+'</em></div>'; }).join('')+
+      '<div class="ft"><span class="ic">'+ic+'</span><div><span class="tp">'+t[0]+' · '+t[1]+'</span><span class="hot'+hot[1]+'">'+hot[0]+' '+all+'</span><p class="ds lf-tx">'+t[2]+'</p></div></div></div></div>'; }
   var repL=document.getElementById('repL');
   function buildRep(){
     var p2='<div class="lf-sec" id="sec-감정지표"><div class="lf-shh"><b>감정 지표<small>Emotion</small></b><em>page 2</em></div>'+
       '<div class="lf-blk lf-gds">'+G.map(function(g,k){ var hs=Math.round(g.v/20), C=gcol(g.n,k);
         return '<details class="lf-gd'+(g.v>=90?' top':'')+'" style="--v:'+g.v+'%;--vp:'+Math.round(g.v/10)*10+'%;--c1:'+C[0]+';--c2:'+C[1]+';--c3:'+C[2]+'"><summary><span class="nm">'+E(g.n)+'</span><span class="br"><i></i><span class="hs">'+'♥♥♥♥♥'.slice(0,hs)+'<u>'+'♥♥♥♥♥'.slice(hs)+'</u></span></span><em>'+g.v+'<small> / 100</small></em></summary><p class="lf-tx">'+I(g.c)+'</p></details>'; }).join('')+
-        '<p class="lf-gh">▸ 누르면 설명이 나와요</p></div></div>'+
+        '<p class="lf-gh">▸ 누르면 설명이 나와요</p>'+etype(G)+'</div></div>'+
       '<div class="lf-sec" id="sec-사랑">'+loveSec(REP.secs['사랑의유형']||[])+'</div>'+
       '<div class="lf-sec" id="sec-호감도"><div class="lf-shh"><b>호감도 정리<small>Affection</small></b><em>page 2</em></div>'+SEC['호감도'][1](REP.secs['호감도']||[]).join('')+'</div>';
     deck(rd,[repCov+sects(RK.filter(function(k){ return k!=='호감도'; }),REP),p2]);
