@@ -509,6 +509,17 @@ body.em-c .lf-em{color:#d6559a}
 .lf-ety .hot{display:inline-block;margin-left:6px;padding:0 7px;line-height:16px;font-size:10px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:2px}
 .lf-ety .hot.w{background:#fdf6e6;color:#c29a55} .lf-ety .hot.c{background:#eef7fd;color:#6fa6c6}
 .lf-ety .ds{margin:6px 0 0!important;font-size:12.5px;line-height:1.6}
+/* 💗 사랑의 유형 = 이름표 카드 */
+.lf-lvt .c{position:relative;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:24px 14px 12px;margin-top:16px}
+.lf-lvt .c+.c{margin-top:24px}
+.lf-lvt .c.on{background:#fdf1f8;border-color:#f3c4da}
+.lf-lvt .tg{position:absolute;top:-13px;left:12px;display:flex;align-items:center;gap:6px;padding:0 10px 0 4px;line-height:24px;background:#fff;border:1px solid #e1d8cf;border-radius:12px;font-size:12.5px}
+.lf-lvt .tg .ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%}
+.lf-lvt .tg .ic svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lf-lvt .on .tg .ic{background:#fdf1f8;color:#e57aae} .lf-lvt .sub .tg .ic{background:#e5f5fe;color:#6fa6c6} .lf-lvt .surf .tg .ic{background:#f3effc;color:#a99bd3}
+.lf-lvt .tg u{text-decoration:none;font-size:10px;color:var(--mu)}
+.lf-lvt .k{position:absolute;top:-10px;right:12px;padding:0 10px;line-height:20px;border-radius:10px;font-size:11px;border:1px solid #e1d8cf;background:#fff}
+.lf-lvt .k.on{background:#fdf1f8;border-color:#f3c4da;color:#c97fa5} .lf-lvt .k.sub{background:#e5f5fe;border-color:#c2e2f4;color:#6fa6c6} .lf-lvt .k.surf{background:#f3effc;border-color:#ddd3f3;color:#a99bd3}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1069,11 +1080,9 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       '<text x="90" y="12" text-anchor="middle">친밀감 '+I1+'</text><text x="8" y="150">열정 '+P1+'</text><text x="172" y="150" text-anchor="end">헌신 '+C1+'</text></svg>';
     var form=(o['현재형태']||'').trim();
     return '<div class="lf-shh"><b>사랑의 유형<small>Love Style</small></b><em>page 2</em></div>'+
-      '<div class="lf-blk"><div class="lf-lt6"><svg class="hx" viewBox="0 0 100 100"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28"/><polygon points="50,28 69,39 69,61 50,72 31,61 31,39"/></svg><span class="hc">LOVE<br>STYLE</span>'+LT.map(function(t){ var c=t[0]===mn.t?'on':has(t[0],sb.t)?'sub':'', f=t[0]===sf.t, a=t[3]*Math.PI/180;
-          return '<span class="c '+c+(f?' surf':'')+'" style="--px:'+(50+38*Math.sin(a)).toFixed(1)+'%;--py:'+(50-40*Math.cos(a)).toFixed(1)+'%"><i class="tg">'+(c==='on'?'주 유형':c==='sub'?'보조 유형':f?'겉모습':'')+'</i>'+
-            '<svg class="ic" viewBox="0 0 24 24">'+LIC[t[0]]+'</svg><b>'+t[0]+'</b><small>'+t[1]+'</small><em>'+t[2]+'</em><span class="ck">'+(c||f?'✓':'')+'</span></span>'; }).join('')+'</div>'+
-        '<div class="lf-lg"><span><i class="sw on"></i>주 유형</span><span><i class="sw sub"></i>보조 유형</span><span><i class="sw surf"></i>겉으로 보이는 유형</span></div></div>'+
-      '<div class="lf-blk lf-lty">'+[['on','주 유형',mn],['sub','보조 유형',sb],['surf','겉모습',sf]].map(function(q){ return '<div class="r '+q[0]+'"><span class="k">'+q[1]+'</span><div class="ns">'+q[2].t.split(/\s*[,，、/]\s*/).filter(Boolean).map(function(x){ return '<b>'+E(x)+'</b>'; }).join('')+'</div><p class="lf-tx">'+I(q[2].d)+'</p></div>'; }).join('')+'</div>'+
+      '<div class="lf-blk lf-lvt">'+[['on','주 유형',mn],['sub','보조 유형',sb],['surf','겉모습',sf]].map(function(q){ var ns=q[2].t.split(/\s*[,，、/]\s*/).filter(Boolean); if(!ns.length) return '';
+          var mean=ns.map(function(x){ var t=LT.filter(function(y){ return y[0]===x; })[0]; return t?t[1]:''; }).filter(Boolean).join(' · ');
+          return '<div class="c '+q[0]+'"><span class="tg"><span class="ic">'+(LIC[ns[0]]?'<svg viewBox="0 0 24 24">'+LIC[ns[0]]+'</svg>':'')+'</span>'+ns.map(E).join(' · ')+(mean?' <u>'+mean+'</u>':'')+'</span><span class="k '+q[0]+'">'+q[1]+'</span><p class="lf-tx">'+I(q[2].d)+'</p></div>'; }).join('')+'</div>'+
       '<div class="lf-shh" style="margin-top:4px"><b>사랑의 삼각형<small>Triangle</small></b><em>page 2</em></div>'+
       '<div class="lf-blk lf-trw">'+svg+'<div class="lf-frm"><span class="cap">現在の形 · 현재 형태</span><b class="now">♡ '+E(form)+'</b>'+
         '<div class="lf-fl"><span class="hd"></span><span class="hd">친밀감</span><span class="hd">열정</span><span class="hd">헌신</span>'+LF.map(function(t,k){ var f=LFC[k];

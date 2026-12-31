@@ -85,7 +85,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .d4 .c.on .tg .ic{background:#fdf1f8;color:#e57aae} .d4 .c.sub .tg .ic{background:#e5f5fe;color:#6fa6c6} .d4 .c.surf .tg .ic{background:var(--lv);color:var(--lv2)}
 .d4 .tg u{text-decoration:none;font-size:10px;color:var(--mu)}
 .d4 .k{position:absolute;top:-10px;right:12px;text-shadow:none}
-.d4 .c.on{background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d4 .c.on{background:#fdf1f8;border-color:#f3c4da;text-shadow:none} .d4 .x{background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .d4 .dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .d4 .dots span{display:flex;flex-direction:column;align-items:center;font-size:9.5px;line-height:14px;color:#c4bbb2}
 .d4 .dots .ic{width:24px;height:24px;background:#f6f4f1;margin-bottom:2px}
@@ -125,8 +125,7 @@ var V={
    '<div class="ar">속을 열어 보면</div>'+
    '<div class="in"><div class="h">'+ic(MN.t)+'<b>'+m[0]+' · '+m[1]+'</b><span class="pl on" style="margin-left:auto">주 유형</span></div>'+T(MN.d)+
    '<div class="sb"><div class="h">'+P('보조','sub')+SB.t.map(function(n){ return P(n,''); }).join('')+'</div>'+T(SB.d)+'</div></div>',
- d4:[['on','주 유형',[MN.t],MN.d],['sub','보조 유형',SB.t,SB.d],['surf','겉모습',[SF.t],SF.d]].map(function(q){ return '<div class="c '+q[0]+'"><span class="tg">'+ic(q[2][0])+q[2].join(' · ')+' <u>'+q[2].map(function(n){ return lt(n)[1]; }).join(' · ')+'</u></span><span class="pl '+q[0]+' k">'+q[1]+'</span>'+T(q[3])+'</div>'; }).join('')+
-   '<div class="dots">'+LT.map(function(t){ return '<span class="'+cl(t[0])+'">'+ic(t[0])+t[0]+'</span>'; }).join('')+'</div>'};
+ d4:[['on','주 유형',[MN.t],MN.d],['sub','보조 유형',SB.t,SB.d],['surf','겉모습',[SF.t],SF.d]].map(function(q){ return '<div class="c '+q[0]+'"><span class="tg">'+ic(q[2][0])+q[2].join(' · ')+' <u>'+q[2].map(function(n){ return lt(n)[1]; }).join(' · ')+'</u></span><span class="pl '+q[0]+' k">'+q[1]+'</span>'+T(q[3])+'</div>'; }).join('')};
 document.getElementById('list').innerHTML=Object.keys(V).map(function(k){ return '<div class="d-v '+k+'">'+V[k]+'</div>'; }).join('');
 var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
  this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
