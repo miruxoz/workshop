@@ -580,9 +580,14 @@ body.em-c .lf-em{color:#d6559a}
 #sec-감정지표{padding-bottom:13px!important}
 #sec-사랑{padding-bottom:43px!important}
 .lf-blk.lf-ifw:not(:last-child){padding-bottom:6px}
+/* 📏 무의식도 칸 사이 72px */
+#uncD #sec-무의식관계키워드{padding-bottom:9px!important}
+#uncD #sec-머릿속점유율,#uncD #sec-몸이기억하는것{padding-bottom:1px!important}
+#uncD #sec-무의식신호{padding-bottom:6px!important}
+#uncD #sec-세이사용설명서,#uncD #sec-위시리스트,#uncD #sec-수면기록{padding-bottom:32px!important}
 /* 📏 여백 통일 (칸 사이 · 제목 아래) */
 .lf-sec{padding-top:40px!important}
-.lf-cover + .lf-sec{padding-top:8px!important}
+.lf-cover + .lf-sec{padding-top:44px!important}
 body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-sec:has(.lf-blk){padding-bottom:0}
 .lf-shh.lf-sub2{margin-top:57px!important}
@@ -894,9 +899,9 @@ body.st-o .lf-cover .lf-stw .st{border-radius:50%;width:72px;height:72px;box-siz
 body.st-o .lf-cover .lf-stw .st small{font-size:10.5px;letter-spacing:0;margin-top:2px;max-width:56px;text-align:center;line-height:1.2}
 body.st-o .lf-cover .lf-stw{top:14px;left:40%}
 .lf-cover .st{display:inline-block;transform:rotate(-8deg)}
-.lf-sum{position:absolute;right:-4px;top:-6px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:10px 12px 8px;line-height:22px;
-  background-image:repeating-linear-gradient(transparent 0 21px,rgba(229,122,174,.18) 21px 22px);background-position:0 31px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
-.lf-sum .ti{color:var(--ac2);font-size:10px;letter-spacing:.1em;display:block}
+.lf-sum{position:absolute;right:-4px;top:-6px;width:44%;transform:rotate(3deg);background:#fff3f8;border:1px solid rgba(0,0,0,.1);box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 12px 21px!important;line-height:22px;
+  background-image:repeating-linear-gradient(transparent 0 21px,rgba(229,122,174,.18) 21px 22px);background-position:0 0;background-origin:padding-box;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.lf-sum .ti{color:var(--ac2);font-size:10px;letter-spacing:.1em;display:block;line-height:22px;height:22px}
 .lf-sum::before{content:"";position:absolute;right:18px;top:-18px;width:28px;height:41px;background:url(kimitsu/deco/pin-pink.png) 0 0/contain no-repeat;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.15));z-index:2}
 
 /* 꺼낸 쪽지 */
@@ -1183,7 +1188,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         '<div class="lf-blk lf-usl">'+ks.filter(function(k){ return k!=='수면 질'; }).map(function(k){ return '<div class="r"><span>'+E(k)+'</span><div class="lf-tx">'+I(o[k])+'</div></div>'; }).join('')+'</div>']; }],
     '꿈기록':['Dream',function(L){ var t=L.join(' '); return [/^해당\s*없음/.test(t)?'<div class="lf-blk lf-none">— 해당 없음 —</div>':'<div class="lf-blk lf-udr"><img class="bear a" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear.png" alt=""><img class="bear b" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear3.png" alt=""><span class="cap">DREAM · 꿈 기록</span><p class="lf-tx">'+I(t)+'</p></div>']; }]
   };
-  var NAME={'핵심심리':'핵심 심리','핵심욕구와두려움':'핵심 욕구와 두려움','내면의충돌':'내면의 충돌','애착유형':'애착 유형','무의식신호':'무의식 신호','스스로에게하는거짓말':'스스로에게 하는 거짓말','만약':'만약에','호감도':'호감도 정리',
+  var NAME={'핵심심리':'핵심 심리','핵심욕구와두려움':'핵심 욕구와 두려움','내면의충돌':'갈등','애착유형':'애착 유형','무의식신호':'무의식 신호','스스로에게하는거짓말':'스스로에게 하는 거짓말','만약':'만약에','호감도':'호감도 정리',
     '무의식관계키워드':'무의식 관계 키워드','머릿속점유율':'머릿속 점유율','몸이기억하는것':'몸이 기억하는 것','세이사용설명서':'세이 사용설명서','수면기록':'수면 기록','꿈기록':'꿈 기록'};
   var nm=function(k){ return NAME[k]||k; };
 
