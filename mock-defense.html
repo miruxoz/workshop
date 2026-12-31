@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 방어기제</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;--tx:#5e4c3c;--mu:#ab9c8d;--ln:#e1d8cf;--ln2:#d9d0c7;--pk:#fdf1f8;--pk2:#e57aae;--bl:#e5f5fe;--cr:#fdfae6}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.d-bar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 10px;border-bottom:1px solid #f0e6ee;position:sticky;top:0;background:#fff;z-index:9;scrollbar-width:none}
+.d-bar button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;color:#777;flex:none}
+.d-bar button.on{border-color:#a8908f;color:var(--tx);background:var(--cr)}
+.d-bar i{flex:none;width:1px;background:#eee;margin:0 4px}
+.d-pg{width:342px;margin:0 auto;padding:22px 0 60px}
+body.pc .d-pg{width:516px}
+.d-shh{display:flex;justify-content:center;margin-bottom:22px}
+.d-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.d-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.d-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.d-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.d-v{display:none} .v1 .d1,.v2 .d2,.v3 .d3,.v4 .d4,.v5 .d5,.v6 .d6{display:block}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ① 방패 카드 */
+.d1 .c{border:1px solid var(--ln);border-radius:8px;background:#fff;padding:10px 14px 12px}
+.d1 .c+.c{margin-top:10px}
+.d1 .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.d1 .ic{width:26px;height:26px;border-radius:50%;background:var(--pk);color:var(--pk2);display:grid;place-items:center}
+.d1 .ic svg{width:15px;height:15px}
+.d1 .h b{font-weight:normal;font-size:14px}
+.d1 .h small{margin-left:auto;font-size:9.5px;letter-spacing:.14em;color:var(--mu)}
+
+/* ② 회색 땡땡이 머리 (핵심 심리랑 짝) */
+.d2 .c{border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}
+.d2 .c+.c{margin-top:10px}
+.d2 .h{background:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid var(--ln2);padding:3px 12px;display:flex;align-items:center;gap:6px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d2 .h b{font-weight:normal} .d2 .h span{font-size:10px;letter-spacing:.12em;color:var(--mu);margin-left:auto}
+.d2 .h svg{width:14px;height:14px;color:var(--pk2)}
+.d2 .d-tx{padding:9px 12px 11px}
+
+/* ③ 옆 인덱스 탭 */
+.d3 .c{display:grid;grid-template-columns:30px 1fr;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}
+.d3 .c+.c{margin-top:10px}
+.d3 .t{writing-mode:vertical-rl;text-align:center;letter-spacing:.3em;font-size:12.5px;border-right:1px solid var(--ln);display:flex;align-items:center;justify-content:center;padding:8px 0}
+.d3 .c:nth-child(3n+1) .t{background:var(--pk)} .d3 .c:nth-child(3n+2) .t{background:var(--bl)} .d3 .c:nth-child(3n) .t{background:var(--cr)}
+.d3 .d-tx{padding:9px 12px}
+
+/* ④ 겹친 종이 + 마스킹테이프 */
+.d4{padding:6px 4px}
+.d4 .c{position:relative;background:#fff;border:1px solid var(--ln);border-radius:3px;padding:20px 14px 12px;box-shadow:2px 2px 0 rgba(171,156,141,.15)}
+.d4 .c:nth-child(odd){transform:rotate(-.8deg)} .d4 .c:nth-child(even){transform:rotate(.9deg)}
+.d4 .c+.c{margin-top:18px}
+.d4 .tp{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);padding:0 14px;line-height:20px;font-size:12.5px;background:rgba(253,227,239,.85);border-left:1px dashed rgba(229,122,174,.35);border-right:1px dashed rgba(229,122,174,.35)}
+.d4 .c:nth-child(even) .tp{background:rgba(214,237,252,.85);border-color:rgba(120,170,210,.35);transform:translateX(-50%) rotate(2deg)}
+
+/* ⑤ 큰 번호 + 형광펜 */
+.d5 .c{display:grid;grid-template-columns:38px 1fr;gap:4px 8px;padding:12px 0;border-bottom:1px dashed var(--ln2)}
+.d5 .c:first-child{border-top:1px solid var(--tx)}
+.d5 .n{font:22px/26px Mona12,EntergalK,monospace;color:#fff;text-shadow:1px 0 #e57aae,-1px 0 #e57aae,0 1px #e57aae,0 -1px #e57aae,1px 1px #e57aae,-1px -1px #e57aae,1px -1px #e57aae,-1px 1px #e57aae;grid-row:span 2}
+.d5 b{font-weight:normal;justify-self:start;background:linear-gradient(transparent 58%,var(--pk) 58%);padding:0 2px}
+
+/* ⑥ 자물쇠 이름표 */
+.d6 .c{position:relative;border:1px solid var(--ln);border-radius:8px;background:#fff;padding:24px 14px 12px;margin-top:16px}
+.d6 .c+.c{margin-top:22px}
+.d6 .tg{position:absolute;top:-12px;left:12px;display:flex;align-items:center;gap:5px;padding:0 10px 0 8px;line-height:22px;background:#fff;border:1px solid var(--ln);border-radius:4px 11px 11px 4px;font-size:12.5px}
+.d6 .tg svg{width:13px;height:13px;color:var(--pk2)}
+.d6 .tg::after{content:"";width:5px;height:5px;border-radius:50%;border:1px solid var(--ln);margin-left:4px}
+</style></head>
+<body class="v1">
+<div class="d-bar" id="sw"><button data-v="v1" class="on">① 방패 카드</button><button data-v="v2">② 회색 땡땡이</button><button data-v="v3">③ 옆 탭</button><button data-v="v4">④ 겹친 종이</button><button data-v="v5">⑤ 큰 번호</button><button data-v="v6">⑥ 자물쇠 이름표</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
+<div class="d-pg">
+  <div class="d-shh"><b>방어기제<small>Defense</small></b></div>
+  <div id="list"></div>
+</div>
+<script>
+var D=[['유머','상대가 호의의 대가를 묻거나 자신을 상처 입힐까 봐 걱정할 때, 징크스 핑계를 대거나 유리 심장은 버렸다는 농담으로 무거운 공기를 덜어냄. 이는 자신을 숨기기 위함이 아니라 상대가 도망칠 구멍을 만들어주기 위한 이타적 방어기제로 작동함.'],
+['합리화','자기 몫의 푸딩을 다 주고 방 앞까지 따라가는 사적인 애정 행각을 오너 대리의 편식 감독이나 디저트 배달이라는 주장으로서의 업무로 포장함.'],
+['억압','깨어난 상대의 뺨에 난 자국을 쓸어내리고 싶은 강한 충동을 목덜미의 수건을 움켜쥐는 신체적 긴장으로 눌러 참음.']];
+var SH='<svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>', LK='<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+function nn(i){ return '0'+(i+1); }
+function T(t){ return '<p class="d-tx">'+t+'</p>'; }
+var V={
+ d1:function(d,i){ return '<div class="c"><div class="h"><span class="ic">'+SH+'</span><b>'+d[0]+'</b><small>DEFENSE '+nn(i)+'</small></div>'+T(d[1])+'</div>'; },
+ d2:function(d,i){ return '<div class="c"><div class="h">'+SH+'<b>'+d[0]+'</b><span>No.'+nn(i)+'</span></div>'+T(d[1])+'</div>'; },
+ d3:function(d,i){ return '<div class="c"><div class="t">'+d[0]+'</div>'+T(d[1])+'</div>'; },
+ d4:function(d,i){ return '<div class="c"><span class="tp">'+d[0]+'</span>'+T(d[1])+'</div>'; },
+ d5:function(d,i){ return '<div class="c"><span class="n">'+nn(i)+'</span><b>'+d[0]+'</b>'+T(d[1])+'</div>'; },
+ d6:function(d,i){ return '<div class="c"><span class="tg">'+LK+d[0]+'</span>'+T(d[1])+'</div>'; }};
+document.getElementById('list').innerHTML=Object.keys(V).map(function(k){ return '<div class="d-v '+k+'">'+D.map(V[k]).join('')+'</div>'; }).join('');
+var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
+ this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
+</script>
+</body></html>
