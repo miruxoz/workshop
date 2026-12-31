@@ -682,6 +682,16 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-ulet .to,.lf-ulet .fr{color:var(--mu);font-size:12px;line-height:26px}
 .lf-ulet .fr{text-align:right}
 .lf-ulet .lf-tx{font-family:'NostalgicMyoeunHeullim',EntergalK,sans-serif;font-size:14px;line-height:26px!important;margin:0!important}
+/* 🟨 무의식 메모 = 옅은 노란 메모지 한 장씩 */
+.lf-it.lf-mms{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;filter:none}
+.lf-mms .lf-mm{position:relative;background:#fffbe3;border:1px solid #e1d8cf;box-shadow:2px 3px 0 rgba(0,0,0,.06);padding:10px 14px 12px!important;margin:0 0 12px!important;border-bottom:1px solid #e1d8cf!important}
+.lf-mms .lf-mm:nth-child(odd){transform:rotate(-1.2deg)} .lf-mms .lf-mm:nth-child(even){transform:rotate(1deg)}
+.lf-mms .lf-mm:last-child{margin-bottom:0!important}
+.lf-mms .lf-mm::before{content:"";position:absolute;left:50%;top:-7px;width:54px;height:14px;margin-left:-27px;background:rgba(246,191,214,.5);border:1px solid rgba(225,216,207,.8);transform:rotate(-2deg)}
+.lf-mms .ti{display:flex;justify-content:space-between;gap:6px;font-family:EntergalK,Mona12,sans-serif;font-size:12.5px;color:#c97fa5;line-height:20px;margin-bottom:4px}
+.lf-mms .ti em{font-style:normal;color:var(--mu);font-size:11px}
+.lf-mms .lf-cl{font-family:'NostalgicMyoeunHeullim',EntergalK,sans-serif;font-size:14px;line-height:22px;text-align:justify;word-break:break-word;overflow-wrap:anywhere;-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important}
+.lf-uwn h5 .text-emoji[src*="gift_red"]{height:11px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1195,7 +1205,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '무의식관계키워드':['Keyword',function(L){ var q=L.filter(function(l){ return /하고\s*싶은\s*말/.test(l); })[0]||'', kw=L.filter(function(l){ return l!==q; }).join(' / ').split(/\s*\/\s*/);
       var say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^「|」$/g,'');
       kw=kw.filter(Boolean); var PS=[[[50,50]],[[50,18],[50,82]],[[50,16],[20,80],[80,80]],[[22,18],[78,18],[22,82],[78,82]]][Math.min(kw.length,4)-1]||[];
-      return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">— 쿄헤이의 무의식</div></div>']:[]); }],
+      return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">From. 쿄헤이의 무의식</div></div>']:[]); }],
     '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; });
       return ['<div class="lf-blk"><div class="lf-bars">'+it.map(function(x){ return '<span>'+I(x.n)+'</span><i><b style="width:'+x.v+'%"></b></i><em>'+x.v+'%</em>'; }).join('')+'</div></div>'].concat(it.map(function(x){ return row(x.v+'%',x.n,x.c); })); }],
     '몸이기억하는것':['Body',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
@@ -1368,10 +1378,10 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
   function buildUnc(){
     deck(ud,[uncCov+sects(UK,UNC)]);
     uncL.innerHTML=
-    '<div class="lf-it lf-memo hand" style="--x:52%;--y:22px;--w:44%;--r:3deg;--z:8"><h4>MEMO <small>쿄헤이 메모</small></h4>'+memo+'</div>'+
-    '<div class="lf-it lf-cal" style="--x:5%;--y:228px;--w:44%;--r:-1.5deg;--z:6"><div class="lf-calh">PLAN · 계획<span>'+MD.ym+'</span></div>'+plan+'</div>'+
-    '<div class="lf-it lf-slip" style="--x:52%;--y:296px;--w:44%;--r:2deg;--z:7"><div class="k"><span>SEARCH LOG · 검색 기록</span><span>#'+MD.no+'</span></div>'+srch+'</div>'+
-    '<div class="lf-it lf-phone" style="--x:7%;--y:470px;--w:42%;--r:1.5deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
+    '<div class="lf-it lf-mms" style="--x:4%;--y:26px;--w:44%;--r:0deg;--z:8">'+memo+'</div>'+
+    '<div class="lf-it lf-cal" style="--x:53%;--y:30px;--w:43%;--r:1.5deg;--z:6"><div class="lf-calh">PLAN · 계획<span>'+MD.ym+'</span></div>'+plan+'</div>'+
+    '<div class="lf-it lf-slip" style="--x:52%;--y:262px;--w:44%;--r:-1.5deg;--z:7"><div class="k"><span>SEARCH LOG · 검색 기록</span><span>#'+MD.no+'</span></div>'+srch+'</div>'+
+    '<div class="lf-it lf-phone" style="--x:7%;--y:478px;--w:40%;--r:1.5deg;--z:8"><div class="to"><span>To. 세이</span><span>미발송</span></div>'+msgs+'</div>'+
     '';
     pick(uncL);
   }
