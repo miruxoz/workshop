@@ -469,6 +469,17 @@ body.em-c .lf-em{color:#d6559a}
 .lf-atc .nm{margin:28px 0 12px;text-align:center}
 .lf-atc .nm b{display:table;margin:0 auto;padding:2px 26px;font-weight:normal;font-size:14px;line-height:24px;letter-spacing:.2em;border-radius:14px;background:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid #d9d0c7;color:var(--tx);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .lf-sec:has(.lf-atc){padding-bottom:22px}
+/* 스스로에게 하는 거짓말 = 포스트잇(거짓말 + LIE 도장) · 아래 노란 땡땡이 메모(진짜 속마음) */
+.lf-lyp{position:relative;padding:0 6px!important}
+.lf-lyp+.lf-lyp{margin-top:20px}
+.lf-lyp .a{position:relative;background:#fff;border:1px solid #e1d8cf;border-radius:3px;padding:12px 56px 12px 14px;line-height:1.7;font-size:13px;transform:rotate(-1deg);z-index:2;color:#a49dae}
+.lf-lyp .a::before{content:"";position:absolute;left:50%;top:-7px;width:56px;height:14px;margin-left:-28px;background:rgba(221,210,246,.6);transform:rotate(2deg)}
+.lf-lyp .a s{text-decoration:line-through #cbbdf0;text-decoration-thickness:1.5px}
+.lf-lyp .stp{position:absolute;right:9px;top:50%;margin-top:-19px;width:38px;height:38px;border:1px solid #c7b8ef;border-radius:50%;color:#b2a2e6;font-size:10px;line-height:1;letter-spacing:.08em;display:grid;place-items:center;transform:rotate(-12deg);background:rgba(255,255,255,.6)}
+.lf-lyp .b{position:relative;margin:-6px 10px 0 18px;background-color:#fdfae6;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;border:1px solid #e1d8cf;border-radius:3px;padding:16px 14px 12px;transform:rotate(.8deg);z-index:1;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-lyp .b em{display:block;font-style:normal;font-size:10px;line-height:16px;letter-spacing:.14em;color:#a99bd3;margin-bottom:2px}
+.lf-lyp .b .lf-tx{margin:0}
+.lf-sec:has(.lf-lyp){padding-bottom:26px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -958,7 +969,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       return ['<div class="lf-blk lf-atc"><div class="g"><div class="pl"><span class="cx"></span><span class="cy"></span><div class="q">'+['불안형','혼란형','안정형','회피형'].map(function(t){ return '<span class="'+(t===ty?'on':'')+'"><em>'+t+'</em></span>'; }).join('')+'</div></div><span class="ay"></span><span class="ax"></span><i class="yl">불<br>안<br>↑</i><i class="xl">회피 →</i></div><div class="nm"><b>'+I(c[0])+'</b></div><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>']; }],
     '분기점':['Branch',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk"><div class="lf-kt"><span class="no">'+nn(i)+'</span><b>'+I(c[0])+'</b></div><div class="lf-bx"><span style="color:var(--mu)">✕</span><span class="x">'+I(c[1]||'')+'</span><span style="color:var(--ac2)">○</span><span>'+I(c[2]||'')+'</span></div><p class="lf-tx"><span class="lf-ar">↳ </span>'+I(c.slice(3).join(' '))+'</p></div>'; }); }],
     '무의식신호':['Signal',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
-    '스스로에게하는거짓말':['Lies',function(L){ return L.map(function(l,i){ var c=arrow(l); return '<div class="lf-blk lf-ly"><p class="lie"><span>LIE</span><s>'+I(c[0].replace(/^["「“]|["」”]$/g,''))+'</s></p><p class="lf-tx tru"><span>진짜 속마음</span>'+I(c.slice(1).join(' → '))+'</p></div>'; }); }],
+    '스스로에게하는거짓말':['Lies',function(L){ return L.map(function(l,i){ var c=arrow(l); return '<div class="lf-blk lf-lyp"><div class="a"><s>'+I(c[0].replace(/^["「“]|["」”]$/g,''))+'</s><span class="stp">LIE</span></div><div class="b"><em>진짜 속마음</em><p class="lf-tx">'+I(c.slice(1).join(' → '))+'</p></div></div>'; }); }],   /* 📝 포스트잇 + 노란 메모 */
     '만약':['IF',function(L){ return L.map(function(l){ var c=arrow(l); return '<div class="lf-blk"><p class="lf-tx" style="color:var(--fl)">IF. '+I(c[0])+'</p><p class="lf-tx">→ '+I(c.slice(1).join(' → '))+'</p></div>'; }); }],
     '호감도':['Affection',function(L){ var o=kv(L); return [tb('현재 단계',I(o['현재단계']||'')),tb('정합성',I(o['정합성']||'')),tb('다음 계기',I(o['다음계기']||''))]; }],
     '무의식관계키워드':['Keyword',function(L){ var q=L.filter(function(l){ return /하고\s*싶은\s*말/.test(l); })[0]||'', kw=L.filter(function(l){ return l!==q; }).join(' / ').split(/\s*\/\s*/);
