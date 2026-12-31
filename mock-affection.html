@@ -57,7 +57,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .d4 .lad .on i{filter:none;opacity:1;width:34px;height:34px;margin-top:-3px;background:#fdf1f8;border-color:#f3c4da;font-size:18px} .d4 .lad .on{color:#c97fa5}
 .d4 .lad .on::after{content:"지금";position:absolute;top:-17px;font-size:9px;line-height:14px;padding:0 6px;border-radius:7px;background:#e57aae;color:#fff}
 .d4 .c{position:relative;border:1px solid var(--ln);border-radius:8px;background:#fff;padding:20px 14px 12px;margin-top:22px}
-.d4 .c.m{background-color:#eff9f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.d4 .c.m .tag.m{background:#e5f5fe;border-color:#c2e2f4} .d4 .c.m{background-color:#e5f5fe;border-color:#c2e2f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .d4 .nt{font-size:10px;color:var(--mu);text-align:center;margin-top:12px}
 </style></head>
 <body class="v1">
@@ -69,7 +69,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 <script>
 var ST=['🫠','부정'], FIT='수훈선수 인터뷰를 버리고 달려와 잠든 얼굴을 보며 숨을 멈추고 사랑스럽다고 느끼는 등, 행동과 내면 묘사는 이미 자각 단계에 도달해 있음. 스스로 그 감정을 연애 감정이라 명명하지 않고 주장으로서의 챙김이나 징크스로 둘러대고 있어 단계 자체는 부정에 걸쳐 있으나, 사실상 임계점에 다다른 상태임.';
 var NX='세이가 의무감이 아니라 자발적으로 쿄헤이를 찾거나, 푸딩 뚜껑을 따주며 먼저 다가오는 사소한 수용의 행동을 보일 때 즉각 자각으로 넘어갈 것으로 보임<i class="gs">추측</i>';
-var LAD=[['🙂','호감'],['👀','관심'],['🫠','부정'],['💡','자각'],['💗','인정'],['💍','고백']];
+var LAD=[['😒','경계'],['🤝','인정'],['🫣','동요'],['🫠','부정'],['💓','자각'],['💗','진심']];
 function T(t){ return '<p class="d-tx">'+t+'</p>'; }
 var V={
  d1:'<div class="st"><span class="cap">現在の段階 · 현재 단계</span><span class="em">'+ST[0]+'</span><span class="pl">'+ST[1]+'</span></div>'+
@@ -77,7 +77,7 @@ var V={
  d2:'<div class="tb"><div class="r"><span>현재<br>단계</span><div class="now"><i>'+ST[0]+'</i>'+ST[1]+'</div></div><div class="r"><span>정합성</span><div>'+T(FIT)+'</div></div><div class="r"><span>다음<br>계기</span><div>'+T(NX)+'</div></div></div>',
  d3:'<div class="now"><span class="tag">지금</span><div class="h"><i>'+ST[0]+'</i><span class="pl">'+ST[1]+'</span></div>'+T(FIT)+'</div><div class="ar"><span>NEXT</span></div><div class="nx"><span class="tag m">다음 계기</span>'+T(NX)+'</div>',
  d4:'<div class="lad">'+LAD.map(function(l,i){ var k=LAD.map(function(x){ return x[1]; }).indexOf(ST[1]); return '<span class="'+(i<k?'dn':i===k?'on':'')+'"><i>'+l[0]+'</i>'+l[1]+'</span>'; }).join('')+'</div>'+
-   '<div class="c"><span class="tag">정합성</span>'+T(FIT)+'</div><div class="c m"><span class="tag m">다음 계기</span>'+T(NX)+'</div><p class="nt">※ 단계 이름은 예시예요 (정해 주시면 바꿔요)</p>'};
+   '<div class="c"><span class="tag">정합성</span>'+T(FIT)+'</div><div class="c m"><span class="tag m">다음 계기</span>'+T(NX)+'</div>'};
 document.getElementById('list').innerHTML=Object.keys(V).map(function(k){ return '<div class="d-v '+k+'">'+V[k]+'</div>'; }).join('');
 var S={v:'v1',w:''}; document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=b.dataset.v!==undefined?'v':'w';
  this.querySelectorAll('button').forEach(function(x){ if((x.dataset.v!==undefined)===(key=='v')) x.classList.toggle('on',x===b); }); S[key]=b.dataset[key]; document.body.className=[S.v,S.w].filter(Boolean).join(' '); };
