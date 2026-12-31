@@ -442,6 +442,13 @@ body.em-c .lf-em{color:#d6559a}
 .lf-cfr{margin:0!important;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .lf-cfr i{font-style:normal;font-size:10.5px;color:var(--mu);margin-right:4px}
 @media (max-width:780px){ .lf-cf .bear.a{width:52px;left:-20px;top:-24px} .lf-cf .bear.b{width:54px;right:-18px;bottom:-22px} .lf-cf{padding:22px 12px 28px} }
+/* 방어기제 = 자물쇠 이름표 카드 */
+.lf-dfc{position:relative;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:24px 14px 12px!important;margin:16px 0 0}
+.lf-dfc+.lf-dfc{margin-top:22px}
+.lf-dfc .tg{position:absolute;top:-12px;left:12px;display:flex;align-items:center;gap:5px;padding:0 10px 0 8px;line-height:22px;background:#fff;border:1px solid #e1d8cf;border-radius:4px 11px 11px 4px;font-size:12.5px;color:var(--tx)}
+.lf-dfc .tg svg{width:13px;height:13px;fill:none;stroke:var(--ac2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lf-dfc .tg::after{content:"";width:5px;height:5px;border-radius:50%;border:1px solid #e1d8cf;margin-left:4px}
+.lf-sec:has(.lf-dfc){padding-bottom:22px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -926,7 +933,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       var w=wn[0]?0:1, sd=function(k,win){ return '<div class="s '+(win?'w':'l')+'"><em>'+(win?'WIN':'LOSE')+'</em>'+I(cl(ab[k]))+'</div>'; };   // 이긴 마음 = 늘 위
       return '<div class="lf-cfo"><div class="lf-cfv">'+sd(w,1)+sd(1-w,0)+'<span class="hrt"><svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>VS</span></span></div><p class="lf-tx lf-cfr"><i>→</i>'+I(c.slice(1).join(' '))+'</p></div>'; })
       .join('').replace(/^/,'<div class="lf-blk"><div class="lf-cf"><img class="bear a" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear.png" alt=""><img class="bear b" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear3.png" alt="">')+'</div></div>']; }],   /* 🧸 곰 카드 한 장에 충돌 전부 */
-    '방어기제':['Defense',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-dt'+(i===0?' first':'')+'"><span class="k">'+I(c[0])+'</span><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],
+    '방어기제':['Defense',function(L){ return L.map(function(l,i){ var c=pipe(l); return '<div class="lf-blk lf-dfc"><span class="tg"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'+I(c[0])+'</span><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>'; }); }],   /* 🔒 자물쇠 이름표 */
     '애착유형':['Attach',function(L){ var c=pipe(L[0]||''), ty=['안정형','불안형','회피형','혼란형'].filter(function(t){ return c[0].indexOf(t)>-1; })[0]||'',
         DS={'안정형':'가까워지는 것도, 혼자 있는 것도 편안한 사람.<br>상대를 믿고 기다릴 줄 안다.','불안형':'버려질까 봐 늘 마음이 쓰이는 사람.<br>확인받고 싶고, 작은 신호에도 흔들린다.','회피형':'너무 가까워지면 숨이 막히는 사람.<br>혼자 해결하려 하고 한 발 물러선다.','혼란형':'다가가고 싶으면서도 무서운 사람.<br>가까워지면 밀어내고, 멀어지면 붙잡는다.'};
       return ['<div class="lf-blk lf-qd"><div class="lf-qg">'+['불안형','혼란형','안정형','회피형'].map(function(t){ return '<span class="'+(t===ty?'on':'')+'">'+t+'</span>'; }).join('')+'<i class="md"></i><i class="yl">↑<br>불<br>안</i><i class="xl">회피 →</i></div><div class="lf-qr"><b>'+I(c[0])+'</b>'+(DS[ty]?'<p>'+DS[ty]+'</p>':'')+'</div></div>','<div class="lf-blk"><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div>']; }],
@@ -948,7 +955,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         .concat(['<div class="lf-blk lf-tb"><span>수면 질</span><div class="lf-chips">'+['푹 잠','얕은 잠','거의 못 잠','안 잠'].map(function(t){ return '<span class="'+(q===t?'on':'')+'">'+t+'</span>'; }).join('')+'</div></div>']); }],
     '꿈기록':['Dream',function(L){ var t=L.join(' '); return [/^해당\s*없음/.test(t)?'<div class="lf-blk lf-none">— 해당 없음 —</div>':'<div class="lf-blk"><p class="lf-tx">'+I(t)+'</p></div>']; }]
   };
-  var NAME={'핵심심리':'핵심 심리','핵심욕구와두려움':'핵심 욕구와 두려움','내면의충돌':'내면의 충돌','애착유형':'애착 유형','무의식신호':'무의식 신호','스스로에게하는거짓말':'스스로에게 하는 거짓말','만약':'만약에 if','호감도':'호감도 정리',
+  var NAME={'핵심심리':'핵심 심리','핵심욕구와두려움':'핵심 욕구와 두려움','내면의충돌':'내면의 충돌','애착유형':'애착 유형','무의식신호':'무의식 신호','스스로에게하는거짓말':'스스로에게 하는 거짓말','만약':'만약에','호감도':'호감도 정리',
     '무의식관계키워드':'무의식 관계 키워드','머릿속점유율':'머릿속 점유율','몸이기억하는것':'몸이 기억하는 것','세이사용설명서':'세이 사용설명서','수면기록':'수면 기록','꿈기록':'꿈 기록'};
   var nm=function(k){ return NAME[k]||k; };
 
