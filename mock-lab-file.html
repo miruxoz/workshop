@@ -749,8 +749,8 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 /* 🧠 뇌구조 · 🫀 몸 하트 */
 .lf-brw,.lf-bdw{border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:16px 16px 10px!important}
 .lf-brs{display:block;width:100%;max-width:270px;margin:0 auto 6px}
-.lf-brs .rg{cursor:pointer} .lf-brs .rg path{fill:#fff;stroke:#5e4c3c;stroke-width:1.6;stroke-linejoin:round}
-.lf-brs .rg.on path{fill:#fdf1f6}
+.lf-brs .rg{cursor:pointer} .lf-brs .rg path,.lf-brs .rg ellipse{fill:#fff;stroke:#5e4c3c;stroke-width:1.6;stroke-linejoin:round}
+.lf-brs .rg.on path,.lf-brs .rg.on ellipse{fill:#fdf1f6}
 .lf-brs text{font-family:EntergalK,Mona12,sans-serif;fill:#5e4c3c;text-anchor:middle;pointer-events:none}
 .lf-brw .lg .r{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:5px 2px;border-top:1px solid #f1e8df;cursor:pointer}
 .lf-brw .lg .r:first-child{border-top:0}
@@ -760,6 +760,7 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-bds{display:block;width:150px;margin:0 auto 6px}
 .lf-bds .ht{cursor:pointer} .lf-bds .ht path{fill:#fff;stroke:#e1a3c1;stroke-width:1.2} .lf-bds .ht.on path{fill:#fbd7e7}
 .lf-bds .ht text{font:9px EntergalK,Mona12,sans-serif;fill:#5e4c3c;text-anchor:middle;pointer-events:none}
+.lf-bdw .lst{display:none}
 .lf-bdw .lst .r{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-top:1px solid #f1e8df;cursor:pointer}
 .lf-bdw .lst .r:first-child{border-top:0}
 .lf-bdw .lst .r>span{width:20px;height:20px;border-radius:50%;border:1px solid #e1d8cf;background:#fff;display:grid;place-items:center;font-size:10px;margin-top:1px} .lf-bdw .lst .r.on>span{background:#fbd7e7}
@@ -1451,16 +1452,22 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
 
   /* 🧠 뇌구조 (구름 칸 · 등수대로 크기) + 🫀 몸 하트 */
   var KIMG='https://miruxoz.github.io/workshop/kyonya/img/';
-  var BLAY={1:[[190,160,112,90]],2:[[176,158,104,86],[314,162,28,74]],3:[[178,164,96,72],[190,60,96,30],[314,166,28,72]],4:[[184,164,88,70],[190,60,96,30],[314,166,28,70],[72,166,32,64]],5:[[184,156,88,64],[190,58,96,28],[314,160,28,68],[72,160,32,62],[186,256,78,24]]};
-  function cloudD(cx,cy,rx,ry){ var per=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))), n=Math.max(10,Math.floor(per/15)), P=[];
-    for(var i=0;i<n;i++) P.push([cx+rx*Math.cos(2*Math.PI*i/n),cy+ry*Math.sin(2*Math.PI*i/n)]);
-    var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
-    for(i=0;i<n;i++){ var a=P[i], b=P[(i+1)%n], r=(Math.hypot(b[0]-a[0],b[1]-a[1])*.56).toFixed(1); d+=' A'+r+' '+r+' 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1); } return d+'Z'; }
-  function brainSVG(it){ var n=Math.min(5,Math.max(1,it.length)), lay=BLAY[n];
-    return '<svg class="lf-brs" viewBox="0 0 400 493"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+it.slice(0,5).map(function(x,i){ var g=lay[i], nm=x.n.replace(/<[^>]+>/g,''), ln=[nm];
-      if(nm.length*11>g[2]*1.7&&nm.indexOf(' ')>-1){ var sp=[], m; for(var k=0;k<nm.length;k++) if(nm[k]===' ') sp.push(k); m=sp.reduce(function(p,c){ return Math.abs(c-nm.length/2)<Math.abs(p-nm.length/2)?c:p; }); ln=[nm.slice(0,m),nm.slice(m+1)]; }
-      var fs=Math.min(22,Math.max(13,Math.floor(g[2]*1.7/Math.max.apply(null,ln.map(function(t){ return t.length; }))*1.1))); if(g[3]<32) fs=Math.min(fs,16);
-      return '<g class="rg'+(i?'':' on')+'" data-bi="'+i+'"><path d="'+cloudD(g[0],g[1],g[2],g[3])+'"/>'+ln.map(function(t,k){ return '<text x="'+g[0]+'" y="'+(g[1]+fs*.35+(k-(ln.length-1)/2)*fs*1.15).toFixed(1)+'" style="font-size:'+fs+'px">'+E(t)+'</text>'; }).join('')+'</g>'; }).join('')+'</svg>'; }
+  var BC=[186,160,76,58,9], BBD={top:[-154,-26,48],front:[-18,44,44],back:[136,198,44],bot:[54,126,36]}, BOR={1:[],2:['top'],3:['top','front'],4:['top','front','back'],5:['top','front','back','bot']};
+  function bP(a,rx,ry){ var r=a*Math.PI/180; return [BC[0]+rx*Math.cos(r),BC[1]+ry*Math.sin(r)]; }
+  function bandD(nm){ var b=BBD[nm], a0=b[0], a1=b[1], w=b[2], ri=[BC[2]+BC[4],BC[3]+BC[4]], ro=[ri[0]+w,ri[1]+w], m=Math.max(8,Math.floor((a1-a0)/5)), out=[], inn=[], i;
+    for(i=0;i<=m;i++){ out.push(bP(a0+(a1-a0)*i/m,ro[0],ro[1])); inn.push(bP(a1-(a1-a0)*i/m,ri[0],ri[1])); }
+    var oo=out.filter(function(_,k){ return k%3===0; }); if(oo[oo.length-1]!==out[m]) oo.push(out[m]);
+    var pts=oo.concat(inn), K=oo.length, n=pts.length, d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(i=0;i<n;i++){ var a=pts[i], c=pts[(i+1)%n]; if(i>=K&&i<K+inn.length-1){ d+=' L'+c[0].toFixed(1)+' '+c[1].toFixed(1); continue; }
+      var r=(Math.hypot(c[0]-a[0],c[1]-a[1])*.56).toFixed(1); d+=' A'+r+' '+r+' 0 0 1 '+c[0].toFixed(1)+' '+c[1].toFixed(1); }
+    return d+'Z'; }
+  function bChunks(nm,k){ var out=[]; nm.split(' ').forEach(function(w){ while(w.length>k){ out.push(w.slice(0,k)); w=w.slice(k); } if(out.length&&out[out.length-1].length+1+w.length<=k) out[out.length-1]+=' '+w; else if(w) out.push(w); }); return out; }
+  function brainSVG(it){ var n=Math.min(5,Math.max(1,it.length));
+    return '<svg class="lf-brs" viewBox="0 0 400 493"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+it.slice(0,5).map(function(x,i){ var nm=x.n.replace(/<[^>]+>/g,''), cx, cy, fs, ln, path;
+      if(!i){ cx=BC[0]; cy=BC[1]; fs=22; ln=[nm]; path='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+BC[2]+'" ry="'+BC[3]+'"/>'; }
+      else { var bn=BOR[n][i-1], b=BBD[bn], p=bP((b[0]+b[1])/2,BC[2]+BC[4]+b[2]/2,BC[3]+BC[4]+b[2]/2); cx=p[0]; cy=p[1]; path='<path d="'+bandD(bn)+'"/>';
+        if(bn==='top'||bn==='bot'){ ln=nm.length>9?bChunks(nm,9):[nm]; fs=ln.length>1?15:16; } else { ln=bChunks(nm,3); fs=13; } }
+      return '<g class="rg'+(i?'':' on')+'" data-bi="'+i+'">'+path+ln.map(function(t,k){ return '<text x="'+cx.toFixed(1)+'" y="'+(cy+fs*.35+(k-(ln.length-1)/2)*fs*1.12).toFixed(1)+'" style="font-size:'+fs+'px">'+E(t)+'</text>'; }).join('')+'</g>'; }).join('')+'</svg>'; }
   var KSP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
   function bodySVG(L){ var dots=[];
     L.forEach(function(l,j){ var part=pipe(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
