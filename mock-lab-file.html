@@ -582,7 +582,7 @@ body.em-c .lf-em{color:#d6559a}
 .lf-blk.lf-ifw:not(:last-child){padding-bottom:6px}
 /* 📏 무의식도 칸 사이 72px */
 #uncD #sec-무의식관계키워드{padding-bottom:32px!important}
-#uncD #sec-머릿속점유율,#uncD #sec-몸이기억하는것{padding-bottom:1px!important}
+#uncD #sec-머릿속점유율,#uncD #sec-몸이기억하는것{padding-bottom:32px!important}
 #uncD #sec-무의식신호{padding-bottom:6px!important}
 #uncD #sec-세이사용설명서,#uncD #sec-위시리스트,#uncD #sec-수면기록{padding-bottom:32px!important}
 /* 📏 여백 통일 (칸 사이 · 제목 아래) */
@@ -746,6 +746,24 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 .lf-ucol>.lf-it{position:relative!important;left:auto!important;top:auto!important;width:auto!important;margin:0 0 26px!important}
 .lf-ucol>.lf-it:last-child{margin-bottom:0!important}
 @media (max-width:780px){ .lf-ucw,.lf-ucol{display:contents} .lf-ucol>.lf-it{margin:0 4px!important} .lf-mms{order:1} .lf-plt{order:2} .lf-srch{order:3} .lf-uns{order:4} }
+/* 🧠 뇌구조 · 🫀 몸 하트 */
+.lf-brw,.lf-bdw{border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:16px 16px 10px!important}
+.lf-brs{display:block;width:100%;max-width:270px;margin:0 auto 6px}
+.lf-brs .rg{cursor:pointer} .lf-brs .rg path{fill:#fff;stroke:#5e4c3c;stroke-width:1.6;stroke-linejoin:round}
+.lf-brs .rg.on path{fill:#fdf1f6}
+.lf-brs text{font-family:EntergalK,Mona12,sans-serif;fill:#5e4c3c;text-anchor:middle;pointer-events:none}
+.lf-brw .lg .r{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:5px 2px;border-top:1px solid #f1e8df;cursor:pointer}
+.lf-brw .lg .r:first-child{border-top:0}
+.lf-brw .lg .r i{width:12px;height:12px;border-radius:50%;border:1px solid #d9d0c7;background:#fff} .lf-brw .lg .r.on i{background:#fbd7e7}
+.lf-brw .lg .r em{font-style:normal;font-size:12px;color:#c97fa5}
+.lf-brw .lg .c{display:none;line-height:21px;padding:0 0 8px 20px;margin:0} .lf-brw .lg .r.on+.c{display:block}
+.lf-bds{display:block;width:150px;margin:0 auto 6px}
+.lf-bds .ht{cursor:pointer} .lf-bds .ht path{fill:#fff;stroke:#e1a3c1;stroke-width:1.2} .lf-bds .ht.on path{fill:#fbd7e7}
+.lf-bds .ht text{font:9px EntergalK,Mona12,sans-serif;fill:#5e4c3c;text-anchor:middle;pointer-events:none}
+.lf-bdw .lst .r{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-top:1px solid #f1e8df;cursor:pointer}
+.lf-bdw .lst .r:first-child{border-top:0}
+.lf-bdw .lst .r>span{width:20px;height:20px;border-radius:50%;border:1px solid #e1d8cf;background:#fff;display:grid;place-items:center;font-size:10px;margin-top:1px} .lf-bdw .lst .r.on>span{background:#fbd7e7}
+.lf-bdw .lst .r b{font-weight:normal;color:#c97fa5;display:block} .lf-bdw .lst .r p{margin:0;line-height:21px}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1260,9 +1278,9 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       var say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^「|」$/g,'');
       kw=kw.filter(Boolean); var PS=[[[50,50]],[[50,18],[50,82]],[[50,16],[20,80],[80,80]],[[22,18],[78,18],[22,82],[78,82]]][Math.min(kw.length,4)-1]||[];
       return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">From. 쿄헤이의 무의식</div></div>']:[]); }],
-    '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; });
-      return ['<div class="lf-blk"><div class="lf-bars">'+it.map(function(x){ return '<span>'+I(x.n)+'</span><i><b style="width:'+x.v+'%"></b></i><em>'+x.v+'%</em>'; }).join('')+'</div></div>'].concat(it.map(function(x){ return row(x.v+'%',x.n,x.c); })); }],
-    '몸이기억하는것':['Body',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
+    '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; }).sort(function(a,b){ return b.v-a.v; });
+      return ['<div class="lf-blk lf-brw">'+brainSVG(it)+'<div class="lg">'+it.map(function(x,i){ return '<div class="r'+(i?'':' on')+'" data-bi="'+i+'"><i></i><span>'+I(x.n)+'</span><em>'+x.v+'%</em></div><div class="c lf-tx">'+I(x.c)+'</div>'; }).join('')+'</div></div>']; }],
+    '몸이기억하는것':['Body',function(L){ return ['<div class="lf-blk lf-bdw">'+bodySVG(L)+'<div class="lst">'+L.map(function(l,j){ var c=pipe(l); return '<div class="r'+(j?'':' on')+'" data-bi="'+j+'"><span>'+(j+1)+'</span><div><b>'+I(c[0])+'</b><p class="lf-tx">'+I(c.slice(1).join(' '))+'</p></div></div>'; }).join('')+'</div></div>']; }],
     '세이사용설명서':['Manual',function(L){ return ['<div class="lf-blk lf-uman">'+L.map(function(l,i){ var c=arrow(l); return '<div class="it"><span class="no">'+(i+1)+'.</span><p class="lf-tx sg">'+I(c[0])+'</p><div class="mn"><p class="lf-tx">'+I(c.slice(1).join(' → '))+'</p></div></div>'; }).join('')+'</div>']; }],
     '위시리스트':['Wish',function(L){ var WE=['https://i.imgur.com/NMEZj77.gif', 'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/gift_red.gif', 'https://64.media.tumblr.com/dcb8c1b66015a3dac1c8450d574d34f1/1d7dff280dffe7e9-07/s75x75_c1/cb0948a18e86b2a56e10f6c56a5ce0ba328d9e45.gifv']; return ['<div class="lf-blk lf-uwn">'+L.map(function(l,i){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/)||[0,'',l], e=/해\s*줬으면/.test(m[1])?WE[2]:/사\s*주고/.test(m[1])?WE[1]:/해\s*주고/.test(m[1])?WE[0]:''; return '<h5>'+(e?'<img class="text-emoji" src="'+e+'" alt="">':'')+I(m[1])+'</h5><ul>'+m[2].split(/\s*,\s*/).filter(Boolean).map(function(x){ return '<li class="lf-tx">'+I(x)+'</li>'; }).join('')+'</ul>'; }).join('')+'</div>']; }],
     '수면기록':['Sleep',function(L){ var o={}, ks=[]; var SL=['잠든 시각','뒤척임 횟수','깬 횟수와 이유']; pipe(L.join(' | ')).forEach(function(p,j){ var m=p.match(/^([^\d:：(][^:：(]{0,11}?)\s*[:：]\s*(.*)$/), k=m?m[1]:SL[j]||('기타'+j); o[k]=m?m[2]:p; ks.push(k); }); var q=o['수면 질']||'';
@@ -1421,6 +1439,27 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     go(rd,rd._at,true); pick(repL); if(window.lfSkApply) lfSkApply(repL);
   }
 
+
+  /* 🧠 뇌구조 (구름 칸 · 등수대로 크기) + 🫀 몸 하트 */
+  var KIMG='https://miruxoz.github.io/workshop/kyonya/img/';
+  var BLAY={1:[[190,160,112,90]],2:[[176,158,104,86],[314,162,28,74]],3:[[178,164,96,72],[190,60,96,30],[314,166,28,72]],4:[[184,164,88,70],[190,60,96,30],[314,166,28,70],[72,166,32,64]],5:[[184,156,88,64],[190,58,96,28],[314,160,28,68],[72,160,32,62],[186,256,78,24]]};
+  function cloudD(cx,cy,rx,ry){ var per=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))), n=Math.max(10,Math.floor(per/15)), P=[];
+    for(var i=0;i<n;i++) P.push([cx+rx*Math.cos(2*Math.PI*i/n),cy+ry*Math.sin(2*Math.PI*i/n)]);
+    var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+    for(i=0;i<n;i++){ var a=P[i], b=P[(i+1)%n], r=(Math.hypot(b[0]-a[0],b[1]-a[1])*.56).toFixed(1); d+=' A'+r+' '+r+' 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1); } return d+'Z'; }
+  function brainSVG(it){ var n=Math.min(5,Math.max(1,it.length)), lay=BLAY[n];
+    return '<svg class="lf-brs" viewBox="0 0 400 493"><image href="'+KIMG+'kvb-head.png" width="400" height="493"/>'+it.slice(0,5).map(function(x,i){ var g=lay[i], nm=x.n.replace(/<[^>]+>/g,''), ln=[nm];
+      if(nm.length*11>g[2]*1.7&&nm.indexOf(' ')>-1){ var sp=[], m; for(var k=0;k<nm.length;k++) if(nm[k]===' ') sp.push(k); m=sp.reduce(function(p,c){ return Math.abs(c-nm.length/2)<Math.abs(p-nm.length/2)?c:p; }); ln=[nm.slice(0,m),nm.slice(m+1)]; }
+      var fs=Math.min(22,Math.max(13,Math.floor(g[2]*1.7/Math.max.apply(null,ln.map(function(t){ return t.length; }))*1.1))); if(g[3]<32) fs=Math.min(fs,16);
+      return '<g class="rg'+(i?'':' on')+'" data-bi="'+i+'"><path d="'+cloudD(g[0],g[1],g[2],g[3])+'"/>'+ln.map(function(t,k){ return '<text x="'+g[0]+'" y="'+(g[1]+fs*.35+(k-(ln.length-1)/2)*fs*1.15).toFixed(1)+'" style="font-size:'+fs+'px">'+E(t)+'</text>'; }).join('')+'</g>'; }).join('')+'</svg>'; }
+  var KSP=[[/손목/,[26,372]],[/손|검지|엄지|손가락|손끝/,[20,414]],[/팔꿈치|팔뚝/,[30,300]],[/팔/,[40,222]],[/어깨/,[52,140]],[/가슴|심장/,[120,178]],[/배|명치/,[120,262]],[/허리/,[120,305]],[/등/,[120,210]],[/목덜미|목/,[120,112]],[/입술|입/,[120,80]],[/볼|뺨/,[104,64]],[/귀/,[84,54]],[/눈/,[120,50]],[/이마|머리|정수리/,[120,20]],[/허벅지/,[82,470]],[/무릎/,[80,560]],[/발/,[72,740]]];
+  function bodySVG(L){ var dots=[];
+    L.forEach(function(l,j){ var part=pipe(l)[0]||'', side=/양|두|모두/.test(part)?2:/왼/.test(part)?1:0;
+      part.split(/과|와|,|·|및|\s+/).forEach(function(w){ var hit=KSP.filter(function(x){ return x[0].test(w); })[0]; if(!hit) return; var x=hit[1][0], y=hit[1][1];
+        (x===120?[x]:side===2?[x,240-x]:side===1?[240-x]:[x]).forEach(function(X){ if(dots.some(function(d){ return d.j===j&&d.x0===X&&d.y0===y; })) return;
+          var k=dots.filter(function(d){ return Math.abs(d.x0-X)<20&&Math.abs(d.y-y)<40; }).length; dots.push({j:j,x0:X,y0:y,x:X,y:y-k*42}); }); }); });
+    return '<svg class="lf-bds" viewBox="0 0 240 764"><image href="'+KIMG+'kvb-body.png" width="240" height="764"/>'+dots.map(function(d){ return '<g class="ht'+(d.j?'':' on')+'" data-bi="'+d.j+'" transform="translate('+(d.x-22)+','+(d.y-22)+') scale(1.8)"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><text x="12" y="15.5">'+(d.j+1)+'</text></g>'; }).join('')+'</svg>'; }
+  document.addEventListener('click',function(e){ var t=e.target.closest('.lf-brw [data-bi],.lf-bdw [data-bi]'); if(!t) return; var w=t.closest('.lf-brw,.lf-bdw'), i=t.dataset.bi; w.querySelectorAll('[data-bi]').forEach(function(x){ x.classList.toggle('on',x.dataset.bi===i); }); });
   /* ---------- 🧠 무의식 ---------- */
   var UK=['무의식관계키워드','머릿속점유율','몸이기억하는것','무의식신호','세이사용설명서','위시리스트','수면기록','꿈기록'];
   var ud=document.getElementById('uncD'), uncCov=cov('UNCONSCIOUS ACCESS','無意識閲覧','사쿠라바 쿄헤이 무의식 열람',(UNC.secs['한줄총평']||[''])[0],'');
