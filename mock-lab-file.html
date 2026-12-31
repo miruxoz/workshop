@@ -664,6 +664,14 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 @media (max-width:780px){ .lf-udr .bear.a{width:52px;left:-20px;top:-24px} .lf-udr .bear.b{width:54px;right:-18px;bottom:-22px} }
 .lf-uql{margin:40px auto 14px!important}
 .lf-uman .it+.it{margin-top:26px}
+/* 🎁 위시리스트 = 체크 줄노트 */
+.lf-uwn{position:relative;border:1px solid #e1d8cf;background-color:#fff;background-image:repeating-linear-gradient(transparent 0 25px,#e9e1d9 25px 26px);background-position:0 0;background-origin:padding-box;padding:26px 14px 25px 42px!important;margin-top:4px;line-height:26px}
+.lf-uwn h5{margin:0;font-weight:normal;font-size:13px;line-height:26px;height:26px;color:#c97fa5;margin-left:-6px}
+.lf-uwn h5 .text-emoji{height:20px;margin:0 4px 0 0;position:relative;top:-1px}
+.lf-uwn h5:not(:first-child){margin-top:26px}
+.lf-uwn ul{margin:0;padding:0;list-style:none}
+.lf-uwn li{position:relative;line-height:26px!important;margin:0!important}
+.lf-uwn li::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border:1px solid #d9b3c6;background:#fff}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1181,7 +1189,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       return ['<div class="lf-blk"><div class="lf-bars">'+it.map(function(x){ return '<span>'+I(x.n)+'</span><i><b style="width:'+x.v+'%"></b></i><em>'+x.v+'%</em>'; }).join('')+'</div></div>'].concat(it.map(function(x){ return row(x.v+'%',x.n,x.c); })); }],
     '몸이기억하는것':['Body',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
     '세이사용설명서':['Manual',function(L){ return ['<div class="lf-blk lf-uman">'+L.map(function(l,i){ var c=arrow(l); return '<div class="it"><span class="no">'+(i+1)+'.</span><p class="lf-tx sg">'+I(c[0])+'</p><div class="mn"><p class="lf-tx">'+I(c.slice(1).join(' → '))+'</p></div></div>'; }).join('')+'</div>']; }],
-    '위시리스트':['Wish',function(L){ return L.map(function(l,i){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/)||[0,'',l]; return '<div class="lf-blk lf-uwl k'+(i%3)+'"><span class="tg"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>'+I(m[1])+'</span><ul>'+m[2].split(/\s*,\s*/).filter(Boolean).map(function(x){ return '<li class="lf-tx">'+I(x)+'</li>'; }).join('')+'</ul></div>'; }); }],
+    '위시리스트':['Wish',function(L){ var WE=['https://i.imgur.com/NMEZj77.gif', 'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/gift_red.gif', 'https://64.media.tumblr.com/dcb8c1b66015a3dac1c8450d574d34f1/1d7dff280dffe7e9-07/s75x75_c1/cb0948a18e86b2a56e10f6c56a5ce0ba328d9e45.gifv']; return ['<div class="lf-blk lf-uwn">'+L.map(function(l,i){ var m=l.match(/^(.+?)\s*[:：]\s*(.*)$/)||[0,'',l], e=/해\s*줬으면/.test(m[1])?WE[2]:/사\s*주고/.test(m[1])?WE[1]:/해\s*주고/.test(m[1])?WE[0]:''; return '<h5>'+(e?'<img class="text-emoji" src="'+e+'" alt="">':'')+I(m[1])+'</h5><ul>'+m[2].split(/\s*,\s*/).filter(Boolean).map(function(x){ return '<li class="lf-tx">'+I(x)+'</li>'; }).join('')+'</ul>'; }).join('')+'</div>']; }],
     '수면기록':['Sleep',function(L){ var o={}, ks=[]; var SL=['잠든 시각','뒤척임 횟수','깬 횟수와 이유']; pipe(L.join(' | ')).forEach(function(p,j){ var m=p.match(/^([^\d:：(][^:：(]{0,11}?)\s*[:：]\s*(.*)$/), k=m?m[1]:SL[j]||('기타'+j); o[k]=m?m[2]:p; ks.push(k); }); var q=o['수면 질']||'';
       var QL=[['😴','푹 잠'],['🥱','얕은 잠'],['😵','거의 못 잠'],['👀','안 잠']];
       return ['<div class="lf-blk lf-uql">'+QL.map(function(t){ return '<span class="'+(q.replace(/\s/g,'')===t[1].replace(/\s/g,'')?'on':'')+'"><i><b>'+t[0]+'</b></i>'+t[1]+'</span>'; }).join('')+'</div>',
