@@ -45,17 +45,42 @@ body.w-ph .c2-bear.a{width:52px;left:-20px;top:-24px} body.w-ph .c2-bear.b{width
 .c2-hrt{position:absolute;left:50%;top:-14px;width:46px;height:42px;transform:translateX(-50%);z-index:2}
 .c2-hrt svg{display:block;width:100%;height:100%;overflow:visible}
 .c2-hrt path{fill:#fff;stroke:var(--ln);stroke-width:1.3;stroke-linejoin:round}
-.c2-hrt span{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--tx);line-height:14px}
+.c2-hrt span{position:absolute;left:0;right:0;top:16px;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--tx);line-height:14px}
 body.w-ph .c2-s{padding:22px 8px 10px;font-size:12px}
-.c2-res{color:var(--tx)} .c2-one:last-child .c2-res{padding-right:22px}
+.c2-res{color:var(--tx);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff} .c2-one:last-child .c2-res{padding-right:22px}
 .c2-res i{font-style:normal;font-size:10.5px;color:var(--mu);margin-right:4px}
+/* 🏷 WIN · LOSE 배너 시안 (--bc = 그 칸 색) */
+.c2-s{position:relative}
+.c2-s.w{--bc:#f3a9c8;--bt:#c75d8e} .c2-s.l{--bc:#a9cfeb;--bt:#5f8fb5}
+/* ① 알약 */
+.bn1 .c2-s em{display:table;margin:0 auto 6px;padding:0 10px;line-height:17px;border-radius:9px;background:var(--bc);color:#fff!important;letter-spacing:.14em}
+/* ② 리본 (양 끝이 V로 파인 띠) */
+.bn2 .c2-s em{display:table;margin:-4px auto 7px;padding:0 16px;line-height:18px;background:var(--bc);color:#fff!important;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
+/* ③ 위 탭 (칸 위로 튀어나온 이름표) */
+.bn3 .c2-vs{margin-top:18px}
+.bn3 .c2-s em{position:absolute;top:-19px;margin:0;padding:0 11px;line-height:18px;border:1px solid var(--ln);border-bottom:0;border-radius:6px 6px 0 0;background:#fff;color:var(--bt)!important}
+.bn3 .c2-s.w em{left:12px} .bn3 .c2-s.l em{right:12px}
+body.bn3 .c2-s{padding-top:16px}
+/* ④ 도장 (비스듬한 동그라미) */
+.bn4 .c2-s em{position:absolute;top:6px;margin:0;width:34px;height:34px;border:1.5px solid var(--bt);border-radius:50%;line-height:31px;text-align:center;font-size:9px;letter-spacing:.04em;color:var(--bt)!important;opacity:.8;background:rgba(255,255,255,.6)}
+.bn4 .c2-s.w em{left:6px;transform:rotate(-14deg)} .bn4 .c2-s.l em{right:6px;transform:rotate(12deg)}
+body.bn4 .c2-s{padding-top:44px}
+/* ⑤ 하트 + 밑줄 */
+.bn5 .c2-s em{display:table;margin:0 auto 7px;padding:0 2px 1px;border-bottom:1px solid var(--bc);color:var(--bt)!important;letter-spacing:.16em}
+.bn5 .c2-s.w em::before{content:"♥ ";color:var(--bc)} .bn5 .c2-s.l em::before{content:"♡ ";color:var(--bc)}
+/* ⑥ 모서리 띠 (칸 바깥쪽 위 모서리에 비스듬히) */
+.bn6 .c2-s{overflow:hidden}
+.bn6 .c2-s em{position:absolute;top:9px;margin:0;width:70px;line-height:15px;font-size:8.5px;text-align:center;background:var(--bc);color:#fff!important}
+.bn6 .c2-s.w em{left:-20px;transform:rotate(-40deg)} .bn6 .c2-s.l em{right:-20px;transform:rotate(40deg)}
+body.bn6 .c2-s{padding-top:32px}
 </style></head>
-<body class="dt-on">
+<body class="dt-on bx-w bn1">
 <div class="c2-bar">
   <b>카드</b><span class="c2-sw" id="swK"><button data-v="" class="on">한 장에 같이</button><button data-v="sep">충돌마다 따로</button></span>
   <b>땡땡이</b><span class="c2-sw" id="swD"><button data-v="dt-on" class="on">흰 땡땡이</button><button data-v="">없음</button></span>
   <b>선</b><span class="c2-sw" id="swL"><button data-v="" class="on">모브 갈색</button><button data-v="ln-gr">회색 (곰 선이랑)</button></span>
-  <b>두 칸</b><span class="c2-sw" id="swB"><button data-v="" class="on">분홍 · 하늘</button><button data-v="bx-w">흰색</button></span>
+  <b>두 칸</b><span class="c2-sw" id="swB"><button data-v="bx-w" class="on">흰색</button><button data-v="">분홍 · 하늘</button></span>
+  <b>WIN·LOSE 배너</b><span class="c2-sw" id="swN"><button data-v="bn1" class="on">① 알약</button><button data-v="bn2">② 리본</button><button data-v="bn3">③ 위 탭</button><button data-v="bn4">④ 도장</button><button data-v="bn5">⑤ 하트 밑줄</button><button data-v="bn6">⑥ 모서리 띠</button><button data-v="bn0">글자만</button></span>
   <b>폭</b><span class="c2-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
 </div>
 <div class="c2-wrap"><div>
@@ -73,10 +98,10 @@ var BEAR='<img class="c2-bear a" src="https://raw.githubusercontent.com/miruxoz/
 var K='';
 function one(d){ return '<div class="c2-one"><div class="c2-vs"><div class="c2-s w"><em>WIN</em>'+d[0]+'</div><div class="c2-s l"><em>LOSE</em>'+d[1]+'</div><div class="c2-hrt">'+HEART+'<span>VS</span></div></div><p class="c2-tx c2-res"><i>→</i>'+d[2]+'</p></div>'; }
 function draw(){ document.getElementById('list').innerHTML = K==='sep' ? D.map(function(d){ return '<div class="c2-card">'+BEAR+one(d)+'</div>'; }).join('') : '<div class="c2-card">'+BEAR+D.map(one).join('')+'</div>'; }
-var S={D:'dt-on',L:'',B:'',W:''};
-function cls(){ document.body.className=[S.D,S.L,S.B,S.W].filter(Boolean).join(' '); }
+var S={D:'dt-on',L:'',B:'bx-w',W:'',N:'bn1'};
+function cls(){ document.body.className=[S.D,S.L,S.B,S.W,S.N].filter(Boolean).join(' '); }
 function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
-sw('swK',function(v){ K=v; draw(); }); sw('swD',function(v){ S.D=v; cls(); }); sw('swL',function(v){ S.L=v; cls(); }); sw('swB',function(v){ S.B=v; cls(); }); sw('swW',function(v){ S.W=v; cls(); });
+sw('swK',function(v){ K=v; draw(); }); sw('swD',function(v){ S.D=v; cls(); }); sw('swL',function(v){ S.L=v; cls(); }); sw('swB',function(v){ S.B=v; cls(); }); sw('swW',function(v){ S.W=v; cls(); }); sw('swN',function(v){ S.N=v; cls(); });
 draw();
 </script>
 </body></html>
