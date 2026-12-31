@@ -552,6 +552,20 @@ body.em-c .lf-em{color:#d6559a}
 .lf-afc.m .tag{background:#e5f5fe}
 .lf-afc .gs{font-style:normal;display:inline-block;margin-left:4px;padding:0 6px;line-height:15px;font-size:9.5px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:1px;text-shadow:none}
 .lf-sec:has(.lf-afc){padding-bottom:22px}
+/* 📄 표지 머리 = 회색 땡땡이 머리 + 표 */
+.lf-cover .lf-cvb{position:relative;order:0;border:1px solid #e1d8cf;border-radius:8px;overflow:hidden;background:#fff;margin-right:48%}
+.lf-cvb .bh{background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-bottom:1px solid #d9d0c7;padding:3px 12px;display:flex;justify-content:space-between;font-size:10px;line-height:18px;letter-spacing:.2em;color:var(--tx);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-cover .lf-cvb .hd{padding:12px 92px 4px 14px!important}
+.lf-cover .lf-cvb .sub{margin-bottom:10px}
+.lf-cover .lf-cvb .meta{grid-template-columns:62px 1fr;column-gap:0;border-top:1px solid #e1d8cf;padding-top:0;margin:0!important}
+.lf-cover .lf-cvb .meta>span{border-top:1px solid #f1e8df;padding:3px 10px}
+.lf-cover .lf-cvb .meta>span:nth-child(-n+2){border-top:0}
+.lf-cvb .meta>span:nth-last-child(-n+2){border-radius:0} .lf-cover .lf-cvb .meta>span:nth-last-child(2){border-bottom-left-radius:8px}
+.lf-cover .lf-cvb .meta>span:nth-child(odd){background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border-right:1px solid #e1d8cf;display:grid;place-items:center;padding:3px 0;font-size:10.5px;letter-spacing:.1em;color:var(--mu);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-cover .lf-cvb{overflow:visible} .lf-cvb .bh{border-radius:8px 8px 0 0}
+.lf-cover .lf-cvb .hd{padding-right:14px!important} .lf-cover .lf-cvb .hd>small{letter-spacing:.15em}
+.lf-cover .lf-cvb .lf-stw,body.st-o .lf-cover .lf-cvb .lf-stw{left:auto;right:-24px;top:40px}
+@media (max-width:780px){ .lf-cover .lf-cvb{margin-right:0} .lf-cover .lf-cvb .hd{padding-right:88px!important} .lf-cover .lf-cvb .lf-stw,body.st-o .lf-cover .lf-cvb .lf-stw{right:12px;top:34px} }
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1092,8 +1106,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
       old.animate([{transform:'none'},{transform:'translate(-40px,-30px) rotate(-7deg)',offset:.4},{transform:getComputedStyle(old).getPropertyValue('--t')}],{duration:540,easing:'ease-in-out'});
       setTimeout(function(){ old.style.zIndex=z(oj); },220); }
   }
-  var cov=function(en,ja,ko,sum,st){ return '<div class="lf-cover"><div class="lf-sum"><span class="ti">一行総評 · 한 줄 총평</span>'+I(sum)+'</div><div class="hd"><small>'+en+'</small><h2>'+ja+'</h2><div class="sub">'+ko+'</div></div>'+
-    '<div class="meta"><span>name</span><span>사쿠라바 쿄헤이</span><span>case</span><span>'+I(H['제목']||'')+'</span><span>range</span><span>'+I(range[1]||'')+' <span style="color:var(--mu)">'+E(range[2]||'')+'</span></span></div>'+'<div class="lf-stw"><div class="lf-stamp st">'+st+'</div></div>'+
+  var cov=function(en,ja,ko,sum,st){ return '<div class="lf-cover"><div class="lf-sum"><span class="ti">一行総評 · 한 줄 총평</span>'+I(sum)+'</div><div class="lf-cvb"><div class="bh"><span>KYONYA LAB</span><span>No.'+MD.no+'</span></div><div class="hd"><small>'+en+'</small><h2>'+ja+'</h2><div class="sub">'+ko+'</div></div>'+
+    '<div class="meta"><span>name</span><span>사쿠라바 쿄헤이</span><span>case</span><span>'+I(H['제목']||'')+'</span><span>range</span><span>'+I(range[1]||'')+' <span style="color:var(--mu)">'+E(range[2]||'')+'</span></span></div>'+'<div class="lf-stw"><div class="lf-stamp st">'+st+'</div></div></div>'+
     '</div>'; };
 
   /* ---------- 💞 사랑의 유형 + 삼각형 ---------- */
