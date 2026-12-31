@@ -16,9 +16,9 @@ body.bx-w{--bl:#fff;--pk:#fff}
 .c2-sw{display:inline-flex;flex-wrap:wrap;gap:4px}
 .c2-sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
 .c2-sw button.on{border-color:#a8908f;color:var(--tx);background:#fdfae6}
-.c2-wrap{padding:28px 16px 60px;display:flex;justify-content:center}
+.c2-wrap{padding:10px 16px 60px;display:flex;justify-content:center}
 .c2-note{max-width:540px;margin:0 auto 14px;font-size:11.5px;line-height:1.7;color:#8a7c70}
-.c2-pg{width:540px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 30px 40px;transition:width .3s}
+.c2-pg{width:540px;max-width:100%;background:#fff;padding:22px 30px 40px;transition:width .3s}
 body.w-ph .c2-pg{width:360px;padding:18px 22px 34px}
 .c2-shh{display:flex;justify-content:center;margin-bottom:22px}
 .c2-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
@@ -53,8 +53,8 @@ body.w-ph .c2-s{padding:22px 8px 10px;font-size:12px}
 .c2-s{position:relative}
 .c2-s.w{--bc:#f3a9c8;--bt:#c75d8e} .c2-s.l{--bc:#a9cfeb;--bt:#5f8fb5}
 /* ① 알약 */
-.bn1 .c2-s.l em{background:#d0edfe}
-.bn1 .c2-s em{display:table;margin:0 auto 6px;padding:0 10px;line-height:17px;border-radius:9px;background:#fce6f2;color:var(--tx)!important;letter-spacing:.14em}
+.bn1 .c2-s.l em{background:#e5f5fe}
+.bn1 .c2-s em{display:table;margin:0 auto 6px;padding:3px 10px 0;line-height:17px;border-radius:10px;background:#fdf1f8;color:var(--tx)!important;letter-spacing:.14em}
 /* ② 리본 (양 끝이 V로 파인 띠) */
 .bn2 .c2-s em{display:table;margin:-4px auto 7px;padding:0 16px;line-height:18px;background:var(--bc);color:#fff!important;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
 /* ③ 위 탭 (칸 위로 튀어나온 이름표) */
@@ -88,7 +88,7 @@ body.vs3 .c2-s.w{padding-right:28px!important} body.vs3 .c2-s.l{padding-left:28p
 body.vs3 .c2-hrt{top:50%;transform:translate(-50%,-50%)}
 /* ④ 위아래: WIN 위 · 하트 · LOSE 아래 */
 body.vs4 .c2-vs{grid-template-columns:1fr;gap:18px}
-body.vs4 .c2-s{border-radius:10px;border:1px solid var(--ln);min-height:0;padding:7px 14px 10px!important}
+body.vs4 .c2-s{border-radius:10px;border:1px solid var(--ln);min-height:0;padding:7px 14px 6px!important}
 body.vs4 .c2-s.l{border-left:1px solid var(--ln)}
 body.vs4 .c2-hrt{top:50%;transform:translate(-50%,-50%);width:40px;height:36px}
 body.vs4 .c2-hrt span{top:13px}
@@ -115,19 +115,9 @@ body.h-arr .c2-hrt span{font-size:0;color:var(--mu)} body.h-arr .c2-hrt span::be
 body.h-bar .c2-hrt span{left:50%;right:auto;width:18px;margin-left:-9px;padding:5px 0;background:#fff;border:1px solid var(--ln);border-radius:9px;font-size:9.5px;line-height:12px;writing-mode:vertical-rl;letter-spacing:.2em}
 body.h-none.vs1 .c2-s,body.h-none.vs3 .c2-s{padding-top:16px}
 </style></head>
-<body class="dt-on bx-w bn1 vs2 h-none">
-<div class="c2-bar">
-  <b>카드</b><span class="c2-sw" id="swK"><button data-v="" class="on">한 장에 같이</button><button data-v="sep">충돌마다 따로</button></span>
-  <b>땡땡이</b><span class="c2-sw" id="swD"><button data-v="dt-on" class="on">흰 땡땡이</button><button data-v="">없음</button></span>
-  <b>선</b><span class="c2-sw" id="swL"><button data-v="" class="on">모브 갈색</button><button data-v="ln-gr">회색 (곰 선이랑)</button></span>
-  <b>두 칸</b><span class="c2-sw" id="swB"><button data-v="bx-w" class="on">흰색</button><button data-v="">분홍 · 하늘</button></span>
-  <b>가운데</b><span class="c2-sw" id="swH"><button data-v="h-none" class="on">아무것도 없음</button><button data-v="h-txt">VS 글자만</button><button data-v="h-circ">동그라미 VS</button><button data-v="h-arr">⇄ 화살표</button><button data-v="h-bar">세로 띠</button><button data-v="">하트 VS</button></span>
-  <b>VS 칸</b><span class="c2-sw" id="swX"><button data-v="vs1">① 지금 (붙은 두 칸)</button><button data-v="vs2" class="on">② 메모지 두 장</button><button data-v="vs3">③ 한 칸 + 점선</button><button data-v="vs4">④ 위아래</button><button data-v="vs5">⑤ 말풍선</button><button data-v="vs6">⑥ 칸 없이</button></span>
-  <b>WIN·LOSE 배너</b><span class="c2-sw" id="swN"><button data-v="bn1" class="on">① 알약</button><button data-v="bn2">② 리본</button><button data-v="bn3">③ 위 탭</button><button data-v="bn4">④ 도장</button><button data-v="bn5">⑤ 하트 밑줄</button><button data-v="bn6">⑥ 모서리 띠</button><button data-v="bn0">글자만</button></span>
-  <b>폭</b><span class="c2-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
-</div>
+<body class="dt-on bx-w bn1 vs4 w-ph">
+
 <div class="c2-wrap"><div>
-  <p class="c2-note">✏️ 그려 주신 시안대로: 큰 카드 · 왼쪽 위·오른쪽 아래에 곰 · 위에 WIN·LOSE 두 칸이 딱 붙어 있고 이음새 위에 VS 하트 (Lucide 하트 SVG) · 아래 내용. 땡땡이는 한 색(흰색)만.</p>
   <div class="c2-pg">
     <div class="c2-shh"><b>내면의 충돌<small>Conflict</small></b></div>
     <div id="list"></div>
@@ -141,9 +131,9 @@ var BEAR='<img class="c2-bear a" src="https://raw.githubusercontent.com/miruxoz/
 var K='';
 function one(d){ return '<div class="c2-one"><div class="c2-vs"><div class="c2-s w"><em>WIN</em>'+d[0]+'</div><div class="c2-s l"><em>LOSE</em>'+d[1]+'</div><div class="c2-hrt">'+HEART+'<span>VS</span></div></div><p class="c2-tx c2-res"><i>→</i>'+d[2]+'</p></div>'; }
 function draw(){ document.getElementById('list').innerHTML = K==='sep' ? D.map(function(d){ return '<div class="c2-card">'+BEAR+one(d)+'</div>'; }).join('') : '<div class="c2-card">'+BEAR+D.map(one).join('')+'</div>'; }
-var S={D:'dt-on',L:'',B:'bx-w',W:'',N:'bn1',X:'vs2',H:'h-none'};
+var S={D:'dt-on',L:'',B:'bx-w',W:'w-ph',N:'bn1',X:'vs4',H:''};
 function cls(){ document.body.className=[S.D,S.L,S.B,S.W,S.N,S.X,S.H].filter(Boolean).join(' '); }
-function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
+function sw(id,f){ var el=document.getElementById(id); if(!el) return; el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
 sw('swK',function(v){ K=v; draw(); }); sw('swD',function(v){ S.D=v; cls(); }); sw('swL',function(v){ S.L=v; cls(); }); sw('swB',function(v){ S.B=v; cls(); }); sw('swW',function(v){ S.W=v; cls(); }); sw('swN',function(v){ S.N=v; cls(); }); sw('swX',function(v){ S.X=v; cls(); }); sw('swH',function(v){ S.H=v; cls(); });
 draw();
 </script>
