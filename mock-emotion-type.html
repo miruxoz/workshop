@@ -27,7 +27,7 @@ body{--bd:#e1d8cf;--bd2:#d9d0c7}
 .k-p{--c:#f9cfe0;--cl:#fdf1f8;--ct:#c97fa5} .k-b{--c:#c6e6f6;--cl:#eef7fd;--ct:#6fa6c6} .k-l{--c:#dccdf6;--cl:#f4f0fd;--ct:#9a85cf}
 /* 분석 블록 공통 */
 .an{margin-top:22px}
-.ic svg{display:block;background:#fff;border:1px solid var(--bd);border-radius:8px} .ic svg rect{stroke:none}
+.ic svg{display:block;background:#fff;border:1px solid var(--bd);border-radius:8px} .ic svg rect{stroke:none;fill:var(--c)}
 .tp{display:inline-block;padding:1px 14px;border-radius:12px;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;border:1px solid var(--bd2);font-size:13.5px;letter-spacing:.06em;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
 .hot{display:inline-block;margin-left:6px;padding:0 7px;line-height:16px;font-size:10px;border-radius:8px;background:#fdf1f8;color:#c97fa5;vertical-align:2px}
 .hot.w{background:#fdf6e6;color:#c29a55} .hot.c{background:#eef7fd;color:#6fa6c6}
@@ -78,8 +78,16 @@ body{--bd:#e1d8cf;--bd2:#d9d0c7}
 .tbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:30px}
 .tbl td,.tbl th{border:1px solid var(--bd);padding:4px 6px;text-align:left;font-weight:normal;vertical-align:top}
 .tbl th{background:#f8f6f3;white-space:nowrap}
+/* 🎨 막대 색 조합 */
+body.p2 .k-p{--c:#f6bfd6} body.p2 .k-b{--c:#f9d3e3} body.p2 .k-l{--c:#fce6ef}
+body.p3 .k-p{--c:#f9cfe0} body.p3 .k-b{--c:#c9ecdc} body.p3 .k-l{--c:#f5e6a8}
+body.p4 .k-p{--c:#ecd9c8} body.p4 .k-b{--c:#dcc6b2} body.p4 .k-l{--c:#f3c9d8}
+body.p5 .gd,body.p5 .mb,body.p5 .ic rect{--c:#e3dfdb} body.p5 .gd.mx,body.p5 .mb.mx,body.p5 .ic rect.mx{--c:#f6bfd6}
+body.p6 .k-p{--c:#ffd6c9} body.p6 .k-b{--c:#d6e4fb} body.p6 .k-l{--c:#e9dcf8}
+body.p7 .gd:nth-of-type(1){--c:#f9c9d9} body.p7 .gd:nth-of-type(2){--c:#fbd8c3} body.p7 .gd:nth-of-type(3){--c:#f8e9b4} body.p7 .gd:nth-of-type(4){--c:#d3ecc6} body.p7 .gd:nth-of-type(5){--c:#c8e6f3} body.p7 .gd:nth-of-type(6){--c:#d3d7f6} body.p7 .gd:nth-of-type(7){--c:#e3d3f5}
+body.p7 .mb.k-p,body.p7 .ic .k-p{--c:#f9c9d9} body.p7 .mb.k-b,body.p7 .ic .k-b{--c:#f8e9b4} body.p7 .mb.k-l,body.p7 .ic .k-l{--c:#d3d7f6}
 </style></head><body class="A1">
-<div class="d-bar" id="sw"><button data-l="A1" class="on">① 크림 카드</button><button data-l="A2">② 도장</button><button data-l="A3">③ TYPE 머리</button><button data-l="A4">④ 가운데 큰 아이콘</button><i></i><button data-p="0" class="on">지금 결과</button><button data-p="1">I 예시</button><button data-p="2">△ 예시</button><button data-p="3">D 예시</button><button data-p="4">C 예시</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
+<div class="d-bar" id="sw"><button data-l="A1" class="on">① 크림 카드</button><button data-l="A2">② 도장</button><button data-l="A3">③ TYPE 머리</button><button data-l="A4">④ 가운데 큰 아이콘</button><i></i><b style="font-weight:normal;color:#a8908f;flex:none;font-size:11px;line-height:20px">막대 색</b><button data-c="" class="on">지금</button><button data-c="p2">분홍 진하기만</button><button data-c="p3">분홍·민트·버터</button><button data-c="p4">코코아 + 분홍</button><button data-c="p5">회색 + 제일 높은 것만 분홍</button><button data-c="p6">피치·하늘·라벤더</button><button data-c="p7">무지개 7색</button><i></i><button data-p="0" class="on">지금 결과</button><button data-p="1">I 예시</button><button data-p="2">△ 예시</button><button data-p="3">D 예시</button><button data-p="4">C 예시</button><i></i><button data-w="" class="on">폰</button><button data-w="pc">PC</button></div>
 <div class="d-pg">
   <div class="d-shh"><b>감정 지표<small>Emotion</small></b></div>
   <div id="out"></div>
@@ -96,12 +104,12 @@ function K(n){ return ['설렘','애착'].indexOf(n)>-1?'k-p':['보호욕','자�
 function avg(a){ return a.reduce(function(s,x){ return s+x; },0)/a.length; }
 function shape(g){ var a=g[0],b=g[1],c=g[2],mx=Math.max(a,b,c),mn=Math.min(a,b,c);
   if(mx-mn<10) return 'I'; if(b>=Math.max(a,c)+5) return 'D'; if(b<=Math.min(a,c)-5) return 'C'; return a>c?'V':'A'; }
-function icon(g){ return '<svg viewBox="0 0 60 60">'+g.map(function(v,i){ var w=Math.max(6,v*.46); return '<rect x="'+(30-w/2)+'" y="'+(10+i*15)+'" width="'+w+'" height="10" rx="5" fill="'+['#f9cfe0','#c6e6f6','#dccdf6'][i]+'"/>'; }).join('')+'</svg>'; }
-var P=0,L='A1',W='';
+function icon(g){ return '<svg viewBox="0 0 60 60">'+g.map(function(v,i){ var w=Math.max(6,v*.46); return '<rect class="'+['k-p','k-b','k-l'][i]+(v===Math.max.apply(null,g)?' mx':'')+'" x="'+(30-w/2)+'" y="'+(10+i*15)+'" width="'+w+'" height="10" rx="5"/>'; }).join('')+'</svg>'; }
+var P=0,L='A1',W='',C='';
 function draw(){ var D=D0.map(function(d,i){ return [d[0],PR[P]?PR[P][i]:d[1],d[2]]; });
   var g=GRP.map(function(G){ return Math.round(avg(D.filter(function(d){ return G[2].indexOf(d[0])>-1; }).map(function(d){ return d[1]; }))*10)/10; });
   var t=TY[shape(g)], all=Math.round(avg(D.map(function(d){ return d[1]; }))), hot=all>=80?['과열',' ']:all>=60?['따뜻함',' w']:['미열',' c'];
-  var mb=GRP.map(function(G,i){ return '<div class="mb '+G[3]+'" style="--v:'+g[i]+'%"><span>'+G[0]+'</span><span class="t"><i></i></span><em>'+Math.round(g[i])+'</em></div>'; }).join('');
+  var mb=GRP.map(function(G,i){ return '<div class="mb '+G[3]+(g[i]===Math.max.apply(null,g)?' mx':'')+'" style="--v:'+g[i]+'%"><span>'+G[0]+'</span><span class="t"><i></i></span><em>'+Math.round(g[i])+'</em></div>'; }).join('');
   var nm='<span class="tp">'+t[0]+' · '+t[1]+'</span><span class="hot'+hot[1]+'">'+hot[0]+' '+all+'</span><p class="ds">'+t[2]+'</p>';
   var c3='<div class="ch3">'+GRP.map(function(G,i){ return '<span class="'+G[3]+'">'+G[0]+' '+Math.round(g[i])+'</span>'; }).join('')+'</div>';
   var an='<div class="an">'+
@@ -109,11 +117,12 @@ function draw(){ var D=D0.map(function(d,i){ return [d[0],PR[P]?PR[P][i]:d[1],d[
    '<div class="a-v a2"><div class="stp"><div><b>'+t[0].replace('형','')+'</b><small>TYPE</small></div></div><div>'+nm+c3+'</div></div>'+
    '<div class="a-v a3"><div class="hd">TYPE · 감정 모양</div><div class="bd">'+mb+'<div class="ft"><span class="ic">'+icon(g)+'</span><div>'+nm+'</div></div></div></div>'+
    '<div class="a-v a4"><span class="ic">'+icon(g)+'</span>'+nm+c3+'</div></div>';
-  var li=D.map(function(d,i){ return '<details class="gd '+K(d[0])+'" style="--v:'+d[1]+'%"'+(i?'':' open')+'><summary><span class="nm">'+d[0]+'</span><span class="br"><i></i></span><em>'+d[1]+'<small> / 100</small></em></summary><p>'+d[2]+'</p></details>'; }).join('');
-  document.getElementById('out').innerHTML=li+an; document.body.className=[L,W].filter(Boolean).join(' '); }
+  var mx=Math.max.apply(null,D.map(function(d){ return d[1]; }));
+  var li=D.map(function(d,i){ return '<details class="gd '+K(d[0])+(d[1]===mx?' mx':'')+'" style="--v:'+d[1]+'%"'+(i?'':' open')+'><summary><span class="nm">'+d[0]+'</span><span class="br"><i></i></span><em>'+d[1]+'<small> / 100</small></em></summary><p>'+d[2]+'</p></details>'; }).join('');
+  document.getElementById('out').innerHTML=li+an; document.body.className=[L,W,C].filter(Boolean).join(' '); }
 draw();
-document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=['l','p','w'].filter(function(k){ return b.dataset[k]!==undefined; })[0];
+document.getElementById('sw').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var key=['l','p','w','c'].filter(function(k){ return b.dataset[k]!==undefined; })[0];
   this.querySelectorAll('button').forEach(function(x){ if(x.dataset[key]!==undefined) x.classList.toggle('on',x===b); });
-  if(key=='l') L=b.dataset.l; if(key=='p') P=+b.dataset.p; if(key=='w') W=b.dataset.w; draw(); };
+  if(key=='l') L=b.dataset.l; if(key=='p') P=+b.dataset.p; if(key=='w') W=b.dataset.w; if(key=='c') C=b.dataset.c; draw(); };
 </script>
 </body></html>
