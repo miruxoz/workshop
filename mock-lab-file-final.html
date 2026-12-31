@@ -574,7 +574,7 @@ body.em-c .lf-em{color:#d6559a}
 #sec-사랑{padding-bottom:43px!important}
 .lf-blk.lf-ifw:not(:last-child){padding-bottom:6px}
 /* 📏 무의식도 칸 사이 72px */
-#uncD #sec-무의식관계키워드{padding-bottom:9px!important}
+#uncD #sec-무의식관계키워드{padding-bottom:32px!important}
 #uncD #sec-머릿속점유율,#uncD #sec-몸이기억하는것{padding-bottom:1px!important}
 #uncD #sec-무의식신호{padding-bottom:6px!important}
 #uncD #sec-세이사용설명서,#uncD #sec-위시리스트,#uncD #sec-수면기록{padding-bottom:32px!important}
@@ -660,11 +660,21 @@ body[data-hd=h6] .lf-shh{margin-bottom:28px!important}
 /* 🎁 위시리스트 = 체크 줄노트 */
 .lf-uwn{position:relative;border:1px solid #e1d8cf;background-color:#fff;background-image:repeating-linear-gradient(transparent 0 25px,#e9e1d9 25px 26px);background-position:0 0;background-origin:padding-box;padding:26px 14px 25px 42px!important;margin-top:4px;line-height:26px}
 .lf-uwn h5{margin:0;font-weight:normal;font-size:13px;line-height:26px;height:26px;color:#c97fa5;margin-left:-6px}
-.lf-uwn h5 .text-emoji{height:20px;margin:0 4px 0 0;position:relative;top:-1px}
+.lf-uwn h5 .text-emoji{height:14px;margin:0 4px 0 0;position:relative;top:-1px}
 .lf-uwn h5:not(:first-child){margin-top:26px}
 .lf-uwn ul{margin:0;padding:0;list-style:none}
 .lf-uwn li{position:relative;line-height:26px!important;margin:0!important}
 .lf-uwn li::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border:1px solid #d9b3c6;background:#fff}
+/* 🧠 무의식 관계 키워드 = 마인드맵 + 편지 */
+.lf-ukm{position:relative;height:250px;border:1px solid #e1d8cf;border-radius:8px;background:#fff;padding:0!important;margin-bottom:22px}
+.lf-ukm svg{position:absolute;inset:0;width:100%;height:100%;stroke:#d9d0c7;stroke-width:1;fill:none}
+.lf-ukm .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid #e1d8cf;background-color:#fdf1f8;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:12px 12px;background-position:0 0,6px 6px;display:grid;place-items:center;text-align:center;line-height:16px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-ukm .c small{display:block;font-size:9px;color:var(--mu)}
+.lf-ukm .w{position:absolute;transform:translate(-50%,-50%);padding:2px 14px;border-radius:14px;border:1px solid #d9d0c7;background-color:#f4f4f4;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:14px 14px;background-position:0 0,7px 7px;white-space:nowrap;line-height:22px;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.lf-ulet{border:1px solid #e1d8cf;background:#fff repeating-linear-gradient(transparent 0 25px,#e9e1d9 25px 26px);background-origin:padding-box;line-height:26px;padding:26px 18px 25px!important;margin-bottom:0}
+.lf-ulet .to,.lf-ulet .fr{color:var(--mu);font-size:12px;line-height:26px}
+.lf-ulet .fr{text-align:right}
+.lf-ulet .lf-tx{font-family:'NostalgicMyoeunHeullim',EntergalK,sans-serif;font-size:14px;line-height:26px!important;margin:0!important}
 /* 핵심 심리 = 큰 번호 */
 .lf-bn{display:grid;grid-template-columns:34px 1fr;column-gap:8px}
 .lf-bn .n{font-size:24px;line-height:28px;color:var(--mt2);font-family:EntergalK,Mona12,sans-serif;letter-spacing:-.02em}
@@ -1166,7 +1176,8 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
         '<div class="lf-blk lf-afc m"><span class="tag">다음 계기</span><p class="lf-tx">'+gs(o['다음계기']||'')+'</p></div>']; }],
     '무의식관계키워드':['Keyword',function(L){ var q=L.filter(function(l){ return /하고\s*싶은\s*말/.test(l); })[0]||'', kw=L.filter(function(l){ return l!==q; }).join(' / ').split(/\s*\/\s*/);
       var say=q.replace(/^.*?하고\s*싶은\s*말\s*[:：]?\s*/,'').replace(/^「|」$/g,'');
-      return ['<div class="lf-blk lf-ukw">'+kw.filter(Boolean).map(function(k){ return '<span>'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-usay"><span class="cap">無意識の声 · 무의식이 세이에게 하고 싶은 말</span><p class="lf-tx">「'+I(say)+'」</p></div>']:[]); }],
+      kw=kw.filter(Boolean); var PS=[[[50,50]],[[50,18],[50,82]],[[50,16],[20,80],[80,80]],[[22,18],[78,18],[22,82],[78,82]]][Math.min(kw.length,4)-1]||[];
+      return ['<div class="lf-blk lf-ukm"><svg>'+PS.map(function(p){ return '<line x1="50%" y1="50%" x2="'+p[0]+'%" y2="'+p[1]+'%"/>'; }).join('')+'</svg><div class="c"><span>세이<small>SEI</small></span></div>'+kw.slice(0,4).map(function(k,i){ return '<span class="w" style="left:'+PS[i][0]+'%;top:'+PS[i][1]+'%">'+I(k)+'</span>'; }).join('')+'</div>'].concat(say?['<div class="lf-blk lf-ulet"><div class="to">To. 세이</div><p class="lf-tx">'+I(say)+'</p><div class="fr">— 쿄헤이의 무의식</div></div>']:[]); }],
     '머릿속점유율':['Brain',function(L){ var it=L.map(function(l){ var c=pipe(l), m=c[0].match(/^(.*?)\s*(\d+)\s*%$/)||[0,c[0],0]; return {n:m[1],v:+m[2],c:c.slice(1).join(' ')}; });
       return ['<div class="lf-blk"><div class="lf-bars">'+it.map(function(x){ return '<span>'+I(x.n)+'</span><i><b style="width:'+x.v+'%"></b></i><em>'+x.v+'%</em>'; }).join('')+'</div></div>'].concat(it.map(function(x){ return row(x.v+'%',x.n,x.c); })); }],
     '몸이기억하는것':['Body',function(L){ return L.map(function(l,i){ var c=pipe(l); return row(nn(i),c[0],c.slice(1).join(' ')); }); }],
