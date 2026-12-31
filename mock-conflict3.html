@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 기밀문서 내면의 충돌 3</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+@font-face{font-family:DosSammul;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSSaemmul.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#5e4c3c;font:13.5px/24px EntergalK,Mona12,sans-serif;
+  --cr:#fdfae6;--bl:#d6e9f7;--pk:#f9dde9;--ln:#b9a3a1;--tx:#5e4c3c;--mu:#a89a96;--dt:#fff}
+body.ln-gr{--ln:#9a9a9a}
+body.bx-w{--bl:#fff;--pk:#fff}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.c2-bar{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid #f0e6ee;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px}
+.c2-bar b{font-weight:normal;color:#a8908f}
+.c2-sw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.c2-sw button{font:11px EntergalK,Mona12,sans-serif;border:1px solid #ddd;background:#fff;border-radius:9px;padding:1px 9px;cursor:pointer;color:#777}
+.c2-sw button.on{border-color:#a8908f;color:var(--tx);background:#fdfae6}
+.c2-wrap{padding:28px 16px 60px;display:flex;justify-content:center}
+.c2-note{max-width:540px;margin:0 auto 14px;font-size:11.5px;line-height:1.7;color:#8a7c70}
+.c2-pg{width:540px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.07);padding:22px 30px 40px;transition:width .3s}
+body.w-ph .c2-pg{width:360px;padding:18px 22px 34px}
+.c2-shh{display:flex;justify-content:center;margin-bottom:22px}
+.c2-shh b{display:inline-flex;align-items:center;font-weight:normal;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 fill / 7px / 0px round;padding:0 7px;height:30px;font:14px/1 DosSammul,Mona12,sans-serif}
+.c2-shh b::before{content:"♡";color:#e57aae;margin-right:5px}
+.c2-shh b small{font:10px DosSammul,Mona12,sans-serif;color:var(--mu);margin-left:6px}
+.c2-tx{margin:0;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+
+/* 🧸 큰 카드 · 곰 스티커 = 왼쪽 위 / 오른쪽 아래 모서리에 걸쳐서 */
+.c2-card{position:relative;border-style:solid;border-width:7px;border-color:transparent;border-image:url("https://raw.githubusercontent.com/okayletsgo555/img/main/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84.png") 8 / 7px / 0px round;background-color:var(--cr);background-clip:padding-box;padding:26px 18px 34px;margin:18px 6px 26px}
+body.dt-on .c2-card{background-image:radial-gradient(var(--dt) 2px,transparent 2.6px),radial-gradient(var(--dt) 2px,transparent 2.6px);background-size:16px 16px;background-position:0 0,8px 8px;background-clip:padding-box;background-origin:padding-box}
+.c2-bear{position:absolute;pointer-events:none;z-index:3}
+.c2-bear.a{width:64px;left:-26px;top:-30px;transform:rotate(-8deg)}
+.c2-bear.b{width:66px;right:-24px;bottom:-26px;transform:rotate(6deg)}
+body.w-ph .c2-bear.a{width:52px;left:-20px;top:-24px} body.w-ph .c2-bear.b{width:54px;right:-18px;bottom:-22px}
+.c2-one+.c2-one{margin-top:22px;padding-top:22px;border-top:1px dashed var(--ln)}
+
+/* 안쪽 새 모양 공통 */
+body{--wp:#fce6f2;--lb:#d0edfe;--wp2:#e9a3c3;--lb2:#8ec3e6}
+.c2-res{margin:12px 0 0;color:var(--tx);text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.c2-res i{font-style:normal;font-size:10.5px;color:var(--mu);margin-right:4px}
+.c2-pill{display:inline-block;padding:0 9px;line-height:17px;border-radius:9px;font-size:9.5px;letter-spacing:.14em;color:var(--tx);font-style:normal;vertical-align:middle}
+.c2-pill.w{background:var(--wp)} .c2-pill.l{background:var(--lb)}
+.c2-in{display:none} .k1 .i1,.k2 .i2,.k3 .i3,.k4 .i4{display:block} .k5 .c2-in.i5{display:grid}
+
+/* ① 투표용지: 두 마음 중 하나에 ☑ · 이긴 쪽에 「채택」 도장 */
+.i1{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:10px 12px 8px;position:relative}
+.i1 .tt{font-size:10px;letter-spacing:.2em;color:var(--mu);text-align:center;border-bottom:1px solid var(--ln);padding-bottom:5px;margin-bottom:6px}
+.i1 .op{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;padding:7px 2px;line-height:1.6;font-size:12.5px}
+.i1 .op+.op{border-top:1px dashed var(--ln)}
+.i1 .bx{width:16px;height:16px;border:1px solid var(--ln);border-radius:3px;margin-top:4px;position:relative;background:#fff}
+.i1 .op.w .bx{background:var(--wp)} .i1 .op.w .bx::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #d4689a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.i1 .op.l{color:#9b8f8c}
+.i1 .stp{position:absolute;right:10px;top:30px;width:40px;height:40px;border:1.5px solid #e2577f;border-radius:50%;color:#e2577f;font-size:9px;line-height:1.1;text-align:center;padding-top:9px;transform:rotate(-14deg);opacity:.75;background:rgba(255,255,255,.5)}
+.i1 .op.w{padding-right:46px}
+
+/* ② 지운 메모: 이긴 마음은 그대로 · 진 마음은 줄 그어 지움 */
+.i2{background:#fff;border:1px solid var(--ln);border-radius:4px;padding:12px 14px;background-image:repeating-linear-gradient(transparent 0 25px,#f0e6dc 25px 26px);background-position:0 9px;line-height:26px;font-size:12.5px}
+.i2 p{margin:0}
+.i2 .l{color:#a99d99;text-decoration:line-through;text-decoration-color:#e69ab9;text-decoration-thickness:1.5px}
+.i2 .w b{font-weight:normal;background:linear-gradient(transparent 60%,var(--wp) 60%)}
+.i2 .ar{display:block;color:var(--mu);font-size:11px;text-align:center;line-height:20px}
+
+/* ③ 줄다리기: 밧줄 매듭이 이긴 쪽으로 끌려가 있음 */
+.i3 .rope{position:relative;height:30px;margin:2px 4px 8px}
+.i3 .rope::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#c9b39e 0 6px,#e3d3c2 6px 9px)}
+.i3 .rope .mid{position:absolute;left:50%;top:6px;bottom:6px;border-left:1px dashed var(--ln)}
+.i3 .rope .kn{position:absolute;left:24%;top:7px;width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid var(--wp2);font-size:9px;line-height:15px;text-align:center;color:#d4689a}
+.i3 .rope .e{position:absolute;top:0;font-size:9.5px;letter-spacing:.12em;line-height:12px}
+.i3 .rope .e.w{left:0;top:-2px} .i3 .rope .e.l{right:0;top:-2px}
+.i3 .sd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.i3 .sd>div{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:8px 10px;line-height:1.6;font-size:12.5px}
+.i3 .sd .w{border-color:var(--wp2)} .i3 .sd .l{color:#9b8f8c;border-style:dashed}
+
+/* ④ 대진표: 두 마음이 붙어서 이긴 쪽이 오른쪽 결승 칸으로 */
+.i4 .br{display:grid;grid-template-columns:1fr 26px 74px;align-items:center}
+.i4 .ps{display:grid;gap:10px}
+.i4 .ps>div{background:#fff;border:1px solid var(--ln);border-radius:5px;padding:7px 9px;line-height:1.55;font-size:12px}
+.i4 .ps .w{border-color:var(--wp2)} .i4 .ps .l{color:#9b8f8c;opacity:.85}
+.i4 .ln{align-self:stretch;position:relative}
+.i4 .ln::before{content:"";position:absolute;left:0;width:12px;top:24%;bottom:24%;border:1px solid var(--ln);border-left:0;border-radius:0 6px 6px 0}
+.i4 .ln::after{content:"";position:absolute;left:12px;right:0;top:50%;border-top:1px solid var(--ln)}
+.i4 .ln i{position:absolute;left:0;top:24%;width:12px;border-top:2px solid var(--wp2);margin-top:-1px}
+.i4 .fn{background:var(--wp);border:1px solid var(--wp2);border-radius:6px;text-align:center;padding:6px 2px;font-size:10px;letter-spacing:.1em;line-height:1.4}
+.i4 .fn b{display:block;font-weight:normal;font-size:16px;color:#d4689a;letter-spacing:0}
+
+/* ⑤ 티켓: 이긴 마음 = 온전한 티켓 · 진 마음 = 뜯겨 나간 반쪽 */
+.c2-in.i5{grid-template-columns:1fr 92px;filter:drop-shadow(2px 2px 0 rgba(168,144,143,.18))}
+.i5 .tk{background:#fff;border:1px solid var(--ln);border-right:1px dashed var(--ln);border-radius:6px 0 0 6px;padding:9px 12px;line-height:1.6;font-size:12.5px;position:relative}
+.i5 .tk .no{display:block;font-size:9.5px;letter-spacing:.16em;color:var(--mu);margin-bottom:2px}
+.i5 .stb{background:var(--lb);border:1px solid var(--ln);border-left:0;border-radius:0 6px 6px 0;padding:9px 8px;font-size:11px;line-height:1.5;color:#7d7272;transform:rotate(4deg) translate(6px,6px);transform-origin:left top;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,4px 88%,0 76%,4px 64%,0 52%,4px 40%,0 28%,4px 16%)}
+.i5 .stb .no{display:block;font-size:9px;letter-spacing:.14em;color:#6f9fc0;margin-bottom:2px}
+</style></head><body class="dt-on k1">
+<div class="c2-bar">
+  <b>안쪽 모양</b><span class="c2-sw" id="swK"><button data-v="k1" class="on">① 투표용지</button><button data-v="k2">② 지운 메모</button><button data-v="k3">③ 줄다리기</button><button data-v="k4">④ 대진표</button><button data-v="k5">⑤ 티켓</button></span>
+  <b>폭</b><span class="c2-sw" id="swW"><button data-v="" class="on">PC</button><button data-v="w-ph">폰</button></span>
+</div>
+<div class="c2-wrap"><div>
+  <p class="c2-note">🧸 바깥 박스(회색 프레임 · 크림 땡땡이 · 곰)는 그대로 · 안쪽만 새 모양 5가지. 이긴 마음 = 분홍 #fce6f2 · 진 마음 = 하늘 #d0edfe.</p>
+  <div class="c2-pg">
+    <div class="c2-shh"><b>내면의 충돌<small>Conflict</small></b></div>
+    <div id="list"></div>
+  </div>
+</div></div>
+<script>
+var D=[['상대가 놀라 도망치지 않도록 여유롭고 가벼운 태도를 유지하려는 마음','거짓 없이 진심을 털어놓고 당장 다가가 닿고 싶은 마음','상대가 진지하게 맞서자 결국 농담이라는 안전장치를 포기하고 진심을 고백했으며, 그 대가로 미팅 지각과 함께 상대에게 감정적 약점을 고스란히 내어줌.'],
+['잠든 상대의 뺨을 만지고 곁에 붙잡아두고 싶은 접촉 욕구','상대가 부담을 느끼거나 잠에서 깨지 않도록 지켜주려는 배려','수건 끝을 꽉 움켜쥐며 접촉을 참아내고 문고리에 풍선을 걸어두는 등 배려가 승리했으나, 그 대가로 내면의 애틋함과 갈증이 한층 더 짙어짐.']];
+var BEAR='<img class="c2-bear a" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear.png" alt=""><img class="c2-bear b" src="https://raw.githubusercontent.com/miruxoz/workshop/main/stickers/bear3.png" alt="">';
+function one(d,n){ var w=d[0], l=d[1], no='0'+(n+1);
+  return '<div class="c2-one">'+
+   '<div class="c2-in i1"><div class="tt">CONFLICT '+no+' · 어느 마음을 고를까</div><div class="op w"><i class="bx"></i><div>'+w+'</div></div><div class="op l"><i class="bx"></i><div>'+l+'</div></div><span class="stp">採択<br>채택</span></div>'+
+   '<div class="c2-in i2"><p class="l">'+l+'</p><span class="ar">↓ 지우고 다시 씀</span><p class="w"><b>'+w+'</b></p></div>'+
+   '<div class="c2-in i3"><div class="rope"><span class="e w"><i class="c2-pill w">WIN</i></span><span class="e l"><i class="c2-pill l">LOSE</i></span><span class="mid"></span><span class="kn">♥</span></div><div class="sd"><div class="w">'+w+'</div><div class="l">'+l+'</div></div></div>'+
+   '<div class="c2-in i4"><div class="br"><div class="ps"><div class="w"><i class="c2-pill w">A</i> '+w+'</div><div class="l"><i class="c2-pill l">B</i> '+l+'</div></div><div class="ln"><i></i></div><div class="fn">WINNER<b>A</b></div></div></div>'+
+   '<div class="c2-in i5"><div class="tk"><span class="no">ADMIT ONE · 이긴 마음</span>'+w+'</div><div class="stb"><span class="no">진 마음</span>'+l+'</div></div>'+
+   '<p class="c2-tx c2-res"><i>→</i>'+d[2]+'</p></div>'; }
+document.getElementById('list').innerHTML='<div class="c2-card">'+BEAR+D.map(one).join('')+'</div>';
+var S={K:'k1',W:''}; function cls(){ document.body.className=['dt-on',S.K,S.W].filter(Boolean).join(' '); }
+function sw(id,f){ var el=document.getElementById(id); el.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); f(b.dataset.v); }; }
+sw('swK',function(v){ S.K=v; cls(); }); sw('swW',function(v){ S.W=v; cls(); });
+</script>
+</body></html>
