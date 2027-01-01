@@ -38,6 +38,7 @@ body.xe .main{display:block;padding:0}
 .xe-acts{display:flex;gap:6px;align-items:center;margin-bottom:12px}
 .xe-acts button{flex:1;font:12.5px var(--dk-font);color:var(--ink);padding:9px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer}
 .xe-acts button.xe-pri{background:#ddecf8;border-color:#ddecf8}
+.xe-acts .xe-lnk{flex:none;font:12px var(--dk-font);color:var(--ink);padding:9px 12px;border-radius:99px;border:1px solid var(--sky-line);background:#fff;text-decoration:none}
 .xe-acts span{flex:none;font-size:10.5px;color:var(--mute);padding:0 2px}
 
 /* ---------- 도구 두 줄 ---------- */
@@ -193,7 +194,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
       </section>
 
       <section class="xe-card xe-mid">
-        <div class="xe-acts"><button class="xe-pri" id="xePaste">📋 붙여넣기</button><button id="xeWipe">🧹 비우기</button><span id="xeCount"></span></div>
+        <div class="xe-acts"><button class="xe-pri" id="xePaste">📋 붙여넣기</button><button id="xeWipe">🧹 비우기</button><a class="xe-lnk" href="excerpt-line.html">💬 라인</a><span id="xeCount"></span></div>
         <div class="xe-tb" id="xeTb">
           <div class="r">
             <span class="xe-fold"><button class="xe-chip xe-head">✏ 서식</button><span class="opts">
@@ -234,7 +235,7 @@ body:not(.xe-multi) .xe-pages{grid-template-columns:1fr}
 
 <script src="js/common.js?v=1222p"></script>
 <script src="js/desk-icons.js?v=1225a"></script>
-<script src="js/desk.js?v=1225a"></script>
+<script src="js/desk.js?v=0101a"></script>
 <script src="js/repo.js"></script>
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>

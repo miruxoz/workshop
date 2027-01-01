@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 라인 발췌</title>
+  <link rel="stylesheet" href="css/site.css?v=1221a">
+<link rel="stylesheet" href="css/desk.css?v=1230i">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+html:has(body.xl){scrollbar-width:none}
+html:has(body.xl)::-webkit-scrollbar,body.xl ::-webkit-scrollbar{display:none}
+body.xl *{scrollbar-width:none}
+body.xl .page{max-width:none}
+body.xl .main{display:block;padding:0}
+.xl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.xl-card{background:#fff;border-radius:22px;box-shadow:var(--dk-shadow);padding:14px 16px}
+.xl-card h3{font:12.5px var(--dk-font);margin:0 0 10px;display:flex;align-items:center;gap:7px;font-weight:normal}
+.xl-card h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.xl-card h3 a{margin-left:auto;font-size:11px;color:var(--mute);text-decoration:none}
+.xl-chip{flex:none;font:12px var(--dk-font);color:var(--ink);padding:6px 11px;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer;white-space:nowrap}
+.xl-chip.on{background:#ddecf8;border-color:#b9d6ef}
+.xl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px}
+.xl-row b{font-weight:normal;font-size:11.5px;color:var(--mute);width:58px;flex:none}
+.xl-acts{display:flex;gap:6px;margin:12px 0 10px}
+.xl-acts button,.xl-btns button{flex:1;font:12.5px var(--dk-font);color:var(--ink);padding:9px 0;border-radius:99px;border:1px solid var(--sky-line);background:#fff;cursor:pointer}
+.xl-acts .pri,.xl-btns .pri{background:#ddecf8;border-color:#ddecf8}
+.xl-ta{display:block;width:100%;box-sizing:border-box;min-height:340px;border:1px solid #e3edf6;border-radius:14px;padding:12px;font:12.5px/1.7 var(--dk-font);color:#111;resize:vertical}
+.xl-cap{font-size:10.5px;color:var(--mute);line-height:1.6;margin-top:8px}
+.xl-info{font-size:11px;color:var(--mute);margin-bottom:10px}
+.xl-pv canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e6eef6}
+.xl-btns{display:flex;gap:6px;margin-top:12px}
+@media (max-width:899px){ .xl-grid{grid-template-columns:1fr} .xl-ta{min-height:200px} }
+</style>
+</head>
+<body class="xl">
+<div class="page">
+  <main class="main">
+    <div class="xl-grid">
+      <section class="xl-card">
+        <h3>💬 라인 발췌 <a href="excerpt.html">📸 글 발췌로 ›</a></h3>
+        <div class="xl-row"><b>테마</b><button class="xl-chip" data-xl="theme:line">🟢 라인 느낌</button><button class="xl-chip" data-xl="theme:pink">🩷 쿨핑크</button><button class="xl-chip" data-xl="theme:sky">🩵 하늘</button></div>
+        <div class="xl-row"><b>내 쪽(오른쪽)</b><button class="xl-chip" data-xl="me:세이">세이 폰</button><button class="xl-chip" data-xl="me:쿄헤이">쿄헤이 폰</button></div>
+        <div class="xl-row"><b>번역</b><button class="xl-chip" data-xl="ko:true">보이기</button><button class="xl-chip" data-xl="ko:false">숨기기</button>
+          <b style="width:auto;margin-left:10px">읽음</b><button class="xl-chip" data-xl="read:true">보이기</button><button class="xl-chip" data-xl="read:false">숨기기</button></div>
+        <div class="xl-row"><b>글꼴</b><button class="xl-chip" data-xl="font:mona">Mona12</button><button class="xl-chip" data-xl="font:thin">얇은물마루</button><button class="xl-chip" data-xl="font:umdot">Umdot12</button><button class="xl-chip" data-xl="font:sans">기본 고딕</button></div>
+        <div class="xl-acts"><button class="pri" id="xlPaste">📋 붙여넣기</button><button id="xlWipe">🧹 비우기</button></div>
+        <textarea class="xl-ta" id="xlText" spellcheck="false" placeholder="로그를 통째로 붙여 넣어도 라인 줄만 골라요&#10;&#10;LINE 쿄헤이 21:40 | 『今どこ？』&#10;(지금 어디야?)&#10;[21:42 집 가는 중]"></textarea>
+        <div class="xl-cap">읽는 줄: <b>LINE 이름 21:40 | 『일본어』</b> + 다음 줄 (번역) · <b>[21:00 문자내용]</b> = 세이 · <b>[21:00] 이름 | 「대사」</b> (단톡) · <b>※ 알림</b> · <b>날짜: 2014.02.17</b><br>지문·대사 줄은 그림에 안 들어가요</div>
+      </section>
+      <section class="xl-card">
+        <h3>🖼 그림</h3>
+        <div class="xl-info" id="xlInfo">그리는 중… ✏</div>
+        <div class="xl-pv" id="xlPv"></div>
+        <div class="xl-btns"><button class="pri" data-xlx="save">💾 PNG 저장</button><button data-xlx="copy">📋 이미지 복사</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/common.js?v=1222p"></script>
+<script src="js/desk-icons.js?v=1225a"></script>
+<script src="js/desk.js?v=0101a"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/log-style.js?v=0101a"></script>
+<script src="js/fonts.js?v=1220c"></script>
+<script src="js/excerpt-line.js?v=0101a"></script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>
