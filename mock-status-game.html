@@ -16,12 +16,11 @@ html,body{margin:0;background:#fff;color:#111;font:13px EntergalK,Mona12,sans-se
 .sgm-sw button.on{background:#fdf1f8;border-color:#e6a9c8;color:#c2578f}
 .sgm-stage{display:flex;justify-content:center;padding:14px 10px 60px}
 .sgm-wrap{width:360px;max-width:100%}
-body.w-pc .sgm-wrap{width:520px}
 
 /* ================= 🎮 게임 화면 (sg-) ================= */
 .sg{--bbh:50px;--ar:3/4;--t3:#e57aae;--ink:#4a3a40;--bd:#e6a9c8;--win:#fff;--sub:#a0808f;
   position:relative;aspect-ratio:var(--ar);overflow:hidden;border:1px solid var(--bd);border-radius:14px;color:var(--ink);user-select:none;-webkit-user-select:none;background:#fff}
-body.r45 .sg{--ar:4/5} body.r916 .sg{--ar:9/16}
+body.r45 .sg{--ar:4/5}
 .sg.x{--t3:#ff8cc6;--ink:#fbe9f3;--bd:#9c4d80;--win:#2d1527;--sub:#d7a6c2}   /* 🔞 꾸금 = 밤 색 */
 
 /* 🔝 위 한 줄 */
@@ -34,7 +33,8 @@ body.r45 .sg{--ar:4/5} body.r916 .sg{--ar:9/16}
 .sg-hud .ic{display:flex;gap:3px;flex:none}
 
 /* 🖼 배경 칸 (장소) */
-.sg-bg{position:absolute;left:0;right:0;top:30px;bottom:var(--bbh);background:
+.sg-bg{position:absolute;left:0;right:0;top:30px;bottom:var(--bbh);background:center/cover no-repeat}
+.sg-bg.nop{background:
   linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 61%,rgba(0,0,0,.04) 100%),
   repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.55) 46px 49px),
   linear-gradient(180deg,#cfe9f7 0 18%,#f8e4ee 18% 60%,#ead7df 60% 100%)}
@@ -51,19 +51,31 @@ body.r45 .sg{--ar:4/5} body.r916 .sg{--ar:9/16}
 .sg-pov .no{font-size:30px;color:var(--t3)}
 .sg-pov .nm{position:absolute;left:6px;bottom:5px;font-size:10px;background:var(--win);border:1px solid var(--bd);border-radius:8px;padding:0 7px;line-height:16px}
 
+/* 🔵 오른쪽 동그라미 (미션 · 나레이션) */
+.sg-side{position:absolute;right:9px;top:calc(30px + 17%);z-index:9;display:flex;flex-direction:column;gap:12px}
+.sg-side button{position:relative;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:9px EntergalK,Mona12;color:var(--ink);transition:transform .15s}
+.sg-side button svg{width:16px;height:16px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sg-side button.on{transform:scale(1.08)}
+.s3 .sg-side button{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffd3e7 45%,#f08cbd 100%);border:1px solid #d97aa9;box-shadow:0 2px 0 #c76b98;color:#8a3563}
+.s3 .sg-side svg{stroke:#fff;filter:drop-shadow(0 1px 0 #b85a8a)}
+.s2 .sg-side button{background:#fff;border:2px solid #f3a8cd;box-shadow:0 0 0 2px #e4e4ea}
+.s2 .sg-side svg{stroke:#e57aae}
+.s2.x .sg-side button{background:#2d1527;box-shadow:0 0 0 2px #4b2340}
 /* ⬇ 아래 바 = 사진 오른쪽 */
-.sg-bb{position:absolute;left:34%;right:0;bottom:0;height:var(--bbh);z-index:6;display:flex;justify-content:space-around;align-items:center;padding:0 4px;border-top:1px solid var(--bd)}
+.sg-bb{position:absolute;left:34%;right:0;bottom:0;height:var(--bbh);z-index:6;display:flex;justify-content:space-evenly;align-items:center;padding:0 4px;border-top:1px solid var(--bd)}
 .sg-bb button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;cursor:pointer;font:9.5px EntergalK,Mona12;color:var(--ink);padding:0}
-.sg-bb button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.sg-bb button i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
 .sg-bb button.on i{transform:translateY(-3px)}
 .sg-bb svg{width:15px;height:15px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sg-bb em{position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff5fa8;color:#fff;font-style:normal;font-size:9px;line-height:13px;text-align:center;border:1px solid #fff}
 
 /* 📝 아이콘 위에 바로 뜨는 메모 (어둡게 안 해요) */
-.sg-note{position:absolute;left:30%;right:5%;bottom:calc(var(--bbh) + 10px);z-index:8;max-height:calc(100% - 30px - var(--bbh) - 70px);display:none;flex-direction:column;background:var(--win);border:1px solid var(--bd);border-radius:10px}
+.sg-note{position:absolute;left:30%;right:5%;bottom:calc(var(--bbh) + 10px);z-index:8;max-height:calc(83% - 30px - var(--bbh) - 124px);display:none;flex-direction:column;background:var(--win);border:1px solid var(--bd);border-radius:10px}
 .sg-note.on{display:flex;animation:sg-up .18s ease-out}
 @keyframes sg-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sg-note::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;margin-left:-6px;background:var(--win);border:solid var(--bd);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.sg-note.sd{left:7%;right:66px;bottom:auto;top:var(--ny,40%);max-height:calc(100% - var(--ny,40%) - var(--bbh) - 10px)}
+.sg-note.sd::after{left:auto;right:-6px;bottom:auto;top:var(--ay,20px);margin:-6px 0 0;border-width:1px 1px 0 0}
 .sg-note .ph{display:flex;align-items:center;justify-content:space-between;padding:5px 10px 4px;border-bottom:1px solid var(--bd);font-size:11.5px;color:var(--t3)}
 .sg-note .ph b{font-weight:normal}
 .sg-note .pb{padding:8px 11px 10px;overflow:auto;font-size:12px;line-height:1.75;text-align:justify;word-break:break-word;overflow-wrap:anywhere;scrollbar-width:none}
@@ -96,15 +108,14 @@ body.r45 .sg{--ar:4/5} body.r916 .sg{--ar:9/16}
 .s2.x .sg-note .ph{background-color:#4b2340;background-image:none}
 .s2 .sg-note .pb{background-image:repeating-linear-gradient(transparent 0 20px,#f3e8ee 20px 21px);background-attachment:local;line-height:21px;padding-top:6px}
 .s2.x .sg-note .pb{background-image:none}
-</style></head><body class="w-ph">
+</style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
   <p>T463 로그로 채운 예시예요 · 아래 아이콘을 누르면 그 위에 메모가 바로 떠요 (같은 걸 한 번 더 누르면 닫혀요) · 처음엔 🚩 미션이 떠 있어요 · 가운데 배경은 지금은 그려 둔 로비예요 (나중에 장소별 사진)</p>
   <div class="sgm-sw">
     <div data-g="st"><b>느낌</b><button data-v="s3" class="on">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button></div>
-    <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button><button data-v="r916">9:16</button></div>
+    <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button></div>
     <div data-g="m"><b>모드</b><button data-v="" class="on">🔵 일반</button><button data-v="x">🔞 꾸금</button></div>
-    <div data-g="w"><b>화면</b><button data-v="w-ph" class="on">폰 폭</button><button data-v="w-pc">PC 폭</button></div>
   </div>
 </div>
 <div class="sgm-stage"><div class="sgm-wrap"><div class="sg s3" id="sg"></div></div></div>
@@ -169,12 +180,14 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   var bub=function(p){ return '<div class="who"><b>'+E(p.n)+'</b><span>'+E(p.f)+'</span><span>'+E(p.e)+'</span></div>'+E(p.a); };
   var others=D.ppl.filter(function(p){ return p.n!==pov; });
   var sg=document.getElementById('sg'); if(adult) sg.classList.add('x');
-  var BTN=[['flag','미션',D.flag],['ppl','사람들',D.ppl.length],['nar','나레이션',D.nar],['npc','한마디',D.npc],['mail','인터뷰',D.iv]].filter(function(b){ return b[2]; });
+  var SIDE=[['flag','미션',D.flag],['nar','나레이션',D.nar]].filter(function(b){ return b[2]; });
+  var BTN=[['ppl','사람들',D.ppl.length],['npc','한마디',D.npc],['mail','인터뷰',D.iv]].filter(function(b){ return b[2]; });
   sg.innerHTML=
-    '<div class="sg-bg"></div>'+
+    '<div class="sg-bg" style="background-image:url(img/place/yokohama-stadium.jpg)"></div>'+
     '<div class="sg-hud"><span class="lv" data-pop="ppl">'+E(affIc)+'<b>'+E(affNm)+'</b></span><i class="sep"></i><span class="t">'+E(H[0]||'')+'</span><span class="d">'+E((H[1]||'')+' '+(H[2]||''))+'</span><span class="ic"><span>'+E(H[3]||'')+'</span><span>'+E(H[5]||'')+'</span><span>'+E(H[6]||'')+'</span></span></div>'+
     '<div class="sg-plc"><span class="p">'+sv('pin')+E(H[4]||'')+'</span>'+['일정','타겟'].filter(function(k){ return D.kv[k]; }).map(function(k){ return '<span class="g">'+E(D.kv[k].ic+' '+D.kv[k].v)+'</span>'; }).join('')+'</div>'+
     '<div class="sg-pov">'+(face(pov)||'<span class="no">'+E(pov.charAt(0))+'</span>')+'<span class="nm">📖 '+E(pov)+'</span></div>'+
+    '<div class="sg-side">'+SIDE.map(function(b){ return '<button data-pop="'+b[0]+'">'+sv(b[0])+b[1]+'</button>'; }).join('')+'</div>'+
     '<div class="sg-bb">'+BTN.map(function(b){ return '<button data-pop="'+b[0]+'"><i>'+sv(b[0])+'</i>'+b[1]+(b[0]==='mail'?'<em>!</em>':'')+'</button>'; }).join('')+'</div>'+
     '<div class="sg-note"><div class="ph"><b></b></div><div class="pb"></div></div>';
   var POP={
@@ -184,11 +197,14 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     ppl:['👥 지금 여기 있는 사람 · 💗 '+E(aff),D.ppl.map(function(p){ return '<div class="row"><b>'+E(p.n)+'</b><span>'+E(p.f)+' · '+E(p.e)+'<br><small>'+E(p.a)+'</small></span></div>'; }).join('')],
     mail:['💌 INTERVIEW',D.iv?'<div class="q">Q. '+E(D.iv.q)+'</div>'+D.iv.a.map(function(a){ return /^\(.*\)$/.test(a)?'<div class="ko">'+E(a)+'</div>':'<div class="ja">'+E(a)+'</div>'; }).join(''):'']};
   var note=sg.querySelector('.sg-note'), cur='';
-  function open(k){ if(k===cur){ note.classList.remove('on'); cur=''; sg.querySelectorAll('.sg-bb button').forEach(function(x){ x.classList.remove('on'); }); return; }
+  function open(k){ if(k===cur){ note.classList.remove('on'); cur=''; sg.querySelectorAll('.sg-bb button,.sg-side button').forEach(function(x){ x.classList.remove('on'); }); return; }
     var p=POP[k]; if(!p) return; cur=k; note.querySelector('.ph b').innerHTML=p[0]; note.querySelector('.pb').innerHTML=p[1]; note.querySelector('.pb').scrollTop=0;
     note.classList.remove('on'); void note.offsetWidth; note.classList.add('on');
-    var bt=sg.querySelector('.sg-bb [data-pop="'+k+'"]'); sg.querySelectorAll('.sg-bb button').forEach(function(x){ x.classList.toggle('on',x===bt); });
-    if(bt){ var a=bt.getBoundingClientRect(), n=note.getBoundingClientRect(); note.style.setProperty('--ax',Math.max(14,Math.min(n.width-14,a.left+a.width/2-n.left))+'px'); }
+    var bt=sg.querySelector('.sg-bb [data-pop="'+k+'"],.sg-side [data-pop="'+k+'"]'); sg.querySelectorAll('.sg-bb button,.sg-side button').forEach(function(x){ x.classList.toggle('on',x===bt); });
+    var sd=!!(bt&&bt.closest('.sg-side')); note.classList.toggle('sd',sd);
+    if(sd){ var r=sg.getBoundingClientRect(), a=bt.getBoundingClientRect(), nh=note.offsetHeight, top=Math.max(112,Math.min(r.height-parseFloat(getComputedStyle(sg).getPropertyValue('--bbh'))-nh-10, a.top-r.top+a.height/2-30));
+      note.style.setProperty('--ny',top+'px'); note.style.setProperty('--ay',(a.top-r.top+a.height/2-top)+'px'); }
+    else if(bt){ var a2=bt.getBoundingClientRect(), n=note.getBoundingClientRect(); note.style.setProperty('--ax',Math.max(14,Math.min(n.width-14,a2.left+a2.width/2-n.left))+'px'); }
     if(k==='mail'){ var em=sg.querySelector('[data-pop=mail] em'); if(em) em.remove(); } }
   sg.addEventListener('click',function(e){ var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
   if(D.flag) open('flag');   // 처음엔 미션이 떠 있어요
@@ -196,7 +212,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   var st={st:'s3',r:'',m:adult?'x':'',w:'w-ph'};
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
-    sg.className='sg '+st.st+(st.m?' x':''); document.body.className=[st.w,st.r].filter(Boolean).join(' '); }); });
+    sg.className='sg '+st.st+(st.m?' x':''); document.body.className=st.r; }); });
 })();
 </script>
 </body></html>
