@@ -116,9 +116,9 @@ const Steps = (() => {
     clearTimeout(saveTimer);
     const doit = () => {
       const it = cur(); if (!it) return;
-      root().removeAttribute('contenteditable');
-      it.edited = body.innerHTML; it.editedCss = css;
-      if (mode === 'type') root().setAttribute('contenteditable', 'true');
+      // 저장할 땐 복사본에서만 contenteditable 을 빼요 (원본에서 빼면 커서가 사라져요 · 01/01)
+      const cp = body.cloneNode(true), cr = cp.querySelector('.cl-log') || cp; cr.removeAttribute('contenteditable');
+      it.edited = cp.innerHTML; it.editedCss = css;
       Drawer.quietSave();
       $('edState').textContent = `— ${titleOf(it)} · 저장됨 ♡`;
     };
