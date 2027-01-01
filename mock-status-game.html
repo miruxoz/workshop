@@ -240,13 +240,27 @@ body.r45 .sg{--ar:4/5}
 .s5.a3 .sg-aff{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(111,159,201,.3);color:#2f3a48}
 .s5.x.a3 .sg-aff{background:rgba(45,21,39,.5);color:#fbe9f3}
 .s6.a3 .sg-aff{box-shadow:0 0 0 3px #fff,0 0 0 4px #f3c3da}
+
+/* ⑤ 미션 먼저 · 장소·일정은 글자만 (흰 테두리) */
+.sg-txt{display:none}
+.t5 .sg-plc{display:none}
+.t5.l2 .sg-msn,.t5.l3 .sg-msn{top:calc(var(--ht,30px) + 6px)}
+.t5 .sg-txt{display:block;position:absolute;left:10px;top:var(--pt,40px);z-index:5;max-width:calc(100% - 20px);color:#2a2228;
+  text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff,0 0 4px #fff}
+.t5.a2 .sg-txt,.t5.a3 .sg-txt{max-width:calc(100% - 120px)}
+.sg-txt .p{display:flex;align-items:center;gap:4px;font-size:14px;line-height:21px}
+.sg-txt .p svg{width:13px;height:13px;stroke:var(--t3);fill:#fff;stroke-width:2.2;flex:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.sg-txt .s{font-size:11.5px;line-height:18px;padding-left:17px}
+.sg.x .sg-txt{color:#fbe9f3;text-shadow:1px 0 #2d1527,-1px 0 #2d1527,0 1px #2d1527,0 -1px #2d1527,1px 1px #2d1527,-1px -1px #2d1527,1px -1px #2d1527,-1px 1px #2d1527,0 0 4px #2d1527}
+.sg.x .sg-txt .p svg{fill:#2d1527;filter:none}
+.t5.a2 .sg-aff,.t5.a3 .sg-aff{top:var(--pt,40px)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
   <p>T463 로그로 채운 예시예요 · 아래 아이콘을 누르면 그 위에 메모가 바로 떠요 (같은 걸 한 번 더 누르면 닫혀요) · 처음엔 🚩 미션이 떠 있어요 · 가운데 배경은 지금은 그려 둔 로비예요 (나중에 장소별 사진)</p>
   <div class="sgm-sw">
     <div data-g="st"><b>느낌</b><button data-v="s3" class="on">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button><button data-v="s5">③ 맑은 유리</button><button data-v="s6">④ 레이스 리본</button></div>
-    <div data-g="t"><b>위쪽</b><button data-v="t1">① 지금 정리</button><button data-v="t2" class="on">② 두 줄 바</button><button data-v="t3">③ 이름표 카드</button><button data-v="t4">④ 달력 카드</button></div>
+    <div data-g="t"><b>위쪽</b><button data-v="t1">① 지금 정리</button><button data-v="t2">② 두 줄 바</button><button data-v="t3">③ 이름표 카드</button><button data-v="t4">④ 달력 카드</button><button data-v="t5" class="on">⑤ 미션 먼저 · 글자만</button></div>
     <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2" class="on">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4">④ 위 바 끝</button></div>
     <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2" class="on">② 미션·나레이션 바로</button><button data-v="l3">③ 정보 가득</button></div>
     <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button></div>
@@ -327,6 +341,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       '<div class="r2">'+sv('pin')+'<span class="pl">'+E(H[4]||'')+'</span><span class="gs">'+E(TAGS.join('  '))+'</span></div></div>'+
     '<div class="sg-plc"><span class="p">'+sv('pin')+E(H[4]||'')+'</span>'+TAGS.map(function(t){ return '<span class="g">'+E(t)+'</span>'; }).join('')+'</div>'+
     '<div class="sg-aff" data-pop="ppl">'+sv('heart')+'<span class="lb">💗 호감도</span><span class="e">'+E(affIc)+'</span><span class="n">'+E(affNm)+'</span>'+(LV>=0?'<span class="k">'+(LV+1)+'/'+LAD.length+'</span><span class="h">'+LAD.map(function(x,i){ return '<i class="'+(i<=LV?'on':'')+'" title="'+x[1]+'"></i>'; }).join('')+'</span>':'')+'</div>'+
+    '<div class="sg-txt"><div class="p">'+sv('pin')+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'</div>'+
     '<div class="sg-nmc sg-card"><div class="p">'+sv('pin')+E(H[4]||'')+'</div><div class="s">'+E(TAGS.join(' · '))+'</div></div>'+
     '<div class="sg-cal sg-card"><div class="cb"><div class="m">'+E(DT.m)+'月</div><div class="dd">'+E(DT.d)+'</div><div class="w">'+E(DT.w)+' · '+E(H[3]||'')+'</div></div>'+
       '<div class="in"><div class="t">'+E(H[0]||'')+' · '+E(H[2]||'')+'<b data-pop="ppl">'+E(aff)+'</b></div><div>📍 '+E(H[4]||'')+'</div><div class="s">'+E(TAGS.join(' · '))+'</div></div></div>'+
@@ -355,11 +370,15 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     if(k==='mail'){ var em=sg.querySelector('[data-pop=mail] em'); if(em) em.remove(); } }
   sg.addEventListener('click',function(e){ var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
   function lay(){ var mt=0; ['.sg-hud','.sg-plc','.sg-nmc','.sg-cal','.sg-aff'].forEach(function(q){ var x=sg.querySelector(q); if(x&&x.offsetParent) mt=Math.max(mt,x.offsetTop+x.offsetHeight); }); sg.style.setProperty('--mt',(mt+8)+'px'); MT=mt+8;
-    var m=sg.querySelector('.sg-msn'); if(m) sg.style.setProperty('--wy',(m.offsetTop+m.offsetHeight+8)+'px');
+    var m=sg.querySelector('.sg-msn'), hb=sg.querySelector('.sg-hud'), pt=(hb&&hb.offsetParent?hb.offsetHeight:0)+8;
+    if(m&&m.offsetParent) pt=m.offsetTop+m.offsetHeight+8;
+    sg.style.setProperty('--pt',pt+'px');
+    if(sg.classList.contains('t5')){ var tx=sg.querySelector('.sg-txt'), af=sg.querySelector('.sg-aff'), b2=pt+tx.offsetHeight; if(af&&af.offsetParent) b2=Math.max(b2,pt+af.offsetHeight); sg.style.setProperty('--wy',(b2+8)+'px'); MT=b2+8; }
+    else if(m) sg.style.setProperty('--wy',(m.offsetTop+m.offsetHeight+8)+'px');
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
-  var st={st:'s3',t:'t2',a:'a2',l:'l2',r:'',m:adult?'x':''};
-  sg.classList.add('t2','a2','l2'); lay();
+  var st={st:'s3',t:'t5',a:'a2',l:'l2',r:'',m:adult?'x':''};
+  sg.classList.add('t5','a2','l2'); lay();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); }); });
