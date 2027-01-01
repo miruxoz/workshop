@@ -759,7 +759,7 @@ body.r45 .sg{--ar:4/5}
 .sg.tg .sg-vn .tb button.on{background:rgba(238,246,252,.9)}
 
 /* 🐱 빼꼼 고양이 (31×12 그림을 2배로 · 픽셀 그대로) */
-.sg-cat{display:none;position:absolute;z-index:9;width:31px;height:12px;image-rendering:pixelated;pointer-events:none}
+.sg-cat{display:none;position:absolute;z-index:9;width:45px;height:auto;image-rendering:pixelated;pointer-events:none}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -894,7 +894,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   function cat(){ var P={k1:'.sg-vn',k2:'.sg-rb',k3:'.sg-pov',k4:'.sg-bi .hd'};   // 🐱 고양이를 고른 칸 윗변에 걸치기
     sg.querySelectorAll('.sg-cat').forEach(function(c){ c.style.display='none'; });
     var k=(sg.className.match(/\bk[1-4]\b/)||[])[0], t=k&&sg.querySelector(P[k]), c=k&&sg.querySelector('.sg-cat.c'+k.slice(1)); if(!t||!c||!t.offsetParent) return;
-    var r=sg.getBoundingClientRect(), a=t.getBoundingClientRect(), x={k1:a.right-r.left-52,k2:a.right-r.left-38,k3:a.left-r.left+a.width*.62,k4:a.right-r.left-120}[k], y={k1:0,k2:-1,k3:5,k4:1}[k];
+    var r=sg.getBoundingClientRect(), a=t.getBoundingClientRect(), x={k1:a.right-r.left-45-10,k2:a.right-r.left-38,k3:a.left-r.left+a.width*.62,k4:a.right-r.left-120}[k], y={k1:0,k2:-1,k3:5,k4:1}[k];
     c.style.display='block'; c.style.left=Math.round(x)+'px'; c.style.top=Math.round(a.top-r.top-c.offsetHeight+y)+'px'; }
   function lay(){ setTimeout(cat,0); var pv=sg.querySelector('.sg-pov'), bi=sg.querySelector('.sg-bi');   // 정보 글자 덩어리를 하트의 세로 가운데에 맞추기
     if(pv&&bi&&bi.offsetParent) bi.style.top=/\bh[46]\b/.test(sg.className)?'':Math.round(pv.offsetTop+pv.offsetHeight/2-bi.offsetHeight/2)+'px';
