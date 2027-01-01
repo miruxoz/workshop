@@ -269,6 +269,7 @@ KY.SG = {
     ['라운지|로비',                   'https://miruxoz.github.io/workshop/img/place/lounge.jpg'],
     ['통로|콘코스',                   'https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg'],
     ['미나토미라이',                  'https://miruxoz.github.io/workshop/img/place/minatomirai.jpg'],
+    ['오키나와',                      'https://miruxoz.github.io/workshop/img/place/okinawa-field.jpg'],   // 오키나와 어디든 (라커룸·식당처럼 위에 있는 장소가 먼저)
     ['스타디움|구장',                 'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3'],
     ['*', ['https://miruxoz.github.io/workshop/img/place/base-stands.jpg', 'https://miruxoz.github.io/workshop/img/place/base-window.jpg', 'https://miruxoz.github.io/workshop/img/place/base-stars.jpg']]   // 그 밖의 장소 = 기본 셋 중 하나 (장소 이름마다 정해져요)
   ]
