@@ -43,7 +43,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .af-A .af-list{border-top:1px dashed var(--ar-line)}
 .af-A .af-it{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px dashed var(--ar-line);transition:background .15s}
 .af-A .af-it:hover{background:rgba(255,255,255,.8)}
-.af-A .af-ic{flex:none;min-width:34px;height:34px;display:grid;place-items:center;font:22px EmojiFont}
+.af-A .af-ic{flex:none;min-width:22px;height:22px;display:grid;place-items:center;font:22px EmojiFont}
 .af-A .af-tx{flex:1;min-width:0}
 .af-A .af-nm{font:14px/1.5 entergal,Mona12,sans-serif}
 .af-A .af-it.now{background:rgba(255,246,251,.85)}
@@ -88,29 +88,28 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 /* A 줄 모양 (01/01: 점선 ㄴㄴ) */
 .af-A .af-list{border-top:0}
 .af-A .af-it{border-bottom:0}
-.af-ls .af-list{border-top:1px solid var(--ar-line)}
-.af-ls .af-it{border-bottom:1px solid var(--ar-line)}
+.af-ls .af-list{border-top:1px solid #c9c9c9}
+.af-ls .af-it{border-bottom:1px solid #c9c9c9}
 .af-lw .af-list{display:flex;flex-direction:column;gap:8px}
 .af-lw .af-it{background:rgba(255,255,255,.88);border:1px solid #dfe9f3}
 .af-lw .af-it:hover{background:#fff}
 .af-ln .af-list{display:flex;flex-direction:column;gap:4px}
 .af-A .af-ic{font:inherit}
-.af-A .af-ic .text-emoji{height:26px;margin:0}
+.af-A .af-ic .text-emoji{height:18px;margin:0}
 .af-nonow .af-now,.af-nonow .af-D .af-it.now:after{display:none}
 .af-nonow .af-it.now{--fc:#eaf3fb}
 </style>
 </head>
 <body>
 <div class="afm-bar">
-  <div class="afm-row"><b>줄</b><button data-g="l" data-v="s">실선</button><button data-g="l" data-v="w">흰 칸</button><button data-g="l" data-v="n">줄 없음</button></div>
   <div class="afm-row"><b>화면</b><button data-g="d" data-v="m">📱 폰</button><button data-g="d" data-v="pc">🖥 PC</button></div>
 </div>
 <div class="afm-stage"><div class="afm-dev" id="dev"><div class="af-box" id="box"></div></div></div>
 <div class="afm-note">
   · 시안 속 카테고리 이름 · 글 수 · 표지는 <b>예시</b>예요. 진짜는 kyonya-data.js 에 한 줄씩 적어요 (이름 · 표지 그림 · 진행 중인지)<br>
-  · 글 수와 마지막 글 제목은 블로그가 그 카테고리 목록을 살짝 읽어서 채워요<br>
+  · 글 수는 블로그가 그 카테고리 목록을 살짝 읽어서 채워요<br>
   · 맨 아래 「전체 글 보기」는 지금처럼 섞인 목록이에요<br>
-  · 왼쪽 그림은 보내 주신 gif · 줄은 실선 / 흰 칸 / 줄 없음 중에서 골라 주세요
+  · 왼쪽 그림은 보내 주신 gif · 줄 = 블로그 회색(#c9c9c9) 실선
 </div>
 <script>
 (function(){
@@ -121,7 +120,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     {n:'番外編',c:4,last:'{*12/24} 크리스마스 이브',img:'https://miruxoz.github.io/workshop/img/place/minatomirai.jpg',fc:'#fdfbe8'},
     {n:'IF · もしも',c:2,last:'{00/00} 만약에 둘이 고등학교 동창이었다면',img:'https://miruxoz.github.io/workshop/img/place/base-stars.jpg',fc:'#f1f7ef'}
   ];
-  var st={v:'A',n:'0',l:'s',d:'m'};
+  var st={v:'A',n:'0',l:'s',d:'m'};   // 01/01: 회색 실선으로 고정
   var IC='<img class="text-emoji af-gif" src="https://64.media.tumblr.com/44e3c9fa434d48587a0423b5adec5121/e1a8b35a1827afd1-7d/s75x75_c1/0f3493b005ffe80015a7e8784ce33ef754536cd7.gifv" alt="">';
   var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   function draw(){
@@ -129,7 +128,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     var now='<span class="af-now">NOW</span>';
     var items=CATS.map(function(c,i){
       var cls='af-it'+(c.now?' now':'');
-      return '<a class="'+cls+'" href="#"><span class="af-ic">'+IC+'</span><span class="af-tx"><div class="af-nm">'+E(c.n)+''+'</div><div class="af-last">'+E(c.last)+'</div></span><span class="af-c">'+c.c+'</span></a>';
+      return '<a class="'+cls+'" href="#"><span class="af-ic">'+IC+'</span><span class="af-tx"><div class="af-nm">'+E(c.n)+''+'</div></span><span class="af-c">'+c.c+'</span></a>';
     }).join('');
     box.className='af-box af-A af-nonow af-l'+st.l;
     box.innerHTML='<div class="af-awn"></div><div class="af-hb">🎀 アーカイブ<small>('+tot+')</small></div>'+
