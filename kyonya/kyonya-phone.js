@@ -64,13 +64,15 @@
       if(m=s.match(/^날짜\s*[:：]\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})/)){ out.date=[+m[1],+m[2],+m[3]]; return; }
       if(m=s.match(/^─+\s*(\d{1,2}:\d{2})\s*─+$/)){ t=m[1]; return; }
       if(/^※/.test(s)){ out.msgs.push({k:'sys',x:s.replace(/^※\s*/,''),t:t}); cur=null; return; }
+      if(m=s.match(/^\[(\d{1,2}:\d{2})\s+([^\]]+)\]$/)){ t=m[1]; cur={k:'t',who:'세이',x:m[2].trim(),t:t,sei:1}; out.msgs.push(cur); return; }   // 세이 문자 [21:00 내용]
+      if(m=s.match(/^LINE\s+(\S+)\s+(\d{1,2}:\d{2})\s*[|｜]\s*(.+)$/i)) s='['+m[2]+'] '+m[1]+' | '+m[3];   // LINE 쿄헤이 21:40 | 『…』
       if(m=s.match(/^(?:\[(\d{1,2}:\d{2})\]\s*)?([^|｜「(]{1,12}?)\s*[|｜]\s*(.+)$/)){
         if(m[1]) t=m[1]; var who=m[2].trim(), body=m[3].trim(), k='t', x=body, mm;
         if(mm=body.match(/^[(（]\s*(사진|스티커)\s*[:：]\s*([\s\S]+?)[)）]$/)){ k=mm[1]==='사진'?'ph':'stk'; x=mm[2]; }
-        else x=body.replace(/^「([\s\S]*)」$/,'$1');
+        else x=body.replace(/^「([\s\S]*)」$/,'$1').replace(/^『([\s\S]*)』$/,'$1');
         cur={k:k,who:who,x:x,t:t}; out.msgs.push(cur); return; }
-      if(cur && cur.k==='t' && !cur.ko && /^[(（][\s\S]*[)）]$/.test(s)){ cur.ko=s.slice(1,-1); return; }
-      if(cur && cur.k==='t'){ if(cur.ko) cur.ko+='\n'+s; else cur.x+='\n'+s; }   // 줄바꿈된 대사
+      if(cur && cur.k==='t' && !cur.ko && !cur.sei && /^[(（][\s\S]*[)）]$/.test(s)){ cur.ko=s.slice(1,-1); return; }
+      if(cur && cur.k==='t' && !cur.sei){ if(cur.ko) cur.ko+='\n'+s; else cur.x+='\n'+s; }   // 줄바꿈된 대사
     });
     out.msgs.forEach(function(m){ if(m.k==='t'){ m.x=spc(m.x); if(m.ko) m.ko=spc(m.ko); } });
     return out;

@@ -324,7 +324,7 @@ const Steps = (() => {
   });
 
   /* ---------- 💬 단톡으로: 드래그한 「이름 | 「대사」 / (번역)」 줄 → 본문 LINE 상자 · 쿄헤이 폰 저장 ---------- */
-  const LN_RE = /^\s*(?:\[\d{1,2}:\d{2}\]\s*)?[^|｜「(（\s][^|｜「(（]{0,11}?\s*[|｜]/;
+  const LN_RE = /^\s*(?:(?:\[\d{1,2}:\d{2}\]\s*)?[^|｜「(（\s][^|｜「(（]{0,11}?\s*[|｜]|\[\d{1,2}:\d{2}\s+[^\]]+\]\s*$)/;   // 이름 | 「대사」 · 세이 [21:00 내용]
   let lnRange = null;
   document.addEventListener('selectionchange', () => { const r = selRange(); if (r) lnRange = r.cloneRange(); });
   // 덩어리 하나 → 줄마다 [html, 글자]

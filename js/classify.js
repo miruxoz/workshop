@@ -6,11 +6,12 @@
    🔒 기밀 문서 : 첫 줄 '기밀 문서' · 바로 뒤에 온 🧠 무의식 열람(■ … 무의식 열람)은 같은 한 장에 이어 붙여요
    📓 관찰일지 : 첫 줄(코드블록 표시 빼고)이 '관찰일지' · 바로 앞 내 메시지에 📔 또는 「세이 관찰일지」 → 관찰일지 서랍
    💬 OOC     : 그 밖의 AI 메시지 (바로 앞 내 메시지 = 요청문) → OOC 서랍
-   본편에 쓴 내 메시지는 버려요
+   본편에 쓴 내 메시지는 버려요 (세이 채팅 줄 [21:00 내용] 만 본편에 남겨요)
    ========================================================= */
 const Classifier = (() => {
   const MARK = /^♡━+\s*(AI|ME)\s*━+♡\s*$/;
   const HEADER_RE = /^\[[^\]]*\|[^\]]*\|[^\]]*\]$/;
+  const SEI_CHAT = /^\[\d{1,2}:\d{2}\s+[^\]]+\]$/;   // 세이 문자 [21:00 내용]
 
   const hasMarks = text => text.split('\n').some(l => MARK.test(l.trim()));
 
@@ -46,7 +47,13 @@ const Classifier = (() => {
     let prevMe = '';
     split(text).forEach(m => {
       if (m.who === 'PRE') { res.main.push(m.text); return; }   // 표시 줄 앞에 원래 있던 글은 그대로
-      if (m.who === 'ME') { prevMe = m.text; return; }
+      if (m.who === 'ME') {
+        prevMe = m.text;
+        // 📱 세이 채팅 줄 [21:00 내용] 은 버리지 않고 본편에 그대로 (단톡·라인에 세이 말풍선으로 나와요)
+        const chat = m.text.split('\n').map(l => l.trim()).filter(l => SEI_CHAT.test(l));
+        if (chat.length) res.main.push(chat.join('\n'));
+        return;
+      }
       const first = m.text.split('\n')[0].trim();
       // 코드블록(```) 줄은 건너뛴 진짜 첫 줄 (관찰일지는 코드블록 안에 오기도 해요)
       const firstReal = (m.text.split('\n').map(l => l.trim()).find(l => l && !/^```/.test(l)) || '');

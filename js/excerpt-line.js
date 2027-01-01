@@ -27,8 +27,9 @@ const ExLine = (() => {
     sky:  { label: '🩵 하늘', bg: '#eef5fc', head: '#ddeaf7', headInk: '#4a6f93', other: '#ffffff', me: '#d5e8fa', ink: '#111', ko: '#7f8a96', meKo: '#5d7c99', time: '#8a9bb0', sys: '#dde8f3', sysInk: '#58728c', bd: '#d3e1ee' }
   };
   const FONTS = { mona: ['Mona12', '"Mona12"'], thin: ['얇은물마루', '"ThinMulmaru"'], umdot: ['Umdot12', '"Umdot12"'], sans: ['기본 고딕', '-apple-system, "Apple SD Gothic Neo", sans-serif'] };
-  const DEF = { theme: 'line', me: '세이', ko: true, read: true, font: 'mona' };
+  const DEF = { theme: 'sky', me: '세이', ko: true, read: true, font: 'mona' };
   let opt = Object.assign({}, DEF, store.json(OPT_KEY, {}) || {});
+  if (!store.get('xl.sky1', '')) { opt.theme = 'sky'; store.set('xl.sky1', '1'); }   // 01/01 기본 = 하늘
 
   /* ---------- 읽기 ---------- */
   const strip = s => s.trim().replace(/^『([\s\S]*)』$/, '$1').replace(/^「([\s\S]*)」$/, '$1');
