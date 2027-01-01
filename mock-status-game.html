@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 · 상태창 게임 화면</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EntergalK;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype");font-display:swap;unicode-range:U+0000-02FF,U+1100-11FF,U+2000-206F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF01-FF5E}
+html,body{margin:0;background:#fff;color:#111;font:13px EntergalK,Mona12,sans-serif}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.sgm-top{max-width:720px;margin:0 auto;padding:18px 14px 6px}
+.sgm-top h1{font-size:16px;font-weight:normal;margin:0 0 4px}
+.sgm-top p{margin:0 0 10px;color:#8a7d72;font-size:12px;line-height:1.7}
+.sgm-sw{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.sgm-sw div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sgm-sw b{font-weight:normal;font-size:11px;color:#8a7d72;margin-right:2px}
+.sgm-sw button{font:12px EntergalK,Mona12,sans-serif;background:#fff;border:1px solid #e1d8cf;border-radius:12px;padding:3px 10px;cursor:pointer;color:#5e4c3c}
+.sgm-sw button.on{background:#fdf1f8;border-color:#e6a9c8;color:#c2578f}
+.sgm-stage{display:flex;justify-content:center;padding:14px 10px 60px}
+.sgm-wrap{width:360px;max-width:100%}
+body.w-pc .sgm-wrap{width:520px}
+
+/* ================= 🎮 게임 화면 (sg-) ================= */
+.sg{--bbh:52px;--ar:3/4;--t1:#ffd6ea;--t2:#f7a9cf;--t3:#e57aae;--ink:#4a3a40;--bar:#fbe1ee;--bd:#e6a9c8;--win:#fff;--sub:#a0808f;
+  position:relative;aspect-ratio:var(--ar);overflow:hidden;border:1px solid var(--bd);border-radius:14px;color:var(--ink);user-select:none;-webkit-user-select:none;background:#fff}
+body.r45 .sg{--ar:4/5} body.r916 .sg{--ar:9/16}
+/* 🔞 꾸금 모드 = 밤 색 */
+.sg.x{--t1:#4b2340;--t2:#7d3a66;--t3:#ff8cc6;--ink:#fbe9f3;--bar:#3a1a31;--bd:#9c4d80;--win:#2d1527;--sub:#d7a6c2}
+
+/* 🖼 장면 (배경 = 장소 · 지금은 그림 대신 그려 둔 로비) */
+.sg-bg{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 61%,rgba(0,0,0,.04) 100%),
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.55) 46px 49px),
+  linear-gradient(180deg,#cfe9f7 0 18%,#f8e4ee 18% 60%,#ead7df 60% 100%)}
+.sg-bg::after{content:"";position:absolute;left:0;right:0;top:60%;bottom:0;background:repeating-linear-gradient(100deg,transparent 0 38px,rgba(255,255,255,.35) 38px 40px)}
+.sg.x .sg-bg{filter:brightness(.55) saturate(1.2) hue-rotate(-10deg)}
+
+/* 👤 시점 인물 */
+.sg-pov{position:absolute;left:50%;top:112px;bottom:calc(var(--bbh) + 62px);width:auto;max-width:64%;aspect-ratio:3/4;transform:translateX(-50%);border-radius:10px;overflow:hidden;border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.08);background:#fff8fb;display:grid;place-items:center}
+.sg-pov img{width:100%;height:100%;object-fit:cover;display:block}
+.sg-pov .nm{position:absolute;left:8px;top:8px;font-size:11px;background:rgba(255,255,255,.9);color:#4a3a40;border:1px solid var(--bd);border-radius:9px;padding:1px 8px}
+.sg-pov .no{font-size:34px;color:var(--t3)}
+/* 💬 말풍선 */
+.sg-bub{position:absolute;left:6%;right:6%;bottom:calc(var(--bbh) + 34px);background:var(--win);border:1px solid var(--bd);border-radius:12px;padding:7px 11px 8px;font-size:12px;line-height:1.6;z-index:3;
+  text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.sg-bub .who{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--sub);margin-bottom:1px}
+.sg-bub .who b{font-weight:normal;color:var(--t3)}
+.sg-bub::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-5px;background:var(--win);border:solid var(--bd);border-width:1px 0 0 1px;transform:rotate(45deg)}
+/* 👥 같이 있는 사람 */
+.sg-ppl{position:absolute;right:8px;top:23%;display:flex;flex-direction:column;gap:7px;z-index:4}
+.sg-ppl button{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid #fff;padding:0;overflow:hidden;cursor:pointer;background:#fff8fb;box-shadow:0 0 0 1px var(--bd);font:13px EntergalK,Mona12;color:#c2578f}
+.sg-ppl button img{width:100%;height:100%;object-fit:cover;display:block}
+.sg-ppl button.on{box-shadow:0 0 0 2px var(--t3)}
+.sg-ppl button span{position:absolute;left:0;right:0;bottom:0;font-size:8px;line-height:11px;background:rgba(255,255,255,.88);color:#4a3a40}
+
+/* 🔝 위 바 */
+.sg-hud{position:absolute;left:0;right:0;top:0;z-index:5;padding:7px 8px 0}
+.sg-hb{display:flex;align-items:center;gap:7px}
+.sg-lv{position:relative;flex:none;width:46px;height:42px;display:grid;place-items:center;cursor:pointer}
+.sg-lv svg{position:absolute;inset:0;width:100%;height:100%}
+.sg-lv svg path{fill:#fff;stroke:var(--t3);stroke-width:1.4}
+.sg-lv b{position:relative;font-weight:normal;font-size:16px;margin-top:-3px}
+.sg-lv small{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:8.5px;background:var(--t3);color:#fff;border-radius:6px;padding:0 5px;line-height:13px}
+.sg-inf{flex:1;min-width:0;background:var(--win);border:1px solid var(--bd);border-radius:9px;padding:3px 8px;display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;align-items:center;font-size:11px;line-height:17px}
+.sg-inf .t{color:var(--t3)} .sg-inf .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-inf .ic{display:flex;gap:3px;font-size:12px}
+.sg-plc{margin:6px auto 0;width:max-content;max-width:86%;display:flex;align-items:center;gap:5px;background:var(--win);border:1px solid var(--bd);border-radius:13px;padding:2px 12px 1px;font-size:12px;line-height:20px}
+.sg-plc svg{width:13px;height:13px;stroke:var(--t3);fill:none;stroke-width:2;flex:none}
+.sg-tg{display:flex;justify-content:center;gap:5px;margin-top:4px;flex-wrap:wrap}
+.sg-tg span{font-size:10px;line-height:16px;padding:0 7px;border-radius:8px;background:rgba(255,255,255,.85);border:1px solid var(--bd);color:#4a3a40}
+.sg.x .sg-tg span{background:rgba(45,21,39,.85);color:var(--ink)}
+
+/* 🚩 미션 띠 */
+.sg-msn{position:absolute;left:6px;right:6px;bottom:calc(var(--bbh) + 4px);z-index:4;display:flex;align-items:stretch;cursor:pointer}
+.sg-msn .k{flex:none;background:var(--t3);color:#fff;font-size:11px;padding:4px 8px;border-radius:8px 0 0 8px;display:flex;align-items:center;gap:4px}
+.sg-msn .k svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2}
+.sg-msn .v{flex:1;min-width:0;background:var(--win);border:1px solid var(--bd);border-left:0;border-radius:0 8px 8px 0;padding:4px 8px;font-size:11px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ⬇ 아래 바 */
+.sg-bb{position:absolute;left:0;right:0;bottom:0;height:var(--bbh);z-index:6;display:flex;justify-content:space-around;align-items:center;padding:0 8px}
+.sg-bb button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;cursor:pointer;font:10px EntergalK,Mona12;color:var(--ink);padding:0}
+.sg-bb button i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.sg-bb svg{width:17px;height:17px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sg-bb em{position:absolute;right:-2px;top:-3px;width:15px;height:15px;border-radius:50%;background:#ff5fa8;color:#fff;font-style:normal;font-size:10px;line-height:15px;text-align:center;border:1px solid #fff}
+
+/* 🪟 누르면 뜨는 창 */
+.sg-pop{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%) scale(.92);opacity:0;pointer-events:none;transition:.18s;z-index:9;background:var(--win);border:1px solid var(--bd);border-radius:12px;max-height:70%;display:flex;flex-direction:column}
+.sg-pop.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.sg-pop .ph{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--t3)}
+.sg-pop .ph b{font-weight:normal}
+.sg-pop .ph button{background:none;border:0;font:14px Mona12;color:var(--sub);cursor:pointer}
+.sg-pop .pb{padding:9px 12px 11px;overflow:auto;font-size:12px;line-height:1.75;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.sg-pop .pb .q{color:var(--t3);margin-bottom:4px}
+.sg-pop .pb .ja{margin:6px 0 2px}
+.sg-pop .pb .ko{color:var(--sub)}
+.sg-pop .pb .row{display:grid;grid-template-columns:52px 1fr;gap:2px 8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.06)}
+.sg-pop .pb .row:first-child{border-top:0}
+.sg-pop .pb .row b{font-weight:normal;color:var(--t3)}
+.sg-dim{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.18s}
+.sg-dim.on{opacity:1;pointer-events:auto}
+
+/* ============ ① 90년대 3D 게임 느낌 ============ */
+.s3 .sg-hud{background:linear-gradient(180deg,#ffe8f3,#f9c6de 70%,#f4b3d2);border-bottom:1px solid var(--bd);padding-bottom:6px;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(255,255,255,.5)}
+.s3.x .sg-hud,.s3.x .sg-bb{background:linear-gradient(180deg,#6a2d57,#4b2340 70%,#3a1a31)}
+.s3 .sg-bb{background:linear-gradient(180deg,#f4b3d2,#f9c6de 30%,#ffe8f3);border-top:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.s3 .sg-bb button i{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffd3e7 45%,#f08cbd 100%);border:1px solid #d97aa9;box-shadow:0 2px 0 #c76b98,inset 0 -2px 3px rgba(0,0,0,.08)}
+.s3 .sg-bb svg{stroke:#fff;filter:drop-shadow(0 1px 0 #b85a8a)}
+.s3 .sg-inf,.s3 .sg-plc{box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.08)}
+.s3 .sg-pop{border-width:3px;box-shadow:0 0 0 1px #d97aa9,3px 4px 0 rgba(0,0,0,.12)}
+.s3 .sg-pop .ph{background:linear-gradient(180deg,#ffe8f3,#f7bcd8);color:#8a3563;border-radius:9px 9px 0 0}
+.s3.x .sg-pop .ph{background:linear-gradient(180deg,#7d3a66,#4b2340);color:#ffd6ea}
+.s3 .sg-msn .k{background:linear-gradient(180deg,#ff9ccc,#e05e9f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* ============ ② 2D 귀여운 게임 느낌 (Wii 곡선 바) ============ */
+.s2 .sg-hud{background:transparent}
+.s2 .sg-inf,.s2 .sg-plc{background-color:#fff;background-image:radial-gradient(#fdf1f8 2px,transparent 2.6px),radial-gradient(#fdf1f8 2px,transparent 2.6px);background-size:12px 12px;background-position:0 0,6px 6px}
+.s2.x .sg-inf,.s2.x .sg-plc{background-color:#2d1527;background-image:radial-gradient(#3e1d36 2px,transparent 2.6px),radial-gradient(#3e1d36 2px,transparent 2.6px)}
+.s2{--bbh:62px} .s2 .sg-bb{background:none;align-items:flex-end;padding-bottom:6px}
+.sg-bbs{display:none}
+.s2 .sg-bbs{display:block;position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.s2 .sg-bbs path{fill:#eeeef2;stroke:#f08cbd;stroke-width:2;vector-effect:non-scaling-stroke}
+.s2.x .sg-bbs path{fill:#3a1a31}
+.s2 .sg-bb button i{background:#fff;border:2px solid #f3a8cd;box-shadow:0 0 0 3px #e4e4ea}
+.s2.x .sg-bb button i{background:#2d1527;box-shadow:0 0 0 3px #4b2340}
+.s2 .sg-bb svg{stroke:#9a9aa6} .s2.x .sg-bb svg{stroke:#ffb3d8}
+.s2 .sg-pop{border-radius:14px}
+.s2 .sg-pop .ph{background-color:#fdf1f8;background-image:radial-gradient(#fff 2px,transparent 2.6px),radial-gradient(#fff 2px,transparent 2.6px);background-size:12px 12px;background-position:0 0,6px 6px;border-radius:13px 13px 0 0}
+.s2.x .sg-pop .ph{background-color:#4b2340;background-image:none}
+.s2 .sg-lv svg path{fill:#fff8fb}
+</style></head><body class="w-ph">
+<div class="sgm-top">
+  <h1>🎮 상태창 = 게임 화면 시안</h1>
+  <p>T463 로그로 채운 예시예요 · 👥 얼굴 · 아래 아이콘 · 🚩 미션 띠 · 💗 하트를 눌러 보세요 · 가운데 배경은 지금은 그려 둔 로비예요 (나중에 장소별 사진)</p>
+  <div class="sgm-sw">
+    <div data-g="st"><b>느낌</b><button data-v="s3" class="on">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button></div>
+    <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button><button data-v="r916">9:16</button></div>
+    <div data-g="m"><b>모드</b><button data-v="" class="on">🔵 일반</button><button data-v="x">🔞 꾸금</button></div>
+    <div data-g="w"><b>화면</b><button data-v="w-ph" class="on">폰 폭</button><button data-v="w-pc">PC 폭</button></div>
+  </div>
+</div>
+<div class="sgm-stage"><div class="sgm-wrap"><div class="sg s3" id="sg"></div></div></div>
+
+<!-- 실제 글 (상태창 + 로그 그대로) -->
+<script type="text/plain" id="sgRaw">
+[ T463 | 2014.02.17(월) | 08:05 | ☀️ | 오키나와 숙소 호텔 로비 | ♀️ | 🔵 ]
+📖 시점: 쿄헤이 |  🏃 일정: 오전 훈련 출발 전 집합
+💗 호감도: 🫣 흔들림 |  💘 타겟: -
+─
+쿄헤이 | 😊 능청 | 🫣 안도 | 종이 상자를 테이블에 올려둔다
+타케루 | 😳 긴장 | 🫡 뿌듯 | 쿄헤이 뒤에서 꼿꼿이 서 있다
+레이 | 😄 반가움 | 👋 손짓 | 소파에서 일어나 손을 흔든다
+이쿠토 | 😮‍💨 어이없음 | 😒 츳코미 | 타케루와 상자를 번갈아 본다
+─
+🚩 푹 자고 일어나 한결 개운한 얼굴로 로비에 내려온 세이! 어제 약속했던 '기간 한정 흑당 타르트' 상자를 슬쩍 밀어두는 쿄헤이인데, 세이는 상자를 열어볼까?
+─
+📢 쿄헤이는 아침을 챙겨주지 말라던 세이의 경고를 피해 가기 위해, 이건 순전히 어제 버스에서 한 약속을 지킨 것뿐이라는 논리를 완벽하게 준비해 뒀습니다 (￣▽￣)ゞ
+─
+🗣️ 로비 프런트 직원 「어머, 블루윙스 오너 대리님 오늘은 아침 일찍부터 안색이 참 좋으시네요! (*´∀｀*)」
+![쿄헤이::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76ea)
+![타케루::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76e5)
+![레이::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76eb)
+![이쿠토::대화](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b76082a18f6bf5c69da4d)
+💌 INTERVIEW
+Q. 타케루 선수, 어젯밤에 그 타르트를 구하러 갔을 때 가게에 물량이 많이 남아 있었나요?
+A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ちょうど最後の2箱が残ってたッス！ キャプテンの言いつけ通り、一番形がきれいなやつを厳選してきたッスよ！！」
+(오쓰!! 마감 시간 아슬아슬하게 달려갔더니, 마침 마지막 두 상자가 남아 있었습니다! 캡틴의 분부대로 제일 모양이 예쁜 녀석으로 엄선해 왔습니다!!)
+</script>
+<script>
+(function(){
+  var E=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  /* 📄 읽기 */
+  var raw=document.getElementById('sgRaw').textContent.trim().split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+  var D={hd:[],kv:{},ppl:[],img:{},iv:null};
+  raw.forEach(function(l,i){
+    var m;
+    if(/^\[.*\]$/.test(l)&&!D.hd.length){ D.hd=l.slice(1,-1).split('|').map(function(x){ return x.trim(); }); return; }
+    if((m=l.match(/^!\[(.+?)::(.+?)\]\((.+?)\)$/))){ D.img[m[1].trim()]=m[3]; return; }
+    if(/^💌/.test(l)){ D.iv={q:'',a:[]}; return; }
+    if(D.iv){ if(/^Q\./.test(l)) D.iv.q=l.replace(/^Q\.\s*/,''); else D.iv.a.push(l.replace(/^A\.\s*/,'')); return; }
+    if(/^(📖|💗)/.test(l)){ l.split(/\s*\|\s*/).forEach(function(p){ var k=p.match(/^(\S+)\s*(.+?)\s*[:：]\s*(.*)$/); if(k) D.kv[k[2]]={ic:k[1],v:k[3]}; }); return; }
+    if(/^🚩/.test(l)){ D.flag=l.replace(/^🚩\s*/,''); return; }
+    if(/^📢/.test(l)){ D.nar=l.replace(/^📢\s*/,''); return; }
+    if(/^🗣️?/.test(l)){ D.npc=l.replace(/^🗣️?\s*/,''); return; }
+    var c=l.split(/\s*\|\s*/); if(c.length>=4) D.ppl.push({n:c[0],f:c[1],e:c[2],a:c.slice(3).join(' ')});
+  });
+  var H=D.hd, pov=(D.kv['시점']||{}).v||(D.ppl[0]||{}).n, aff=(D.kv['호감도']||{}).v||'', affIc=(aff.match(/^\S+/)||[''])[0], affNm=aff.replace(/^\S+\s*/,'');
+  var adult=H[6]&&!/🔵/.test(H[6]);
+  /* 아이콘 (Lucide 선 모양) */
+  var IC={
+    nar:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    npc:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    ppl:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+    heart:'<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>'};
+  var sv=function(k,vb){ return '<svg viewBox="0 0 24 24">'+IC[k]+'</svg>'; };
+  var face=function(n){ return D.img[n]?'<img src="'+E(D.img[n])+'" alt="" onerror="this.remove()">':''; };
+  var P=function(n){ return D.ppl.filter(function(p){ return p.n===n; })[0]||{n:n,f:'',e:'',a:''}; };
+  var bub=function(p){ return '<div class="who"><b>'+E(p.n)+'</b><span>'+E(p.f)+'</span><span>'+E(p.e)+'</span></div>'+E(p.a); };
+  var others=D.ppl.filter(function(p){ return p.n!==pov; });
+  var sg=document.getElementById('sg'); if(adult) sg.classList.add('x');
+  sg.innerHTML=
+    '<div class="sg-bg"></div>'+
+    '<div class="sg-pov">'+(face(pov)||'<span class="no">'+E(pov.charAt(0))+'</span>')+'<span class="nm">📖 '+E(pov)+' 시점</span></div>'+
+    '<div class="sg-ppl">'+[P(pov)].concat(others).map(function(p,i){ return '<button data-p="'+E(p.n)+'" class="'+(i?'':'on')+'">'+(face(p.n)||E(p.n.charAt(0)))+'<span>'+E(p.n)+'</span></button>'; }).join('')+'</div>'+
+    '<div class="sg-bub" id="sgBub">'+bub(P(pov))+'</div>'+
+    '<div class="sg-hud"><div class="sg-hb">'+
+      '<div class="sg-lv" data-pop="aff">'+sv('heart')+'<b>'+E(affIc)+'</b><small>'+E(affNm)+'</small></div>'+
+      '<div class="sg-inf"><span class="t">'+E(H[0]||'')+'</span><span class="d">'+E((H[1]||'')+' '+(H[2]||''))+'</span><span class="ic"><span>'+E(H[3]||'')+'</span><span>'+E(H[5]||'')+'</span><span>'+E(H[6]||'')+'</span></span></div>'+
+    '</div>'+
+    '<div class="sg-plc">'+sv('pin')+E(H[4]||'')+'</div>'+
+    '<div class="sg-tg">'+['일정','타겟'].filter(function(k){ return D.kv[k]; }).map(function(k){ return '<span>'+E(D.kv[k].ic+' '+D.kv[k].v)+'</span>'; }).join('')+'</div></div>'+
+    (D.flag?'<div class="sg-msn" data-pop="flag"><span class="k">'+sv('flag')+'NEXT</span><span class="v">'+E(D.flag)+'</span></div>':'')+
+    '<div class="sg-bb"><svg class="sg-bbs" viewBox="0 0 360 62" preserveAspectRatio="none"><path d="M-2 14 H96 C122 14 124 30 150 30 H210 C236 30 238 14 264 14 H362 V64 H-2 Z"/></svg>'+
+      [['ppl','사람들',''],['nar','나레이션',D.nar],['npc','한마디',D.npc],['mail','인터뷰',D.iv]].filter(function(b){ return b[0]==='ppl'||b[2]; }).map(function(b){ return '<button data-pop="'+b[0]+'"><i>'+sv(b[0])+'</i>'+b[1]+(b[0]==='mail'?'<em>!</em>':'')+'</button>'; }).join('')+
+    '</div>'+
+    '<div class="sg-dim"></div><div class="sg-pop"><div class="ph"><b></b><button>✕</button></div><div class="pb"></div></div>';
+  /* 🪟 창 내용 */
+  var POP={
+    aff:['💗 호감도','<div class="row"><b>지금</b><span>'+E(aff)+'</span></div><div class="row"><b>타겟</b><span>'+E((D.kv['타겟']||{}).v||'-')+'</span></div>'],
+    flag:['🚩 다음 장면',E(D.flag||'')],
+    nar:['📢 나레이션',E(D.nar||'')],
+    npc:['🗣️ 한마디',E(D.npc||'')],
+    ppl:['👥 지금 여기 있는 사람',D.ppl.map(function(p){ return '<div class="row"><b>'+E(p.n)+'</b><span>'+E(p.f)+' · '+E(p.e)+'<br>'+E(p.a)+'</span></div>'; }).join('')],
+    mail:['💌 INTERVIEW',D.iv?'<div class="q">Q. '+E(D.iv.q)+'</div>'+D.iv.a.map(function(a){ return /^\(.*\)$/.test(a)?'<div class="ko">'+E(a)+'</div>':'<div class="ja">'+E(a)+'</div>'; }).join(''):'']};
+  var pop=sg.querySelector('.sg-pop'), dim=sg.querySelector('.sg-dim');
+  function open(k){ var p=POP[k]; if(!p) return; pop.querySelector('.ph b').textContent=p[0]; pop.querySelector('.pb').innerHTML=p[1]; pop.classList.add('on'); dim.classList.add('on'); if(k==='mail'){ var em=sg.querySelector('[data-pop=mail] em'); if(em) em.remove(); } }
+  function close(){ pop.classList.remove('on'); dim.classList.remove('on'); }
+  sg.addEventListener('click',function(e){
+    var p=e.target.closest('[data-p]'); if(p){ sg.querySelectorAll('.sg-ppl button').forEach(function(b){ b.classList.toggle('on',b===p); }); document.getElementById('sgBub').innerHTML=bub(P(p.dataset.p)); return; }
+    var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop);
+    if(e.target===dim||e.target.closest('.sg-pop .ph button')) close(); });
+  /* 🎚 스위치 */
+  var st={st:'s3',r:'',m:adult?'x':'',w:'w-ph'};
+  document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
+    sg.className='sg '+st.st+(st.m?' x':''); document.body.className=[st.w,st.r].filter(Boolean).join(' '); }); });
+})();
+</script>
+</body></html>
