@@ -743,6 +743,15 @@ body.r45 .sg{--ar:4/5}
 .sg.nt.b5 .sg-rb{gap:0}
 .sg-note .emj{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .sg-hud .ic{font-family:Mona12,sans-serif;font-variant-emoji:text}
+
+/* ============ 창 그림자 · 한마디 이름 알약 · 사람들 감정 알약 · 탭 유리 ============ */
+.sg .sg-note,.sg .sg-vn{box-shadow:0 4px 14px rgba(70,95,125,.13),0 1px 3px rgba(70,95,125,.08)!important}
+.sg-note .nmp{display:none}
+.sg-note.hn .nmp{display:block;position:absolute;left:14px;top:-11px;z-index:2;font-size:10.5px;line-height:19px;padding:0 10px;background:#fff;border:1px solid #dcdce0;border-radius:10px;color:#55555c;white-space:nowrap}
+.sg-note.hn .pb{padding-top:14px}
+.sg-note .pb em.pl{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11px;line-height:18px;padding:0 8px 0 5px;margin:0 4px 3px 0;border:1px solid #dcdce0;border-radius:10px;background:#f7fbfe}
+.sg.tg .sg-vn .tb button{background:linear-gradient(160deg,rgba(255,255,255,.95) 0%,rgba(236,245,252,.6) 100%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(150,190,225,.18),0 1px 3px rgba(100,140,180,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#7c8a96}
+.sg.tg .sg-vn .tb button.on{background:linear-gradient(160deg,rgba(255,255,255,.9) 0%,rgba(205,228,247,.75) 100%);color:#44505a;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,175,220,.25),0 1px 4px rgba(100,140,180,.28)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -753,6 +762,7 @@ body.r45 .sg{--ar:4/5}
     <div data-g="w"><b>창</b><button data-v="w1">① 지금 (줄무늬 머리)</button><button data-v="w2">② 인덱스 탭</button><button data-v="w3" class="on">③ 가운데 라벨</button><button data-v="w4">④ 이중 테 게임창</button><button data-v="w5">⑤ 뿌연 유리</button></div>
     <div data-g="i"><b>아래 정보</b><button data-v="i1">① 지금</button><button data-v="i2" class="on">② 캐릭터 카드</button></div>
     <div data-g="b"><b>버튼</b><button data-v="b6">💗 하트</button><button data-v="b1">① 동그라미</button><button data-v="b2" class="on">② 알약</button><button data-v="b3">③ 네모 타일</button><button data-v="b4">④ 아이콘만</button><button data-v="b5">⑤ 한 줄 탭</button></div>
+    <div data-g="tg"><b>미션 탭</b><button data-v="">지금</button><button data-v="tg" class="on">살짝 유리</button></div>
     <div data-g="tx"><b>버튼 글씨</b><button data-v="" class="on">있음</button><button data-v="nt">없음 (아이콘만)</button></div>
     <div data-g="bg"><b>배경</b><button data-v="img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
     <div data-g="r"><b>비율</b><button data-v="">3:4</button><button data-v="r45" class="on">4:5</button></div>
@@ -850,16 +860,17 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       '<div class="v2"><div class="hd"><b>'+E(pov)+'</b><span class="af"><span class="e">'+E(affIc)+' '+E(affNm)+'</span>'+(LV>=0?'<span class="h">'+LAD.map(function(x,i){ return '<i class="'+(i<=LV?'on':'')+'"></i>'; }).join('')+'</span>':'')+'</span></div>'+
       '<div class="ln">📍 '+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="ln">'+E(TAGS.join('  '))+'</div>':'')+'</div></div>'+
     '<div class="sg-vn"><div class="tb">'+(D.flag?'<button data-vt="flag" class="on">🚩 MISSION</button>':'')+(D.nar?'<button data-vt="nar"'+(D.flag?'':' class="on"')+'>🤫 비밀이야 ♪</button>':'')+'</div><div class="vb">'+E(D.flag||D.nar||'')+'</div><i class="nx">▼</i></div>'+
-    '<div class="sg-note"><div class="ph"><b></b></div><div class="pb"></div></div>';
+    '<div class="sg-note"><span class="nmp"></span><div class="ph"><b></b></div><div class="pb"></div></div>';
   var POP={
     flag:['🚩 MISSION',E(D.flag||'')],
     nar:['🤫 비밀이야 ♪',E(D.nar||'')],
-    npc:['🗣️ 한마디',E(D.npc||'')],
-    ppl:['👥 지금 여기 있는 사람 · 💗 '+E(aff),D.ppl.map(function(p){ return '<div class="row"><b>'+E(p.n)+'</b><span>'+EM(p.f)+' · '+EM(p.e)+'<br><small>'+E(p.a)+'</small></span></div>'; }).join('')],
+    npc:['🗣️ 한마디',E((D.npc||'').replace(/^[^「『]*(?=[「『])/,'')),(((D.npc||'').match(/^([^「『]+)[「『]/)||[])[1]||'').trim()],   // [제목, 내용, 말하는 사람 = 알약]
+    ppl:['👥 지금 여기 있는 사람 · 💗 '+E(aff),D.ppl.map(function(p){ return '<div class="row"><b>'+E(p.n)+'</b><span>'+'<em class="pl">'+EM(p.f)+'</em><em class="pl">'+EM(p.e)+'</em>'+'<br><small>'+E(p.a)+'</small></span></div>'; }).join('')],
     mail:['💌 INTERVIEW',D.iv?'<div class="q">Q. '+E(D.iv.q)+'</div>'+D.iv.a.map(function(a){ return /^\(.*\)$/.test(a)?'<div class="ko">'+E(a)+'</div>':'<div class="ja">'+E(a)+'</div>'; }).join(''):'']};
   var note=sg.querySelector('.sg-note'), cur='', MT=112;
   function open(k){ if(k===cur){ note.classList.remove('on'); cur=''; sg.querySelectorAll('.sg-bb button,.sg-side button,.sg-rb button').forEach(function(x){ x.classList.remove('on'); }); return; }
     var p=POP[k]; if(!p) return; cur=k; note.querySelector('.ph b').innerHTML=p[0]; note.querySelector('.pb').innerHTML=p[1]; note.querySelector('.pb').scrollTop=0;
+    var nmp=note.querySelector('.nmp'); nmp.textContent=p[2]||''; note.classList.toggle('hn',!!p[2]);
     note.classList.remove('on'); void note.offsetWidth; note.classList.add('on');
     var bt=[].filter.call(sg.querySelectorAll('.sg-bb [data-pop="'+k+'"],.sg-side [data-pop="'+k+'"],.sg-rb [data-pop="'+k+'"]'),function(x){ return x.offsetParent; })[0]; sg.querySelectorAll('.sg-bb button,.sg-side button,.sg-rb button').forEach(function(x){ x.classList.toggle('on',x===bt); });
     var sd=!!(bt&&bt.closest('.sg-side,.sg-rb')); note.classList.toggle('sd',sd);
@@ -891,13 +902,13 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
       im.src=o[1]; }); }
-  var st={h:'h1',tx:'',i:'i2',st:'s7',t:'t5',a:'a4',l:'l6',p:'p6',c:'sky',q:'q1',w:'w3',b:'b2',n:'',r:'r45',m:''};
+  var st={h:'h1',tx:'',tg:'tg',i:'i2',st:'s7',t:'t5',a:'a4',l:'l6',p:'p6',c:'sky',q:'q1',w:'w3',b:'b2',n:'',r:'r45',m:''};
   document.body.className='r45';
-  sg.className='sg s7 t5 a4 l6 p6 q1 w3 b2 sky i2 h1'; lay(); deco();
+  sg.className='sg s7 t5 a4 l6 p6 q1 w3 b2 sky i2 h1 tg'; lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     if(g.dataset.g==='bg'){ sg.querySelector('.sg-bg').style.backgroundImage='url('+b.dataset.v+')'; return; }
-    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+' '+st.p+' '+st.q+' '+st.w+' '+st.b+' '+st.i+' '+st.h+' '+st.tx+(st.c?' sky'+(st.c==='sky2'?' sky2':''):''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n'||g.dataset.g==='c') deco(); }); });
+    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+' '+st.p+' '+st.q+' '+st.w+' '+st.b+' '+st.i+' '+st.h+' '+st.tx+' '+st.tg+(st.c?' sky'+(st.c==='sky2'?' sky2':''):''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n'||g.dataset.g==='c') deco(); }); });
 })();
 </script>
 </body></html>
