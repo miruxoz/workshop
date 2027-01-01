@@ -305,6 +305,16 @@ body.r45 .sg{--ar:4/5}
 .s7.x .sg-card .k,.s7.x .sg-note .ph,.s8.x .sg-card .k,.s8.x .sg-note .ph{background:#4b2340;color:#ffd6ea}
 .s8.x .sg-card .k span,.s8.x .sg-note .ph b{background:transparent}
 .s8.x .sg-card{box-shadow:none}
+
+/* ⑤ 는 위 바 글자를 차양 스티커 위에 바로 (흰 상자 없이 · 흰 테두리 1px) */
+.s7{--ht:var(--dh,30px)} .s7.t2{--ht:calc(var(--dh,30px) + 22px)} .s7.t4{--ht:var(--dh,0px)}
+.s7 .sg-hud,.s7.x .sg-hud{top:0;background:transparent;border-bottom:0;z-index:8}
+.s7 .sg-hud .r1{height:calc(var(--dh,38px) - 8px)}
+.s7 .sg-hud .r2{border-top:0}
+.s7 .sg-bg{top:calc(var(--dh,30px) - 8px)}
+.s7 .sg-hud .r1>span,.s7 .sg-hud .r2{text-shadow:1.0px 0.0px #fff,0.92px 0.38px #fff,0.71px 0.71px #fff,0.38px 0.92px #fff,0.0px 1.0px #fff,-0.38px 0.92px #fff,-0.71px 0.71px #fff,-0.92px 0.38px #fff,-1.0px 0.0px #fff,-0.92px -0.38px #fff,-0.71px -0.71px #fff,-0.38px -0.92px #fff,-0.0px -1.0px #fff,0.38px -0.92px #fff,0.71px -0.71px #fff,0.92px -0.38px #fff,0 0 3px #fff}
+.s7.x .sg-hud .r1>span,.s7.x .sg-hud .r2{text-shadow:1.0px 0.0px #2d1527,0.92px 0.38px #2d1527,0.71px 0.71px #2d1527,0.38px 0.92px #2d1527,0.0px 1.0px #2d1527,-0.38px 0.92px #2d1527,-0.71px 0.71px #2d1527,-0.92px 0.38px #2d1527,-1.0px 0.0px #2d1527,-0.92px -0.38px #2d1527,-0.71px -0.71px #2d1527,-0.38px -0.92px #2d1527,-0.0px -1.0px #2d1527,0.38px -0.92px #2d1527,0.71px -0.71px #2d1527,0.92px -0.38px #2d1527,0 0 3px #2d1527}
+.s7 .sg-hud .sep{display:none}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -431,7 +441,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
   /* 🎀 꾸밈 띠: [위 그림, 아래 그림, 아래를 180도 돌리기] */
-  var DECO={s7:['img/sg/s1-top.png','img/sg/s1-bot.png',2],s8:['img/sg/s2-top.png?v=2','img/sg/s2-bot.png?v=2',1]};   // [위 스티커, 아래 스티커, 알맞은 반복 수]
+  var DECO={s7:['img/sg/s1-top.png','img/sg/s1-bot.png',1],s8:['img/sg/s2-top.png?v=2','img/sg/s2-bot.png?v=2',1]};   // [위 스티커, 아래 스티커, 알맞은 반복 수]
   function deco(){ var d=DECO[st.st]||[], n=+st.n||d[2]||1;
     [['.sg-dt',d[0],'--dh'],['.sg-db',d[1],'--dbh']].forEach(function(o){ var el=sg.querySelector(o[0]);
       if(!o[1]){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); return; }
