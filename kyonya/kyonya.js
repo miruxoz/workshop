@@ -1226,7 +1226,8 @@
   if(list && SUBS.length && p==='/category/'+ARC && !/[?&]all=1/.test(q) && !/[?&]page=([2-9]|\d\d)/.test(q)){
     [].forEach.call(list.children,function(n){ if(!/\b(ar-awn|ar-btm|la-hb)\b/.test(n.className)) n.style.display='none'; });
     var ICON=K.ARC_ICON||'https://64.media.tumblr.com/44e3c9fa434d48587a0423b5adec5121/e1a8b35a1827afd1-7d/s75x75_c1/0f3493b005ffe80015a7e8784ce33ef754536cd7.gifv';
-    var url=function(n){ return '/category/'+encodeURIComponent(ARC)+'/'+encodeURIComponent(n); };
+    var enc=function(x){ return encodeURIComponent(x).replace(/[!'()*]/g,function(c){ return '%'+c.charCodeAt(0).toString(16).toUpperCase(); }); };   // 티스토리 주소 모양 그대로 (! → %21)
+    var url=function(n){ return '/category/'+enc(ARC)+'/'+enc(n); };
     var fl=document.createElement('div'); fl.className='arf-wrap';
     fl.innerHTML='<div class="arf-list">'+SUBS.map(function(n,i){
       return '<a class="arf-it" href="'+url(n)+'"><img class="text-emoji" src="'+esc(ICON)+'" alt=""><b>'+esc(n)+'</b><i data-i="'+i+'"></i></a>'; }).join('')+
@@ -1236,10 +1237,16 @@
       fetch(url(n),{credentials:'same-origin'}).then(function(r){ return r.text(); }).then(function(h){
         var m=h.match(/class="la-hb"[\s\S]*?\((\d+)\)/); var el=fl.querySelector('[data-i="'+i+'"]'); if(el && m) el.textContent=m[1]; }).catch(function(){}); });
   }
+  /* ♡ 하트만 Mona12 로 (카테고리 이름 · 폴더 목록 · 글 정보 줄) */
+  [].forEach.call(document.querySelectorAll('.la-hb, .arf-it b, .la-post .la-cat, .la-list li a'),function(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), L=[]; while(w.nextNode()) if(/[♡♥]/.test(w.currentNode.nodeValue)) L.push(w.currentNode);
+    L.forEach(function(t){ var f=document.createDocumentFragment(); t.nodeValue.split(/([♡♥])/).forEach(function(x){ if(!x) return;
+      if(/^[♡♥]$/.test(x)){ var s=document.createElement('span'); s.className='ar-mh'; s.textContent=x; f.appendChild(s); } else f.appendChild(document.createTextNode(x)); });
+      t.parentNode.replaceChild(f,t); }); });
   /* 꽉 채우기 */
   if(K.ARC_FULL===false) return;
   B.classList.add('ar-full');
-  var page=$('.page'), foot=$('footer.ft, .ft');
+  var page=$('.page'), foot=null;   // 푸터는 숨겨요 (CSS) → 화면 맨 아래까지
   var boxes=function(){ return [].slice.call(document.querySelectorAll('.la-list, .not-home>.la-post')); };
   function fit(){
     var bs=boxes(); bs.forEach(function(b){ b.style.marginLeft=b.style.marginRight=b.style.minHeight=b.style.marginBottom=''; });
@@ -1248,7 +1255,7 @@
       b.style.marginLeft=-(br.left-L)+'px'; b.style.marginRight=-(R-br.right)+'px'; });
     var last=bs.pop(); if(!last) return;
     for(var n=last; n && n!==page; n=n.parentElement){ for(var x=n.nextElementSibling; x; x=x.nextElementSibling){   // 뒤에 보이는 칸(댓글 등)이 있으면 안 늘여요
-      if(x===foot || /^(SCRIPT|STYLE)$/.test(x.tagName)) continue;
+      if(x===foot || x.classList.contains('ft') || /^(SCRIPT|STYLE)$/.test(x.tagName)) continue;
       if(x.offsetHeight>0 && getComputedStyle(x).display!=='none') return; } }
     var fh=foot?foot.offsetHeight:0, top=last.getBoundingClientRect().top+window.scrollY;
     last.style.minHeight=Math.max(0, window.innerHeight-top-fh)+'px';
