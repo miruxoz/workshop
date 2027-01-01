@@ -59,7 +59,7 @@ for b in blocks(css):
     if not sels: continue
     out.append(','.join(scope(s) for s in sels) + '{' + b[2].strip() + '}')
 out.append('''/* 블로그 글 안 자리 */
-.sgk-wrap{width:360px;max-width:100%;margin:18px auto;text-align:left;line-height:normal;font:13px EntergalK,Mona12,sans-serif;color:#111}
+.sgk-wrap{width:360px;max-width:100%;margin:18px auto 44px;text-align:left;line-height:normal;font:13px EntergalK,Mona12,sans-serif;color:#111}
 .sgk-wrap .sg{font-family:EntergalK,Mona12,sans-serif;text-indent:0;letter-spacing:normal}
 .sgk-wrap .sg button{font-family:inherit;margin:0;min-width:0;box-sizing:content-box}
 .sgk-wrap .sg *{box-sizing:border-box}

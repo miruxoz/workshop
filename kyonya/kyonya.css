@@ -1567,3 +1567,6 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 .cl-ln .ln-ph .ln-pi{display:block;height:90px;background:repeating-linear-gradient(45deg,#f1f4f7 0 8px,#e8edf2 8px 16px)}
 .cl-ln .ln-ph .ln-pc{display:block;padding:7px 9px;font-size:11px}
 @media (max-width:780px){.cl-ln{margin:20px auto;padding:0 10px 14px}.cl-ln .ln-hd{margin:0 -10px 12px;padding:8px 10px}}
+
+/* 💭 속마음 글자색 = 대사와 같은 색 (01/01 · 크기는 그대로) — 예전에 올린 글에도 같이 적용돼요 */
+.la-body .cl-log .cl-thought{color:var(--cl-ink)!important}

@@ -19,7 +19,7 @@ window.LOG_CSS = `
 .cl-log {
   --cl-ink: #333;          /* 대사 (진한 글씨) */
   --cl-narr: #777;         /* 지문 (연한 글씨) */
-  --cl-thought: #888;      /* 속마음 */
+  --cl-thought: var(--cl-ink);   /* 속마음 = 대사와 같은 색 (01/01) */
   --cs-ink: #444;          /* 상태창 글씨 */
   --cs-accent: #a47d91;    /* 상태창 포인트 (제목) */
   --cs-line: #bebebe;      /* 상태창 테두리 */
