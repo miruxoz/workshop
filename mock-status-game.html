@@ -591,6 +591,21 @@ body.r45 .sg{--ar:4/5}
 .sg.q2 .sg-txt .af{display:block;font-size:10.5px;line-height:15px;margin-top:4px;color:#555}
 .sg.q2.l2 .sg-msn,.sg.q2.l3 .sg-msn{top:calc(var(--ht,30px) + 6px);left:calc(36% + 14px);height:108px;box-sizing:border-box;overflow:auto;scrollbar-width:thin}
 .sg.s8.q2 .sg-txt,.sg.s8.q2.l2 .sg-msn{top:calc(var(--ht,30px) + var(--dh,0px) + 6px)}
+
+/* ============ 📐 ④ 미연시 대사창 (B): 사진은 비우고, 미션·비밀이야는 아래 대사창 하나에 탭으로 ============ */
+.sg-vn{display:none}
+.l4 .sg-side,.l4 .sg-msn,.l4 .sg-nar{display:none!important}
+.sg.l4 .sg-txt{top:calc(var(--ht,30px) + 6px)}
+.sg.s8.l4 .sg-txt{top:calc(var(--ht,30px) + var(--dh,0px) + 6px)}
+.l4 .sg-vn{display:flex;flex-direction:column;position:absolute;left:8px;right:8px;bottom:calc(var(--bbh) + 74px);height:124px;z-index:5;background:rgba(255,255,255,.94);border:1px solid #dcdce0;border-radius:12px}
+.sg-vn .tb{display:flex;gap:4px;padding:6px 8px 0}
+.sg-vn .tb button{font:10.5px EntergalK,Mona12,sans-serif;color:#8a8a92;background:#f4f4f6;border:1px solid #e4e4e8;border-radius:9px;padding:1px 9px;cursor:pointer;line-height:16px}
+.sg-vn .tb button.on{color:#4a4a52;background:#eef6fc;border-color:#cfe0ee}
+.sg-vn .vb{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:6px 12px 10px;font-size:12px;line-height:1.7;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.sg-vn .nx{position:absolute;right:10px;bottom:4px;font-style:normal;font-size:8px;color:#9fbfdc;animation:sg-nx 1s ease-in-out infinite}
+@keyframes sg-nx{50%{transform:translateY(2px);opacity:.5}}
+.s7:not(.sky) .sg-vn .tb button.on{background:#fdf1f8;border-color:#f0d6e4}
+.s7:not(.sky) .sg-vn .nx,.s8:not(.sky) .sg-vn .nx{color:#e8a7c8}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -603,7 +618,7 @@ body.r45 .sg{--ar:4/5}
     <div data-g="b"><b>버튼</b><button data-v="b6" class="on">💗 하트</button><button data-v="b1">① 동그라미</button><button data-v="b2">② 알약</button><button data-v="b3">③ 네모 타일</button><button data-v="b4">④ 아이콘만</button><button data-v="b5">⑤ 한 줄 탭</button></div>
     <div data-g="bg"><b>배경</b><button data-v="img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
     <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4" class="on">④ 위 바 끝</button></div>
-    <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2" class="on">② 미션·비밀이야 바로</button><button data-v="l3">③ 정보 가득</button></div>
+    <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2">② 미션·비밀이야 바로</button><button data-v="l3">③ 정보 가득</button><button data-v="l4" class="on">④ 미연시 대사창 (B)</button></div>
     <div data-g="r"><b>비율</b><button data-v="">3:4</button><button data-v="r45" class="on">4:5</button></div>
   </div>
 </div>
@@ -693,6 +708,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     (D.flag?'<div class="sg-msn sg-card"><div class="k">'+sv('flag')+'<span>MISSION</span></div>'+E(D.flag)+'</div>':'')+
     '<div class="sg-who">'+others.map(function(p){ return '<span><i>'+(face(p.n)||E(p.n.charAt(0)))+'</i><b>'+E(p.n)+'</b>'+E(p.f)+' '+E(p.e)+'</span>'; }).join('')+'</div>'+
     (D.nar?'<div class="sg-nar sg-card"><div class="k">'+sv('nar')+'<span>비밀이야 ♪</span></div>'+E(D.nar)+'</div>':'')+
+    '<div class="sg-vn"><div class="tb">'+(D.flag?'<button data-vt="flag" class="on">🚩 MISSION</button>':'')+(D.nar?'<button data-vt="nar"'+(D.flag?'':' class="on"')+'>🤫 비밀이야 ♪</button>':'')+'</div><div class="vb">'+E(D.flag||D.nar||'')+'</div><i class="nx">▼</i></div>'+
     '<div class="sg-note"><div class="ph"><b></b></div><div class="pb"></div></div>';
   var POP={
     flag:['🚩 MISSION',E(D.flag||'')],
@@ -710,7 +726,9 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       note.style.setProperty('--ny',top+'px'); note.style.setProperty('--ay',(a.top-r.top+a.height/2-top)+'px'); }
     else if(bt){ var a2=bt.getBoundingClientRect(), n=note.getBoundingClientRect(); note.style.setProperty('--ax',Math.max(14,Math.min(n.width-14,a2.left+a2.width/2-n.left))+'px'); }
     if(k==='mail'){ var em=sg.querySelector('[data-pop=mail] em'); if(em) em.remove(); } }
-  sg.addEventListener('click',function(e){ var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
+  sg.addEventListener('click',function(e){ var vt=e.target.closest('[data-vt]');
+    if(vt){ sg.querySelectorAll('.sg-vn .tb button').forEach(function(x){ x.classList.toggle('on',x===vt); }); var vb=sg.querySelector('.sg-vn .vb'); vb.textContent=vt.dataset.vt==='flag'?D.flag:D.nar; vb.scrollTop=0; return; }
+    var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
   function lay(){ var mt=0; ['.sg-hud','.sg-plc','.sg-nmc','.sg-cal','.sg-aff','.sg-dt'].forEach(function(q){ var x=sg.querySelector(q); if(x&&x.offsetParent) mt=Math.max(mt,x.offsetTop+x.offsetHeight); }); sg.style.setProperty('--mt',(mt+8)+'px'); MT=mt+8;
     var m=sg.querySelector('.sg-msn'), hb=sg.querySelector('.sg-hud'), pt=(hb&&hb.offsetParent?hb.offsetHeight:0)+8;
     if(m&&m.offsetParent) pt=m.offsetTop+m.offsetHeight+8;
@@ -728,9 +746,9 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
       im.src=o[1]; }); }
-  var st={st:'s7',t:'t5',a:'a4',l:'l2',p:'p6',c:'sky',q:'q1',w:'w1',b:'b6',n:'',r:'r45',m:''};
+  var st={st:'s7',t:'t5',a:'a4',l:'l4',p:'p6',c:'sky',q:'q1',w:'w1',b:'b6',n:'',r:'r45',m:''};
   document.body.className='r45';
-  sg.className='sg s7 t5 a4 l2 p6 q1 w1 b6 sky'; lay(); deco();
+  sg.className='sg s7 t5 a4 l4 p6 q1 w1 b6 sky'; lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     if(g.dataset.g==='bg'){ sg.querySelector('.sg-bg').style.backgroundImage='url('+b.dataset.v+')'; return; }
