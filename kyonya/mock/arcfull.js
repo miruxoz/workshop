@@ -63,6 +63,10 @@
     });
     // 아래는 푸터 바로 위까지 (글이 적어도 빈칸 없이)
     var last=boxes().pop(); if(!last) return;
+    // 상자 뒤에 보이는 게 더 있으면(댓글·다른 칸) 늘이지 않아요 — 겹치지 않게
+    for(var n=last; n && n!==page; n=n.parentElement){ for(var x=n.nextElementSibling; x; x=x.nextElementSibling){
+      if(x===foot || x.classList.contains('mk-bar') || x.tagName==='SCRIPT' || x.tagName==='STYLE') continue;
+      if(x.offsetHeight>0 && getComputedStyle(x).display!=='none') return; } }
     var fh=foot?foot.offsetHeight:0, top=last.getBoundingClientRect().top+window.scrollY;
     last.style.minHeight=Math.max(0, window.innerHeight-top-fh)+'px';
     if(foot){ var mb=0; for(var k=0;k<3;k++){ var gap=foot.getBoundingClientRect().top-last.getBoundingClientRect().bottom; if(Math.abs(gap)<1) break; mb-=gap; last.style.marginBottom=mb+'px'; } }
