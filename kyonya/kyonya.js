@@ -1246,9 +1246,10 @@
   /* 꽉 채우기 */
   if(K.ARC_FULL===false) return;
   B.classList.add('ar-full');
-  var page=$('.page'), foot=null;   // 푸터는 숨겨요 (CSS) → 화면 맨 아래까지
+  var page=$('.page'), FT=$('footer.ft, .ft'), foot=null;   // 폰은 푸터를 숨겨요 (CSS) → 화면 맨 아래까지 · PC 는 푸터 바로 위까지
   var boxes=function(){ return [].slice.call(document.querySelectorAll('.la-list, .not-home>.la-post')); };
   function fit(){
+    foot=FT && getComputedStyle(FT).display!=='none' ? FT : null;
     var bs=boxes(); bs.forEach(function(b){ b.style.marginLeft=b.style.marginRight=b.style.minHeight=b.style.marginBottom=''; });
     if(!page) return;
     bs.forEach(function(b){ var pr=page.getBoundingClientRect(), br=b.getBoundingClientRect(), L=pr.left+page.clientLeft, R=L+page.clientWidth;

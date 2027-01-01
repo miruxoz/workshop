@@ -1589,6 +1589,5 @@ body.ar-full .la-list>.la-hb{align-self:center}
 .arf-it i{flex:none;font:normal 10.5px Mona12;color:var(--ar-blue)}
 .arf-all{display:block;width:max-content;margin:26px auto 0;padding:7px 18px;border:1px solid var(--ar-line);border-radius:99px;background:#fff;color:var(--ar-deep)!important;font:12px Mona12;text-decoration:none!important}
 .arf-all:hover{color:var(--hot)!important}
-body.ar-full .ft{display:none}   /* 글 목록 · 로그 글에선 푸터 없이 (01/01) */
-body.ar-full .page{padding-bottom:0}
+@media (max-width:780px){body.ar-full .ft{display:none} body.ar-full .page{padding-bottom:0}}   /* 폰: 글 목록 · 로그 글에선 푸터 없이 (01/01) */
 .ar-mh{font-family:Mona12!important}   /* 카테고리 이름 속 ♡ 만 Mona12 */
