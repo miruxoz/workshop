@@ -186,10 +186,16 @@ const Steps = (() => {
     m.innerHTML = `<div class="edm-hd"><span>🖍 형광펜</span><button type="button" class="edm-x" title="닫기">✕</button></div>
       <textarea class="edm-c" rows="2" placeholder="💬 누르면 뜨는 말풍선 (비우면 형광펜만)"></textarea>
       <label class="edm-ck"><input type="checkbox" class="edm-bm"> 📑 블로그 글 맨 위 목록에 넣기</label>
+      <div class="edm-cat"><span>분류</span><button type="button" data-c="♡">♡</button><button type="button" data-c="☆">☆</button><button type="button" data-c="♪">♪</button></div>
       <input class="edm-t" type="text" placeholder="목록 제목 (비우면 칠한 문장 그대로)">`;
     const $c = m.querySelector('.edm-c'), $b = m.querySelector('.edm-bm'), $t = m.querySelector('.edm-t');
     $c.value = old ? old.textContent : ''; $b.checked = target.classList.contains('cl-bm'); $t.value = target.getAttribute('data-bm') || '';
     $t.disabled = !$b.checked;
+    // ♡ ☆ ♪ 분류 (01/01) — data-bmc · 안 고르면 ☆
+    let cat = target.getAttribute('data-bmc') || '☆';
+    const catBtns = [...m.querySelectorAll('.edm-cat button')];
+    const catSync = () => { catBtns.forEach(b => b.classList.toggle('on', b.dataset.c === cat)); m.querySelector('.edm-cat').classList.toggle('off', !$b.checked); };
+    catBtns.forEach(b => b.onclick = () => { if (!$b.checked) { $b.checked = true; $t.disabled = false; } cat = b.dataset.c; catSync(); apply(); });
     let tm = 0;
     const apply = () => {
       const p0 = target.querySelector(':scope > .hl-popup'); if (p0) p0.remove();
@@ -197,15 +203,16 @@ const Steps = (() => {
       if (c) { target.classList.add('hl-comment'); const p = document.createElement('span'); p.className = 'hl-popup'; p.textContent = c; target.appendChild(p); }
       else target.classList.remove('hl-comment');
       // 📑 목록에 넣기 (12/21): class="cl-bm" + data-bm="제목" → 블로그(kyonya.js)가 글 맨 위 목록을 만들어요
-      if ($b.checked) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); }
-      else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); }
+      if ($b.checked) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); target.setAttribute('data-bmc', cat); }
+      else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); target.removeAttribute('data-bmc'); }
       if (!target.className) target.removeAttribute('class');
       clearTimeout(tm); tm = setTimeout(() => save(), 300);
     };
     $c.oninput = $t.oninput = apply;
-    $b.onchange = () => { $t.disabled = !$b.checked; apply(); toast($b.checked ? '📑 목록에 넣었어요' : '📑 목록에서 뺐어요'); };
+    $b.onchange = () => { $t.disabled = !$b.checked; catSync(); apply(); toast($b.checked ? '📑 목록에 넣었어요' : '📑 목록에서 뺐어요'); };
     m.querySelector('.edm-x').onclick = () => { apply(); hlClose(); };
     m.addEventListener('keydown', e => { if (e.key === 'Escape') { apply(); hlClose(); } });
+    catSync(); if ($b.checked && !target.getAttribute('data-bmc')) apply();
     document.body.appendChild(m);
     // 자리: 칠한 곳 아래로 18px 떨어져서 (아래가 좁으면 위로) · 화면 밖으로 안 나가게
     const rs = spans.map(x => x.getBoundingClientRect()).filter(x => x.width);

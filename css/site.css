@@ -600,3 +600,8 @@ body.pics-off #edBody [style*="background-image"]:not(.text-emoji){background-im
 .edm-menu .edm-ck { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; cursor: pointer; }
 .edm-menu .edm-ck input { accent-color: #e58ab8; margin: 0; }
 .edm-menu .edm-t:disabled { opacity: .45; }
+.edm-menu .edm-cat { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+.edm-menu .edm-cat span { font-size: 11px; color: #999; margin-right: 2px; }
+.edm-menu .edm-cat button { width: 34px; height: 28px; border-radius: 99px; border: 1px solid #e3d9df; background: #fff; font: 15px Mona12, sans-serif; color: #111; cursor: pointer; padding: 0; }
+.edm-menu .edm-cat button.on { background: #fbe3f0; border-color: #e58ab8; color: #c2558f; }
+.edm-menu .edm-cat.off { opacity: .45; }
