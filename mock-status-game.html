@@ -159,7 +159,7 @@ body.r45 .sg{--ar:4/5}
 .sg-msn,.sg-nar,.sg-who,.sg-pov .em{display:none}
 .l2 .sg-side,.l3 .sg-side{display:none}
 .l2 .sg-msn,.l3 .sg-msn{display:block;position:absolute;left:8px;right:8px;top:var(--mt,110px);z-index:5}
-.l2 .sg-nar,.l3 .sg-nar{display:block;position:absolute;left:calc(34% + 6px);right:8px;bottom:calc(var(--bbh) + 8px);z-index:5;max-height:34%;overflow:auto;scrollbar-width:none}
+.l2 .sg-nar,.l3 .sg-nar{display:block;position:absolute;left:calc(34% + 6px);right:8px;bottom:calc(var(--bbh) + var(--dbh,0px) + 6px);z-index:5;max-height:34%;overflow:auto;scrollbar-width:none}
 .sg-card{background:var(--win);border:1px solid var(--bd);border-radius:10px;padding:6px 10px 7px;font-size:11.5px;line-height:1.65;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
 .sg-card .k{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--t3);margin-bottom:1px}
 .sg-card .k svg{width:11px;height:11px;stroke:var(--t3);fill:none;stroke-width:2}
@@ -244,16 +244,23 @@ body.r45 .sg{--ar:4/5}
 /* ⑤ 미션 먼저 · 장소·일정은 글자만 (흰 테두리) */
 .sg-txt{display:none}
 .t5 .sg-plc{display:none}
-.t5.l2 .sg-msn,.t5.l3 .sg-msn{top:calc(var(--ht,30px) + 6px)}
+.t5.l2 .sg-msn,.t5.l3 .sg-msn{top:calc(var(--ht,30px) + var(--dh,0px) + 6px)}
 .t5 .sg-txt{display:block;position:absolute;left:10px;top:var(--pt,40px);z-index:5;max-width:calc(100% - 20px);color:#2a2228;
-  text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff,0 0 4px #fff}
+  text-shadow:2.0px 0.0px #fff,1.85px 0.77px #fff,1.41px 1.41px #fff,0.77px 1.85px #fff,0.0px 2.0px #fff,-0.77px 1.85px #fff,-1.41px 1.41px #fff,-1.85px 0.77px #fff,-2.0px 0.0px #fff,-1.85px -0.77px #fff,-1.41px -1.41px #fff,-0.77px -1.85px #fff,-0.0px -2.0px #fff,0.77px -1.85px #fff,1.41px -1.41px #fff,1.85px -0.77px #fff,0 0 3px #fff}
 .t5.a2 .sg-txt,.t5.a3 .sg-txt{max-width:calc(100% - 120px)}
 .sg-txt .p{display:flex;align-items:center;gap:4px;font-size:14px;line-height:21px}
 .sg-txt .p svg{width:13px;height:13px;stroke:var(--t3);fill:#fff;stroke-width:2.2;flex:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .sg-txt .s{font-size:11.5px;line-height:18px;padding-left:17px}
-.sg.x .sg-txt{color:#fbe9f3;text-shadow:1px 0 #2d1527,-1px 0 #2d1527,0 1px #2d1527,0 -1px #2d1527,1px 1px #2d1527,-1px -1px #2d1527,1px -1px #2d1527,-1px 1px #2d1527,0 0 4px #2d1527}
+.sg.x .sg-txt{color:#fbe9f3;text-shadow:2.0px 0.0px #2d1527,1.85px 0.77px #2d1527,1.41px 1.41px #2d1527,0.77px 1.85px #2d1527,0.0px 2.0px #2d1527,-0.77px 1.85px #2d1527,-1.41px 1.41px #2d1527,-1.85px 0.77px #2d1527,-2.0px 0.0px #2d1527,-1.85px -0.77px #2d1527,-1.41px -1.41px #2d1527,-0.77px -1.85px #2d1527,-0.0px -2.0px #2d1527,0.77px -1.85px #2d1527,1.41px -1.41px #2d1527,1.85px -0.77px #2d1527,0 0 3px #2d1527}
 .sg.x .sg-txt .p svg{fill:#2d1527;filter:none}
 .t5.a2 .sg-aff,.t5.a3 .sg-aff{top:var(--pt,40px)}
+
+/* 🎀 위·아래 꾸밈 띠 (그림을 폭에 맞게 반복) */
+.sg-dt,.sg-db{position:absolute;left:0;right:0;z-index:4;pointer-events:none;background-repeat:repeat-x;height:0}
+.sg-dt{top:var(--ht,30px);background-position:0 0}
+.sg-db{bottom:var(--bbh);background-position:0 100%}
+.sg-db.rot{transform:rotate(180deg)}
+.t4 .sg-dt{top:0}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -263,6 +270,8 @@ body.r45 .sg{--ar:4/5}
     <div data-g="t"><b>위쪽</b><button data-v="t1">① 지금 정리</button><button data-v="t2">② 두 줄 바</button><button data-v="t3">③ 이름표 카드</button><button data-v="t4">④ 달력 카드</button><button data-v="t5" class="on">⑤ 미션 먼저 · 글자만</button></div>
     <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2" class="on">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4">④ 위 바 끝</button></div>
     <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2" class="on">② 미션·나레이션 바로</button><button data-v="l3">③ 정보 가득</button></div>
+    <div data-g="d"><b>꾸밈 띠</b><button data-v="">없음</button><button data-v="d1" class="on">#1</button><button data-v="d2">#2</button></div>
+    <div data-g="n"><b>반복</b><button data-v="2">2개</button><button data-v="3" class="on">3개</button><button data-v="4">4개</button><button data-v="5">5개</button></div>
     <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button></div>
     <div data-g="m"><b>모드</b><button data-v="" class="on">🔵 일반</button><button data-v="x">🔞 꾸금</button></div>
   </div>
@@ -336,7 +345,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   var SIDE=[['flag','미션',D.flag],['nar','나레이션',D.nar]].filter(function(b){ return b[2]; });
   var BTN=[['ppl','사람들',D.ppl.length],['npc','한마디',D.npc],['mail','인터뷰',D.iv]].filter(function(b){ return b[2]; });
   sg.innerHTML=
-    '<div class="sg-bg" style="background-image:url(img/place/yokohama-stadium.jpg)"></div>'+
+    '<div class="sg-bg" style="background-image:url(img/place/yokohama-stadium.jpg)"></div><div class="sg-dt"></div><div class="sg-db"></div>'+
     '<div class="sg-hud"><div class="r1"><span class="lv" data-pop="ppl">'+E(affIc)+'<b>'+E(affNm)+'</b></span><i class="sep"></i><span class="t">'+E(H[0]||'')+'</span><span class="d">'+E((H[1]||'')+' '+(H[2]||''))+'</span><span class="ic"><span>'+E(H[3]||'')+'</span></span></div>'+
       '<div class="r2">'+sv('pin')+'<span class="pl">'+E(H[4]||'')+'</span><span class="gs">'+E(TAGS.join('  '))+'</span></div></div>'+
     '<div class="sg-plc"><span class="p">'+sv('pin')+E(H[4]||'')+'</span>'+TAGS.map(function(t){ return '<span class="g">'+E(t)+'</span>'; }).join('')+'</div>'+
@@ -369,7 +378,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     else if(bt){ var a2=bt.getBoundingClientRect(), n=note.getBoundingClientRect(); note.style.setProperty('--ax',Math.max(14,Math.min(n.width-14,a2.left+a2.width/2-n.left))+'px'); }
     if(k==='mail'){ var em=sg.querySelector('[data-pop=mail] em'); if(em) em.remove(); } }
   sg.addEventListener('click',function(e){ var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
-  function lay(){ var mt=0; ['.sg-hud','.sg-plc','.sg-nmc','.sg-cal','.sg-aff'].forEach(function(q){ var x=sg.querySelector(q); if(x&&x.offsetParent) mt=Math.max(mt,x.offsetTop+x.offsetHeight); }); sg.style.setProperty('--mt',(mt+8)+'px'); MT=mt+8;
+  function lay(){ var mt=0; ['.sg-hud','.sg-plc','.sg-nmc','.sg-cal','.sg-aff','.sg-dt'].forEach(function(q){ var x=sg.querySelector(q); if(x&&x.offsetParent) mt=Math.max(mt,x.offsetTop+x.offsetHeight); }); sg.style.setProperty('--mt',(mt+8)+'px'); MT=mt+8;
     var m=sg.querySelector('.sg-msn'), hb=sg.querySelector('.sg-hud'), pt=(hb&&hb.offsetParent?hb.offsetHeight:0)+8;
     if(m&&m.offsetParent) pt=m.offsetTop+m.offsetHeight+8;
     sg.style.setProperty('--pt',pt+'px');
@@ -377,11 +386,22 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     else if(m) sg.style.setProperty('--wy',(m.offsetTop+m.offsetHeight+8)+'px');
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
-  var st={st:'s3',t:'t5',a:'a2',l:'l2',r:'',m:adult?'x':''};
-  sg.classList.add('t5','a2','l2'); lay();
+  /* 🎀 꾸밈 띠: [위 그림, 아래 그림, 아래를 180도 돌리기] */
+  var DECO={d1:['https://64.media.tumblr.com/fe1bf19b08ef5161653ccef8cb451e8c/06d8a1b2952bf829-1f/s400x600/b46061cccc5dd2beb4b71b62dd26bc6876882ac4.pnj','https://64.media.tumblr.com/3e469409c0f5c52322625e2172f8c242/ed109873ef1837a6-6e/s400x600/fc8d9a050f2ced2290a318a083ccae4edf4d45a3.pnj',0],
+            d2:['https://64.media.tumblr.com/793de5dd3db0387f25d214c8db8a87d0/dd4dd28bc01168f7-63/s2048x3072/0dce30a7ba69df01260b22c8ed46f107320bd177.gifv','https://64.media.tumblr.com/093eb6d3fa813450b56895eb4be68625/deed46a9c735355e-ca/s640x960/91857ea1ca1989888c0909e45e1c5c7d3fc68438.png',1]};
+  function deco(){ var d=DECO[st.d]||[], n=+st.n||3;
+    [['.sg-dt',d[0],'--dh',0],['.sg-db',d[1],'--dbh',d[2]]].forEach(function(o){ var el=sg.querySelector(o[0]);
+      el.classList.toggle('rot',!!o[3]);
+      if(!o[1]){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); return; }
+      var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
+        el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
+      im.onerror=function(){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); };
+      im.src=o[1]; }); }
+  var st={st:'s3',t:'t5',a:'a2',l:'l2',d:'d1',n:'3',r:'',m:adult?'x':''};
+  sg.classList.add('t5','a2','l2'); lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
-    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); }); });
+    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); if(g.dataset.g==='d'||g.dataset.g==='n') deco(); }); });
 })();
 </script>
 </body></html>
