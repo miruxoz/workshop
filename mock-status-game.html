@@ -679,6 +679,14 @@ body.r45 .sg{--ar:4/5}
 .sg.b5 .sg-rb button i{border:0;background:none;width:24px;height:20px}
 .sg.b5 .sg-rb button.on{background:#eef6fc}
 .sg.b5 .sg-rb em{right:3px;top:3px}
+
+/* 정보 = 하트 가운데 높이 · 이름표는 정보 첫 줄로 */
+.sg.l6 .sg-bi{bottom:auto;height:auto}
+.sg.l6 .sg-bi .p,.sg.l6 .sg-bi .s{text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff}
+.sg.l6.p6 .sg-pov .nm{display:none}
+.sg.s7.l6{--bbh:86px}
+.sg.l6.p6 .sg-pov{width:33%;bottom:5px;left:6px}
+.sg.l6 .sg-bi{left:calc(33% + 14px)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -779,7 +787,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     '<div class="sg-who">'+others.map(function(p){ return '<span><i>'+(face(p.n)||E(p.n.charAt(0)))+'</i><b>'+E(p.n)+'</b>'+E(p.f)+' '+E(p.e)+'</span>'; }).join('')+'</div>'+
     (D.nar?'<div class="sg-nar sg-card"><div class="k">'+sv('nar')+'<span>비밀이야 ♪</span></div>'+E(D.nar)+'</div>':'')+
     '<div class="sg-rb">'+BTN.map(function(b){ return '<button data-pop="'+b[0]+'"><i>'+sv(b[0])+'</i>'+b[1]+(b[0]==='mail'?'<em>!</em>':'')+'</button>'; }).join('')+'</div>'+
-    '<div class="sg-bi"><div class="p">📍 '+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'<div class="s">💗 호감도 '+E(aff)+'</div></div>'+
+    '<div class="sg-bi"><div class="s">📖 '+E(pov)+'</div><div class="p">📍 '+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'<div class="s">💗 호감도 '+E(aff)+'</div></div>'+
     '<div class="sg-vn"><div class="tb">'+(D.flag?'<button data-vt="flag" class="on">🚩 MISSION</button>':'')+(D.nar?'<button data-vt="nar"'+(D.flag?'':' class="on"')+'>🤫 비밀이야 ♪</button>':'')+'</div><div class="vb">'+E(D.flag||D.nar||'')+'</div><i class="nx">▼</i></div>'+
     '<div class="sg-note"><div class="ph"><b></b></div><div class="pb"></div></div>';
   var POP={
@@ -801,7 +809,9 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   sg.addEventListener('click',function(e){ var vt=e.target.closest('[data-vt]');
     if(vt){ sg.querySelectorAll('.sg-vn .tb button').forEach(function(x){ x.classList.toggle('on',x===vt); }); var vb=sg.querySelector('.sg-vn .vb'); vb.textContent=vt.dataset.vt==='flag'?D.flag:D.nar; vb.scrollTop=0; return; }
     var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
-  function lay(){ var vn=sg.querySelector('.sg-vn'); if(vn&&vn.offsetParent) sg.style.setProperty('--rt',(vn.offsetTop+vn.offsetHeight+12)+'px');
+  function lay(){ var pv=sg.querySelector('.sg-pov'), bi=sg.querySelector('.sg-bi');   // 정보 글자 덩어리를 하트의 세로 가운데에 맞추기
+    if(pv&&bi&&bi.offsetParent) bi.style.top=Math.round(pv.offsetTop+pv.offsetHeight/2-bi.offsetHeight/2)+'px';
+    var vn=sg.querySelector('.sg-vn'); if(vn&&vn.offsetParent) sg.style.setProperty('--rt',(vn.offsetTop+vn.offsetHeight+12)+'px');
     var mt=0; ['.sg-hud','.sg-plc','.sg-nmc','.sg-cal','.sg-aff','.sg-dt'].forEach(function(q){ var x=sg.querySelector(q); if(x&&x.offsetParent) mt=Math.max(mt,x.offsetTop+x.offsetHeight); }); sg.style.setProperty('--mt',(mt+8)+'px'); MT=mt+8;
     var m=sg.querySelector('.sg-msn'), hb=sg.querySelector('.sg-hud'), pt=(hb&&hb.offsetParent?hb.offsetHeight:0)+8;
     if(m&&m.offsetParent) pt=m.offsetTop+m.offsetHeight+8;
