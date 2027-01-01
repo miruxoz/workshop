@@ -606,6 +606,21 @@ body.r45 .sg{--ar:4/5}
 @keyframes sg-nx{50%{transform:translateY(2px);opacity:.5}}
 .s7:not(.sky) .sg-vn .tb button.on{background:#fdf1f8;border-color:#f0d6e4}
 .s7:not(.sky) .sg-vn .nx,.s8:not(.sky) .sg-vn .nx{color:#e8a7c8}
+
+/* ============ 📐 ⑤ 탭 창은 위로 · 장소·일정은 오른쪽 아래(버튼 위) ============ */
+.l5 .sg-side,.l5 .sg-msn,.l5 .sg-nar{display:none!important}
+.l5 .sg-vn{display:flex;flex-direction:column;position:absolute;left:8px;right:8px;top:calc(var(--ht,30px) + 6px);max-height:132px;z-index:5;background:rgba(255,255,255,.94);border:1px solid #dcdce0;border-radius:12px}
+.s8.l5 .sg-vn{top:calc(var(--ht,30px) + var(--dh,0px) + 4px)}
+.l5 .sg-vn .nx{display:none}
+.l5 .sg-vn .vb{padding-bottom:9px}
+.sg.l5 .sg-txt{top:auto;left:auto;right:10px;bottom:calc(var(--bbh) + var(--dbh,0px) + 4px);max-width:60%;text-align:right}
+.sg.l5 .sg-txt .p{justify-content:flex-end}
+.sg.l5 .sg-txt .s{padding-left:0}
+.l5 .sg-hud .lv{display:flex}
+
+/* 🙈 스크롤바는 어디서든 안 보이게 (스크롤은 그대로 돼요) */
+.sg *{scrollbar-width:none!important}
+.sg *::-webkit-scrollbar{display:none}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -618,7 +633,7 @@ body.r45 .sg{--ar:4/5}
     <div data-g="b"><b>버튼</b><button data-v="b6" class="on">💗 하트</button><button data-v="b1">① 동그라미</button><button data-v="b2">② 알약</button><button data-v="b3">③ 네모 타일</button><button data-v="b4">④ 아이콘만</button><button data-v="b5">⑤ 한 줄 탭</button></div>
     <div data-g="bg"><b>배경</b><button data-v="img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
     <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4" class="on">④ 위 바 끝</button></div>
-    <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2">② 미션·비밀이야 바로</button><button data-v="l3">③ 정보 가득</button><button data-v="l4" class="on">④ 미연시 대사창 (B)</button></div>
+    <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2">② 미션·비밀이야 바로</button><button data-v="l3">③ 정보 가득</button><button data-v="l4">④ 미연시 대사창 (B)</button><button data-v="l5" class="on">⑤ 탭 창 위 · 장소 아래</button></div>
     <div data-g="r"><b>비율</b><button data-v="">3:4</button><button data-v="r45" class="on">4:5</button></div>
   </div>
 </div>
@@ -746,9 +761,9 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
       im.src=o[1]; }); }
-  var st={st:'s7',t:'t5',a:'a4',l:'l4',p:'p6',c:'sky',q:'q1',w:'w1',b:'b6',n:'',r:'r45',m:''};
+  var st={st:'s7',t:'t5',a:'a4',l:'l5',p:'p6',c:'sky',q:'q1',w:'w1',b:'b6',n:'',r:'r45',m:''};
   document.body.className='r45';
-  sg.className='sg s7 t5 a4 l4 p6 q1 w1 b6 sky'; lay(); deco();
+  sg.className='sg s7 t5 a4 l5 p6 q1 w1 b6 sky'; lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     if(g.dataset.g==='bg'){ sg.querySelector('.sg-bg').style.backgroundImage='url('+b.dataset.v+')'; return; }
