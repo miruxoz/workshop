@@ -136,7 +136,7 @@ var KY = {
 
   /* 🔗 메뉴 주소 모음 (NAV · MENU 의 link:'이름표' 가 여기서 주소를 찾아가요 · 빈칸 = 준비 중) */
   LINKS:{
-    players:'/category/選手名鑑', archive:'/category/アーカイブ', fav:'/category/お気に入り',
+    players:'/category/選手名鑑', archive:'/category/アーカイブ', fav:'/category/これ好き',
     blog:'/category/ブログ', seiDiary:'/category/ブログ/せいの日記', kyoDiary:'/category/ブログ/恭平の日記',
     note:'/category/手帳', lab:'/category/研究室', hitori:'/category/ひとりごと',
     club:'/category/同好会',
@@ -159,8 +159,8 @@ var KY = {
     { t:'401채널',            link:'ch401',    ic:'https://i.imgur.com/Vho5TMv.jpg', tag:'HOT' },
     { t:'WIKI',               link:'wiki',     ic:'https://i.imgur.com/WDC9dU9.gif' },
     { t:'NEWS',               link:'news',     ic:'http://i11.photobucket.com/albums/a168/evelynregly/minigifs/a_melhornota.gif', tag:'NEW' },
+    // (회원전용게시판은 01/01 에 뺐어요 · 되살리려면: { t:'회원전용게시판', link:'members', ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true },)
     { t:'놀아볼까?',          link:'play',     ic:'https://i.imgur.com/ZKogrD1.gif' },
-    { t:'회원전용게시판',     link:'members',  ic:'https://mocha.crd.co/assets/images/gallery20/f26ad644.gif?v=667e73fe', lock:true },
     { t:'고객센터',           link:'cs',       ic:'https://i.imgur.com/PG9b94a.gif' }
   ],
     MENU: [
