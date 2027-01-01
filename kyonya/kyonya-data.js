@@ -273,3 +273,10 @@ KY.SG = {
     ['*', ['https://miruxoz.github.io/workshop/img/place/base-stands.jpg', 'https://miruxoz.github.io/workshop/img/place/base-window.jpg', 'https://miruxoz.github.io/workshop/img/place/base-stars.jpg']]   // 그 밖의 장소 = 기본 셋 중 하나 (장소 이름마다 정해져요)
   ]
 };
+
+/* 🗂 아카이브 첫 화면 폴더 목록 — 하위 카테고리 이름을 티스토리와 글자 그대로 · 위에서부터 순서대로 보여요
+   새 하위 카테고리를 만들면 여기 한 줄 더하기 · 비우면 ( [] ) 예전처럼 섞인 목록
+   KY.ARC_FULL = false 로 바꾸면 꽉 채우기 끄고 예전 박스 */
+KY.ARC_SUB = [
+  'LOVE♥SAFE! ~野良猫お嬢様は攻略対象外です!~'
+];

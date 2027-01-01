@@ -1212,6 +1212,53 @@
   if(document.querySelector('.not-home>.la-post, .not-home>.la-lk')) B.classList.add('ar-post');
 })();
 
+/* =========================== 🗂 아카이브 꽉 채우기 + 📁 폴더 목록 (01/01 · 시안 ?mock=arcfull 에서 고름) ===========================
+   · 상자 테두리 없이 NEWS 줄 아래부터 화면 양끝 · 푸터까지 (PC 는 바탕만 꽉 · 글 칸은 가운데 680px)
+   · /category/アーカイブ 첫 화면 = 하위 카테고리 폴더 목록 (kyonya-data.js 의 KY.ARC_SUB) · 「☆ 전체 글 보기」= 섞인 목록 (?all=1)
+   · KY.ARC_FULL:false 면 예전 박스 그대로 */
+(function(){
+  var B=document.body, K=window.KY||{}; if(!B.classList.contains('ky-arc')) return;
+  var $=function(s){ return document.querySelector(s); };
+  var esc=function(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  /* 📁 폴더 목록 */
+  var ARC=K.ARC_CAT||'アーカイブ', SUBS=K.ARC_SUB||[], list=$('.la-list');
+  var p=decodeURIComponent(location.pathname).replace(/\/+$/,''), q=location.search;
+  if(list && SUBS.length && p==='/category/'+ARC && !/[?&]all=1/.test(q) && !/[?&]page=([2-9]|\d\d)/.test(q)){
+    [].forEach.call(list.children,function(n){ if(!/\b(ar-awn|ar-btm|la-hb)\b/.test(n.className)) n.style.display='none'; });
+    var ICON=K.ARC_ICON||'https://64.media.tumblr.com/44e3c9fa434d48587a0423b5adec5121/e1a8b35a1827afd1-7d/s75x75_c1/0f3493b005ffe80015a7e8784ce33ef754536cd7.gifv';
+    var url=function(n){ return '/category/'+encodeURIComponent(ARC)+'/'+encodeURIComponent(n); };
+    var fl=document.createElement('div'); fl.className='arf-wrap';
+    fl.innerHTML='<div class="arf-list">'+SUBS.map(function(n,i){
+      return '<a class="arf-it" href="'+url(n)+'"><img class="text-emoji" src="'+esc(ICON)+'" alt=""><b>'+esc(n)+'</b><i data-i="'+i+'"></i></a>'; }).join('')+
+      '</div><a class="arf-all" href="'+esc(location.pathname)+'?all=1">☆ 전체 글 보기</a>';
+    list.insertBefore(fl, list.querySelector('.ar-btm'));
+    SUBS.forEach(function(n,i){   // 글 수 = 그 카테고리 목록 머리글의 (숫자)
+      fetch(url(n),{credentials:'same-origin'}).then(function(r){ return r.text(); }).then(function(h){
+        var m=h.match(/class="la-hb"[\s\S]*?\((\d+)\)/); var el=fl.querySelector('[data-i="'+i+'"]'); if(el && m) el.textContent=m[1]; }).catch(function(){}); });
+  }
+  /* 꽉 채우기 */
+  if(K.ARC_FULL===false) return;
+  B.classList.add('ar-full');
+  var page=$('.page'), foot=$('footer.ft, .ft');
+  var boxes=function(){ return [].slice.call(document.querySelectorAll('.la-list, .not-home>.la-post')); };
+  function fit(){
+    var bs=boxes(); bs.forEach(function(b){ b.style.marginLeft=b.style.marginRight=b.style.minHeight=b.style.marginBottom=''; });
+    if(!page) return;
+    bs.forEach(function(b){ var pr=page.getBoundingClientRect(), br=b.getBoundingClientRect(), L=pr.left+page.clientLeft, R=L+page.clientWidth;
+      b.style.marginLeft=-(br.left-L)+'px'; b.style.marginRight=-(R-br.right)+'px'; });
+    var last=bs.pop(); if(!last) return;
+    for(var n=last; n && n!==page; n=n.parentElement){ for(var x=n.nextElementSibling; x; x=x.nextElementSibling){   // 뒤에 보이는 칸(댓글 등)이 있으면 안 늘여요
+      if(x===foot || /^(SCRIPT|STYLE)$/.test(x.tagName)) continue;
+      if(x.offsetHeight>0 && getComputedStyle(x).display!=='none') return; } }
+    var fh=foot?foot.offsetHeight:0, top=last.getBoundingClientRect().top+window.scrollY;
+    last.style.minHeight=Math.max(0, window.innerHeight-top-fh)+'px';
+    if(foot){ var mb=0; for(var k=0;k<3;k++){ var gap=foot.getBoundingClientRect().top-last.getBoundingClientRect().bottom; if(Math.abs(gap)<1) break; mb-=gap; last.style.marginBottom=mb+'px'; } }
+  }
+  fit(); setTimeout(fit,300);
+  window.addEventListener('load',function(){ setTimeout(fit,100); });
+  window.addEventListener('resize',function(){ clearTimeout(fit.t); fit.t=setTimeout(fit,120); });
+})();
+
 /* =========================== 📑 형광펜 목록 서랍 (12/21 · 디자인은 kyonya.css 맨 아래 .bms) ===========================
    작업대에서 「📑 목록에 넣기」 체크한 형광펜(class="cl-bm")만 모아서 → 화면 오른쪽 아래 탭 → 누르면 그 자리로 + 글자 통통 */
 (function(){

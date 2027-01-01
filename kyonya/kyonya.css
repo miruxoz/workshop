@@ -1570,3 +1570,22 @@ body.ky-arc .la-list .paging a.selected,body.ky-arc .la-list .paging .selected{c
 
 /* 💭 속마음 글자색 = 대사와 같은 색 (01/01 · 크기는 그대로) — 예전에 올린 글에도 같이 적용돼요 */
 .la-body .cl-log .cl-thought{color:var(--cl-ink)!important}
+
+/* ==================== 🗂 아카이브 꽉 채우기 + 📁 폴더 목록 (01/01 · 시안 ?mock=arcfull · kyonya.js 가 body 에 .ar-full) ==================== */
+body.ar-full .cols{margin-top:0}
+body.ar-full .not-home{max-width:none!important;margin:0!important}
+body.ar-full .la-list,body.ar-full .not-home>.la-post{display:flex;flex-direction:column;border:0!important;border-radius:0!important;box-sizing:border-box}
+body.ar-full .la-list>.ar-btm,body.ar-full .not-home>.la-post>.ar-btm{margin-top:auto!important}
+body.ar-full .la-list>.la-hb{align-self:center}
+@media (max-width:780px){body.ar-full .la-list,body.ar-full .not-home>.la-post{--px:28px}}   /* 폰 양옆 여백 (예전 18px) */
+@media (min-width:781px){body.ar-full .la-list>:not(.ar-awn):not(.ar-btm):not(.la-hb),body.ar-full .not-home>.la-post>:not(.ar-awn):not(.ar-btm){width:100%;max-width:680px;margin-left:auto;margin-right:auto;box-sizing:border-box}}
+.arf-wrap{margin-bottom:28px}
+.arf-list{border-top:1px solid #c9c9c9}
+.arf-it{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid #c9c9c9;color:#000!important;text-decoration:none!important;transition:background .15s}
+.arf-it:hover{background:rgba(255,255,255,.8)}
+.arf-it img.text-emoji{flex:none;height:18px;margin:0}
+.arf-it b{flex:1;min-width:0;font:normal 14px/1.5 entergal,Mona12,sans-serif}
+.arf-it:hover b{color:var(--hot)}
+.arf-it i{flex:none;font:normal 10.5px Mona12;color:var(--ar-blue)}
+.arf-all{display:block;width:max-content;margin:26px auto 0;padding:7px 18px;border:1px solid var(--ar-line);border-radius:99px;background:#fff;color:var(--ar-deep)!important;font:12px Mona12;text-decoration:none!important}
+.arf-all:hover{color:var(--hot)!important}
