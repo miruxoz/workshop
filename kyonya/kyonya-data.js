@@ -250,7 +250,14 @@ KY.DEMO_RSS = [
    bg   : 장소 칸에 이 글자가 들어 있으면 그 배경 사진 · 위에서부터 먼저 맞는 것 하나 · 없으면 하늘색 무늬
           맨 끝에 ['*', '주소'] 를 넣으면 「그 밖의 장소는 전부 이 사진」 */
 KY.SG = {
-  face: { '쿄헤이': 'https://miruxoz.github.io/workshop/img/sg/kyohei.jpg' },
+  face: {
+    '쿄헤이': 'https://miruxoz.github.io/workshop/img/sg/kyohei.jpg',
+    '료':     'https://miruxoz.github.io/workshop/img/sg/ryo.jpg',
+    '레이':   'https://miruxoz.github.io/workshop/img/sg/rei.jpg',
+    '타이가': 'https://miruxoz.github.io/workshop/img/sg/taiga.jpg',
+    '이쿠토': 'https://miruxoz.github.io/workshop/img/sg/ikuto.jpg',
+    '타케루': 'https://miruxoz.github.io/workshop/img/sg/takeru.jpg'
+  },
   bg: [
     ['통로',     'https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg'],
     ['구장',     'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2'],
