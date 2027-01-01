@@ -184,10 +184,10 @@ const Steps = (() => {
     const old = target.querySelector(':scope > .hl-popup');
     const m = hlm = document.createElement('div'); m.className = 'edm-menu';
     m.innerHTML = `<div class="edm-hd"><span>🖍 형광펜</span><button type="button" class="edm-x" title="닫기">✕</button></div>
+      <input class="edm-t" type="text" placeholder="목록 제목 (비우면 칠한 문장 그대로)">
       <textarea class="edm-c" rows="2" placeholder="💬 누르면 뜨는 말풍선 (비우면 형광펜만)"></textarea>
       <label class="edm-ck"><input type="checkbox" class="edm-bm"> 📑 블로그 글 맨 위 목록에 넣기</label>
-      <div class="edm-cat"><span>분류</span><button type="button" data-c="♡">♡</button><button type="button" data-c="☆">☆</button><button type="button" data-c="♪">♪</button></div>
-      <input class="edm-t" type="text" placeholder="목록 제목 (비우면 칠한 문장 그대로)">`;
+      <div class="edm-cat"><span>분류</span><button type="button" data-c="♡">♡</button><button type="button" data-c="☆">☆</button><button type="button" data-c="♪">♪</button></div>`;
     const $c = m.querySelector('.edm-c'), $b = m.querySelector('.edm-bm'), $t = m.querySelector('.edm-t');
     $c.value = old ? old.textContent : ''; $b.checked = target.classList.contains('cl-bm'); $t.value = target.getAttribute('data-bm') || '';
     $t.disabled = !$b.checked;
