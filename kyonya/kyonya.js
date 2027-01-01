@@ -1274,9 +1274,23 @@
   var marks=[].slice.call(body.querySelectorAll('.cl-bm')); if(!marks.length) return;
   var ICON='https://64.media.tumblr.com/522a7d3f427ef173513449b200d030e6/8193cb9e4670990a-ec/s75x75_c1/cd81b48d41c60b0bced7583d8ba1044e18efc6cd.png';
   var ICON2='https://mocha.crd.co/assets/images/gallery23/64ccbf75.gif?v=667e73fe';   // 위 그림이 안 불러와지면 대신
+  /* 한 번에 칠한 형광펜이 여러 조각으로 나뉘어 있어도 문장 전체를 (01/02)
+     · data-hg 가 같은 조각끼리 · 없으면(예전 글) 바로 앞뒤로 붙어 있는 같은 색 형광펜까지 */
+  var HLS=function(x){ return x && x.nodeType===1 && x.tagName==='SPAN' && /background/.test(x.getAttribute('style')||'') && !x.classList.contains('hl-popup'); };
+  function hlOf(n){ for(var e=n.nodeType===1?n:n.parentNode; e && e!==body; e=e.parentNode) if(HLS(e)) return e; return null; }
+  function piece(m){
+    var g=m.getAttribute('data-hg'); if(g) return [].slice.call(body.querySelectorAll('span[data-hg="'+g+'"]'));
+    var bg=(m.getAttribute('style')||'').replace(/\s/g,''), out=[m];
+    var w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null);
+    var walk=function(dir){ var cur=m; for(;;){
+      w.currentNode = dir>0 ? (function(){ var l=cur; while(l.lastChild) l=l.lastChild; return l; })() : cur;
+      var t; do { t = dir>0 ? w.nextNode() : w.previousNode(); } while(t && (hlOf(t)===cur || (!hlOf(t) && !t.nodeValue.trim()) || (t.parentNode && t.parentNode.closest && t.parentNode.closest('.hl-popup'))));
+      var h=t && hlOf(t); if(!h || h.classList.contains('cl-bm') || h.getAttribute('data-hg') || (h.getAttribute('style')||'').replace(/\s/g,'')!==bg) return;
+      if(dir>0) out.push(h); else out.unshift(h); cur=h; } };
+    walk(1); walk(-1); return out; }
   function label(m){ var t=m.getAttribute('data-bm'); if(t) return t;
-    var c=m.cloneNode(true); [].forEach.call(c.querySelectorAll('.hl-popup'),function(x){ x.parentNode.removeChild(x); });
-    return c.textContent.replace(/\s+/g,' ').trim(); }
+    return piece(m).map(function(p){ var c=p.cloneNode(true); [].forEach.call(c.querySelectorAll('.hl-popup'),function(x){ x.parentNode.removeChild(x); });
+      return c.textContent; }).join(' ').replace(/\s+/g,' ').trim(); }
   /* 서랍은 글 속이 아니라 body 바로 밑에 (아이폰에서 자리가 틀어지지 않게) */
   var side=document.createElement('div'); side.className='bms out';
   side.innerHTML='<button type="button" class="bms-t" aria-label="형광펜 목록"><span class="ic"><img src="'+ICON+'" alt=""><i>'+marks.length+'</i></span></button><ol>'+

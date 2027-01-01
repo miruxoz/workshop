@@ -232,6 +232,7 @@ const Steps = (() => {
     const made = [];
     const n = wrap(r, () => { const s = document.createElement('span'); s.setAttribute('style', `background-color: ${color};`); made.push(s); return s; });
     if (n && made[0]) made[0].classList.add('cl-bm');   // 📑 목록에 넣기는 기본으로 체크 (01/01)
+    if (made.length > 1) { const g = 'g' + Date.now().toString(36); made.forEach(x => x.setAttribute('data-hg', g)); }   // 한 번에 칠한 조각끼리 한 묶음 (목록엔 전체 문장이 들어가요 · 01/02)
     if (n) { save(); if (made[0]) hlMenu(made[0], made); }
     return n > 0;
   }
@@ -310,7 +311,8 @@ const Steps = (() => {
     if (mode === 'pen') {
       const target = hl && (isHL(hl) ? hl : (hl.classList.contains('hl-popup') ? hl.parentElement : null));
       if (!target) return;
-      hlMenu(target);
+      const g = target.getAttribute('data-hg'), grp = g ? [...body.querySelectorAll('span[data-hg="' + g + '"]')] : [target];
+      hlMenu(grp.find(x => x.classList.contains('cl-bm')) || grp[0], grp);   // 묶음 중 어디를 눌러도 같은 메뉴
     }
   });
 
