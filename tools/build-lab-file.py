@@ -16,7 +16,8 @@ rep('<title>기밀문서 · 감정선 분석 보고서</title>', '<title>기밀�
 
 # 2) 블로그 액자 안 (html.lf-emb) : 화면 맞춤은 바깥에서 · 여백 줄이기
 rep('</style></head>', '''/* 🖼 블로그 액자 안 (html.lf-emb) */
-html.lf-emb,html.lf-emb body{background:transparent}
+html.lf-emb,html.lf-emb body{background:transparent;overflow:hidden!important;scrollbar-width:none}   /* 액자 오른쪽 스크롤바 없음 */
+html.lf-emb::-webkit-scrollbar,html.lf-emb body::-webkit-scrollbar{display:none}
 html.lf-emb .lf-wrap{max-width:none;padding:0 0 0 56px}   /* PC: 왼쪽 = 세로 탭 자리 */
 html.lf-emb .lf-fit{transform:none!important;height:auto!important}
 @media (max-width:780px){ html.lf-emb .lf-wrap{padding:34px 0 0} html.lf-emb .lf-spread{height:calc(100vh - 36px);min-height:420px} }   /* 📱 위 = 탭 자리 · 책 = 액자 높이에 꼭 맞게 */
