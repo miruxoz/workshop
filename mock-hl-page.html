@@ -70,6 +70,21 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .hp-mt .c{font-size:12px;color:#c2558f}
 .hp-mt .go{margin-left:auto;color:var(--ar-deep)}
 .hp-none{text-align:center;color:#8e8e8e;padding:40px 0}
+/* これ好き 탭: 아코디언 */
+.hp-ac{position:relative;margin:0 0 12px;background:#fff;border:1px solid #ddd;box-shadow:2px 2px 0 #eef1f5}
+.hp-ah{display:flex;align-items:baseline;gap:8px;padding:11px 14px 9px;border-bottom:1px solid #eee;font:13px entergal,Mona12,sans-serif}
+.hp-ah b{font-weight:normal;flex:1;min-width:0}
+.hp-ah small{font:10.5px Mona12;color:var(--ar-blue)}
+.hp-ab{position:relative;max-height:var(--cl,132px);overflow:hidden;padding:10px 14px 0;font:12.5px/1.85 entergal,Mona12,sans-serif;text-align:justify;word-break:break-word;overflow-wrap:anywhere;transition:max-height .45s ease}
+.hp-ab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;transition:opacity .3s}
+.hp-ac.on .hp-ab{max-height:var(--oh,2000px)}
+.hp-ac.on .hp-ab:after{opacity:0}
+.hp-ac.short .hp-ab:after,.hp-ac.short .hp-am{display:none}
+.hp-ab p{margin:0 0 12px}
+.hp-ab .n{color:#878787}
+.hp-ab .tr{color:#555}
+.hp-am{display:block;width:100%;padding:7px 0 9px;border:0;border-top:1px dashed #eee;background:none;font:11px Mona12;color:var(--ar-deep);cursor:pointer}
+.hp-am:hover{color:var(--hot)}
 /* これ好き 글 목록 탭 (티스토리 목록 그대로) */
 .hp-list{border-top:1px solid var(--gl)}
 .hp-list a{display:flex;gap:10px;padding:13px 6px;border-bottom:1px solid var(--gl);color:#000;text-decoration:none;font:13px entergal,Mona12,sans-serif}
@@ -86,7 +101,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 </div>
 <div class="hpm-stage"><div class="hpm-dev" id="dev"><div class="hp-news"><b>NEWS ▶</b>오전 훈련 ♥ [구단 공지]</div><div class="hp-box" id="box"></div></div></div>
 <div class="hpm-note">
-  · <b>♡ これ好き 탭</b> = 지금처럼 티스토리 これ好き 카테고리 글 목록 (작업대 ⭐ 북마크에서 직접 올린 글)<br>
+  · <b>♡ これ好き 탭</b> = これ好き 카테고리 글이 제목 + 앞부분으로 바로 보여요 · 길면 「▼ 펼쳐 보기」로 아코디언처럼 펼쳐져요 (글에 들어가지 않아도 돼요)<br>
   · <b>🖍 형광펜 탭</b> = 로그 글에서 📑 목록에 넣기 체크한 형광펜이 자동으로 모여요 (작업대가 공개 파일에 적어 둠)<br>
   · 🔍 검색 = 문장 · 목록 제목 · 글 제목에서 찾아요 · ♡ ☆ ♪ = 작업대 형광펜 메뉴에서 고른 분류 (안 고르면 ☆)<br>
   · 날짜 = 작품 속 날짜 (글 제목의 {01/28}) · 문장을 누르면 그 글의 그 형광펜 자리로 가서 글자가 통통<br>
@@ -100,12 +115,23 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     {d:'2014.01.28',t:'{01/28} 라커룸 안의 공기',c:'♪',hl:'#eaf3fb',tl:'',x:'시끄럽고, 어딘가 나사 하나씩은 빠져 있지만, 그라운드 위에서만큼은 제법 끈질기게 굴 줄 아는 이 녀석들이 만든 공기가 싫지 않았다.'},
     {d:'2014.01.28',t:'{01/28} 라커룸 안의 공기',c:'☆',hl:'#fff6fe',tl:'',x:'라커룸 안의 공기가 겨울 바닷바람보다 더 차갑게 가라앉아 있었다.'}
   ];
-  var POSTS=['{02/03} 편의점 앞 캔커피','{01/30} 버스 맨 뒷자리','{01/28} 라커룸 안의 공기'];
-  var st={t:'1',i:'1',v:'hl',d:'m',c:'전체',q:'',o:'new'};
+  var POSTS=[ // 예시 (これ好き 카테고리 글 = 작업대 ⭐ 에서 고른 장면)
+    {t:'{02/03} 편의점 앞 캔커피',d:'2014.02.03',b:['<p class="n">자판기 불빛 아래에서 캔 두 개를 꺼내 하나를 내밀었다.</p>','<p>쿄헤이 | 「ほら、あったかいやつ。手、冷たいだろ」<br><span class="tr">(자, 따뜻한 거. 손 차갑잖아)</span></p>']},
+    {t:'{01/30} 버스 맨 뒷자리',d:'2014.01.30',b:['<p class="n">창밖으로 주황색 가로등이 하나씩 뒤로 밀려났다. 버스 안은 조용했고, 앞자리 녀석들은 벌써 고개를 꾸벅이고 있었다.</p>','<p>쿄헤이 | 「寝てていいぞ。着いたら起こしてやるから」<br><span class="tr">(자도 돼. 도착하면 깨워 줄 테니까)</span></p>','<p class="n">대답 대신 어깨에 살짝 기대 오는 무게가 느껴졌다. 나는 괜히 창문 쪽으로 고개를 돌렸다. 숨을 고르는 소리가 일정해질 때까지, 한참을 그렇게 있었다.</p>','<p>쿄헤이 | 「……ったく、無防備すぎだろ」<br><span class="tr">(……참, 너무 무방비하잖아)</span></p>','<p class="n">목도리를 끌어 올려 턱 끝까지 덮어 주었다. 버스가 커브를 돌 때마다 기댄 머리가 조금씩 미끄러졌고, 그때마다 어깨를 살짝 들어 받쳐 주었다.</p>']},
+    {t:'{01/28} 라커룸 안의 공기',d:'2014.01.28',b:['<p class="n">시끄럽고, 어딘가 나사 하나씩은 빠져 있지만, 그라운드 위에서만큼은 제법 끈질기게 굴 줄 아는 이 녀석들이 만든 공기가 싫지 않았다.</p>','<p>타케루 | 「オッス！！恭平さん、俺たちこれからどうなるんスか！？」<br><span class="tr">(오쓰!! 쿄헤이 씨, 우리 이제 어떻게 되는 검까!?)</span></p>','<p class="n">나는 대답 대신 신문을 반으로 접어 테이블 구석으로 밀어 두었다.</p>']}
+  ];
+  var open={};
+  var st={t:'2',i:'1',v:'hl',d:'m',c:'전체',q:'',o:'new'};
   var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var heart=function(s){ return E(s).replace(/[♡♥]/g,'<span class="hp-mh">$&</span>'); };
   function body(){
-    if(st.v==='po') return '<div class="hp-list">'+POSTS.map(function(p){ return '<a href="#">'+E(p)+'<i>›</i></a>'; }).join('')+'</div>';
+    if(st.v==='po'){
+      var q0=st.q.trim(), P=POSTS.filter(function(p){ return !q0 || (p.t+p.b.join('')).replace(/<[^>]+>/g,'').indexOf(q0)>-1; });
+      return '<div class="hp-tool"><label class="hp-q"><span>🔍</span><input id="q" placeholder="제목 · 대사로 찾기" value="'+E(st.q)+'"></label></div>'+
+        '<div class="hp-acc">'+P.map(function(p){ var i=POSTS.indexOf(p), on=open[i];
+          return '<div class="hp-ac'+(on?' on':'')+'" data-a="'+i+'"><div class="hp-ah"><b>'+E(p.t)+'</b><small>'+p.d+'</small></div>'+
+            '<div class="hp-ab">'+p.b.join('')+'</div><button class="hp-am" data-a="'+i+'">'+(on?'▲ 접기':'▼ 펼쳐 보기')+'</button></div>'; }).join('')+'</div>';
+    }
     var q=st.q.trim(), L=HL.filter(function(h){ return (st.c==='전체'||h.c===st.c) && (!q || (h.x+h.tl+h.t).indexOf(q)>-1); });
     L.sort(function(a,b){ return st.o==='new'?(a.d<b.d?1:-1):(a.d>b.d?1:-1); });
     var tool='<div class="hp-tool"><label class="hp-q"><span>🔍</span><input id="q" placeholder="문장 · 제목으로 찾기" value="'+E(st.q)+'"></label>'+
@@ -127,6 +153,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
       '<div class="hp-tabs"><button data-v="po" class="'+(st.v==='po'?'on':'')+'">♡ これ好き</button><button data-v="hl" class="'+(st.v==='hl'?'on':'')+'">🖍 형광펜</button></div>'+body()+'</div><div class="hp-btm"></div>';
     document.getElementById('dev').className='hpm-dev'+(st.d==='pc'?' pc':'');
     [].forEach.call(document.querySelectorAll('.hpm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
+    [].forEach.call(box.querySelectorAll('.hp-ac'),function(c){ var ab=c.querySelector('.hp-ab'); ab.style.setProperty('--oh',ab.scrollHeight+'px'); if(ab.scrollHeight<=136) c.classList.add('short'); });
     var qi=document.getElementById('q'); if(qi){ qi.oninput=function(){ st.q=qi.value; draw(); }; if(foc){ qi.focus(); qi.setSelectionRange(pos,pos); } }
   }
   document.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
@@ -134,6 +161,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
     else if(b.closest('.hp-tabs')) st.v=b.dataset.v;
     else if(b.dataset.c) st.c=b.dataset.c;
     else if(b.dataset.o) st.o=st.o==='new'?'old':'new';
+    else if(b.classList.contains('hp-am')){ var i=b.dataset.a; open[i]=!open[i]; var c=b.parentNode, ab=c.querySelector('.hp-ab'); ab.style.setProperty('--oh',ab.scrollHeight+'px'); c.classList.toggle('on',!!open[i]); b.textContent=open[i]?'▲ 접기':'▼ 펼쳐 보기'; return; }
     else return;
     draw(); });
   document.addEventListener('click',function(e){ if(e.target.closest('a[href="#"]')) e.preventDefault(); });
