@@ -136,6 +136,7 @@ out_js = '''/* =========================================================
   }
   function scan(root){
     var host=root.querySelector('.contents_style,.tt_article_useless_p_margin')||root, done=0;
+    while(host.querySelector(':scope > .cl-log')) host=host.querySelector(':scope > .cl-log');   // 작업대에서 만든 글 (<div class="cl-log"> 안)
     for(var guard=0; guard<30; guard++){
       var kids=[].slice.call(host.childNodes).filter(function(n){ return !(n.nodeType===1 && (n.matches(EXTRA)||n.classList.contains('sgk-wrap'))); });
       var si=-1, i, L;

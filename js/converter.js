@@ -259,6 +259,14 @@
     try { const t = JSON.parse(localStorage.getItem('tpl.cur')); return t && t.markup ? t : null; } catch (e) { return null; }
   }
 
+  /* 🎮 상태창은 그림으로 안 바꾸고 원본 글자 그대로 (블로그 스킨 kyonya-status.js 가 게임 화면으로 그려요)
+     예전 디자인으로 만들고 싶으면 convert(text, { rich: true }) */
+  function rawStatus(set) {
+    const L = [].concat(set.header ? [set.header] : [], set.fence || [], set.ivRaw || [])
+      .map(l => l.trim()).filter(Boolean);
+    return L.map(l => '<p>' + esc(l) + '</p>').join('\n');
+  }
+
   function buildStatus(set, tpl) {
     const d = statusData(set);
     return tpl ? renderTpl(tpl.markup, d) : buildStatusDefault(d);
@@ -287,7 +295,7 @@
       iv = (iv || []).concat(lines.slice(Math.max(i, 0)));
     });
     set.body = keep;
-    if (iv) set.interview = parseInterview(iv);
+    if (iv) { set.interview = parseInterview(iv); set.ivRaw = iv; }
   }
 
   /* ⚾ 경기 중계 → 전광판 카드
@@ -377,7 +385,7 @@
       if (hasStatus) stats.status++;
       stats.sets++;
       return [
-        hasStatus ? buildStatus(set, tpl) : '',
+        hasStatus ? (opts.rich ? buildStatus(set, tpl) : rawStatus(set)) : '',
         set.body.length ? buildBody(set.body, stats) : ''
       ].filter(Boolean).join('\n');
     });
