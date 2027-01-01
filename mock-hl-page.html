@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 · 형광펜 모아 보기 (これ好き)</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:entergal;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+/* ---- 시안 스위치 ---- */
+.hpm-bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.hpm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hpm-row b{font-weight:normal;color:#999;width:52px}
+.hpm-bar button{font:12px Mona12;padding:5px 10px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer;color:#000}
+.hpm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.hpm-stage{padding:26px 14px 40px;display:flex;justify-content:center}
+.hpm-dev{width:100%;max-width:390px;border:1px solid #eee}
+.hpm-dev.pc{max-width:900px}
+.hpm-note{max-width:760px;margin:0 auto 50px;padding:0 14px;color:#888;line-height:1.9}
+
+/* ---- 블로그 아카이브 꽉 채우기 모양 (kyonya.css .ar-full) ---- */
+.hp-news{height:22px;background:#fffbe3;border-bottom:1px solid #e9dcc4;display:flex;align-items:center;font:11px Mona12}
+.hp-news b{font-weight:normal;background:#7d5d4f;color:#fff;padding:3px 8px;margin-right:8px}
+.hp-box{--px:28px;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--hot:#e0609b;--gl:#c9c9c9;
+  min-height:760px;display:flex;flex-direction:column;padding:0 var(--px) 0;
+  background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.36)),url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto,#fff}
+.hpm-dev.pc .hp-box{--px:max(40px,calc((100% - 680px) / 2))}
+.hp-awn{height:36px;margin:0 calc(-1 * var(--px)) 18px;background:url(https://miruxoz.github.io/workshop/pattern/awning-p.png) 0 0/237px 36px repeat-x}
+.hp-btm{height:26px;margin:28px calc(-1 * var(--px)) 0;margin-top:auto;background:url(https://miruxoz.github.io/workshop/pattern/stripe-p.png) -9.5px 0/164.1px 100% repeat-x;border-top:1px solid #f3d7e4}
+.hp-in{padding-bottom:30px}
+.hp-hb{width:max-content;max-width:100%;margin:6px auto 20px;padding:12px 26px;border:1px dashed var(--gl);border-radius:6px;background:#fff;font:15px entergal,Mona12,sans-serif;text-align:center}
+.hp-hb small{font:11px Mona12;color:var(--ar-blue);margin-left:6px}
+
+/* 탭 */
+.hp-tabs{display:flex;justify-content:center;gap:8px;margin:0 0 18px}
+.hp-tabs button{font:12px Mona12;color:#555;padding:7px 16px;cursor:pointer;background:#fff;border:1px solid var(--gl)}
+.hp-t1 .hp-tabs button{border-radius:99px}
+.hp-t1 .hp-tabs button.on{background:#fbe3f0;border-color:#e9bcd4;color:#c2558f}
+.hp-t2 .hp-tabs{gap:0;justify-content:flex-start;border-bottom:1px solid var(--gl)}
+.hp-t2 .hp-tabs button{border-bottom:0;border-radius:8px 8px 0 0;margin-right:-1px;background:#f6f6f6}
+.hp-t2 .hp-tabs button.on{background:#fff;position:relative;top:1px;color:#000}
+/* 검색 · 분류 */
+.hp-tool{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.hp-q{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--gl);padding:7px 10px}
+.hp-q input{flex:1;border:0;outline:0;font:12px Mona12;background:none;color:#000}
+.hp-q span{color:#aaa}
+.hp-cats{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hp-cats button{font:13px Mona12;min-width:42px;padding:4px 10px;border:1px solid var(--gl);background:#fff;cursor:pointer;border-radius:99px;color:#000}
+.hp-cats button.on{background:#fbe3f0;border-color:#e9bcd4;color:#c2558f}
+.hp-cats small{margin-left:auto;color:#8e8e8e;font-size:11px}
+.hp-cats .srt{font-size:11px;min-width:0;margin-left:6px}
+
+/* 날짜 묶음 */
+.hp-day{margin:0 0 6px}
+.hp-dh{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font:11px Mona12;color:var(--ar-blue)}
+.hp-dh:after{content:"";flex:1;height:1px;background:var(--gl)}
+/* 한 줄 */
+.hp-it{display:block;color:#000;text-decoration:none}
+.hp-i1 .hp-it{padding:12px 6px;border-bottom:1px solid var(--gl)}
+.hp-i1 .hp-day .hp-it:first-of-type{border-top:1px solid var(--gl)}
+.hp-i1 .hp-it:hover{background:rgba(255,255,255,.8)}
+.hp-i2 .hp-it{margin:0 0 10px;padding:12px 14px 10px;background:#fff;border:1px solid #ddd;box-shadow:2px 2px 0 #eef1f5}
+.hp-i2 .hp-it:hover{border-color:#e9bcd4}
+.hp-tx{font:13px/1.8 entergal,Mona12,sans-serif;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.hp-tx mark{color:inherit;padding:1px 0;background:var(--hl,#fff6fe);box-shadow:0 0 0 1px rgba(0,0,0,.03)}
+.hp-tl{display:inline-block;margin:0 0 4px;font:11px Mona12;color:#c2558f}
+.hp-mt{display:flex;align-items:center;gap:6px;margin-top:6px;font:10.5px Mona12;color:#8e8e8e}
+.hp-mt .c{font-size:12px;color:#c2558f}
+.hp-mt .go{margin-left:auto;color:var(--ar-deep)}
+.hp-none{text-align:center;color:#8e8e8e;padding:40px 0}
+/* これ好き 글 목록 탭 (티스토리 목록 그대로) */
+.hp-list{border-top:1px solid var(--gl)}
+.hp-list a{display:flex;gap:10px;padding:13px 6px;border-bottom:1px solid var(--gl);color:#000;text-decoration:none;font:13px entergal,Mona12,sans-serif}
+.hp-list a i{margin-left:auto;font:normal 11px Mona12;color:var(--ar-blue)}
+.hp-mh{font-family:Mona12!important}
+</style>
+</head>
+<body>
+<div class="hpm-bar">
+  <div class="hpm-row"><b>탭</b><button data-g="t" data-v="1">알약</button><button data-g="t" data-v="2">파일 탭</button></div>
+  <div class="hpm-row"><b>한 줄</b><button data-g="i" data-v="1">회색 실선</button><button data-g="i" data-v="2">흰 쪽지</button></div>
+  <div class="hpm-row"><b>보기</b><button data-g="v" data-v="hl">🖍 형광펜 탭</button><button data-g="v" data-v="po">♡ これ好き 탭</button></div>
+  <div class="hpm-row"><b>화면</b><button data-g="d" data-v="m">📱 폰</button><button data-g="d" data-v="pc">🖥 PC</button></div>
+</div>
+<div class="hpm-stage"><div class="hpm-dev" id="dev"><div class="hp-news"><b>NEWS ▶</b>오전 훈련 ♥ [구단 공지]</div><div class="hp-box" id="box"></div></div></div>
+<div class="hpm-note">
+  · <b>♡ これ好き 탭</b> = 지금처럼 티스토리 これ好き 카테고리 글 목록 (작업대 ⭐ 북마크에서 직접 올린 글)<br>
+  · <b>🖍 형광펜 탭</b> = 로그 글에서 📑 목록에 넣기 체크한 형광펜이 자동으로 모여요 (작업대가 공개 파일에 적어 둠)<br>
+  · 🔍 검색 = 문장 · 목록 제목 · 글 제목에서 찾아요 · ♡ ☆ ♪ = 작업대 형광펜 메뉴에서 고른 분류 (안 고르면 ☆)<br>
+  · 날짜 = 작품 속 날짜 (글 제목의 {01/28}) · 문장을 누르면 그 글의 그 형광펜 자리로 가서 글자가 통통<br>
+  · 시안 속 문장 · 날짜는 예시예요
+</div>
+<script>
+(function(){
+  var HL=[ // 예시
+    {d:'2014.02.03',t:'{02/03} 오전 훈련 출발 전 집합',c:'☆',hl:'#fcfade',tl:'',x:'푹 자고 일어나 한결 개운한 얼굴로 로비에 내려온 세이를 보자, 어젯밤 버스에서 한 약속이 떠올랐다.'},
+    {d:'2014.02.03',t:'{02/03} 오전 훈련 출발 전 집합',c:'♡',hl:'#fff6fe',tl:'흑당 타르트',x:'기간 한정 흑당 타르트 상자를 테이블 위로 슬쩍 밀어 두었다.'},
+    {d:'2014.01.28',t:'{01/28} 라커룸 안의 공기',c:'♪',hl:'#eaf3fb',tl:'',x:'시끄럽고, 어딘가 나사 하나씩은 빠져 있지만, 그라운드 위에서만큼은 제법 끈질기게 굴 줄 아는 이 녀석들이 만든 공기가 싫지 않았다.'},
+    {d:'2014.01.28',t:'{01/28} 라커룸 안의 공기',c:'☆',hl:'#fff6fe',tl:'',x:'라커룸 안의 공기가 겨울 바닷바람보다 더 차갑게 가라앉아 있었다.'}
+  ];
+  var POSTS=['{02/03} 편의점 앞 캔커피','{01/30} 버스 맨 뒷자리','{01/28} 라커룸 안의 공기'];
+  var st={t:'1',i:'1',v:'hl',d:'m',c:'전체',q:'',o:'new'};
+  var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var heart=function(s){ return E(s).replace(/[♡♥]/g,'<span class="hp-mh">$&</span>'); };
+  function body(){
+    if(st.v==='po') return '<div class="hp-list">'+POSTS.map(function(p){ return '<a href="#">'+E(p)+'<i>›</i></a>'; }).join('')+'</div>';
+    var q=st.q.trim(), L=HL.filter(function(h){ return (st.c==='전체'||h.c===st.c) && (!q || (h.x+h.tl+h.t).indexOf(q)>-1); });
+    L.sort(function(a,b){ return st.o==='new'?(a.d<b.d?1:-1):(a.d>b.d?1:-1); });
+    var tool='<div class="hp-tool"><label class="hp-q"><span>🔍</span><input id="q" placeholder="문장 · 제목으로 찾기" value="'+E(st.q)+'"></label>'+
+      '<div class="hp-cats">'+['전체','♡','☆','♪'].map(function(c){ return '<button data-c="'+c+'" class="'+(st.c===c?'on':'')+'">'+c+'</button>'; }).join('')+
+      '<small>'+L.length+'개</small><button class="srt" data-o="1">'+(st.o==='new'?'최근 날짜 ↓':'처음 날짜 ↑')+'</button></div></div>';
+    if(!L.length) return tool+'<div class="hp-none">찾는 형광펜이 없어요 ♡</div>';
+    var out='', last='';
+    L.forEach(function(h){
+      if(h.d!==last){ if(last) out+='</div>'; out+='<div class="hp-day"><div class="hp-dh">'+h.d+'</div>'; last=h.d; }
+      out+='<a class="hp-it" href="#">'+(h.tl?'<span class="hp-tl">'+E(h.tl)+'</span>':'')+'<div class="hp-tx"><mark style="--hl:'+h.hl+'">'+E(h.x)+'</mark></div>'+
+        '<div class="hp-mt"><span class="c">'+h.c+'</span>'+E(h.t)+'<span class="go">그 자리로 ›</span></div></a>';
+    });
+    return tool+out+'</div>';
+  }
+  function draw(){
+    var box=document.getElementById('box'), foc=document.activeElement&&document.activeElement.id==='q', pos=foc?document.activeElement.selectionStart:0;
+    box.className='hp-box hp-t'+st.t+' hp-i'+st.i;
+    box.innerHTML='<div class="hp-awn"></div><div class="hp-in"><div class="hp-hb">'+heart('♡ これ好き')+'<small>('+(st.v==='po'?POSTS.length:HL.length)+')</small></div>'+
+      '<div class="hp-tabs"><button data-v="po" class="'+(st.v==='po'?'on':'')+'">♡ これ好き</button><button data-v="hl" class="'+(st.v==='hl'?'on':'')+'">🖍 형광펜</button></div>'+body()+'</div><div class="hp-btm"></div>';
+    document.getElementById('dev').className='hpm-dev'+(st.d==='pc'?' pc':'');
+    [].forEach.call(document.querySelectorAll('.hpm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
+    var qi=document.getElementById('q'); if(qi){ qi.oninput=function(){ st.q=qi.value; draw(); }; if(foc){ qi.focus(); qi.setSelectionRange(pos,pos); } }
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.g){ st[b.dataset.g]=b.dataset.v; }
+    else if(b.closest('.hp-tabs')) st.v=b.dataset.v;
+    else if(b.dataset.c) st.c=b.dataset.c;
+    else if(b.dataset.o) st.o=st.o==='new'?'old':'new';
+    else return;
+    draw(); });
+  document.addEventListener('click',function(e){ if(e.target.closest('a[href="#"]')) e.preventDefault(); });
+  draw();
+})();
+</script>
+</body>
+</html>
