@@ -315,6 +315,12 @@ body.r45 .sg{--ar:4/5}
 .s7 .sg-hud .r1>span,.s7 .sg-hud .r2{text-shadow:1.0px 0.0px #fff,0.92px 0.38px #fff,0.71px 0.71px #fff,0.38px 0.92px #fff,0.0px 1.0px #fff,-0.38px 0.92px #fff,-0.71px 0.71px #fff,-0.92px 0.38px #fff,-1.0px 0.0px #fff,-0.92px -0.38px #fff,-0.71px -0.71px #fff,-0.38px -0.92px #fff,-0.0px -1.0px #fff,0.38px -0.92px #fff,0.71px -0.71px #fff,0.92px -0.38px #fff,0 0 3px #fff}
 .s7.x .sg-hud .r1>span,.s7.x .sg-hud .r2{text-shadow:1.0px 0.0px #2d1527,0.92px 0.38px #2d1527,0.71px 0.71px #2d1527,0.38px 0.92px #2d1527,0.0px 1.0px #2d1527,-0.38px 0.92px #2d1527,-0.71px 0.71px #2d1527,-0.92px 0.38px #2d1527,-1.0px 0.0px #2d1527,-0.92px -0.38px #2d1527,-0.71px -0.71px #2d1527,-0.38px -0.92px #2d1527,-0.0px -1.0px #2d1527,0.38px -0.92px #2d1527,0.71px -0.71px #2d1527,0.92px -0.38px #2d1527,0 0 3px #2d1527}
 .s7 .sg-hud .sep{display:none}
+
+/* 스티커 그림자 (회색 · 번지지 않게) */
+.s7 .sg-dt,.s8 .sg-dt{filter:drop-shadow(0 2px 0 #d6cfd3)}
+.s7 .sg-db,.s8 .sg-db{filter:drop-shadow(0 -2px 0 #d6cfd3)}
+.s7.x .sg-dt,.s8.x .sg-dt{filter:url(#sgNight) drop-shadow(0 2px 0 #1a0c16)}
+.s7.x .sg-db,.s8.x .sg-db{filter:url(#sgNight) drop-shadow(0 -2px 0 #1a0c16)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -322,7 +328,7 @@ body.r45 .sg{--ar:4/5}
   <div class="sgm-sw">
     <div data-g="st"><b>느낌</b><button data-v="s3">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button><button data-v="s5">③ 맑은 유리</button><button data-v="s6">④ 레이스 리본</button><button data-v="s7" class="on">⑤ 스티커 #1 줄무늬</button><button data-v="s8">⑥ 스티커 #2 하트 리본</button></div>
     <div data-g="t"><b>위쪽</b><button data-v="t1">① 지금 정리</button><button data-v="t2">② 두 줄 바</button><button data-v="t3">③ 이름표 카드</button><button data-v="t4">④ 달력 카드</button><button data-v="t5" class="on">⑤ 미션 먼저 · 글자만</button></div>
-    <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2" class="on">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4">④ 위 바 끝</button></div>
+    <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4" class="on">④ 위 바 끝</button></div>
     <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2" class="on">② 미션·나레이션 바로</button><button data-v="l3">③ 정보 가득</button></div>
     <div data-g="n"><b>스티커 반복</b><button data-v="" class="on">알맞게</button><button data-v="1">1개</button><button data-v="2">2개</button><button data-v="3">3개</button></div>
     <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button></div>
@@ -448,8 +454,8 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
       im.src=o[1]; }); }
-  var st={st:'s7',t:'t5',a:'a2',l:'l2',n:'',r:'',m:adult?'x':''};
-  sg.className='sg s7 t5 a2 l2'+(adult?' x':''); lay(); deco();
+  var st={st:'s7',t:'t5',a:'a4',l:'l2',n:'',r:'',m:adult?'x':''};
+  sg.className='sg s7 t5 a4 l2'+(adult?' x':''); lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n') deco(); }); });
