@@ -261,22 +261,59 @@ body.r45 .sg{--ar:4/5}
 .sg-db{bottom:var(--bbh);background-position:0 100%}
 .sg-db.rot{transform:rotate(180deg)}
 .t4 .sg-dt{top:0}
+
+/* ============ ⑤⑥ 스티커로 시작하고 끝나는 화면 ============ */
+.s7,.s8{--ht:calc(var(--dh,0px) + 30px);border-color:#f3cfe1}
+.s7.t2,.s8.t2{--ht:calc(var(--dh,0px) + 52px)} .s7.t4,.s8.t4{--ht:var(--dh,0px)}
+.s7 .sg-dt,.s8 .sg-dt{top:0;z-index:7}
+.s7 .sg-db,.s8 .sg-db{z-index:6}
+.s7 .sg-hud,.s8 .sg-hud{top:var(--dh,0px);border-bottom:1px solid #f3cfe1}
+.s7.t5.l2 .sg-msn,.s7.t5.l3 .sg-msn,.s8.t5.l2 .sg-msn,.s8.t5.l3 .sg-msn{top:calc(var(--ht) + 6px)}
+.s7 .sg-bb,.s8 .sg-bb{border-top:0}
+.s7 .sg-pov,.s8 .sg-pov{border-color:#f3cfe1}
+.s7 .sg-card,.s8 .sg-card,.s7 .sg-note,.s8 .sg-note,.s7 .sg-who span,.s8 .sg-who span{border-color:#f3cfe1}
+/* ⑤ #1 줄무늬 차양 · 하얀 물결 */
+.s7{--t3:#e27fb0;background:#fff}
+.s7 .sg-hud{background:#fff}
+.s7 .sg-bb{background:#fff}
+.s7 .sg-bb button i,.s7 .sg-side button{background:repeating-linear-gradient(90deg,#ffeffc 0 5px,#fff 5px 10px);border:1px solid #f0bfd8;box-shadow:0 1px 0 #f3cfe1}
+.s7 .sg-bb svg,.s7 .sg-side svg{stroke:#e27fb0}
+.s7 .sg-card .k,.s7 .sg-note .ph{background:repeating-linear-gradient(90deg,#ffeffc 0 10px,#fff 10px 20px);margin:-6px -10px 5px;padding:3px 10px;border-bottom:1px solid #f3cfe1;border-radius:9px 9px 0 0}
+.s7 .sg-note .ph{margin:0}
+.s7 .sg-card .k{font-size:10.5px}
+/* ⑥ #2 하트 레이스 · 리본 */
+.s8{--t3:#e58ab8;background:#fff;--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.6C19 15.6 12 20 12 20z'/%3E%3C/svg%3E")}
+.s8 .sg-hud{background:#fdf4f9}
+.s8 .sg-bb{background:#fff8fc}
+.s8 .sg-bb button i,.s8 .sg-side button{background:#fff;border:1px solid #f6cde1;box-shadow:0 0 0 3px #fff,0 0 0 4px #f8dcea}
+.s8 .sg-bb svg,.s8 .sg-side svg{stroke:#e58ab8}
+.s8 .sg-card .k,.s8 .sg-note .ph{background:#fbe6f1 var(--hp) 0 0/14px 14px;margin:-6px -10px 5px;padding:3px 10px;border-bottom:1px solid #f3cfe1;border-radius:9px 9px 0 0;color:#d36fa2}
+.s8 .sg-note .ph{margin:0}
+.s8 .sg-card .k span,.s8 .sg-note .ph b{background:#fff;border-radius:8px;padding:0 6px}
+.s8 .sg-card{box-shadow:0 0 0 3px #fff,0 0 0 4px #f8dcea}
+/* 꾸금 */
+.s7.x,.s8.x{background:#2d1527}
+.s7.x .sg-hud,.s7.x .sg-bb,.s8.x .sg-hud,.s8.x .sg-bb{background:#3a1a31}
+.s7.x .sg-dt,.s7.x .sg-db,.s8.x .sg-dt,.s8.x .sg-db{filter:brightness(.45) saturate(1.8) hue-rotate(-12deg)}
+.s7.x .sg-bb button i,.s7.x .sg-side button,.s8.x .sg-bb button i,.s8.x .sg-side button{background:#2d1527;box-shadow:none;border-color:#9c4d80}
+.s7.x .sg-card .k,.s7.x .sg-note .ph,.s8.x .sg-card .k,.s8.x .sg-note .ph{background:#4b2340;color:#ffd6ea}
+.s8.x .sg-card .k span,.s8.x .sg-note .ph b{background:transparent}
+.s8.x .sg-card{box-shadow:none}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
   <p>T463 로그로 채운 예시예요 · 아래 아이콘을 누르면 그 위에 메모가 바로 떠요 (같은 걸 한 번 더 누르면 닫혀요) · 처음엔 🚩 미션이 떠 있어요 · 가운데 배경은 지금은 그려 둔 로비예요 (나중에 장소별 사진)</p>
   <div class="sgm-sw">
-    <div data-g="st"><b>느낌</b><button data-v="s3" class="on">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button><button data-v="s5">③ 맑은 유리</button><button data-v="s6">④ 레이스 리본</button></div>
+    <div data-g="st"><b>느낌</b><button data-v="s3">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button><button data-v="s5">③ 맑은 유리</button><button data-v="s6">④ 레이스 리본</button><button data-v="s7" class="on">⑤ 스티커 #1 줄무늬</button><button data-v="s8">⑥ 스티커 #2 하트 리본</button></div>
     <div data-g="t"><b>위쪽</b><button data-v="t1">① 지금 정리</button><button data-v="t2">② 두 줄 바</button><button data-v="t3">③ 이름표 카드</button><button data-v="t4">④ 달력 카드</button><button data-v="t5" class="on">⑤ 미션 먼저 · 글자만</button></div>
     <div data-g="a"><b>호감도</b><button data-v="a1">① 왼쪽 (지금)</button><button data-v="a2" class="on">② 오른쪽 하트</button><button data-v="a3">③ 오른쪽 게이지</button><button data-v="a4">④ 위 바 끝</button></div>
     <div data-g="l"><b>배치</b><button data-v="l1">① 버튼 눌러 보기</button><button data-v="l2" class="on">② 미션·나레이션 바로</button><button data-v="l3">③ 정보 가득</button></div>
-    <div data-g="d"><b>꾸밈 띠</b><button data-v="">없음</button><button data-v="d1" class="on">#1</button><button data-v="d2">#2</button></div>
-    <div data-g="n"><b>반복</b><button data-v="2">2개</button><button data-v="3" class="on">3개</button><button data-v="4">4개</button><button data-v="5">5개</button></div>
+    <div data-g="n"><b>스티커 반복</b><button data-v="" class="on">알맞게</button><button data-v="1">1개</button><button data-v="2">2개</button><button data-v="3">3개</button></div>
     <div data-g="r"><b>비율</b><button data-v="" class="on">3:4</button><button data-v="r45">4:5</button></div>
     <div data-g="m"><b>모드</b><button data-v="" class="on">🔵 일반</button><button data-v="x">🔞 꾸금</button></div>
   </div>
 </div>
-<div class="sgm-stage"><div class="sgm-wrap"><div class="sg s3" id="sg"></div></div></div>
+<div class="sgm-stage"><div class="sgm-wrap"><div class="sg s7" id="sg"></div></div></div>
 
 <!-- 실제 글 (상태창 + 로그 그대로) -->
 <script type="text/plain" id="sgRaw">
@@ -357,9 +394,9 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     '<div class="sg-pov">'+(face(pov)||'<span class="no">'+E(pov.charAt(0))+'</span>')+'<span class="em">'+E(P(pov).f)+' '+E(P(pov).e)+'</span><span class="nm">📖 '+E(pov)+'</span></div>'+
     '<div class="sg-side">'+SIDE.map(function(b){ return '<button data-pop="'+b[0]+'">'+sv(b[0])+b[1]+'</button>'; }).join('')+'</div>'+
     '<div class="sg-bb">'+BTN.map(function(b){ return '<button data-pop="'+b[0]+'"><i>'+sv(b[0])+'</i>'+b[1]+(b[0]==='mail'?'<em>!</em>':'')+'</button>'; }).join('')+'</div>'+
-    (D.flag?'<div class="sg-msn sg-card"><div class="k">'+sv('flag')+'MISSION</div>'+E(D.flag)+'</div>':'')+
+    (D.flag?'<div class="sg-msn sg-card"><div class="k">'+sv('flag')+'<span>MISSION</span></div>'+E(D.flag)+'</div>':'')+
     '<div class="sg-who">'+others.map(function(p){ return '<span><i>'+(face(p.n)||E(p.n.charAt(0)))+'</i><b>'+E(p.n)+'</b>'+E(p.f)+' '+E(p.e)+'</span>'; }).join('')+'</div>'+
-    (D.nar?'<div class="sg-nar sg-card"><div class="k">'+sv('nar')+'나레이션</div>'+E(D.nar)+'</div>':'')+
+    (D.nar?'<div class="sg-nar sg-card"><div class="k">'+sv('nar')+'<span>나레이션</span></div>'+E(D.nar)+'</div>':'')+
     '<div class="sg-note"><div class="ph"><b></b></div><div class="pb"></div></div>';
   var POP={
     flag:['🚩 MISSION',E(D.flag||'')],
@@ -387,21 +424,18 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
   /* 🎀 꾸밈 띠: [위 그림, 아래 그림, 아래를 180도 돌리기] */
-  var DECO={d1:['https://64.media.tumblr.com/fe1bf19b08ef5161653ccef8cb451e8c/06d8a1b2952bf829-1f/s400x600/b46061cccc5dd2beb4b71b62dd26bc6876882ac4.pnj','https://64.media.tumblr.com/3e469409c0f5c52322625e2172f8c242/ed109873ef1837a6-6e/s400x600/fc8d9a050f2ced2290a318a083ccae4edf4d45a3.pnj',0],
-            d2:['https://64.media.tumblr.com/793de5dd3db0387f25d214c8db8a87d0/dd4dd28bc01168f7-63/s2048x3072/0dce30a7ba69df01260b22c8ed46f107320bd177.gifv','https://64.media.tumblr.com/093eb6d3fa813450b56895eb4be68625/deed46a9c735355e-ca/s640x960/91857ea1ca1989888c0909e45e1c5c7d3fc68438.png',1]};
-  function deco(){ var d=DECO[st.d]||[], n=+st.n||3;
-    [['.sg-dt',d[0],'--dh',0],['.sg-db',d[1],'--dbh',d[2]]].forEach(function(o){ var el=sg.querySelector(o[0]);
-      el.classList.toggle('rot',!!o[3]);
+  var DECO={s7:['img/sg/s1-top.png','img/sg/s1-bot.png',2],s8:['img/sg/s2-top.png','img/sg/s2-bot.png',1]};   // [위 스티커, 아래 스티커, 알맞은 반복 수]
+  function deco(){ var d=DECO[st.st]||[], n=+st.n||d[2]||1;
+    [['.sg-dt',d[0],'--dh'],['.sg-db',d[1],'--dbh']].forEach(function(o){ var el=sg.querySelector(o[0]);
       if(!o[1]){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); return; }
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
-      im.onerror=function(){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); };
       im.src=o[1]; }); }
-  var st={st:'s3',t:'t5',a:'a2',l:'l2',d:'d1',n:'3',r:'',m:adult?'x':''};
-  sg.classList.add('t5','a2','l2'); lay(); deco();
+  var st={st:'s7',t:'t5',a:'a2',l:'l2',n:'',r:'',m:adult?'x':''};
+  sg.className='sg s7 t5 a2 l2'+(adult?' x':''); lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
-    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); if(g.dataset.g==='d'||g.dataset.g==='n') deco(); }); });
+    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+(st.m?' x':''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n') deco(); }); });
 })();
 </script>
 </body></html>
