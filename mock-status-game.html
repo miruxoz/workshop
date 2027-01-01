@@ -577,6 +577,20 @@ body.r45 .sg{--ar:4/5}
 /* 🪟 아래 버튼 창: 되도록 스크롤 없이 크게 */
 .l2 .sg-note,.l3 .sg-note{left:4%;right:4%;max-height:calc(100% - var(--ht,30px) - var(--bbh) - 22px)}
 .l2 .sg-note .pb,.l3 .sg-note .pb{padding:9px 13px 11px}
+
+/* 🔘 버튼을 아래 흰 칸(물결 + 바)의 가운데로 */
+.sg .sg-bb button{transform:translateY(calc(var(--dbh,0px) * -.55))}
+
+/* ============ 🔝 위쪽 ② 정보 상자 + 미션 나란히 ============ */
+.sg-txt .af{display:none}
+.q2 .sg-hud .lv{display:none}
+.sg.q2 .sg-txt{top:calc(var(--ht,30px) + 6px);left:8px;width:36%;max-width:none;height:108px;box-sizing:border-box;padding:6px 9px;background:#fff;border:1px solid #dcdce0;border-radius:10px;text-shadow:none;overflow:hidden}
+.sg.q2 .sg-txt .p{font-size:12px;line-height:17px;align-items:flex-start}
+.sg.q2 .sg-txt .p svg{margin-top:2px;filter:none}
+.sg.q2 .sg-txt .s{font-size:10.5px;line-height:15px;padding-left:0;margin-top:4px;color:#555}
+.sg.q2 .sg-txt .af{display:block;font-size:10.5px;line-height:15px;margin-top:4px;color:#555}
+.sg.q2.l2 .sg-msn,.sg.q2.l3 .sg-msn{top:calc(var(--ht,30px) + 6px);left:calc(36% + 14px);height:108px;box-sizing:border-box;overflow:auto;scrollbar-width:thin}
+.sg.s8.q2 .sg-txt,.sg.s8.q2.l2 .sg-msn{top:calc(var(--ht,30px) + var(--dh,0px) + 6px)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -584,6 +598,7 @@ body.r45 .sg{--ar:4/5}
   <div class="sgm-sw">
     <div data-g="st"><b>느낌</b><button data-v="s3">① 90년대 3D</button><button data-v="s2">② 2D 귀여운</button><button data-v="s5">③ 맑은 유리</button><button data-v="s7" class="on">④ 스티커 #1 줄무늬</button><button data-v="s8">⑤ 스티커 #2 하트 리본</button></div>
     <div data-g="c"><b>색</b><button data-v="">🩷 분홍</button><button data-v="sky" class="on">🩵 하늘</button><button data-v="sky2">🩵 차분한 하늘</button></div>
+    <div data-g="q"><b>위쪽</b><button data-v="q1" class="on">① 지금</button><button data-v="q2">② 정보 상자 + 미션 나란히</button></div>
     <div data-g="w"><b>창</b><button data-v="w1" class="on">① 지금 (줄무늬 머리)</button><button data-v="w2">② 인덱스 탭</button><button data-v="w3">③ 가운데 라벨</button><button data-v="w4">④ 이중 테 게임창</button><button data-v="w5">⑤ 뿌연 유리</button></div>
     <div data-g="b"><b>버튼</b><button data-v="b6" class="on">💗 하트</button><button data-v="b1">① 동그라미</button><button data-v="b2">② 알약</button><button data-v="b3">③ 네모 타일</button><button data-v="b4">④ 아이콘만</button><button data-v="b5">⑤ 한 줄 탭</button></div>
     <div data-g="bg"><b>배경</b><button data-v="img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
@@ -668,7 +683,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       '<div class="r2">'+sv('pin')+'<span class="pl">'+E(H[4]||'')+'</span><span class="gs">'+E(TAGS.join('  '))+'</span></div></div>'+
     '<div class="sg-plc"><span class="p">'+sv('pin')+E(H[4]||'')+'</span>'+TAGS.map(function(t){ return '<span class="g">'+E(t)+'</span>'; }).join('')+'</div>'+
     '<div class="sg-aff" data-pop="ppl">'+sv('heart')+'<span class="lb">💗 호감도</span><span class="e">'+E(affIc)+'</span><span class="n">'+E(affNm)+'</span>'+(LV>=0?'<span class="k">'+(LV+1)+'/'+LAD.length+'</span><span class="h">'+LAD.map(function(x,i){ return '<i class="'+(i<=LV?'on':'')+'" title="'+x[1]+'"></i>'; }).join('')+'</span>':'')+'</div>'+
-    '<div class="sg-txt"><div class="p">'+sv('pin')+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'</div>'+
+    '<div class="sg-txt"><div class="p">'+sv('pin')+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'<div class="af">💗 '+E(aff)+'</div></div>'+
     '<div class="sg-nmc sg-card"><div class="p">'+sv('pin')+E(H[4]||'')+'</div><div class="s">'+E(TAGS.join(' · '))+'</div></div>'+
     '<div class="sg-cal sg-card"><div class="cb"><div class="m">'+E(DT.m)+'月</div><div class="dd">'+E(DT.d)+'</div><div class="w">'+E(DT.w)+' · '+E(H[3]||'')+'</div></div>'+
       '<div class="in"><div class="t">'+E(H[0]||'')+' · '+E(H[2]||'')+'<b data-pop="ppl">'+E(aff)+'</b></div><div>📍 '+E(H[4]||'')+'</div><div class="s">'+E(TAGS.join(' · '))+'</div></div></div>'+
@@ -700,7 +715,8 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     var m=sg.querySelector('.sg-msn'), hb=sg.querySelector('.sg-hud'), pt=(hb&&hb.offsetParent?hb.offsetHeight:0)+8;
     if(m&&m.offsetParent) pt=m.offsetTop+m.offsetHeight+8;
     sg.style.setProperty('--pt',pt+'px');
-    if(sg.classList.contains('t5')){ var tx=sg.querySelector('.sg-txt'), af=sg.querySelector('.sg-aff'), b2=pt+tx.offsetHeight; if(af&&af.offsetParent) b2=Math.max(b2,pt+af.offsetHeight); sg.style.setProperty('--wy',(b2+8)+'px'); MT=b2+8; }
+    if(sg.classList.contains('q2')){ sg.style.setProperty('--wy',(sg.querySelector('.sg-txt').offsetTop+116)+'px'); MT=sg.querySelector('.sg-txt').offsetTop+116; }
+    else if(sg.classList.contains('t5')){ var tx=sg.querySelector('.sg-txt'), af=sg.querySelector('.sg-aff'), b2=pt+tx.offsetHeight; if(af&&af.offsetParent) b2=Math.max(b2,pt+af.offsetHeight); sg.style.setProperty('--wy',(b2+8)+'px'); MT=b2+8; }
     else if(m) sg.style.setProperty('--wy',(m.offsetTop+m.offsetHeight+8)+'px');
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
@@ -712,13 +728,13 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
       var im=new Image(); im.onload=function(){ var tw=sg.clientWidth/n, h=Math.round(tw*im.naturalHeight/im.naturalWidth);
         el.style.backgroundImage='url("'+o[1]+'")'; el.style.backgroundSize=tw+'px '+h+'px'; el.style.height=h+'px'; sg.style.setProperty(o[2],h+'px'); lay(); };
       im.src=o[1]; }); }
-  var st={st:'s7',t:'t5',a:'a4',l:'l2',p:'p6',c:'sky',w:'w1',b:'b6',n:'',r:'r45',m:''};
+  var st={st:'s7',t:'t5',a:'a4',l:'l2',p:'p6',c:'sky',q:'q1',w:'w1',b:'b6',n:'',r:'r45',m:''};
   document.body.className='r45';
-  sg.className='sg s7 t5 a4 l2 p6 w1 b6 sky'; lay(); deco();
+  sg.className='sg s7 t5 a4 l2 p6 q1 w1 b6 sky'; lay(); deco();
   document.querySelectorAll('.sgm-sw [data-g]').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
     g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); st[g.dataset.g]=b.dataset.v;
     if(g.dataset.g==='bg'){ sg.querySelector('.sg-bg').style.backgroundImage='url('+b.dataset.v+')'; return; }
-    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+' '+st.p+' '+st.w+' '+st.b+(st.c?' sky'+(st.c==='sky2'?' sky2':''):''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n'||g.dataset.g==='c') deco(); }); });
+    sg.className='sg '+st.st+' '+st.t+' '+st.a+' '+st.l+' '+st.p+' '+st.q+' '+st.w+' '+st.b+(st.c?' sky'+(st.c==='sky2'?' sky2':''):''); document.body.className=st.r; lay(); if(g.dataset.g==='st'||g.dataset.g==='n'||g.dataset.g==='c') deco(); }); });
 })();
 </script>
 </body></html>
