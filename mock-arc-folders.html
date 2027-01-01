@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 · 아카이브 폴더 목록</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+@font-face{font-family:entergal;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/entergal.ttf) format("truetype")}
+@font-face{font-family:EmojiFont;src:url(https://cdn.jsdelivr.net/gh/miruxoz/workshop@main/fonts/EmojiFont.woff) format("woff")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+/* ---- 시안 스위치 ---- */
+.afm-bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.afm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.afm-row b{font-weight:normal;color:#999;width:46px}
+.afm-bar button{font:12px Mona12;padding:5px 10px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer;color:#000}
+.afm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.afm-stage{padding:26px 14px 60px;display:flex;justify-content:center}
+.afm-dev{width:100%;max-width:390px;transition:max-width .3s}
+.afm-dev.pc{max-width:760px}
+.afm-note{max-width:760px;margin:0 auto 40px;padding:0 14px;color:#888;line-height:1.8}
+
+/* ---- 블로그 아카이브 상자 (kyonya.css .ky-arc 와 같은 모양) ---- */
+.af-box{--pt:26px;--px:18px;--pb:30px;--aw:237px;--ah:36px;--sw:164.1px;--sx:-9.5px;--ar-line:#bcd5ec;--ar-blue:#5b84a8;--ar-deep:#4a7398;--hot:#e0609b;
+  position:relative;padding:var(--pt) var(--px) var(--pb);border:1px solid #bebebe;
+  background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.36)),url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto,#fff}
+.afm-dev.pc .af-box{--pt:34px;--px:40px;--pb:40px;--aw:290px;--ah:44px;--sw:200.7px;--sx:-11.6px}
+.af-awn{height:var(--ah);margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 18px;background:url(https://miruxoz.github.io/workshop/pattern/awning-p.png) 0 0/var(--aw) var(--ah) repeat-x}
+.af-btm{height:26px;margin:28px calc(-1 * var(--px)) calc(-1 * var(--pb));background:url(https://miruxoz.github.io/workshop/pattern/stripe-p.png) var(--sx) 0/var(--sw) 100% repeat-x;border-top:1px solid #f3d7e4}
+.af-hb{width:max-content;max-width:100%;margin:6px auto 22px;padding:12px 26px;border:1px dashed #c9c9c9;border-radius:6px;background:#fff;font:15px entergal,Mona12,sans-serif;text-align:center}
+.af-hb small{font:11px Mona12;color:var(--ar-blue);margin-left:6px}
+.af-sub{margin:-12px 0 20px;text-align:center;color:#8e8e8e;font-size:11px}
+.af-em{font-family:EmojiFont;font-size:16px;line-height:1;vertical-align:-.12em}
+.af-now{display:inline-block;padding:1px 7px;border-radius:99px;background:#fbe3f0;border:1px solid #efbcd7;color:#c2558f;font:10px Mona12;vertical-align:1px;margin-left:6px}
+.af-all{display:block;width:max-content;margin:26px auto 0;padding:7px 18px;border:1px solid var(--ar-line);border-radius:99px;background:#fff;color:var(--ar-deep);font:12px Mona12;text-decoration:none}
+.af-all:hover{color:var(--hot)}
+.af-list a{color:#000;text-decoration:none;min-width:0}
+.af-c{font:10.5px Mona12;color:var(--ar-blue)}
+.af-last{font:11px/1.6 Mona12;color:#8e8e8e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* A · 목록 줄 */
+.af-A .af-list{border-top:1px dashed var(--ar-line)}
+.af-A .af-it{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px dashed var(--ar-line);transition:background .15s}
+.af-A .af-it:hover{background:rgba(255,255,255,.8)}
+.af-A .af-ic{flex:none;width:34px;height:34px;display:grid;place-items:center;font:22px EmojiFont}
+.af-A .af-tx{flex:1;min-width:0}
+.af-A .af-nm{font:14px/1.5 entergal,Mona12,sans-serif}
+.af-A .af-it.now{background:rgba(255,246,251,.85)}
+
+/* B · 표지 카드 2열 */
+.af-B .af-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.afm-dev.pc .af-B .af-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.af-B .af-it{display:block;background:#fff;border:1px solid #d8d8d8;padding:6px 6px 10px;box-shadow:0 2px 0 #eef3f8;transition:transform .15s}
+.af-B .af-it:hover{transform:translateY(-2px)}
+.af-B .af-cv{aspect-ratio:4/3;background:#eef5fc center/cover;border:1px solid #e6edf4;position:relative}
+.af-B .af-cv .af-now{position:absolute;left:6px;top:6px;margin:0}
+.af-B .af-nm{margin:8px 2px 2px;font:13px/1.45 entergal,Mona12,sans-serif}
+.af-B .af-c,.af-B .af-last{padding:0 2px}
+.af-B .af-it.now{grid-column:1/-1}
+.af-B .af-it.now .af-cv{aspect-ratio:16/7}
+
+/* C · 서류 폴더 */
+.af-C .af-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 14px;padding-top:10px}
+.afm-dev.pc .af-C .af-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.af-C .af-it{position:relative;display:block;padding:16px 12px 12px;background:var(--fc,#eaf3fb);border:1px solid #b9cfe3;border-radius:0 8px 8px 8px;min-height:74px;transition:transform .15s}
+.af-C .af-it:before{content:"";position:absolute;left:-1px;top:-12px;width:46%;height:12px;background:var(--fc,#eaf3fb);border:1px solid #b9cfe3;border-bottom:0;border-radius:7px 7px 0 0}
+.af-C .af-it:after{content:"";position:absolute;left:10px;right:10px;top:7px;height:22px;background:#fff;border:1px solid #dfe7ef;border-radius:3px;transform:rotate(-2deg);z-index:0}
+.af-C .af-it > *{position:relative;z-index:1}
+.af-C .af-it:hover{transform:translateY(-2px)}
+.af-C .af-nm{margin-top:12px;font:13px/1.45 entergal,Mona12,sans-serif}
+.af-C .af-it.now{--fc:#fdeef6;border-color:#e9bcd4}
+.af-C .af-it.now:before{border-color:#e9bcd4}
+
+/* D · 책장 (책등) */
+.af-D .af-list{display:flex;align-items:flex-end;gap:7px;padding:10px 6px 0;border-bottom:6px solid #d9c3b0;min-height:220px;overflow-x:auto}
+.af-D .af-it{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;width:46px;height:var(--h,190px);background:var(--fc,#eaf3fb);border:1px solid #b9cfe3;border-radius:3px 3px 0 0;padding:10px 0 8px;box-sizing:border-box;transition:transform .15s}
+.af-D .af-it:hover{transform:translateY(-6px)}
+.af-D .af-nm{flex:1;writing-mode:vertical-rl;font:13px entergal,Mona12,sans-serif;letter-spacing:1px;overflow:hidden}
+.af-D .af-c{margin-top:6px}
+.af-D .af-it:before{content:"";position:absolute;left:0;right:0;top:22%;height:6px;background:rgba(255,255,255,.75)}
+.af-D .af-last,.af-D .af-now.t{display:none}
+.af-D .af-it.now{--fc:#fdeef6;border-color:#e9bcd4}
+.af-D .af-it.now:after{content:"NOW";position:absolute;top:-18px;font:10px Mona12;color:#c2558f}
+.af-D .af-pick{margin-top:12px;text-align:center;color:#8e8e8e;font-size:11px}
+
+.af-nonow .af-now,.af-nonow .af-D .af-it.now:after{display:none}
+.af-nonow .af-it.now{--fc:#eaf3fb}
+</style>
+</head>
+<body>
+<div class="afm-bar">
+  <div class="afm-row"><b>모양</b><button data-g="v" data-v="A">A 목록 줄</button><button data-g="v" data-v="B">B 표지 카드</button><button data-g="v" data-v="C">C 서류 폴더</button><button data-g="v" data-v="D">D 책장</button></div>
+  <div class="afm-row"><b>NOW</b><button data-g="n" data-v="1">진행 중 표시</button><button data-g="n" data-v="0">안 함</button></div>
+  <div class="afm-row"><b>화면</b><button data-g="d" data-v="m">📱 폰</button><button data-g="d" data-v="pc">🖥 PC</button></div>
+</div>
+<div class="afm-stage"><div class="afm-dev" id="dev"><div class="af-box" id="box"></div></div></div>
+<div class="afm-note">
+  · 시안 속 카테고리 이름 · 글 수 · 표지는 <b>예시</b>예요. 진짜는 kyonya-data.js 에 한 줄씩 적어요 (이름 · 표지 그림 · 진행 중인지)<br>
+  · 글 수와 마지막 글 제목은 블로그가 그 카테고리 목록을 살짝 읽어서 채워요<br>
+  · 맨 아래 「전체 글 보기」는 지금처럼 섞인 목록이에요<br>
+  · 글머리 곰·폴더 그림은 블로그와 같은 EmojiFont 글자예요
+</div>
+<script>
+(function(){
+  // 예시 하위 카테고리 (진짜는 kyonya-data.js)
+  var CATS=[
+    {n:'第二章 · キャンプイン',c:3,last:'{02/03} 오전 훈련 출발 전 집합',now:1,img:'https://miruxoz.github.io/workshop/img/place/okinawa-field.jpg',fc:'#fdeef6'},
+    {n:'第一章 · 開幕前夜',c:12,last:'{01/28} 라커룸 안의 공기',img:'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3',fc:'#eaf3fb'},
+    {n:'番外編',c:4,last:'{*12/24} 크리스마스 이브',img:'https://miruxoz.github.io/workshop/img/place/minatomirai.jpg',fc:'#fdfbe8'},
+    {n:'IF · もしも',c:2,last:'{00/00} 만약에 둘이 고등학교 동창이었다면',img:'https://miruxoz.github.io/workshop/img/place/base-stars.jpg',fc:'#f1f7ef'}
+  ];
+  var H=[210,188,170,196], st={v:'A',n:'1',d:'m'};
+  var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function draw(){
+    var box=document.getElementById('box'), tot=CATS.reduce(function(a,c){ return a+c.c; },0);
+    var now='<span class="af-now">NOW</span>';
+    var items=CATS.map(function(c,i){
+      var cls='af-it'+(c.now?' now':''), sty='--fc:'+c.fc+';--h:'+H[i%H.length]+'px';
+      if(st.v==='A') return '<a class="'+cls+'" href="#"><span class="af-ic">'+(c.now?'H':'E')+'</span><span class="af-tx"><div class="af-nm">'+E(c.n)+(c.now?now:'')+'</div><div class="af-last">'+E(c.last)+'</div></span><span class="af-c">'+c.c+'</span></a>';
+      if(st.v==='B') return '<a class="'+cls+'" href="#"><div class="af-cv" style="background-image:url('+c.img+')">'+(c.now?now:'')+'</div><div class="af-nm">'+E(c.n)+'</div><div class="af-c">'+c.c+' logs</div><div class="af-last">'+E(c.last)+'</div></a>';
+      if(st.v==='C') return '<a class="'+cls+'" href="#" style="'+sty+'"><div class="af-c">'+c.c+' logs'+(c.now?now:'')+'</div><div class="af-nm">'+E(c.n)+'</div><div class="af-last">'+E(c.last)+'</div></a>';
+      return '<a class="'+cls+'" href="#" style="'+sty+'" title="'+E(c.n)+'"><span class="af-nm">'+E(c.n)+'</span><span class="af-c">'+c.c+'</span></a>';
+    }).join('');
+    box.className='af-box af-'+st.v+(st.n==='1'?'':' af-nonow');
+    box.innerHTML='<div class="af-awn"></div><div class="af-hb">🎀 アーカイブ<small>('+tot+')</small></div><div class="af-sub">읽고 싶은 폴더를 골라 주세요 ♡</div>'+
+      '<div class="af-list">'+items+'</div>'+(st.v==='D'?'<div class="af-pick">책을 누르면 그 카테고리로 ☆</div>':'')+
+      '<a class="af-all" href="#">☆ 전체 글 보기</a><div class="af-btm"></div>';
+    document.getElementById('dev').className='afm-dev'+(st.d==='pc'?' pc':'');
+    [].forEach.call(document.querySelectorAll('.afm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
+  }
+  [].forEach.call(document.querySelectorAll('.afm-bar button'),function(b){ b.onclick=function(){ st[b.dataset.g]=b.dataset.v; draw(); }; });
+  draw();
+})();
+</script>
+</body>
+</html>
