@@ -43,7 +43,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .af-A .af-list{border-top:1px dashed var(--ar-line)}
 .af-A .af-it{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px dashed var(--ar-line);transition:background .15s}
 .af-A .af-it:hover{background:rgba(255,255,255,.8)}
-.af-A .af-ic{flex:none;width:34px;height:34px;display:grid;place-items:center;font:22px EmojiFont}
+.af-A .af-ic{flex:none;min-width:34px;height:34px;display:grid;place-items:center;font:22px EmojiFont}
 .af-A .af-tx{flex:1;min-width:0}
 .af-A .af-nm{font:14px/1.5 entergal,Mona12,sans-serif}
 .af-A .af-it.now{background:rgba(255,246,251,.85)}
@@ -84,14 +84,25 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .af-D .af-it.now:after{content:"NOW";position:absolute;top:-18px;font:10px Mona12;color:#c2558f}
 .af-D .af-pick{margin-top:12px;text-align:center;color:#8e8e8e;font-size:11px}
 
+
+/* A 줄 모양 (01/01: 점선 ㄴㄴ) */
+.af-A .af-list{border-top:0}
+.af-A .af-it{border-bottom:0}
+.af-ls .af-list{border-top:1px solid var(--ar-line)}
+.af-ls .af-it{border-bottom:1px solid var(--ar-line)}
+.af-lw .af-list{display:flex;flex-direction:column;gap:8px}
+.af-lw .af-it{background:rgba(255,255,255,.88);border:1px solid #dfe9f3}
+.af-lw .af-it:hover{background:#fff}
+.af-ln .af-list{display:flex;flex-direction:column;gap:4px}
+.af-A .af-ic{font:inherit}
+.af-A .af-ic .text-emoji{height:26px;margin:0}
 .af-nonow .af-now,.af-nonow .af-D .af-it.now:after{display:none}
 .af-nonow .af-it.now{--fc:#eaf3fb}
 </style>
 </head>
 <body>
 <div class="afm-bar">
-  <div class="afm-row"><b>모양</b><button data-g="v" data-v="A">A 목록 줄</button><button data-g="v" data-v="B">B 표지 카드</button><button data-g="v" data-v="C">C 서류 폴더</button><button data-g="v" data-v="D">D 책장</button></div>
-  <div class="afm-row"><b>NOW</b><button data-g="n" data-v="1">진행 중 표시</button><button data-g="n" data-v="0">안 함</button></div>
+  <div class="afm-row"><b>줄</b><button data-g="l" data-v="s">실선</button><button data-g="l" data-v="w">흰 칸</button><button data-g="l" data-v="n">줄 없음</button></div>
   <div class="afm-row"><b>화면</b><button data-g="d" data-v="m">📱 폰</button><button data-g="d" data-v="pc">🖥 PC</button></div>
 </div>
 <div class="afm-stage"><div class="afm-dev" id="dev"><div class="af-box" id="box"></div></div></div>
@@ -99,32 +110,30 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
   · 시안 속 카테고리 이름 · 글 수 · 표지는 <b>예시</b>예요. 진짜는 kyonya-data.js 에 한 줄씩 적어요 (이름 · 표지 그림 · 진행 중인지)<br>
   · 글 수와 마지막 글 제목은 블로그가 그 카테고리 목록을 살짝 읽어서 채워요<br>
   · 맨 아래 「전체 글 보기」는 지금처럼 섞인 목록이에요<br>
-  · 글머리 곰·폴더 그림은 블로그와 같은 EmojiFont 글자예요
+  · 왼쪽 그림은 보내 주신 gif · 줄은 실선 / 흰 칸 / 줄 없음 중에서 골라 주세요
 </div>
 <script>
 (function(){
   // 예시 하위 카테고리 (진짜는 kyonya-data.js)
   var CATS=[
-    {n:'第二章 · キャンプイン',c:3,last:'{02/03} 오전 훈련 출발 전 집합',now:1,img:'https://miruxoz.github.io/workshop/img/place/okinawa-field.jpg',fc:'#fdeef6'},
+    {n:'第二章 · キャンプイン',c:3,last:'{02/03} 오전 훈련 출발 전 집합',img:'https://miruxoz.github.io/workshop/img/place/okinawa-field.jpg',fc:'#fdeef6'},
     {n:'第一章 · 開幕前夜',c:12,last:'{01/28} 라커룸 안의 공기',img:'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3',fc:'#eaf3fb'},
     {n:'番外編',c:4,last:'{*12/24} 크리스마스 이브',img:'https://miruxoz.github.io/workshop/img/place/minatomirai.jpg',fc:'#fdfbe8'},
     {n:'IF · もしも',c:2,last:'{00/00} 만약에 둘이 고등학교 동창이었다면',img:'https://miruxoz.github.io/workshop/img/place/base-stars.jpg',fc:'#f1f7ef'}
   ];
-  var H=[210,188,170,196], st={v:'A',n:'1',d:'m'};
+  var st={v:'A',n:'0',l:'s',d:'m'};
+  var IC='<img class="text-emoji af-gif" src="https://64.media.tumblr.com/44e3c9fa434d48587a0423b5adec5121/e1a8b35a1827afd1-7d/s75x75_c1/0f3493b005ffe80015a7e8784ce33ef754536cd7.gifv" alt="">';
   var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   function draw(){
     var box=document.getElementById('box'), tot=CATS.reduce(function(a,c){ return a+c.c; },0);
     var now='<span class="af-now">NOW</span>';
     var items=CATS.map(function(c,i){
-      var cls='af-it'+(c.now?' now':''), sty='--fc:'+c.fc+';--h:'+H[i%H.length]+'px';
-      if(st.v==='A') return '<a class="'+cls+'" href="#"><span class="af-ic">'+(c.now?'H':'E')+'</span><span class="af-tx"><div class="af-nm">'+E(c.n)+(c.now?now:'')+'</div><div class="af-last">'+E(c.last)+'</div></span><span class="af-c">'+c.c+'</span></a>';
-      if(st.v==='B') return '<a class="'+cls+'" href="#"><div class="af-cv" style="background-image:url('+c.img+')">'+(c.now?now:'')+'</div><div class="af-nm">'+E(c.n)+'</div><div class="af-c">'+c.c+' logs</div><div class="af-last">'+E(c.last)+'</div></a>';
-      if(st.v==='C') return '<a class="'+cls+'" href="#" style="'+sty+'"><div class="af-c">'+c.c+' logs'+(c.now?now:'')+'</div><div class="af-nm">'+E(c.n)+'</div><div class="af-last">'+E(c.last)+'</div></a>';
-      return '<a class="'+cls+'" href="#" style="'+sty+'" title="'+E(c.n)+'"><span class="af-nm">'+E(c.n)+'</span><span class="af-c">'+c.c+'</span></a>';
+      var cls='af-it'+(c.now?' now':'');
+      return '<a class="'+cls+'" href="#"><span class="af-ic">'+IC+'</span><span class="af-tx"><div class="af-nm">'+E(c.n)+''+'</div><div class="af-last">'+E(c.last)+'</div></span><span class="af-c">'+c.c+'</span></a>';
     }).join('');
-    box.className='af-box af-'+st.v+(st.n==='1'?'':' af-nonow');
-    box.innerHTML='<div class="af-awn"></div><div class="af-hb">🎀 アーカイブ<small>('+tot+')</small></div><div class="af-sub">읽고 싶은 폴더를 골라 주세요 ♡</div>'+
-      '<div class="af-list">'+items+'</div>'+(st.v==='D'?'<div class="af-pick">책을 누르면 그 카테고리로 ☆</div>':'')+
+    box.className='af-box af-A af-nonow af-l'+st.l;
+    box.innerHTML='<div class="af-awn"></div><div class="af-hb">🎀 アーカイブ<small>('+tot+')</small></div>'+
+      '<div class="af-list">'+items+'</div>'+
       '<a class="af-all" href="#">☆ 전체 글 보기</a><div class="af-btm"></div>';
     document.getElementById('dev').className='afm-dev'+(st.d==='pc'?' pc':'');
     [].forEach.call(document.querySelectorAll('.afm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
