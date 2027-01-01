@@ -46,11 +46,12 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
 </script>
 <script src="status-old/log-style.js"></script>
 <script src="status-old/builtin-templates.js"></script>
+<script src="status-old/all-templates.js"></script>
 <script src="status-old/converter.js"></script>
 <script>
 (function(){
   var raw=document.getElementById('soRaw').textContent, sw=document.getElementById('soSw'), out=document.getElementById('soOut');
-  var L=[{n:'기본 디자인',t:null}].concat((window.BUILTIN_TEMPLATES||[]).map(function(b){ var m=(b.html.match(/<!--\s*name:\s*(.*?)\s*-->/)||[])[1]||b.file; return {n:m,t:{file:b.file,markup:b.html}}; }));
+  var L=[{n:'기본 디자인',t:null}].concat((window.ALL_TEMPLATES||window.BUILTIN_TEMPLATES||[]).map(function(b){ var m=(b.html.match(/<!--\s*name:\s*(.*?)\s*-->/)||[])[1]||b.file; return {n:m,t:{file:b.file,markup:b.html}}; }));
   function show(i){ [].forEach.call(sw.children,function(x,j){ x.classList.toggle('on',i===j); });
     try{ var r=LogConverter.convert(raw,{tpl:L[i].t}); out.innerHTML=r.html||r.body||''; }catch(e){ out.textContent='⚠ '+e.message; } }
   L.forEach(function(x,i){ var b=document.createElement('button'); b.textContent=x.n; b.onclick=function(){ show(i); }; sw.appendChild(b); });
