@@ -247,8 +247,8 @@ KY.DEMO_RSS = [
 
 /* 🎮 게임 화면 상태창 설정 (kyonya-status.js)
    face : 시점 인물 기본 사진 (로그에 ![이름::감정](주소) 가 있어도 이게 먼저예요)
-   bg   : 장소 칸에 이 글자가 들어 있으면 그 배경 사진 · 위에서부터 먼저 맞는 것 하나 · 없으면 하늘색 무늬
-          맨 끝에 ['*', '주소'] 를 넣으면 「그 밖의 장소는 전부 이 사진」 */
+   bg   : ['글자|글자', '사진 주소'] — 장소 칸에 글자 중 하나라도 들어 있으면 그 배경 · 위에서부터 먼저 맞는 것 하나
+          맨 끝 ['*', …] = 그 밖의 장소 전부 (주소를 [ ] 로 여러 개 넣으면 장소 이름마다 하나씩 골라요) */
 KY.SG = {
   face: {
     '쿄헤이': 'https://miruxoz.github.io/workshop/img/sg/kyohei.jpg',
@@ -259,8 +259,17 @@ KY.SG = {
     '타케루': 'https://miruxoz.github.io/workshop/img/sg/takeru.jpg'
   },
   bg: [
-    ['통로',     'https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg'],
-    ['구장',     'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2'],
-    ['스타디움', 'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2']
+    ['경기 중|경기중|관중석|응원석', 'https://miruxoz.github.io/workshop/img/place/stadium-game.jpg'],
+    ['오키나와 구장|캠프|연습장',     'https://miruxoz.github.io/workshop/img/place/okinawa-field.jpg'],
+    ['덕아웃|더그아웃|벤치',          'https://miruxoz.github.io/workshop/img/place/dugout.jpg'],
+    ['라커룸|라커|락커',              'https://miruxoz.github.io/workshop/img/place/locker-room.jpg'],
+    ['대기실',                        'https://miruxoz.github.io/workshop/img/place/waiting-room.jpg'],
+    ['엘리베이터|엘베',               'https://miruxoz.github.io/workshop/img/place/elevator.jpg'],
+    ['식당|카페테리아|레스토랑',      'https://miruxoz.github.io/workshop/img/place/cafeteria.jpg'],
+    ['라운지|로비',                   'https://miruxoz.github.io/workshop/img/place/lounge.jpg'],
+    ['통로|콘코스',                   'https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg'],
+    ['미나토미라이',                  'https://miruxoz.github.io/workshop/img/place/minatomirai.jpg'],
+    ['스타디움|구장',                 'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3'],
+    ['*', ['https://miruxoz.github.io/workshop/img/place/base-stands.jpg', 'https://miruxoz.github.io/workshop/img/place/base-window.jpg', 'https://miruxoz.github.io/workshop/img/place/base-stars.jpg']]   // 그 밖의 장소 = 기본 셋 중 하나 (장소 이름마다 정해져요)
   ]
 };

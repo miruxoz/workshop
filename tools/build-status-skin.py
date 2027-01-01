@@ -80,11 +80,14 @@ rep("var raw=document.getElementById('sgRaw').textContent.trim().split('\\n').ma
 rep("D.img['쿄헤이']='https://miruxoz.github.io/workshop/img/sg/kyohei.jpg';   // 쿄헤이 기본 사진",
     "Object.keys(CFG.face||{}).forEach(function(n){ D.img[n]=CFG.face[n]; });   // 기본 사진 (kyonya-data.js 의 KY.SG.face)")
 rep("var sg=document.getElementById('sg');", "var sg=host;")
-rep("style=\"background-image:url(https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2)\"",
+rep("style=\"background-image:url(https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3)\"",
     "'+(BG?'style=\"background-image:url('+E(BG)+')\"':'')+'")
 body = body.replace("'<div class=\"sg-bg\" '+(BG?", "'<div class=\"sg-bg'+(BG?'':' nop')+'\" '+(BG?")
 # 장소 → 배경 사진
-rep("  var adult=", "  var BG=''; (CFG.bg||[]).some(function(x){ if(x[0]==='*'||(H[4]||'').indexOf(x[0])>-1){ BG=x[1]; return true; } });\n  var adult=")
+rep("  var adult=", """  var BG='', PL=H[4]||''; (CFG.bg||[]).some(function(x){   // 장소 → 배경 ('글자|글자' 중 하나라도 들어 있으면 · 주소가 여러 개면 장소 이름으로 하나 고르기)
+    if(x[0]!=='*' && !String(x[0]).split('|').some(function(w){ return w && PL.indexOf(w)>-1; })) return false;
+    var u=[].concat(x[1]), h=0; for(var q=0;q<PL.length;q++) h=(h*31+PL.charCodeAt(q))>>>0; BG=u[h%u.length]; return true; });
+  var adult=""")
 # 스위치 부분은 빼고 모양 고정
 i = body.index('  /* 🎚 스위치 */'); j = body.index("  var st={"); body = body[:i] + body[i + len('  /* 🎚 스위치 */\n'):]
 i = body.index("  document.body.className='r45';")

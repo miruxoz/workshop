@@ -35,7 +35,9 @@
   });
   Object.keys(CFG.face||{}).forEach(function(n){ D.img[n]=CFG.face[n]; });   // 기본 사진 (kyonya-data.js 의 KY.SG.face)
   var H=D.hd, pov=(D.kv['시점']||{}).v||(D.ppl[0]||{}).n, aff=(D.kv['호감도']||{}).v||'', affIc=(aff.match(/^\S+/)||[''])[0], affNm=aff.replace(/^\S+\s*/,'');
-  var BG=''; (CFG.bg||[]).some(function(x){ if(x[0]==='*'||(H[4]||'').indexOf(x[0])>-1){ BG=x[1]; return true; } });
+  var BG='', PL=H[4]||''; (CFG.bg||[]).some(function(x){   // 장소 → 배경 ('글자|글자' 중 하나라도 들어 있으면 · 주소가 여러 개면 장소 이름으로 하나 고르기)
+    if(x[0]!=='*' && !String(x[0]).split('|').some(function(w){ return w && PL.indexOf(w)>-1; })) return false;
+    var u=[].concat(x[1]), h=0; for(var q=0;q<PL.length;q++) h=(h*31+PL.charCodeAt(q))>>>0; BG=u[h%u.length]; return true; });
   var adult=H[6]&&!/🔵/.test(H[6]);
   /* 아이콘 (Lucide 선 모양) */
   var IC={

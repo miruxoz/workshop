@@ -773,7 +773,7 @@ body.r45 .sg{--ar:4/5}
     <div data-g="tg"><b>미션 창</b><button data-v="">지금</button><button data-v="tg" class="on">살짝 뿌연 유리</button><button data-v="tg tg2">더 비치는 유리</button></div>
     <div data-g="k"><b>고양이</b><button data-v="">없음</button><button data-v="k1" class="on">① 미션 창 위</button><button data-v="k2">② 버튼 위</button><button data-v="k3">③ 하트 위</button><button data-v="k4">④ 이름 줄 위</button></div>
     <div data-g="tx"><b>버튼 글씨</b><button data-v="">있음</button><button data-v="nt" class="on">없음 (아이콘만)</button></div>
-    <div data-g="bg"><b>배경</b><button data-v="https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
+    <div data-g="bg"><b>배경</b><button data-v="https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3" class="on">구장 앞</button><button data-v="https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
     <div data-g="r"><b>비율</b><button data-v="">3:4</button><button data-v="r45" class="on">4:5</button></div>
   </div>
 </div>
@@ -849,7 +849,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   var SIDE=[['flag','미션',D.flag],['nar','비밀이야',D.nar]].filter(function(b){ return b[2]; });
   var BTN=[['ppl','사람들',D.ppl.length],['npc','한마디',D.npc],['mail','인터뷰',D.iv]].filter(function(b){ return b[2]; });
   sg.innerHTML=
-    '<div class="sg-bg" style="background-image:url(https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2)"></div><div class="sg-dt"></div><div class="sg-db"></div>'+
+    '<div class="sg-bg" style="background-image:url(https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=3)"></div><div class="sg-dt"></div><div class="sg-db"></div>'+
     '<div class="sg-hud"><div class="r1"><span class="lv" data-pop="ppl">'+E(affIc)+'<b>'+E(affNm)+'</b></span><i class="sep"></i><span class="t">'+E(H[0]||'')+'</span><span class="d">'+E((H[1]||'')+' '+(H[2]||''))+'</span><span class="ic"><span>'+E((H[3]||'').replace(/\uFE0F/g,''))+'</span></span></div>'+
       '<div class="r2">'+sv('pin')+'<span class="pl">'+E(H[4]||'')+'</span><span class="gs">'+E(TAGS.join('  '))+'</span></div></div>'+
     '<div class="sg-plc"><span class="p">'+sv('pin')+E(H[4]||'')+'</span>'+TAGS.map(function(t){ return '<span class="g">'+E(t)+'</span>'; }).join('')+'</div>'+
