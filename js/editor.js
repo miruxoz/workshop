@@ -175,11 +175,57 @@ const Steps = (() => {
     return nodes.length;
   }
 
+  /* 🖍 형광펜 메뉴 (01/01): 칠하거나 칠한 곳을 누르면 글을 가리지 않게 살짝 떨어진 곳에 떠요 · 고치는 대로 바로 저장 */
+  let hlm = null;
+  function hlClose() { if (hlm) { hlm.remove(); hlm = null; } }
+  function hlMenu(target, spans) {
+    hlClose();
+    spans = spans || [target];
+    const old = target.querySelector(':scope > .hl-popup');
+    const m = hlm = document.createElement('div'); m.className = 'edm-menu';
+    m.innerHTML = `<div class="edm-hd"><span>🖍 형광펜</span><button type="button" class="edm-x" title="닫기">✕</button></div>
+      <textarea class="edm-c" rows="2" placeholder="💬 누르면 뜨는 말풍선 (비우면 형광펜만)"></textarea>
+      <label class="edm-ck"><input type="checkbox" class="edm-bm"> 📑 블로그 글 맨 위 목록에 넣기</label>
+      <input class="edm-t" type="text" placeholder="목록 제목 (비우면 칠한 문장 그대로)">`;
+    const $c = m.querySelector('.edm-c'), $b = m.querySelector('.edm-bm'), $t = m.querySelector('.edm-t');
+    $c.value = old ? old.textContent : ''; $b.checked = target.classList.contains('cl-bm'); $t.value = target.getAttribute('data-bm') || '';
+    $t.disabled = !$b.checked;
+    let tm = 0;
+    const apply = () => {
+      const p0 = target.querySelector(':scope > .hl-popup'); if (p0) p0.remove();
+      const c = $c.value.trim(), t = $t.value.trim();
+      if (c) { target.classList.add('hl-comment'); const p = document.createElement('span'); p.className = 'hl-popup'; p.textContent = c; target.appendChild(p); }
+      else target.classList.remove('hl-comment');
+      // 📑 목록에 넣기 (12/21): class="cl-bm" + data-bm="제목" → 블로그(kyonya.js)가 글 맨 위 목록을 만들어요
+      if ($b.checked) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); }
+      else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); }
+      if (!target.className) target.removeAttribute('class');
+      clearTimeout(tm); tm = setTimeout(() => save(), 300);
+    };
+    $c.oninput = $t.oninput = apply;
+    $b.onchange = () => { $t.disabled = !$b.checked; apply(); toast($b.checked ? '📑 목록에 넣었어요' : '📑 목록에서 뺐어요'); };
+    m.querySelector('.edm-x').onclick = () => { apply(); hlClose(); };
+    m.addEventListener('keydown', e => { if (e.key === 'Escape') { apply(); hlClose(); } });
+    document.body.appendChild(m);
+    // 자리: 칠한 곳 아래로 18px 떨어져서 (아래가 좁으면 위로) · 화면 밖으로 안 나가게
+    const rs = spans.map(x => x.getBoundingClientRect()).filter(x => x.width);
+    const top = Math.min(...rs.map(x => x.top)), bot = Math.max(...rs.map(x => x.bottom));
+    const left = Math.min(...rs.map(x => x.left));
+    const W = m.offsetWidth, H = m.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight, GAP = 18;
+    let y = bot + GAP; if (y + H > vh - 90 && top - GAP - H > 10) y = top - GAP - H;
+    const x = Math.max(10, Math.min(vw - W - 10, left));
+    m.style.left = (x + window.scrollX) + 'px'; m.style.top = (y + window.scrollY) + 'px';
+  }
+  document.addEventListener('mousedown', e => { if (hlm && !hlm.contains(e.target) && !e.target.closest('.ed-body span')) { hlm.querySelector('.edm-x').click(); } }, true);
+  document.addEventListener('touchstart', e => { if (hlm && !hlm.contains(e.target) && !e.target.closest('.ed-body span')) { hlm.querySelector('.edm-x').click(); } }, { capture: true, passive: true });
+
   let xpSeq = Date.now();
   function paint() {
     const r = selRange(); if (!r) return false;
-    const n = wrap(r, () => { const s = document.createElement('span'); s.setAttribute('style', `background-color: ${color};`); return s; });
-    if (n) save();
+    const made = [];
+    const n = wrap(r, () => { const s = document.createElement('span'); s.setAttribute('style', `background-color: ${color};`); made.push(s); return s; });
+    if (n && made[0]) made[0].classList.add('cl-bm');   // 📑 목록에 넣기는 기본으로 체크 (01/01)
+    if (n) { save(); if (made[0]) hlMenu(made[0], made); }
     return n > 0;
   }
   function markXp() {
@@ -257,25 +303,7 @@ const Steps = (() => {
     if (mode === 'pen') {
       const target = hl && (isHL(hl) ? hl : (hl.classList.contains('hl-popup') ? hl.parentElement : null));
       if (!target) return;
-      const old = target.querySelector(':scope > .hl-popup');
-      const inBm = target.classList.contains('cl-bm');
-      const r = await Modal.prompt('🖍 형광펜', [
-        { name: 'c', label: '💬 누르면 뜨는 말풍선 (비우면 코멘트 없이 형광펜만)', type: 'textarea', rows: 3, value: old ? old.textContent : '' },
-        { name: 'bm', label: '📑 블로그 글 맨 위 목록에 넣기', type: 'checkbox', value: inBm },
-        { name: 't', label: '목록에 보일 제목 (비우면 칠한 문장 그대로)', value: target.getAttribute('data-bm') || '', placeholder: '예) 편의점 앞 캔커피' }
-      ]);
-      if (!r) return;
-      if (old) old.remove();
-      const c = r.c.trim(), t = r.t.trim();
-      if (c) {
-        target.classList.add('hl-comment');
-        const p = document.createElement('span'); p.className = 'hl-popup'; p.textContent = c; target.appendChild(p);
-      } else target.classList.remove('hl-comment');
-      // 📑 목록에 넣기 (12/21): class="cl-bm" + data-bm="제목" → 블로그(kyonya.js)가 글 맨 위 목록을 만들어요
-      if (r.bm) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); }
-      else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); }
-      if (!target.className) target.removeAttribute('class');
-      save(); toast(r.bm && !inBm ? '📑 목록에 넣었어요' : !r.bm && inBm ? '📑 목록에서 뺐어요' : c ? '💬 코멘트를 달았어요' : '🖍 저장했어요');
+      hlMenu(target);
     }
   });
 

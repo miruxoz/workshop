@@ -589,3 +589,14 @@ body.pics-off #edBody [style*="background-image"]:not(.text-emoji){background-im
 /* 📺 2ch OOC 끝맺지 않기 */
 .ooc-cont { font-size: 11px; margin-right: 6px; cursor: pointer; user-select: none; }
 .ooc-cont input { vertical-align: middle; margin: 0 2px 0 0; }
+
+/* 🖍 형광펜 메뉴 (editor.js hlMenu) — 칠한 곳에서 살짝 떨어져 떠요 */
+.edm-menu { position: absolute; z-index: 900; width: 280px; max-width: calc(100vw - 20px); box-sizing: border-box; padding: 10px 12px 12px; background: rgba(255,255,255,.97); border: 1px solid #e6c6d8; border-radius: 12px; box-shadow: 0 6px 22px rgba(160,90,130,.16); font-size: 12px; color: #111; animation: edm-in .16s ease-out; }
+@keyframes edm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.edm-menu .edm-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; color: #c2558f; }
+.edm-menu .edm-x { border: 0; background: none; cursor: pointer; font-size: 12px; color: #999; padding: 2px 4px; }
+.edm-menu .edm-c, .edm-menu .edm-t { display: block; width: 100%; box-sizing: border-box; border: 1px solid #e3d9df; border-radius: 8px; padding: 6px 8px; font: inherit; color: #111; background: #fff; resize: vertical; }
+.edm-menu .edm-c:focus, .edm-menu .edm-t:focus { outline: none; border-color: #e58ab8; }
+.edm-menu .edm-ck { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; cursor: pointer; }
+.edm-menu .edm-ck input { accent-color: #e58ab8; margin: 0; }
+.edm-menu .edm-t:disabled { opacity: .45; }
