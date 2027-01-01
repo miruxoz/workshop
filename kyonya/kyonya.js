@@ -101,7 +101,7 @@
     function mob(){ if(!base || window.KyMob || window.self!==window.top) return;
       var H=document.documentElement, small=matchMedia('(max-width:780px)').matches;
       if(small){ H.classList.add('mob-wait'); setTimeout(function(){ H.classList.remove('mob-wait'); },2500); }   // 폰 모양이 준비될 때까지 잠깐 가려요
-      var v='?v=1223d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
+      var v='?v=0101a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); return true; }
     soon(mob);
     /* 🎮 글 속 원본 상태창([ T463 | … ] 로 시작하는 줄)을 게임 화면으로 (01/01) */

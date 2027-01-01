@@ -126,3 +126,6 @@
   /* ⑥ 비밀글 화면 · 로그 본문: 아래 3단 위젯 숨기기 */
   body.ky-solo aside.right{display:none!important}
 }
+
+/* 🗂 아카이브 글 목록(하위 카테고리 포함)에선 폰에서도 아래 3단 위젯(고객센터·LINK…) 숨기기 (01/01 · PC 는 원래 숨김) */
+@media (max-width:780px){ body.ky-arc:not(.ar-post) aside.right{display:none!important} }
