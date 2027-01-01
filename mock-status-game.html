@@ -33,7 +33,7 @@ body.r45 .sg{--ar:4/5}
 .sg-hud .ic{display:flex;gap:3px;flex:none}
 
 /* 🖼 배경 칸 (장소) */
-.sg-bg{position:absolute;left:0;right:0;top:var(--ht,30px);bottom:var(--bbh);background:center/cover no-repeat}
+.sg-bg{position:absolute;left:0;right:0;top:var(--ht,30px);bottom:var(--bbh);background:center/cover no-repeat;opacity:.6}
 .sg-bg.nop{background:
   linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 61%,rgba(0,0,0,.04) 100%),
   repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.55) 46px 49px),
@@ -246,12 +246,12 @@ body.r45 .sg{--ar:4/5}
 .t5 .sg-plc{display:none}
 .t5.l2 .sg-msn,.t5.l3 .sg-msn{top:calc(var(--ht,30px) + var(--dh,0px) + 6px)}
 .t5 .sg-txt{display:block;position:absolute;left:10px;top:var(--pt,40px);z-index:5;max-width:calc(100% - 20px);color:#2a2228;
-  text-shadow:2.0px 0.0px #fff,1.85px 0.77px #fff,1.41px 1.41px #fff,0.77px 1.85px #fff,0.0px 2.0px #fff,-0.77px 1.85px #fff,-1.41px 1.41px #fff,-1.85px 0.77px #fff,-2.0px 0.0px #fff,-1.85px -0.77px #fff,-1.41px -1.41px #fff,-0.77px -1.85px #fff,-0.0px -2.0px #fff,0.77px -1.85px #fff,1.41px -1.41px #fff,1.85px -0.77px #fff,0 0 3px #fff}
+  text-shadow:1.0px 0.0px #fff,0.92px 0.38px #fff,0.71px 0.71px #fff,0.38px 0.92px #fff,0.0px 1.0px #fff,-0.38px 0.92px #fff,-0.71px 0.71px #fff,-0.92px 0.38px #fff,-1.0px 0.0px #fff,-0.92px -0.38px #fff,-0.71px -0.71px #fff,-0.38px -0.92px #fff,-0.0px -1.0px #fff,0.38px -0.92px #fff,0.71px -0.71px #fff,0.92px -0.38px #fff,0 0 3px #fff}
 .t5.a2 .sg-txt,.t5.a3 .sg-txt{max-width:calc(100% - 120px)}
 .sg-txt .p{display:flex;align-items:center;gap:4px;font-size:14px;line-height:21px}
 .sg-txt .p svg{width:13px;height:13px;stroke:var(--t3);fill:#fff;stroke-width:2.2;flex:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .sg-txt .s{font-size:11.5px;line-height:18px;padding-left:17px}
-.sg.x .sg-txt{color:#fbe9f3;text-shadow:2.0px 0.0px #2d1527,1.85px 0.77px #2d1527,1.41px 1.41px #2d1527,0.77px 1.85px #2d1527,0.0px 2.0px #2d1527,-0.77px 1.85px #2d1527,-1.41px 1.41px #2d1527,-1.85px 0.77px #2d1527,-2.0px 0.0px #2d1527,-1.85px -0.77px #2d1527,-1.41px -1.41px #2d1527,-0.77px -1.85px #2d1527,-0.0px -2.0px #2d1527,0.77px -1.85px #2d1527,1.41px -1.41px #2d1527,1.85px -0.77px #2d1527,0 0 3px #2d1527}
+.sg.x .sg-txt{color:#fbe9f3;text-shadow:1.0px 0.0px #2d1527,0.92px 0.38px #2d1527,0.71px 0.71px #2d1527,0.38px 0.92px #2d1527,0.0px 1.0px #2d1527,-0.38px 0.92px #2d1527,-0.71px 0.71px #2d1527,-0.92px 0.38px #2d1527,-1.0px 0.0px #2d1527,-0.92px -0.38px #2d1527,-0.71px -0.71px #2d1527,-0.38px -0.92px #2d1527,-0.0px -1.0px #2d1527,0.38px -0.92px #2d1527,0.71px -0.71px #2d1527,0.92px -0.38px #2d1527,0 0 3px #2d1527}
 .sg.x .sg-txt .p svg{fill:#2d1527;filter:none}
 .t5.a2 .sg-aff,.t5.a3 .sg-aff{top:var(--pt,40px)}
 
@@ -424,7 +424,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     if(sg.classList.contains('l1')){ if(!cur&&D.flag) open('flag'); } else if(cur==='flag'||cur==='nar') open(cur); }
   /* 🎚 스위치 */
   /* 🎀 꾸밈 띠: [위 그림, 아래 그림, 아래를 180도 돌리기] */
-  var DECO={s7:['img/sg/s1-top.png','img/sg/s1-bot.png',2],s8:['img/sg/s2-top.png','img/sg/s2-bot.png',1]};   // [위 스티커, 아래 스티커, 알맞은 반복 수]
+  var DECO={s7:['img/sg/s1-top.png','img/sg/s1-bot.png',2],s8:['img/sg/s2-top.png?v=2','img/sg/s2-bot.png?v=2',1]};   // [위 스티커, 아래 스티커, 알맞은 반복 수]
   function deco(){ var d=DECO[st.st]||[], n=+st.n||d[2]||1;
     [['.sg-dt',d[0],'--dh'],['.sg-db',d[1],'--dbh']].forEach(function(o){ var el=sg.querySelector(o[0]);
       if(!o[1]){ el.style.cssText=''; sg.style.setProperty(o[2],'0px'); lay(); return; }
