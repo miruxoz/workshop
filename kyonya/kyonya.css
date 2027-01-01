@@ -1591,3 +1591,6 @@ body.ar-full .la-list>.la-hb{align-self:center}
 .arf-all:hover{color:var(--hot)!important}
 @media (max-width:780px){body.ar-full .ft{display:none} body.ar-full .page{padding-bottom:0}}   /* 폰: 글 목록 · 로그 글에선 푸터 없이 (01/01) */
 .ar-mh{font-family:Mona12!important}   /* 카테고리 이름 속 ♡ 만 Mona12 */
+/* 로그 글 맨 아래: 目次 버튼 · 하늘색 점선 없애기 (01/01 · 이전/다음 글 링크가 있으면 그대로) */
+body.ky-arc .la-post .la-nav{border-top:0!important}
+body.ky-arc .la-post .la-nav .toc{display:none!important}
