@@ -750,8 +750,13 @@ body.r45 .sg{--ar:4/5}
 .sg-note.hn .nmp{display:block;position:absolute;left:14px;top:-11px;z-index:2;font-size:10.5px;line-height:19px;padding:0 10px;background:#fff;border:1px solid #dcdce0;border-radius:10px;color:#55555c;white-space:nowrap}
 .sg-note.hn .pb{padding-top:14px}
 .sg-note .pb em.pl{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11px;line-height:18px;padding:0 8px 0 5px;margin:0 4px 3px 0;border:1px solid #dcdce0;border-radius:10px;background:#f7fbfe}
-.sg.tg .sg-vn .tb button{background:linear-gradient(160deg,rgba(255,255,255,.95) 0%,rgba(236,245,252,.6) 100%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(150,190,225,.18),0 1px 3px rgba(100,140,180,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#7c8a96}
-.sg.tg .sg-vn .tb button.on{background:linear-gradient(160deg,rgba(255,255,255,.9) 0%,rgba(205,228,247,.75) 100%);color:#44505a;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,175,220,.25),0 1px 4px rgba(100,140,180,.28)}
+
+/* 🫧 미션·비밀이야 창 = 뿌연 유리 (뒤 사진이 살짝 비쳐요) */
+.sg.tg .sg-vn{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);border-color:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(70,95,125,.13),0 1px 3px rgba(70,95,125,.08)!important}
+.sg.tg.tg2 .sg-vn{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%)}
+.sg.tg .sg-vn .tb button{background:rgba(255,255,255,.7);border-color:rgba(220,220,226,.9)}
+.sg.tg .sg-vn .tb button.on{background:rgba(238,246,252,.9)}
 </style></head><body>
 <div class="sgm-top">
   <h1>🎮 상태창 = 게임 화면 시안</h1>
@@ -762,7 +767,7 @@ body.r45 .sg{--ar:4/5}
     <div data-g="w"><b>창</b><button data-v="w1">① 지금 (줄무늬 머리)</button><button data-v="w2">② 인덱스 탭</button><button data-v="w3" class="on">③ 가운데 라벨</button><button data-v="w4">④ 이중 테 게임창</button><button data-v="w5">⑤ 뿌연 유리</button></div>
     <div data-g="i"><b>아래 정보</b><button data-v="i1">① 지금</button><button data-v="i2" class="on">② 캐릭터 카드</button></div>
     <div data-g="b"><b>버튼</b><button data-v="b6">💗 하트</button><button data-v="b1">① 동그라미</button><button data-v="b2" class="on">② 알약</button><button data-v="b3">③ 네모 타일</button><button data-v="b4">④ 아이콘만</button><button data-v="b5">⑤ 한 줄 탭</button></div>
-    <div data-g="tg"><b>미션 탭</b><button data-v="">지금</button><button data-v="tg" class="on">살짝 유리</button></div>
+    <div data-g="tg"><b>미션 창</b><button data-v="">지금</button><button data-v="tg" class="on">살짝 뿌연 유리</button><button data-v="tg tg2">더 비치는 유리</button></div>
     <div data-g="tx"><b>버튼 글씨</b><button data-v="" class="on">있음</button><button data-v="nt">없음 (아이콘만)</button></div>
     <div data-g="bg"><b>배경</b><button data-v="img/place/yokohama-stadium.jpg?v=2" class="on">구장 앞</button><button data-v="img/place/yokohama-concourse.jpg">구장 안 통로</button></div>
     <div data-g="r"><b>비율</b><button data-v="">3:4</button><button data-v="r45" class="on">4:5</button></div>
