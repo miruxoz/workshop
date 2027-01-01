@@ -1275,7 +1275,7 @@ T856 | "그럼 네가 상처 받잖아."(T856) | 상대의 거리 두기가 자�
     '만약':['IF',function(L){ return L.map(function(l){ var c=arrow(l), r=c.slice(1).join(' → '), g=/\(\s*추측\s*\)\.?\s*$/.test(r); r=r.replace(/\s*\(\s*추측\s*\)\.?\s*$/,'');   /* 🔀 흐름도 · (추측) = 분홍 태그 */
       return '<div class="lf-blk lf-ifw"><div class="q"><i>IF</i>'+I(c[0])+'</div><div class="ar"></div><div class="a"><p class="lf-tx">'+I(r)+(g?'<i class="gs">추측</i>':'')+'</p></div></div>'; }); }],
     '호감도':['Affection',function(L){ var o=kv(L), now=o['현재단계']||'';
-      var LAD=[['😒','경계'],['🤝','인정'],['🫣','동요'],['🫠','부정'],['💓','자각'],['💗','진심']], k=-1;
+      var LAD=[['😒','경계'],['🤔','흥미'],['🤝','인정'],['🫣','동요'],['🫠','부정'],['💓','자각'],['💗','진심']], k=-1;
       LAD.forEach(function(l,i){ if(now.indexOf(l[1])>-1) k=i; });
       var gs=function(t){ return I(t.replace(/\s*[(（]추측[)）]\s*\.?\s*$/,''))+(/[(（]추측[)）]\s*\.?\s*$/.test(t)?'<i class="gs">추측</i>':''); };
       return [(k>-1?'<div class="lf-blk lf-afl">'+LAD.map(function(l,i){ return '<span class="'+(i<k?'dn':i===k?'on':'')+'"><i><b>'+l[0]+'</b></i>'+l[1]+'</span>'; }).join('')+'</div>':tb('현재 단계',I(now))),
