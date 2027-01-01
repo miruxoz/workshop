@@ -1577,7 +1577,7 @@ body.ar-full .not-home{max-width:none!important;margin:0!important}
 body.ar-full .la-list,body.ar-full .not-home>.la-post{display:flex;flex-direction:column;border:0!important;border-radius:0!important;box-sizing:border-box}
 body.ar-full .la-list>.ar-btm,body.ar-full .not-home>.la-post>.ar-btm{margin-top:auto!important}
 body.ar-full .la-list>.la-hb{align-self:center}
-@media (max-width:780px){body.ar-full .la-list,body.ar-full .not-home>.la-post{--px:28px}}   /* 폰 양옆 여백 (예전 18px) */
+@media (max-width:780px){body.ar-full .not-home>.la-post{--px:28px}}   /* 폰: 로그 글만 양옆 여백 28px (목록은 그대로 18px) */
 @media (min-width:781px){body.ar-full .la-list>:not(.ar-awn):not(.ar-btm):not(.la-hb),body.ar-full .not-home>.la-post>:not(.ar-awn):not(.ar-btm){width:100%;max-width:680px;margin-left:auto;margin-right:auto;box-sizing:border-box}}
 .arf-wrap{margin-bottom:28px}
 .arf-list{border-top:1px solid #c9c9c9}
