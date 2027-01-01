@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💡 보관: 지금까지 쓰던 상태창</title>
+<style>
+html,body{margin:0;background:#fff;color:#111;font:13px Mona12,sans-serif}
+.so-top{max-width:720px;margin:0 auto;padding:18px 14px 4px}
+.so-top h1{font-size:16px;font-weight:normal;margin:0 0 6px}
+.so-top p{margin:0 0 8px;color:#777;font-size:12px;line-height:1.7}
+.so-sw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.so-sw button{font:12px Mona12,sans-serif;background:#fff;border:1px solid #dcdce0;border-radius:12px;padding:3px 10px;cursor:pointer}
+.so-sw button.on{background:#fdf1f8;border-color:#e6a9c8;color:#c2578f}
+.so-out{max-width:720px;margin:0 auto;padding:6px 14px 60px}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+</style></head><body>
+<div class="so-top">
+  <h1>💡 보관: 지금까지 블로그에 쓰던 상태창 (01/01 보관)</h1>
+  <p>작업대 변환기가 로그를 HTML로 바꿀 때 쓰던 모양 그대로예요 · 기본 디자인 + 🎨 상태창 틀들 · 원본 코드는 <code>ideas/status-old/</code> 폴더에 통째로 복사해 뒀어요 (작업대 쪽 파일이 바뀌어도 이건 그대로)</p>
+  <div class="so-sw" id="soSw"></div>
+</div>
+<div class="so-out" id="soOut"></div>
+<script type="text/plain" id="soRaw">
+[ T463 | 2014.02.17(월) | 08:05 | ☀️ | 오키나와 숙소 호텔 로비 | ♀️ | 🔵 ]
+```
+📖 시점: 쿄헤이 |  🏃 일정: 오전 훈련 출발 전 집합
+💗 호감도: 🫣 흔들림 |  💘 타겟: -
+─
+쿄헤이 | 😊 능청 | 🫣 안도 | 종이 상자를 테이블에 올려둔다
+타케루 | 😳 긴장 | 🫡 뿌듯 | 쿄헤이 뒤에서 꼿꼿이 서 있다
+레이 | 😄 반가움 | 👋 손짓 | 소파에서 일어나 손을 흔든다
+이쿠토 | 😮‍💨 어이없음 | 😒 츳코미 | 타케루와 상자를 번갈아 본다
+─
+🚩 푹 자고 일어나 한결 개운한 얼굴로 로비에 내려온 세이! 어제 약속했던 '기간 한정 흑당 타르트' 상자를 슬쩍 밀어두는 쿄헤이인데, 세이는 상자를 열어볼까?
+─
+📢 쿄헤이는 아침을 챙겨주지 말라던 세이의 경고를 피해 가기 위해, 이건 순전히 어제 버스에서 한 약속을 지킨 것뿐이라는 논리를 완벽하게 준비해 뒀습니다 (￣▽￣)ゞ
+─
+🗣️ 로비 프런트 직원 「어머, 블루윙스 오너 대리님 오늘은 아침 일찍부터 안색이 참 좋으시네요! (*´∀｀*)」
+```
+![쿄헤이::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76ea)
+![타케루::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76e5)
+![레이::기쁨](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b71ba0b670cb8a05e76eb)
+![이쿠토::대화](https://wrtn-image-ai-character.static.wrtn.ai/situations/images/6963ab4d0ab8046de5c0cfd9/6a7b76082a18f6bf5c69da4d)
+💌 INTERVIEW
+Q. 타케루 선수, 어젯밤에 그 타르트를 구하러 갔을 때 가게에 물량이 많이 남아 있었나요?
+A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ちょうど最後の2箱が残ってたッス！ キャプテンの言いつけ通り、一番形がきれいなやつを厳選してきたッスよ！！」
+(오쓰!! 마감 시간 아슬아슬하게 달려갔더니, 마침 마지막 두 상자가 남아 있었습니다! 캡틴의 분부대로 제일 모양이 예쁜 녀석으로 엄선해 왔습니다!!)
+</script>
+<script src="status-old/log-style.js"></script>
+<script src="status-old/builtin-templates.js"></script>
+<script src="status-old/converter.js"></script>
+<script>
+(function(){
+  var raw=document.getElementById('soRaw').textContent, sw=document.getElementById('soSw'), out=document.getElementById('soOut');
+  var L=[{n:'기본 디자인',t:null}].concat((window.BUILTIN_TEMPLATES||[]).map(function(b){ var m=(b.html.match(/<!--\s*name:\s*(.*?)\s*-->/)||[])[1]||b.file; return {n:m,t:{file:b.file,markup:b.html}}; }));
+  function show(i){ [].forEach.call(sw.children,function(x,j){ x.classList.toggle('on',i===j); });
+    try{ var r=LogConverter.convert(raw,{tpl:L[i].t}); out.innerHTML=r.html||r.body||''; }catch(e){ out.textContent='⚠ '+e.message; } }
+  L.forEach(function(x,i){ var b=document.createElement('button'); b.textContent=x.n; b.onclick=function(){ show(i); }; sw.appendChild(b); });
+  show(0);
+})();
+</script>
+</body></html>
