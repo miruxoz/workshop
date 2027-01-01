@@ -104,6 +104,13 @@
       var v='?v=1223d', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-mob.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-mob.js'+v; document.body.appendChild(sc); return true; }
     soon(mob);
+    /* 🎮 글 속 원본 상태창([ T463 | … ] 로 시작하는 줄)을 게임 화면으로 (01/01) */
+    function sgk(){ if(!base || window.KySg) return; var b=document.querySelectorAll('.la-post .la-body'), hit=false;
+      for(var i=0;i<b.length;i++) if(/\[\s*T\d+\s*\|/.test(b[i].textContent)) { hit=true; break; }
+      if(!hit) return;
+      var v='?v=0101a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-status.css'+v; document.head.appendChild(l);
+      var sc=document.createElement('script'); sc.src=base+'kyonya-status.js'+v; document.body.appendChild(sc); return true; }
+    soon(sgk);
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */
     function mock(){ var m=(location.search.match(/[?&]mock=([a-z0-9_-]+)/i)||[])[1]; if(!m || !base) return;
       var sc=document.createElement('script'); sc.src=base+'mock/'+m+'.js?t='+Math.floor(Date.now()/60000); document.body.appendChild(sc); }

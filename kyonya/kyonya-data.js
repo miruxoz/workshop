@@ -244,3 +244,16 @@ KY.DEMO_RSS = [
   { title:'푸딩 맛있었다', cat:'ひとりごと', ago:150, img:'https://i.imgur.com/XU8WpKV.gif' },
   { title:'동물 다큐 보다가 잠들었다. 펭귄 나오는 데까지 기억남.', cat:'ひとりごと', ago:400, img:'https://i.imgur.com/PXL2Pvp.gif' }
 ];
+
+/* 🎮 게임 화면 상태창 설정 (kyonya-status.js)
+   face : 시점 인물 기본 사진 (로그에 ![이름::감정](주소) 가 있어도 이게 먼저예요)
+   bg   : 장소 칸에 이 글자가 들어 있으면 그 배경 사진 · 위에서부터 먼저 맞는 것 하나 · 없으면 하늘색 무늬
+          맨 끝에 ['*', '주소'] 를 넣으면 「그 밖의 장소는 전부 이 사진」 */
+KY.SG = {
+  face: { '쿄헤이': 'https://miruxoz.github.io/workshop/img/sg/kyohei.jpg' },
+  bg: [
+    ['통로',     'https://miruxoz.github.io/workshop/img/place/yokohama-concourse.jpg'],
+    ['구장',     'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2'],
+    ['스타디움', 'https://miruxoz.github.io/workshop/img/place/yokohama-stadium.jpg?v=2']
+  ]
+};

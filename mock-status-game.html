@@ -693,8 +693,8 @@ body.r45 .sg{--ar:4/5}
 .sg.i2 .sg-bi .v1{display:none}
 .sg.i2 .sg-bi .v2{display:block}
 .sg.l6.i2 .sg-bi{right:12px}
-.sg-bi .hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #ececf0}
-.sg-bi .hd b{font-weight:normal;font-size:15px;line-height:20px;color:#2f2f35}
+.sg-bi .sgh{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #ececf0}
+.sg-bi .sgh b{font-weight:normal;font-size:15px;line-height:20px;color:#2f2f35}
 .sg-bi .af{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}
 .sg-bi .af .e{font-size:10.5px;line-height:13px;color:#555}
 .sg-bi .af .h{display:flex;gap:1px}
@@ -725,7 +725,7 @@ body.r45 .sg{--ar:4/5}
   filter:drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff) drop-shadow(0 -1.5px #fff) drop-shadow(0 2px 3px rgba(80,90,110,.18))}
 .sg.l6.h6 .sg-bi{top:auto;left:6px;right:8px;bottom:10px}
 .sg.h6 .sg-bi .v2{display:grid;grid-template-columns:23% 32% 1fr;column-gap:8px;align-items:center}
-.sg.h6 .sg-bi .hd{grid-column:1;grid-row:1/span 3;flex-direction:column;align-items:flex-end;border:0;margin:0;padding:0;gap:3px}
+.sg.h6 .sg-bi .sgh{grid-column:1;grid-row:1/span 3;flex-direction:column;align-items:flex-end;border:0;margin:0;padding:0;gap:3px}
 .sg.h6 .sg-bi .ln{grid-column:3;white-space:normal;word-break:keep-all;line-height:15px;font-size:10.5px}
 .sg.h6 .sg-bi .ln+.ln{margin-top:3px}
 
@@ -867,7 +867,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
     '<img class="sg-cat c1" src="https://64.media.tumblr.com/tumblr_lkqyv3y43J1qi6qow.gif" alt=""><img class="sg-cat c2" src="https://64.media.tumblr.com/tumblr_lkqyv3y43J1qi6qow.gif" alt=""><img class="sg-cat c3" src="https://64.media.tumblr.com/tumblr_lkqyv3y43J1qi6qow.gif" alt=""><img class="sg-cat c4" src="https://64.media.tumblr.com/tumblr_lkqyv3y43J1qi6qow.gif" alt="">'+
     '<div class="sg-rb">'+BTN.map(function(b){ return '<button data-pop="'+b[0]+'" title="'+b[1]+'" aria-label="'+b[1]+'"><i>'+sv(b[0])+'</i><span class="lbl">'+b[1]+'</span>'+(b[0]==='mail'?'<em>!</em>':'')+'</button>'; }).join('')+'</div>'+
     '<div class="sg-bi"><div class="v1"><div class="s">📖 '+E(pov)+'</div><div class="p">📍 '+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="s">'+E(TAGS.join('  '))+'</div>':'')+'<div class="s">💗 호감도 '+E(aff)+'</div></div>'+
-      '<div class="v2"><div class="hd"><b>'+E(pov)+'</b><span class="af"><span class="e">'+E(affIc)+' '+E(affNm)+'</span>'+(LV>=0?'<span class="h">'+LAD.map(function(x,i){ return '<i class="'+(i<=LV?'on':'')+'"></i>'; }).join('')+'</span>':'')+'</span></div>'+
+      '<div class="v2"><div class="sgh"><b>'+E(pov)+'</b><span class="af"><span class="e">'+E(affIc)+' '+E(affNm)+'</span>'+(LV>=0?'<span class="h">'+LAD.map(function(x,i){ return '<i class="'+(i<=LV?'on':'')+'"></i>'; }).join('')+'</span>':'')+'</span></div>'+
       '<div class="ln">📍 '+E(H[4]||'')+'</div>'+(TAGS.length?'<div class="ln">'+E(TAGS.join('  '))+'</div>':'')+'</div></div>'+
     '<div class="sg-vn"><div class="tb">'+(D.flag?'<button data-vt="flag" class="on">🚩 MISSION</button>':'')+(D.nar?'<button data-vt="nar"'+(D.flag?'':' class="on"')+'>🤫 비밀이야 ♪</button>':'')+'</div><div class="vb">'+E(D.flag||D.nar||'')+'</div><i class="nx">▼</i></div>'+
     '<div class="sg-note"><span class="nmp"></span><div class="ph"><b></b></div><div class="pb"></div></div>';
@@ -891,7 +891,7 @@ A. 타케루｜「オッス！！ 閉店ギリギリに駆け込んだら、ち�
   sg.addEventListener('click',function(e){ var vt=e.target.closest('[data-vt]');
     if(vt){ sg.querySelectorAll('.sg-vn .tb button').forEach(function(x){ x.classList.toggle('on',x===vt); }); var vb=sg.querySelector('.sg-vn .vb'); vb.textContent=vt.dataset.vt==='flag'?D.flag:D.nar; vb.scrollTop=0; return; }
     var o=e.target.closest('[data-pop]'); if(o) return open(o.dataset.pop); });
-  function cat(){ var P={k1:'.sg-vn',k2:'.sg-rb',k3:'.sg-pov',k4:'.sg-bi .hd'};   // 🐱 고양이를 고른 칸 윗변에 걸치기
+  function cat(){ var P={k1:'.sg-vn',k2:'.sg-rb',k3:'.sg-pov',k4:'.sg-bi .sgh'};   // 🐱 고양이를 고른 칸 윗변에 걸치기
     sg.querySelectorAll('.sg-cat').forEach(function(c){ c.style.display='none'; });
     var k=(sg.className.match(/\bk[1-4]\b/)||[])[0], t=k&&sg.querySelector(P[k]), c=k&&sg.querySelector('.sg-cat.c'+k.slice(1)); if(!t||!c||!t.offsetParent) return;
     var r=sg.getBoundingClientRect(), a=t.getBoundingClientRect(), x={k1:a.right-r.left-45-10,k2:a.right-r.left-38,k3:a.left-r.left+a.width*.62,k4:a.right-r.left-120}[k], y={k1:0,k2:-1,k3:5,k4:1}[k];
