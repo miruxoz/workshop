@@ -701,7 +701,8 @@ body.r45 .sg{--ar:4/5}
 .sg-bi .af .h i{width:8px;height:8px;background:#e3e3e8;-webkit-mask:var(--hm) center/contain no-repeat;mask:var(--hm) center/contain no-repeat}
 .sg-bi .af .h i.on{background:#9fbfdc}
 .s7:not(.sky) .sg-bi .af .h i.on{background:#e8a7c8}
-.sg-bi .ln{font-size:11px;line-height:17px;color:#55555c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-bi .ln{font-size:11px;line-height:16px;color:#55555c;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}   /* 길면 잘리지 않고 다음 줄로 (01/02) */
+.sg-bi .ln+.ln{margin-top:2px}
 /* 오른쪽 버튼 막대는 흰 칸 바로 위에 붙이기 */
 .l6 .sg-rb{top:auto!important;bottom:calc(var(--bbh) + var(--dbh,0px) + 6px)}
 
