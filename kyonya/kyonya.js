@@ -60,7 +60,7 @@
       go(); if(!did && document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); }
     function need(){ var nl=newsList(); if(!base || window.Kyn || (!document.querySelector('pre.kyn') && !nl)) return;
       document.documentElement.classList.add('ky-hold'); if(nl) nl.classList.add('nz-wait'); setTimeout(function(){ document.documentElement.classList.remove('ky-hold'); if(nl) nl.classList.remove('nz-wait'); },2500);   // 못 불러와도 2.5초 뒤엔 그냥 보여요
-      var v='?v=1221a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
+      var v='?v=0102a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-news.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-news.js'+v; document.body.appendChild(sc); return true; }
     soon(need);
     /* 🧪 연구실(研究室) 목록·글이면 연구실 화면 파일을 불러요 */
