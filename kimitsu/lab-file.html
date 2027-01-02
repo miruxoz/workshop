@@ -140,6 +140,7 @@ body{--fd:#7c6855;--fd2:#6b5947;--fl:#5e4c3c;--ac:#f7a9cf;--ac2:#e57aae;--mt:#ef
   .lf-rxp:not(.lf-mv) .fl{transform:none!important;transform-style:flat;transition:none}
   .lf-rxp:not(.lf-mv) .bc{transform:none;visibility:hidden}
   .lf-rxp.flip:not(.lf-mv) .bc{visibility:visible}
+  .lf-rxp.flip:not(.lf-mv) .fl{transform:translateX(-100%)!important}   /* 다 넘어간 자리 = 왼쪽 모서리 기준으로 왼쪽으로 한 장만큼 (3D 로 넘긴 것과 같은 곳) */
   .lf-rxp.flip:not(.lf-mv) .fc{visibility:hidden}
 }
 .lf-rxp .fc,.lf-rxp .bc{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;padding:12px 14px 24px;border:1px solid rgba(0,0,0,.12);box-shadow:2px 3px 0 rgba(0,0,0,.07)}
