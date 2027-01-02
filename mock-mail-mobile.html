@@ -46,7 +46,8 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .mmm-ph .kym-tb button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;font-size:10px;line-height:1.3;white-space:nowrap}
 .mmm-ph .kym-tb button i{font-style:normal;font-size:13px}
 .mmm-ph .kym-tb .sp{display:none}
-.mmm-ph .kym-tb input{grid-column:1/-1;width:100%;height:30px;padding:0 10px;font-size:16px}   /* 16px = 아이폰 확대 방지 */
+.mmm-ph .kym-tb input{grid-column:1/-1;width:133.34%;height:36px;margin-bottom:-9px;padding:0 12px;font-size:16px;transform:scale(.75);transform-origin:0 0}
+/* ↑ 글자는 16px(아이폰이 눌러도 확대 안 함) · 칸째로 75%로 줄여서 보이는 글씨 = 12px */
 /* 목록 칸 */
 .mmm-ph .kym-view{padding:12px 12px 18px;border-width:1px}
 .mmm-ph .kym-vt{display:flex;align-items:baseline;gap:6px;margin-bottom:8px;cursor:pointer}
@@ -93,8 +94,18 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
 .kym-drw ul{list-style:none;margin:0;padding:0 0 6px}
 .kym-drw li{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:12.5px;cursor:pointer;color:#000;
   text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff}
-.kym-drw li.on{background:rgba(255,255,255,.8);color:var(--kd);box-shadow:inset 3px 0 0 var(--kd)}
-.kym-drw li em{margin-left:auto;font-style:normal;font-size:10px;min-width:18px;padding:0 5px;line-height:16px;text-align:center;color:#fff;background:var(--kd);text-shadow:none}
+.kym-drw li em{margin-left:auto;font-style:normal;font-size:10px;text-align:center;text-shadow:none}
+/* A: PC랑 같은 점선 밑줄 + 동그란 테두리 배지 */
+.mmm-sA .kym-drw li.on{background:rgba(255,255,255,.78);color:var(--kd);text-decoration:underline dotted;text-underline-offset:3px}
+.mmm-sA .kym-drw li em{min-width:18px;height:18px;line-height:16px;padding:0 4px;border-radius:99px;color:var(--kd);background:#fff;border:1px solid var(--kd)}
+/* B: 둥근 알약 칸 + 연한 알약 배지 */
+.mmm-sB .kym-drw li{margin:1px 10px;padding:8px 12px;border-radius:99px;border:1px solid transparent}
+.mmm-sB .kym-drw li.on{background:#fff;border-color:var(--kl);color:var(--kd)}
+.mmm-sB .kym-drw li em{padding:0 7px;line-height:16px;border-radius:99px;color:var(--kd);background:var(--kl)}
+/* C: ♡ 표시 + 쿨핑크 동그라미 배지 */
+.mmm-sC .kym-drw li.on{background:rgba(255,255,255,.7);color:var(--kd)}
+.mmm-sC .kym-drw li.on:after{content:"♡";order:-1;margin-right:-4px;color:#e07fa3;font-size:11px}
+.mmm-sC .kym-drw li em{min-width:17px;height:17px;line-height:17px;padding:0 4px;border-radius:99px;color:#fff;background:#e889ad}
 .kym-drw .ln{height:0;margin:4px 14px;border-top:1px dashed var(--sh)}
 .kym-drw .kym-quota{display:flex;margin:6px 16px 0;text-shadow:none}
 .kym-drw .kym-ad{display:block;margin:14px 12px 14px}
@@ -105,6 +116,7 @@ html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
   <div class="mmm-row"><b>화면</b><button data-k="v" data-v="list" class="on">📋 목록</button><button data-k="v" data-v="read">📖 메일 읽기</button><button data-k="v" data-v="empty">✉ 빈 폴더</button></div>
   <div class="mmm-row"><b>서랍</b><button data-k="d" data-v="0" class="on">닫힘</button><button data-k="d" data-v="1">☰ 열림</button></div>
   <div class="mmm-row"><b>목록 모양</b><button data-k="l" data-v="card" class="on">카드 두 줄</button><button data-k="l" data-v="table">지금 표</button></div>
+  <div class="mmm-row"><b>폴더 표시</b><button data-k="s" data-v="A" class="on">A 점선 밑줄 · 테두리 배지</button><button data-k="s" data-v="B">B 둥근 칸 · 알약 배지</button><button data-k="s" data-v="C">C ♡ · 핑크 배지</button></div>
   <div class="mmm-row"><b>테마</b><button data-k="t" data-v="sky" class="on">☁ 하늘 (쿄헤이)</button><button data-k="t" data-v="pk">💗 분홍 (세이)</button></div>
 </div>
 
@@ -137,12 +149,12 @@ const M=[
  {f:'시노자키 타케루',s:'친스코 맛있었습니까',p:'감사합니다. 다음에도 사 오겠습니다.',d:'2/1'},
  {f:'모르는 사람',s:'☆축☆ 당첨되셨습니다!! 지금 바로 확인',p:'',d:'1/31',tg:['sp','광고']}
 ];
-const S={v:'list',d:'0',l:'card',t:'sky'};
+const S={v:'list',d:'0',l:'card',t:'sky',s:'A'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function draw(){
   const host=document.getElementById('kyMail'), pk=S.t==='pk', me=pk?'sei':'kyohei', L=S.v==='empty'?[]:M;
   host.className='kym '+(pk?'kym-pk':'kym-sky');
-  document.getElementById('ph').className='mmm-ph mmm-'+S.l+(S.d==='1'?' kym-on':'');
+  document.getElementById('ph').className='mmm-ph mmm-'+S.l+' mmm-s'+S.s+(S.d==='1'?' kym-on':'');
   const fold=F.map((f,i)=>`<li class="${i===0?'on':''}">${f[1]} ${f[2]}${f[3]&&S.v!=='empty'?'<em>'+f[3]+'</em>':''}</li>${i===3?'<li class="ln" style="padding:0"></li>':''}`).join('');
   const cards=`<ul class="kym-cards">${L.map(m=>`<li class="${m.n?'new':''}"><input type="checkbox"><span class="st">${m.st?'★':'☆'}</span><span class="fr">${esc(m.f)}</span><time>${m.d}</time><span class="sj">${m.tg?`<span class="kym-tag ${m.tg[0]}">${m.tg[1]}</span>`:''}${esc(m.s)}</span>${m.p?`<span class="pv">${esc(m.p)}</span>`:''}</li>`).join('')}</ul>`;
   const table=`<table class="kym-list"><thead><tr><th class="c0"></th><th class="c1">☆</th><th class="c2">보낸 사람</th><th class="c3">제목</th><th class="c4">날짜</th></tr></thead><tbody>${L.map(m=>`<tr class="${m.n?'new':''}"><td class="c0"><input type="checkbox"></td><td class="c1">${m.st?'★':'☆'}</td><td class="c2">${esc(m.f)}</td><td class="c3">${m.tg?`<span class="kym-tag ${m.tg[0]}">${m.tg[1]}</span>`:''}${esc(m.s)}</td><td class="c4">${m.d}</td></tr>`).join('')}</tbody></table>`;
