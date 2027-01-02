@@ -121,7 +121,8 @@
     ids.forEach(function(r){ all=all.concat(rooms[r]); }); all.sort(function(a,b){ return a.day<b.day?-1:1; });
     var lastC=all[all.length-1], lastM=lastC?lastMsg([lastC]):{}, clock=lastM.t||'21:00', today=lastC?lastC.date:[2014,1,1];
     var unread=lastC?lastC.msgs.length:0, cur=opt.room||ids[0];
-    ids.sort(function(a,b){ var x=rooms[a], y=rooms[b], A=x.length?x[x.length-1].day:'', B=y.length?y[y.length-1].day:''; return A<B?1:A>B?-1:0; });   // 최근 대화한 방이 위
+    var lastKey=function(r){ var cs=rooms[r]; if(!cs.length) return ''; var t=(lastMsg([cs[cs.length-1]]).t||'').match(/(\d{1,2}):(\d{2})/); return cs[cs.length-1].day+' '+(t?('0'+t[1]).slice(-2)+':'+t[2]:'00:00'); };
+    ids.sort(function(a,b){ var A=lastKey(a), B=lastKey(b); return A<B?1:A>B?-1:0; });   // 최근 대화한 방이 위 (날짜 → 마지막 메시지 시각)
     cur=opt.room||ids[0];
     var roomRow=function(r){ var cs=rooms[r], lm=lastMsg(cs), who=members(r), n=dmOf(r)?0:who.length;
       if(!who.length) who=Object.keys(AV);
