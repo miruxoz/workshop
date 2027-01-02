@@ -39,7 +39,7 @@
   const act = to => to.startsWith('@') ? `data-pop="${to.slice(1)}"` : to.startsWith('#') ? `data-go="${to.slice(1)}"` : to === '!' ? 'data-soon="1"' : `href="${to}"`;
   const tag = to => /^[@#!]/.test(to) ? 'button' : 'a';
   const li = it => `<${tag(it[3])} class="hm-li" ${act(it[3])}><i>${I(it[0])}</i><b>${hop(it[1])}</b><small>${esc(it[2])}</small></${tag(it[3])}>`;
-  const lst = (k, home) => `<div${home ? ' class="hm-book"' : ''}><div class="hm-lb hm-pp">${GROUPS[k].name} <em>${GROUPS[k].en}</em></div><div class="hm-cd hm-lst hm-pp">${GROUPS[k].items.filter(it => !(home && it[3] === 'inbox.html')).map(li).join('')}</div></div>`;   // 홈 책장 칸: 우편함은 위젯에 있어서 빼요
+  const lst = (k, home) => `<div${home ? ' class="hm-book"' : ''}><div class="hm-lb hm-pp">${GROUPS[k].name} <em>${GROUPS[k].en}</em></div><div class="hm-cd hm-lst hm-pp">${GROUPS[k].items.filter(it => !(home && ['inbox.html', 'excerpt.html', 'excerpt-line.html'].includes(it[3]))).map(li).join('')}</div></div>`;   // 홈 책장 칸: 우편함(위젯에 있음) · 발췌 · 라인 발췌(위 큰 카드·책장 탭에 있음)는 빼요
   const quick = () => `<div><div class="hm-lb hm-pp">빠른 메뉴 <em>quick</em></div><div class="hm-cp4 hm-pp">${QUICK.map(q => `<button class="hm-cd hm-cp" ${act(q[3])}><i>${I(q[0])}</i><b>${hop(q[1])}</b><small>${q[2]}</small><span>${q[4]}</span></button>`).join('')}</div></div>`;
   const row = (it, to) => `<${tag(to)} class="hm-cd hm-row hm-pp" ${act(to)}><i>${I(it[0])}</i><div><b>${hop(it[1])}</b><span>${esc(it[2] || '')}</span></div><span class="btn">${to === '!' ? '준비 중' : '열기'}</span></${tag(to)}>`;
 
