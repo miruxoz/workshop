@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 · 📮 발행 대기함</title>
+<link rel="stylesheet" href="kyonya/kyonya-news.css">
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+:root{--sky:#8fbbe0;--sky-d:#6f9fc9;--sky-bg:#e7f1fa;--sky-pale:#f4f9fd;--line:#d3e4f3;--mute:#8a96a3;--pink:#d987a8;--pink-bg:#fbe9f1;--pink-pale:#fff6fa}
+html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+button,input,select,textarea{font:12px Mona12,sans-serif;color:#000}
+.pqm-bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.pqm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pqm-row b{font-weight:normal;color:#999;width:62px}
+.pqm-bar button{padding:5px 10px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer}
+.pqm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.pqm-stage{display:flex;justify-content:center;padding:22px 12px 40px}
+.pqm-dev{width:100%;max-width:720px}
+.pqm-dev.m{max-width:390px}
+.pqm-note{max-width:720px;margin:0 auto 50px;padding:0 14px;color:#888;line-height:1.9}
+
+/* ---------- 대기함 ---------- */
+.pq-hd{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.pq-hd h2{margin:0;font:normal 17px Mona12}
+.pq-today{margin-left:auto;display:flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--sky-pale);font-size:11px;color:var(--sky-d)}
+.pq-today i{width:70px;height:6px;border-radius:99px;background:#fff;border:1px solid var(--line);overflow:hidden;position:relative}
+.pq-today i b{position:absolute;left:0;top:0;bottom:0;background:var(--sky)}
+.pq-today.warn{background:var(--pink-pale);border-color:#efc3d6;color:var(--pink)}
+.pq-today.warn i b{background:var(--pink)}
+.pq-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.pq-add{padding:8px 16px;border:1px solid #efc3d6;border-radius:99px;background:var(--pink-bg);color:#b85a85;cursor:pointer}
+.pq-add:hover{filter:brightness(.98)}
+.pq-q{flex:1;min-width:140px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;outline:0}
+.pq-f{display:flex;gap:4px}
+.pq-f button{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:11px;color:var(--mute)}
+.pq-f button.on{background:var(--sky-bg);color:var(--sky-d)}
+
+/* 날짜 묶음 */
+.pq-day{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.pq-dh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--sky-pale);border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.pq-dh .d{font-size:14px}
+.pq-dh .w{font-size:10.5px;color:var(--mute)}
+.pq-dh .n{margin-left:auto;font-size:10.5px;color:var(--sky-d)}
+.pq-dh .n.all{color:#4fa56b}
+.pq-dh .ar{color:var(--mute);transition:transform .2s}
+.pq-day.shut .pq-dh .ar{transform:rotate(-90deg)}
+.pq-day.shut .pq-list{display:none}
+.pq-day.done .pq-dh{background:#f6faf7}
+/* 글 한 줄 */
+.pq-it{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px dashed #e6eef6;transition:background .15s,opacity .2s}
+.pq-it:first-child{border-top:0}
+.pq-it:hover{background:#fafcfe}
+.pq-ty{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--sky-bg)}
+.pq-ty.news{background:#fff4dc}.pq-ty.kyo{background:#e6f2ea}.pq-ty.jn{background:#fbe9f1}.pq-ty.ch{background:#efe9fb}.pq-ty.lab{background:#eee}
+.pq-mn{flex:1;min-width:0;cursor:pointer}
+.pq-mn b{display:block;font-weight:normal;font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-mn small{display:flex;gap:8px;font-size:10.5px;color:var(--mute);margin-top:1px}
+.pq-mn small .cat{color:var(--sky-d)}
+.pq-bt{flex:none;display:flex;gap:5px}
+.pq-bt button{padding:5px 9px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:11px;white-space:nowrap}
+.pq-bt button:hover{background:var(--sky-pale)}
+.pq-bt button.cp{background:var(--sky-bg);border-color:#bcd7ee;color:#3f72a0}
+.pq-ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #cfdeec;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;padding:0}
+.pq-it.up .pq-ck{background:#7cc596;border-color:#7cc596}
+.pq-it.up{opacity:.45}
+.pq-it.up .pq-mn b{text-decoration:line-through;text-decoration-color:#aaa}
+.dn2 .pq-it.up{display:none}
+.nocat .pq-mn small .cat{display:none}
+/* 표 모양 (폰에서 버튼 아래로) */
+@media(max-width:560px){.pq-it{flex-wrap:wrap}.pq-bt{width:100%;padding-left:40px}.pq-bt button{flex:1}}
+.pqm-dev.m .pq-it{flex-wrap:wrap}.pqm-dev.m .pq-bt{width:100%;padding-left:40px;box-sizing:border-box}.pqm-dev.m .pq-bt button{flex:1}
+
+/* ---------- 넣기 창 ---------- */
+.pq-ov{position:fixed;inset:0;z-index:80;background:rgba(40,60,80,.28);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto}
+.pq-box{width:100%;max-width:560px;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,90,120,.18)}
+.pq-bh{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.pq-bh button{margin-left:auto;border:0;background:none;font-size:15px;cursor:pointer;color:var(--mute)}
+.pq-bb{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pq-bb label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--mute)}
+.pq-bb input,.pq-bb select,.pq-bb textarea{padding:8px 10px;border:1px solid var(--line);border-radius:10px;outline:0;background:#fff;box-sizing:border-box;width:100%}
+.pq-bb textarea{min-height:150px;resize:vertical;line-height:1.7}
+.pq-two{display:flex;gap:10px}.pq-two>*{flex:1;min-width:0}
+.pq-tys{display:flex;flex-wrap:wrap;gap:6px}
+.pq-tys button{padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.pq-tys button.on{background:var(--sky-bg);border-color:#bcd7ee;color:#3f72a0}
+.pq-hint{font-size:10.5px;color:#a0aab4;line-height:1.6}
+.pq-bf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.pq-bf button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.pq-bf button.go{background:var(--pink-bg);border-color:#efc3d6;color:#b85a85}
+
+/* ---------- 미리보기 (블로그처럼) ---------- */
+.pq-pv{max-width:720px}
+.pq-pvb{padding:0;background:#fff}
+.pq-pvbar{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pq-pvbar button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:11px}
+.pq-pvbar button.cp{background:var(--sky-bg);border-color:#bcd7ee;color:#3f72a0}
+.pq-blog{padding:20px 18px 30px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.4)),url(https://miruxoz.github.io/workshop/pattern/star-w.jpg) 0 0/220px auto,#fff}
+.pq-blog .awn{height:36px;margin:-20px -18px 18px;background:url(https://miruxoz.github.io/workshop/pattern/awning-p.png) 0 0/237px 36px repeat-x}
+.pq-lg-t{text-align:center;margin:0 0 6px;font-size:15px}
+.pq-lg-i{text-align:center;color:#5b84a8;font-size:10.5px;margin-bottom:20px}
+.pq-lg p{margin:0 0 22px;line-height:1.85;font-size:13px;text-align:justify;word-break:break-word;overflow-wrap:anywhere}
+.pq-lg .n{color:#878787}
+.pq-lg .tr{color:#555}
+.pq-sg{margin:0 auto 26px;max-width:340px;border:1px solid #dcdce0;border-radius:14px;padding:14px;background:#f4f9fd;font-size:11px;line-height:1.7;color:#555}
+.pq-sg b{font-weight:normal;color:#5b84a8}
+.pq-kb{border:1px solid #c9d9e8;background:#fff;font-size:12px}
+.pq-kb .fc{padding:4px 10px;background:linear-gradient(#fafafa,#e9e9e9);border-bottom:1px solid #cfcfcf;font-size:10px;color:#555}
+.pq-kb .fc b{font-weight:normal;color:#e86a1a}
+.pq-kb .hd{padding:16px;background:#f3f8fc;border-bottom:1px solid #c9d9e8;font-size:16px}
+.pq-kb .db{margin:16px 16px 6px;padding:4px 8px;background:#dbe8f4;font-size:11px}
+.pq-kb .et{margin:10px 16px;font-size:14px}
+.pq-kb p{margin:0 16px 14px;line-height:2}
+</style>
+</head>
+<body>
+<div class="pqm-bar">
+  <div class="pqm-row"><b>올린 글</b><button data-g="dn" data-v="1">흐리게 남기기</button><button data-g="dn" data-v="2">숨기기</button></div>
+  <div class="pqm-row"><b>카테고리</b><button data-g="ct" data-v="1">보이기</button><button data-g="ct" data-v="0">숨기기</button></div>
+  <div class="pqm-row"><b>화면</b><button data-g="d" data-v="pc">🖥 PC</button><button data-g="d" data-v="m">📱 폰</button></div>
+</div>
+<div class="pqm-stage"><div class="pqm-dev" id="dev"></div></div>
+<div class="pqm-note">
+  · <b>📮 발행 대기함</b> = 티스토리에 올릴 글을 작중 날짜별로 모아 두는 곳 · 깃허브 보관함에 저장돼서 폰에서도 꺼내 올려요<br>
+  · <b>＋ 글 넣기</b> = 대기함에서 바로 붙여 넣기 (종류 · 날짜는 글에서 자동으로 읽고, 고칠 수 있어요) · 작업대 편집 · 뉴스 · 관찰일지 페이지에도 「📮 넣기」 버튼이 생겨요<br>
+  · 줄마다 [제목 복사] [내용 복사] · 동그라미를 누르면 ✅ 올림 · 오른쪽 위 「오늘 올린 글」 이 8개부터 분홍으로 바뀌어요 (10개 제한 조심)<br>
+  · 제목을 누르면 블로그처럼 미리보기 (진짜로 만들 땐 블로그 스킨 파일로 그대로 그려요 · 시안에선 로그 · 쿄헤이 블로그는 비슷한 모양, 뉴스는 진짜 기사 모양)<br>
+  · 시안 속 글은 예시예요 (저장 안 돼요)
+</div>
+<script src="kyonya/kyonya-news.js"></script>
+<script>
+(function(){
+  var TY={log:['📖','로그','log'],news:['📰','뉴스','news'],kyo:['📓','쿄헤이 블로그','kyo'],jn:['🐱','관찰일지','jn'],ch:['💬','401ch','ch'],lab:['🔒','기밀문서','lab'],etc:['📄','기타','etc']};
+  var CATS={log:'アーカイブ/LOVE♡SAFE!',news:'にゃにゃニュース',kyo:'ブログ/恭平の日記',jn:'研究室',ch:'401ch',lab:'研究室',etc:''};
+  var Q=[ // 예시
+    {id:1,ty:'log',d:[2,4],t:'{02/04} 흑당 타르트의 행방',c:'[ T463 | 2014.02.04(화) | 08:05 | ☀️ | 오키나와 숙소 호텔 로비 | ♀️ | 🔵 ]\n📖 시점: 쿄헤이 |  🏃 일정: 오전 훈련 출발 전 집합\n\n푹 자고 일어나 한결 개운한 얼굴로 로비에 내려온 세이를 보자, 어젯밤 버스에서 한 약속이 떠올랐다.\n\n쿄헤이 | 「ほら、約束のやつ」\n(자, 약속한 거)',up:1},
+    {id:2,ty:'news',d:[2,4],t:'【速報】桜庭、キャンプ初日から全開',c:'[뉴스]\n[분야] スポーツ\n[신문사] 横浜スポーツ\n[제목] 【速報】桜庭、キャンプ初日から全開\n[제목번역] 사쿠라바, 캠프 첫날부터 전력\n[날짜] 2014.02.04\n[본문]\n横浜ブルーウィングスの桜庭恭平投手が、沖縄キャンプ初日から力強い投球を見せた。\n[댓글]\n名無し | 今年こそやってくれ\n[401ch] 【悲報】桜庭、また女子マネにタルト買ってた',up:0},
+    {id:3,ty:'kyo',d:[2,4],t:'キャンプ4日目',c:'날짜: 2014.02.04\n날씨: 맑음\n기분: まあまあ\n제목: キャンプ4日目\n---\n朝、タルトを渡した。反応は……まあ、悪くなかった。\n---',up:0},
+    {id:4,ty:'log',d:[2,5],t:'{02/05} 비 오는 실내 연습장',c:'[ T464 | 2014.02.05(수) | 14:20 | ☔ | 실내 연습장 | ♀️ | 🔵 ]\n\n창밖으로 빗소리가 그치지 않았다.',up:0},
+    {id:5,ty:'jn',d:[2,5],t:'세이 관찰일지 2月 5日',c:'관찰일지\n관찰 일자: 2014년 2월 5일\n제목: 2月 5日 우산을 같이 쓴 날',up:0},
+    {id:6,ty:'ch',d:[2,5],t:'【悲報】桜庭、女子マネと相合傘',c:'[2ch]\n1 名無しさん ...',up:0}
+  ];
+  var st={dn:'1',ct:'1',d:'pc',f:'all',q:'',shut:{},today:7};
+  var E=function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var YJ='일월화수목금토';
+  var toast=function(m){ var t=document.createElement('div'); t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:99;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid #d3e4f3;box-shadow:0 4px 12px rgba(0,0,0,.1);font:12px Mona12'; document.body.appendChild(t); setTimeout(function(){ t.remove(); },1400); };
+
+  function draw(){
+    var dev=document.getElementById('dev'); dev.className='pqm-dev'+(st.d==='m'?' m':'')+(st.dn==='2'?' dn2':'')+(st.ct==='0'?' nocat':'');
+    var L=Q.filter(function(x){ return (st.f==='all'||(st.f==='left'?!x.up:x.up)) && (!st.q || (x.t+x.c).indexOf(st.q)>-1); });
+    var days={}, keys=[]; L.forEach(function(x){ var k=x.d[0]+'/'+x.d[1]; if(!days[k]){ days[k]=[]; keys.push(k); } days[k].push(x); });
+    keys.sort(function(a,b){ var A=a.split('/'), B=b.split('/'); return (A[0]-B[0])||(A[1]-B[1]); });
+    var warn=st.today>=8;
+    dev.innerHTML='<div class="pq-hd"><h2>📮 발행 대기함</h2><span class="pq-today'+(warn?' warn':'')+'">오늘 올린 글 <i><b style="width:'+Math.min(100,st.today*10)+'%"></b></i> '+st.today+' / 10</span></div>'+
+      '<div class="pq-tools"><button class="pq-add" data-a="add">＋ 글 넣기</button><input class="pq-q" id="q" placeholder="🔍 제목 · 내용으로 찾기" value="'+E(st.q)+'">'+
+      '<div class="pq-f">'+[['all','전체'],['left','안 올린 것'],['done','올린 것']].map(function(f){ return '<button data-f="'+f[0]+'" class="'+(st.f===f[0]?'on':'')+'">'+f[1]+'</button>'; }).join('')+'</div></div>'+
+      (keys.length?keys.map(function(k){ var it=days[k], dn=it.filter(function(x){ return x.up; }).length, d=it[0].d, wd=new Date(2014,d[0]-1,d[1]).getDay();
+        return '<div class="pq-day'+(st.shut[k]?' shut':'')+(dn===it.length?' done':'')+'"><div class="pq-dh" data-day="'+k+'"><span class="ar">▾</span><span class="d">'+d[0]+'/'+d[1]+'</span><span class="w">('+YJ.charAt(wd)+')</span><span class="n'+(dn===it.length?' all':'')+'">'+(dn===it.length?'✅ 다 올림':dn+' / '+it.length+' 올림')+'</span></div><div class="pq-list">'+
+          it.map(function(x){ var t=TY[x.ty]; return '<div class="pq-it'+(x.up?' up':'')+'" data-id="'+x.id+'"><button class="pq-ck" data-a="up" title="올렸어요">'+(x.up?'✓':'')+'</button><span class="pq-ty '+t[2]+'">'+t[0]+'</span>'+
+            '<div class="pq-mn" data-a="pv"><b>'+E(x.t)+'</b><small><span>'+t[1]+'</span><span class="cat">📂 '+E(CATS[x.ty])+'</span></small></div>'+
+            '<div class="pq-bt"><button class="cp" data-a="ct">제목 복사</button><button class="cp" data-a="cc">내용 복사</button><button data-a="ed" title="고치기">✏️</button></div></div>'; }).join('')+'</div></div>'; }).join('')
+        :'<div style="text-align:center;color:#aaa;padding:40px 0">대기 중인 글이 없어요 ♡</div>');
+    [].forEach.call(document.querySelectorAll('.pqm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
+    var qi=document.getElementById('q'); qi.oninput=function(){ st.q=qi.value; var p=qi.selectionStart; draw(); var n=document.getElementById('q'); n.focus(); n.setSelectionRange(p,p); };
+  }
+  function guess(c){ c=c||''; if(/^\s*\[뉴스\]/m.test(c)) return 'news'; if(/^\s*\[2ch\]/mi.test(c)) return 'ch'; if(/^\s*(세이\s*)?관찰\s*일지/m.test(c)) return 'jn'; if(/^\s*기밀\s*문서/m.test(c)) return 'lab'; if(/^\s*날짜\s*[:：]/m.test(c)&&/^\s*제목\s*[:：]/m.test(c)) return 'kyo'; if(/\[\s*T\d+\s*\|/.test(c)||/^.+\s\|\s「/m.test(c)) return 'log'; return 'etc'; }
+  function gdate(t,c){ var m=(t||'').match(/[{【]\s*(\d{1,2})\D(\d{1,2})/)||(c||'').match(/20\d\d\D+(\d{1,2})\D+(\d{1,2})/); return m?[+m[1],+m[2]]:null; }
+  function gtitle(c,ty){ var m; if(ty==='news'&&(m=c.match(/^\s*\[제목\]\s*(.+)$/m))) return m[1]; if(ty==='kyo'&&(m=c.match(/^\s*제목\s*[:：]\s*(.+)$/m))) return m[1]; if(ty==='jn'&&(m=c.match(/^\s*제목\s*[:：]\s*(.+)$/m))) return '세이 관찰일지 '+m[1]; return ''; }
+  function addBox(x){
+    var ed=!!x; x=x||{ty:'log',t:'',c:'',d:null};
+    var ov=document.createElement('div'); ov.className='pq-ov';
+    ov.innerHTML='<div class="pq-box"><div class="pq-bh">'+(ed?'✏️ 고치기':'📮 글 넣기')+'<button data-x>✕</button></div><div class="pq-bb">'+
+      '<label>내용 (AI 답변 · 작업대에서 복사한 글 그대로)<textarea id="ac" placeholder="붙여 넣으면 종류 · 날짜 · 제목을 알아서 채워요">'+E(x.c)+'</textarea></label>'+
+      '<div><div class="pq-hint" style="margin-bottom:5px">종류</div><div class="pq-tys">'+Object.keys(TY).map(function(k){ return '<button data-ty="'+k+'" class="'+(x.ty===k?'on':'')+'">'+TY[k][0]+' '+TY[k][1]+'</button>'; }).join('')+'</div></div>'+
+      '<div class="pq-two"><label>제목<input id="at" value="'+E(x.t)+'" placeholder="티스토리에 쓸 제목"></label><label style="flex:none;width:110px">작중 날짜<input id="ad" value="'+(x.d?x.d[0]+'/'+x.d[1]:'')+'" placeholder="2/4"></label></div>'+
+      '<div class="pq-hint">💡 로그 제목의 {02/04} · 뉴스 [날짜] · 블로그 날짜: 에서 작중 날짜를 읽어요 · 못 읽으면 직접 적어 주세요</div></div>'+
+      '<div class="pq-bf"><button data-x>취소</button><button class="go" data-go>'+(ed?'저장':'📮 대기함에 넣기')+'</button></div></div>';
+    document.body.appendChild(ov);
+    var ty=x.ty, $=function(s){ return ov.querySelector(s); };
+    var sync=function(){ [].forEach.call(ov.querySelectorAll('[data-ty]'),function(b){ b.classList.toggle('on',b.dataset.ty===ty); }); };
+    $('#ac').oninput=function(){ var c=this.value; ty=guess(c); sync(); if(!$('#at').value) $('#at').value=gtitle(c,ty); var d=gdate($('#at').value,c); if(d&&!$('#ad').value) $('#ad').value=d[0]+'/'+d[1]; };
+    $('#at').oninput=function(){ var d=gdate(this.value,''); if(d) $('#ad').value=d[0]+'/'+d[1]; };
+    ov.onclick=function(e){
+      if(e.target===ov||e.target.closest('[data-x]')){ ov.remove(); return; }
+      var b=e.target.closest('[data-ty]'); if(b){ ty=b.dataset.ty; sync(); return; }
+      if(e.target.closest('[data-go]')){ var m=$('#ad').value.match(/(\d{1,2})\D(\d{1,2})/); if(!m){ toast('작중 날짜를 적어 주세요 (예: 2/4)'); return; }
+        var o=ed?x:{id:Date.now(),up:0}; o.ty=ty; o.t=$('#at').value.trim()||'(제목 없음)'; o.c=$('#ac').value; o.d=[+m[1],+m[2]]; if(!ed) Q.push(o);
+        ov.remove(); draw(); toast(ed?'✏️ 고쳤어요':'📮 '+o.d[0]+'/'+o.d[1]+' 에 넣었어요'); }
+    };
+    setTimeout(function(){ $('#ac').focus(); },30);
+  }
+  function preview(x){
+    var ov=document.createElement('div'); ov.className='pq-ov';
+    var body='';
+    if(x.ty==='news' && window.Kyn) body='<div class="kyn-wrap">'+Kyn.render(x.c)+'</div>';
+    else if(x.ty==='kyo'){ var ls=x.c.split('\n'), parts=x.c.split(/^-{3,}$/m), txt=(parts[1]||x.c).trim();
+      body='<div class="pq-kb"><div class="fc"><b>ブログ</b> 新着記事 | ブログランキング</div><div class="hd">kyo41のブログ</div><div class="db">2014年'+x.d[0]+'月'+x.d[1]+'日</div><div class="et">'+E(x.t)+'</div>'+txt.split(/\n\n+/).map(function(p){ return '<p>'+E(p).replace(/\n/g,'<br>')+'</p>'; }).join('')+'</div>'; }
+    else { var c=x.c.split('\n'), sg=[], rest=[]; c.forEach(function(l){ (/^\[\s*T\d+|^📖|^💗/.test(l.trim())?sg:rest).push(l); });
+      body='<div class="pq-blog"><div class="awn"></div><div class="pq-lg-t">'+E(x.t)+'</div><div class="pq-lg-i">'+E(CATS[x.ty])+'</div><div class="pq-lg">'+
+        (sg.length?'<div class="pq-sg"><b>🎮 상태창</b><br>'+sg.map(E).join('<br>')+'<br><span style="color:#aaa">(진짜로 만들 땐 게임 화면 상태창 그대로)</span></div>':'')+
+        rest.join('\n').trim().split(/\n\n+/).map(function(p){ var h=E(p).replace(/\n/g,'<br>').replace(/\(([^)]*)\)/g,'<span class="tr">($1)</span>'); return '<p class="'+(/\|\s*「/.test(p)?'':'n')+'">'+h+'</p>'; }).join('')+'</div></div>'; }
+    ov.innerHTML='<div class="pq-box pq-pv"><div class="pq-bh">👀 블로그 미리보기 · '+TY[x.ty][0]+' '+TY[x.ty][1]+'<button data-x>✕</button></div>'+
+      '<div class="pq-pvbar"><button class="cp" data-c="t">제목 복사</button><button class="cp" data-c="c">내용 복사</button><button data-c="up">'+(x.up?'↩ 안 올린 걸로':'✅ 올렸어요')+'</button></div><div class="pq-pvb">'+body+'</div></div>';
+    document.body.appendChild(ov);
+    ov.onclick=function(e){ if(e.target===ov||e.target.closest('[data-x]')){ ov.remove(); return; }
+      var b=e.target.closest('[data-c]'); if(!b) return;
+      if(b.dataset.c==='t') toast('📋 제목 복사했어요'); else if(b.dataset.c==='c') toast('📋 내용 복사했어요'); else { x.up=x.up?0:1; st.today+=x.up?1:-1; ov.remove(); draw(); } };
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.pqm-bar button'); if(b){ st[b.dataset.g]=b.dataset.v; draw(); return; }
+    if(e.target.closest('.pq-ov')) return;
+    if(e.target.closest('[data-a=add]')){ addBox(); return; }
+    var f=e.target.closest('[data-f]'); if(f){ st.f=f.dataset.f; draw(); return; }
+    var dh=e.target.closest('[data-day]'); if(dh){ var k=dh.dataset.day; st.shut[k]=!st.shut[k]; draw(); return; }
+    var it=e.target.closest('.pq-it'); if(!it) return; var x=Q.filter(function(q){ return q.id==it.dataset.id; })[0], a=e.target.closest('[data-a]'); if(!a) return;
+    var A=a.dataset.a;
+    if(A==='up'){ x.up=x.up?0:1; st.today+=x.up?1:-1; draw(); if(x.up) toast('✅ 올렸어요!'); }
+    else if(A==='ct'){ toast('📋 제목 복사했어요'); }
+    else if(A==='cc'){ toast('📋 내용 복사했어요'); }
+    else if(A==='ed'){ addBox(x); }
+    else if(A==='pv'){ preview(x); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
