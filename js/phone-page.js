@@ -42,6 +42,43 @@
 - HTML·마크다운 서식 없이 일반 텍스트로, 전체를 코드블록 하나에 넣어 출력
 - 다음 표현 사용 금지: 4차원, 순한 4차원, 궤적 계산, 필드 디렉터, 빙썅`;
 
+  /* 💌 갠톡 (쿄헤이 ↔ 한 사람) · 【상대】 = 복사할 때 고른 캐릭터 이름으로 바뀌어요 */
+  const OOC_DM = `[OOC] 쿄헤이 갠톡 출력
+지금까지의 로그 이후 시점, 쿄헤이와 【상대】의 LINE 1:1 대화를 아래 형식 그대로 출력. 아래 형식의 시간은 예시임.
+
+형식 (첫 줄은 반드시 「【상대】 갠톡」):
+【상대】 갠톡
+날짜: 2014년 ○월 ○일 (요일)
+---
+[21:15] 이름 | 「일본어 원문」
+(한국어 번역)
+
+이름 | 「같은 분에 이어서 보낸 메시지는 시간 없이」
+(한국어 번역)
+
+[21:16] 이름 | (사진: 무엇이 찍혔는지)
+
+[21:18] 이름 | (스티커: 어떤 스티커인지)
+---
+
+규칙:
+- 이번 응답은 위 형식의 코드블록 하나만 출력. HUD·상태창·레포트·인터뷰·후기 등 채팅 밖의 내용은 앞뒤 어디에도 출력 금지
+- 대화하는 사람: 쿄헤이, 【상대】 (둘만. 다른 사람은 등장하지 않음)【설명】
+- 누가 먼저 보내도 됨. 2014년 그 시점에 두 사람이 실제로 주고받을 법한 용건·잡담으로 자연스럽게 시작
+- 한 사람이 메시지를 연달아 여러 개 보내도 됨 (실제 LINE처럼 짧게 끊어 보내기)
+- 세이는 이 방에 없음. 세이의 대사·행동·생각은 쓰지 않음 (두 사람이 세이 이야기를 하는 건 OK)
+- 호칭·말투는 유저노트 규칙을 따를 것. 쿄헤이는 갠톡에서도 본심을 쉽게 드러내지 않고, 상대와의 관계에 맞는 평소 태도를 유지할 것
+- 이모지·카오모지: 료와 이쿠토는 절대 쓰지 않음 (글자만). 레이는 카오모지를 자주 씀. 쿄헤이는 카오모지, 이모지 둘 다 자주 씀. 나머지는 자유
+- 일본어 원문에 한국어를 섞지 말고, 번역은 자연스러운 한국어 구어로
+- 메시지 사이는 빈 줄 하나. 시각은 [시:분]으로 메시지 맨 앞에 붙이되, 직전 메시지와 분이 바뀔 때만 붙이고 같은 분 안의 메시지는 시간 없이 씀. 시각은 앞으로만 흐름
+- 서술문 없이 채팅만. 대화가 자연스럽게 끝날 때까지. 같은 농담이나 반응 반복 금지
+- 각자 말투·성격 유지, 2014년 일본 폰 느낌
+- HTML·마크다운 서식 없이 일반 텍스트로, 전체를 코드블록 하나에 넣어 출력
+- 다음 표현 사용 금지: 4차원, 순한 4차원, 궤적 계산, 필드 디렉터, 빙썅`;
+  // 방 멤버 줄에 괄호로 적어 둔 그 사람 설명 (예: 키타가와(매니저 · 소심)) → OOC 에 같이
+  const descOf = n => { let d = ''; Object.values(rooms()).some(R => { const m = String(R.who || '').match(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[(（]([^)）]*)[)）]')); if (m) { d = m[1].trim(); return true; } }); return d; };
+  const oocDm = n => { const d = descOf(n); return OOC_DM.replace(/【상대】/g, n).replace('【설명】', d ? `\n- ${n}: ${d}` : ''); };
+
   /* 방에 맞춰 OOC 채우기 (첫 줄 이름 · 멤버 줄) */
   const ooc = r => { const R = rooms()[r] || {}, t = R.title || '블루윙스 단톡';
     return OOC_T.replace(/블루윙스 단톡/g, t).replace(/블루윙스 LINE 단체방/, t.replace(/\s*단톡$/, '') + ' LINE 단체방').replace(/- 멤버: .*/, '- 멤버: ' + (R.who || '')); };
@@ -157,6 +194,7 @@
   };
   $('phClear').onclick = () => { $('phIn').value = ''; check(); state('phState', ''); };
   $('phOoc').onclick = async () => { await copyText(ooc($('phOocRoom').value)); toast('📋 단톡 OOC 복사했어요'); };
+  $('phDm').onclick = async () => { const n = $('phDmWho').value; if (!n) return toast('갠톡할 캐릭터를 골라 주세요'); toast(await copyText(oocDm(n)) ? `💌 ${n} 갠톡 OOC 복사했어요` : '⚠️ 복사 실패'); };
   $('phRoom').onchange = check;
 
   /* ---------- ⚙ 폰 설정 (프사 · 방) ---------- */
@@ -175,6 +213,9 @@
       <div class="rf"><span>방 코드: ${esc(k)}${LIST.some(x => x.room === k) ? ` · 단톡 ${LIST.filter(x => x.room === k).length}개` : ''}</span>${k === 'bw' ? '' : '<button class="btn white mini" data-del>🗑 방 지우기</button>'}</div></div>`).join('');
     const opts = Object.keys(R).map(k => `<option value="${esc(k)}">${esc(R[k].title || R[k].name || k)}</option>`).join('');
     ['phOocRoom', 'phRoom'].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (v && R[v]) $(id).value = v; });
+    const dv = $('phDmWho').value, ps = people().filter(n => !/^(쿄헤이|세이|나|user)$/.test(n));   // 갠톡 상대 (쿄헤이 · 세이 빼고)
+    $('phDmWho').innerHTML = '<option value="">💌 갠톡할 캐릭터 고르기</option>' + ps.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    if (dv && ps.includes(dv)) $('phDmWho').value = dv;
   }
   function readSet() {
     const av = {}; document.querySelectorAll('#phAvs .ph-av').forEach(el => { const u = el.querySelector('input').value.trim(); if (u) av[el.dataset.n] = u; });
