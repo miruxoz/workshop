@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💡 아이디어 · 하늘 줄무늬 스크롤바</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+.scm-bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scm-bar b{font-weight:normal;color:#999;margin-right:4px}
+.scm-bar button{font:12px Mona12;padding:5px 11px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer;color:#000}
+.scm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.scm-wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:28px 14px 60px}
+.scm-box{width:300px;height:320px;overflow-y:scroll;border:1px solid #ddd;border-radius:10px;padding:16px 18px;box-sizing:border-box;line-height:1.9;background:#fff}
+.scm-box h4{margin:0 0 8px;font-weight:normal;color:#c2558f}
+.scm-note{max-width:680px;margin:0 auto 40px;padding:0 14px;color:#888;line-height:1.9}
+
+/* ① 쿨핑크 알약 */
+.sc1 ::-webkit-scrollbar,.sc1::-webkit-scrollbar{width:10px;height:10px}
+.sc1 ::-webkit-scrollbar-track{background:#fdf3f8;border-radius:99px}
+.sc1 ::-webkit-scrollbar-thumb{background:#f2bcd6;border-radius:99px;border:2px solid #fdf3f8}
+.sc1 ::-webkit-scrollbar-thumb:hover{background:#e79cc0}
+/* ② 하늘 줄무늬 */
+.sc2 ::-webkit-scrollbar{width:11px}
+.sc2 ::-webkit-scrollbar-track{background:repeating-linear-gradient(180deg,#fff 0 6px,#eef6fc 6px 12px);border-left:1px solid #dcebf7}
+.sc2 ::-webkit-scrollbar-thumb{background:#bcdcf3;border:1px solid #9fc8e8;border-radius:6px}
+.sc2 ::-webkit-scrollbar-thumb:hover{background:#a6d0ee}
+/* ③ 하트 손잡이 (분홍 막대 + 가운데 하트) */
+.sc3 ::-webkit-scrollbar{width:12px}
+.sc3 ::-webkit-scrollbar-track{background:#fff;border-left:1px solid #f3dbe7}
+.sc3 ::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid #fff;background:#f7c6dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 8.6 1.4 5.2C.2 4 .6 2 2.3 1.8 3.4 1.6 4.3 2.3 5 3.2 5.7 2.3 6.6 1.6 7.7 1.8 9.4 2 9.8 4 8.6 5.2Z' fill='%23fff'/%3E%3C/svg%3E") center/7px no-repeat}
+/* ④ 레트로 창 (2000년대 윈도) */
+.sc4 ::-webkit-scrollbar{width:14px}
+.sc4 ::-webkit-scrollbar-track{background:#f7f0f4;border-left:1px solid #e3cfd9}
+.sc4 ::-webkit-scrollbar-thumb{background:#fbe3ef;border:1px solid #d7a9c0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #eec3d7}
+.sc4 ::-webkit-scrollbar-button:single-button{display:block;height:14px;background:#fbe3ef;border:1px solid #d7a9c0}
+.sc4 ::-webkit-scrollbar-button:single-button:vertical:decrement{background:#fbe3ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5 8 6.5Z' fill='%23c2558f'/%3E%3C/svg%3E") center/8px no-repeat}
+.sc4 ::-webkit-scrollbar-button:single-button:vertical:increment{background:#fbe3ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5Z' fill='%23c2558f'/%3E%3C/svg%3E") center/8px no-repeat}
+/* 파이어폭스만 (크롬은 scrollbar-color 를 쓰면 모양 꾸밈이 꺼져요) */
+@supports not selector(::-webkit-scrollbar){
+.sc1 *{scrollbar-color:#f2bcd6 #fdf3f8}
+.sc2 *{scrollbar-color:#bcdcf3 #eef6fc}
+.sc3 *{scrollbar-color:#f7c6dc #fff}
+.sc4 *{scrollbar-color:#fbe3ef #f7f0f4}
+}
+</style></head>
+<body class="sc2">
+<div class="scm-bar"><b>스크롤바</b>
+  <button data-v="1">① 쿨핑크 알약</button><button data-v="2" class="on">② 하늘 줄무늬</button><button data-v="3">③ 하트 손잡이</button><button data-v="4">④ 레트로 창</button>
+</div>
+<div class="scm-wrap">
+  <div class="scm-box"><h4>♡ 글 상자 속 스크롤</h4><div class="scm-t"></div></div>
+  <div class="scm-box" style="width:220px"><h4>☆ 좁은 칸</h4><div class="scm-t"></div></div>
+</div>
+<div class="scm-note">
+  · 💡 보관 (01/02): 블로그엔 ④ 레트로 창을 썼고, ② 하늘 줄무늬도 귀여워서 남겨 둠 · 나머지는 비교용<br>
+  · 상자 안을 스크롤해서 보세요 · 고르면 블로그 화면 전체(오른쪽 큰 스크롤바)와 글 상자 · 목록 칸 스크롤바가 다 이 모양이 돼요<br>
+  · 숨겨 둔 곳(왼쪽 메뉴 · 업데이트 로그 등)은 그대로 숨김<br>
+  · 📱 아이폰 · 안드로이드 폰은 스크롤바 모양을 바꿀 수 없어서 폰에선 원래대로 보여요 (PC 크롬 · 엣지 · 웨일 · 파이어폭스는 적용)<br>
+  · 파이어폭스는 색만 바뀌고 알약·하트·화살표 모양은 안 나와요
+</div>
+<script>
+var T='';for(var i=1;i<=14;i++)T+='<p>'+i+'. 라커룸 안의 공기가 겨울 바닷바람보다 더 차갑게 가라앉아 있었다. 시끄럽고, 어딘가 나사 하나씩은 빠져 있지만.</p>';
+document.querySelectorAll('.scm-t').forEach(function(x){x.innerHTML=T;});
+document.querySelector('.scm-bar').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  document.body.className='sc'+b.dataset.v; this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  // 화면 전체 스크롤바도 같이 바뀌게 다시 그리기
+  document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){document.documentElement.style.overflow='';});};
+</script>
+</body></html>

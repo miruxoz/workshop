@@ -1596,3 +1596,16 @@ body.ky-arc .la-post .la-nav{border-top:0!important}
 body.ky-arc .la-post .la-nav .toc{display:none!important}
 /* 로그 글 맨 아래 이전 글 · 다음 글 줄 통째로 없애기 (01/02) */
 body.ky-arc .la-post .la-nav{display:none!important}
+/* ==================== 🖱 귀여운 스크롤바 ④ 레트로 창 (01/02 · 시안 mock-scrollbar.html) ====================
+   PC 크롬·엣지·웨일 · 폰은 바꿀 수 없어서 원래대로 · 숨겨 둔 곳(scrollbar-width:none)은 그대로 숨김 */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#f7f0f4;border-left:1px solid #e3cfd9}
+::-webkit-scrollbar-thumb{background:#fbe3ef;border:1px solid #d7a9c0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #eec3d7}
+::-webkit-scrollbar-thumb:hover{background:#f8d3e5}
+::-webkit-scrollbar-corner{background:#f7f0f4}
+::-webkit-scrollbar-button:single-button{display:block;width:14px;height:14px;background-color:#fbe3ef;border:1px solid #d7a9c0;background-position:center;background-size:8px;background-repeat:no-repeat}
+::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5 8 6.5Z' fill='%23c2558f'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5Z' fill='%23c2558f'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M6.5 2 3.5 5 6.5 8Z' fill='%23c2558f'/%3E%3C/svg%3E")}
+::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 2 6.5 5 3.5 8Z' fill='%23c2558f'/%3E%3C/svg%3E")}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#f2c4da #f7f0f4}}   /* 파이어폭스는 색만 */
