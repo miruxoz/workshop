@@ -428,6 +428,16 @@ window.Journal = Journal;   // 작업대·보관함(converter.js)에서 찾을 �
     const title = (d ? `{${+d[2]}/${+d[3]}} ` : '') + (r.meta.title || (d ? `${+d[2]}月 ${+d[3]}日` : '관찰일지'));
     toast(await copyText(title) ? '🏷 ' + title : '복사 실패…');
   });
+  // 📮 발행 대기함에 넣기 (연구실용 원문 그대로)
+  if ($('jnQueue')) $('jnQueue').addEventListener('click', async () => {
+    const t = $('jnIn').value.replace(/\r/g, '').split('\n').filter(l => !/^\s*```/.test(l)).join('\n').trim();
+    if (!t) return toast('아직 일지 글이 없어요');
+    if (typeof PQ === 'undefined') return toast('대기함을 못 불러왔어요');
+    const body = /^(세이\s*)?관찰\s*일지/.test(t) ? t : '관찰일지\n' + t;
+    const r = Journal.parse(t), d = (r.meta.date || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    const title = (d ? `{${+d[2]}/${+d[3]}} ` : '') + (r.meta.title || (d ? `${+d[2]}月 ${+d[3]}日` : '관찰일지'));
+    await PQ.quick({ ty: 'jn', t: title, c: body, d: d ? [+d[2], +d[3]] : null });
+  });
   $('jnCopy').addEventListener('click', async () => { if (!$('jnOut').value) return toast('아직 결과가 없어요'); toast(await copyText($('jnOut').value) ? '📋 복사했어요 ♡' : '복사 실패… 직접 선택해서 복사해 주세요'); });
   const ask = (msg, ok) => Modal.open({ html: esc(msg), buttons: [{ label: '그만', value: false, cls: 'white' }, { label: ok, value: true, cls: 'pink', primary: true }] });
   $('jnSample').addEventListener('click', async () => { if ($('jnIn').value.trim() && !(await ask('지금 쓴 글을 예시로 바꿀까요?', '바꾸기'))) return; $('jnIn').value = JOURNAL_SAMPLE; run(); });

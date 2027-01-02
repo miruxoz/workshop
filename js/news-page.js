@@ -118,6 +118,12 @@
     const x = picked(); if (!x) return toast('아직 기사가 없어요');
     const t = postTitle(x); toast(await copyText(t) ? '📋 ' + t : '복사 실패…');
   });
+  if ($('nwQueue')) $('nwQueue').addEventListener('click', async () => {   // 📮 발행 대기함
+    const x = picked(); if (!x) return toast('아직 기사가 없어요');
+    if (typeof PQ === 'undefined') return toast('대기함을 못 불러왔어요');
+    const m = String(x.date || '').match(/\d{4}\D+(\d{1,2})\D+(\d{1,2})/);
+    await PQ.quick({ ty: 'news', t: postTitle(x), c: Kyn.toText(x), d: m ? [+m[1], +m[2]] : null });
+  });
   function to2ch(x) {
     store.setJson('2ch.handoff', { news: bare(x.title), thread: x.ch || '', fresh: true, at: Date.now() });
     location.href = '2ch.html';

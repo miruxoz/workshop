@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>♡ ろぐ こうぼう ♡ 발행 대기함</title>
+  <link rel="stylesheet" href="css/site.css?v=0101b">
+<link rel="stylesheet" href="css/desk.css?v=1230i">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작업실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+.pq-sync{font-size:11px;color:var(--mute);margin:0 0 10px}
+.pq-sync.bad{color:#c0392b}
+.pq-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.pq-today{margin-left:auto;display:flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--sky-line);border-radius:99px;background:var(--sky-pale);font-size:11px;color:var(--sky-d)}
+.pq-today i{width:70px;height:6px;border-radius:99px;background:#fff;border:1px solid var(--sky-line);overflow:hidden;position:relative}
+.pq-today i b{position:absolute;left:0;top:0;bottom:0;background:var(--sky)}
+.pq-today.warn{background:var(--pink-pale);border-color:#efc3d6;color:var(--pink)}
+.pq-today.warn i b{background:var(--pink)}
+.pq-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.pq-tools .tx{flex:1;min-width:150px}
+.pq-f{display:flex;gap:4px}
+.pq-f button{font:11px var(--dk-font);padding:6px 11px;border:1px solid var(--sky-line);border-radius:99px;background:#fff;cursor:pointer;color:var(--mute)}
+.pq-f button.on{background:var(--sky-bg);color:var(--sky-d);border-color:#b9d6ef}
+.pq-day{margin:0 0 12px;border:1px solid var(--sky-line);border-radius:16px;background:#fff;overflow:hidden}
+.pq-dh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--sky-pale);border-bottom:1px solid var(--sky-line);cursor:pointer;user-select:none}
+.pq-dh .d{font-size:14px;color:var(--ink)}
+.pq-dh .w{font-size:10.5px;color:var(--mute)}
+.pq-dh .n{margin-left:auto;font-size:10.5px;color:var(--sky-d)}
+.pq-dh .n.all{color:#4fa56b}
+.pq-dh .ar{color:var(--mute);transition:transform .2s;font-size:11px}
+.pq-day.shut .pq-dh{border-bottom:0}
+.pq-day.shut .pq-dh .ar{transform:rotate(-90deg)}
+.pq-day.shut .pq-list{display:none}
+.pq-day.done .pq-dh{background:#f5faf6}
+.pq-it{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px dashed #e6eef6;transition:background .15s}
+.pq-it:first-child{border-top:0}
+.pq-it:hover{background:#fafcfe}
+.pq-ty{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--sky-bg)}
+.pq-ty.news{background:#fff4dc}.pq-ty.kyo{background:#e6f2ea}.pq-ty.sei,.pq-ty.jn{background:#fbe9f1}.pq-ty.ch{background:#efe9fb}.pq-ty.lab{background:#eee}
+.pq-mn{flex:1;min-width:0;cursor:pointer}
+.pq-mn b{display:block;font-weight:normal;font-size:13px;line-height:1.5;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-mn small{display:block;font-size:10.5px;color:var(--mute);margin-top:1px}
+.pq-bt{flex:none;display:flex;gap:5px}
+.pq-bt button{font:11px var(--dk-font);padding:5px 10px;border:1px solid var(--sky-line);border-radius:99px;background:#fff;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.pq-bt button.cp{background:var(--sky-bg);border-color:#b9d6ef}
+.pq-bt button:hover{filter:brightness(.98)}
+.pq-ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #cfdeec;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;padding:0}
+.pq-it.up .pq-ck{background:#7cc596;border-color:#7cc596}
+.pq-it.up{opacity:.45}
+.pq-it.up .pq-mn b{text-decoration:line-through;text-decoration-color:#aaa}
+.pq-empty{text-align:center;color:var(--mute);padding:34px 0;font-size:12px;line-height:1.9}
+@media(max-width:600px){.pq-it{flex-wrap:wrap}.pq-bt{width:100%;padding-left:74px;box-sizing:border-box}.pq-bt button{flex:1}}
+/* 넣기 창 */
+.pq-ed{display:flex;flex-direction:column;gap:10px}
+.pq-ed label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--mute)}
+.pq-ed textarea{min-height:170px}
+.pq-two{display:flex;gap:10px}.pq-two>*{flex:1;min-width:0}
+.pq-tys{display:flex;flex-wrap:wrap;gap:6px}
+.pq-tys button{font:11.5px var(--dk-font);padding:6px 11px;border:1px solid var(--sky-line);border-radius:99px;background:#fff;cursor:pointer;color:var(--ink)}
+.pq-tys button.on{background:var(--sky-bg);border-color:#b9d6ef}
+.pq-hint{font-size:10.5px;color:#a0aab4;line-height:1.6}
+/* 미리보기 */
+.md-box.pq-pv{max-width:760px!important;width:calc(100vw - 24px)!important}
+.md-box .pq-ed{min-width:min(520px,calc(100vw - 60px))}
+.pq-pvbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pq-pvf{display:block;width:100%;height:min(70vh,760px);border:1px solid var(--sky-line);border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <main class="main">
+    <section class="win">
+      <div class="win-t pink"><span>📮 발행 대기함 <small>티스토리에 올릴 글 · 작중 날짜별</small></span><button class="btn mini pink" id="pqAdd">＋ 글 넣기</button></div>
+      <div class="win-b">
+        <p class="pq-sync" id="pqSync"></p>
+        <div class="pq-top"><span style="font-size:11px;color:var(--mute)">줄을 누르면 블로그처럼 미리보기 · 동그라미 = ✅ 올렸어요</span><span class="pq-today" id="pqToday"></span></div>
+        <div class="pq-tools"><input class="tx" id="pqQ" placeholder="🔍 제목 · 내용으로 찾기">
+          <div class="pq-f" id="pqF"><button data-f="all" class="on">전체</button><button data-f="left">안 올린 것</button><button data-f="done">올린 것</button></div></div>
+        <div id="pqList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/common.js?v=1222p"></script>
+<script src="js/desk-icons.js?v=0102a"></script>
+<script src="js/desk.js?v=0102a"></script>
+<script src="js/repo.js"></script>
+<script src="js/vault.js?v=1221a"></script>
+<script src="js/meta.js"></script>
+<script src="js/labsync.js?v=1221a"></script>
+<script src="js/post-queue-lib.js?v=0102a"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const YJ = '일월화수목금토', TY = PQ.TY;
+  let L = PQ.list(), f = 'all', q = '', shut = store.json('pq.shut', {}) || {};
+  const save = () => store.setJson(PQ.KEY, L);
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return L.filter(x => x.up && x.upAt >= +d).length; };
+  const stripTags = s => String(s || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+  function render() {
+    const n = today(), tEl = $('pqToday');
+    tEl.className = 'pq-today' + (n >= 8 ? ' warn' : '');
+    tEl.innerHTML = `오늘 올린 글 <i><b style="width:${Math.min(100, n * 10)}%"></b></i> ${n} / 10`;
+    const Q = L.filter(x => (f === 'all' || (f === 'left' ? !x.up : x.up)) && (!q || (x.t + ' ' + stripTags(x.c)).toLowerCase().includes(q)));
+    const days = {}; Q.forEach(x => { const k = x.d ? x.d[0] + '/' + x.d[1] : '?'; (days[k] = days[k] || []).push(x); });
+    const keys = Object.keys(days).sort((a, b) => { if (a === '?') return -1; if (b === '?') return 1; const A = a.split('/'), B = b.split('/'); return (A[0] - B[0]) || (A[1] - B[1]); });
+    // 다 올린 날짜는 맨 아래로
+    const allUp = k => days[k].every(x => x.up);
+    keys.sort((a, b) => allUp(a) - allUp(b));
+    $('pqList').innerHTML = keys.length ? keys.map(k => {
+      const it = days[k].slice().sort((a, b) => (a.up - b.up) || (a.at - b.at)), dn = it.filter(x => x.up).length, all = dn === it.length;
+      const d = it[0].d, wd = d ? new Date(2014, d[0] - 1, d[1]).getDay() : -1;
+      return `<div class="pq-day${shut[k] ? ' shut' : ''}${all ? ' done' : ''}"><div class="pq-dh" data-day="${k}"><span class="ar">▾</span><span class="d">${k === '?' ? '날짜 없음' : k}</span>${wd >= 0 ? `<span class="w">(${YJ.charAt(wd)})</span>` : ''}<span class="n${all ? ' all' : ''}">${all ? '✅ 다 올림' : dn + ' / ' + it.length + ' 올림'}</span></div><div class="pq-list">` +
+        it.map(x => { const t = TY[x.ty] || TY.etc; return `<div class="pq-it${x.up ? ' up' : ''}" data-id="${x.id}"><button class="pq-ck" data-a="up" title="올렸어요">${x.up ? '✓' : ''}</button><span class="pq-ty ${x.ty}">${t[0]}</span>` +
+          `<div class="pq-mn" data-a="pv"><b>${E(x.t)}</b><small>${t[1]}</small></div>` +
+          `<div class="pq-bt"><button class="cp" data-a="ct">제목 복사</button><button class="cp" data-a="cc">내용 복사</button><button data-a="ed" title="고치기">✏️</button></div></div>`; }).join('') + '</div></div>';
+    }).join('') : `<div class="pq-empty">${L.length ? '찾는 글이 없어요' : '대기 중인 글이 없어요 ♡<br>「＋ 글 넣기」 또는 작업대 · 뉴스 · 관찰일지의 「📮 넣기」 로 넣어 주세요'}</div>`;
+  }
+
+  /* 작은 창 (공용 Modal 모양 그대로 · 버튼 onClick 이 false 를 돌려주면 안 닫혀요) */
+  function dlg({ title, body, buttons = [], cls = '' }) {
+    const ov = document.createElement('div'); ov.className = 'md-overlay';
+    ov.innerHTML = `<div class="md-box ${cls}" role="dialog" aria-modal="true">${window.MD_DECO || ''}<div class="md-t"><span>${title}</span><button class="md-x" aria-label="닫기">✕</button></div><div class="md-b"></div><div class="md-f">${buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${E(b.label)}</button>`).join('')}</div></div>`;
+    ov.querySelector('.md-b').appendChild(body); document.body.appendChild(ov);
+    const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+    ov.querySelector('.md-x').onclick = close;
+    ov.querySelectorAll('.md-f button').forEach(btn => btn.onclick = async () => { const b = buttons[+btn.dataset.i]; if (b.onClick && (await b.onClick()) === false) return; close(); });
+    document.addEventListener('keydown', onKey);
+    return { close };
+  }
+
+  function editor(x) {
+    const ed = !!x; x = x || { ty: 'log', t: '', c: '', d: null };
+    let ty = x.ty;
+    const box = document.createElement('div'); box.className = 'pq-ed';
+    box.innerHTML = `<label>내용 <span class="pq-hint">AI 답변 · 작업대에서 복사한 글 그대로 (HTML 도 돼요)</span><textarea class="tx" id="eC" placeholder="붙여 넣으면 종류 · 제목 · 날짜를 알아서 채워요">${E(x.c)}</textarea></label>
+      <div><div class="pq-hint" style="margin-bottom:5px">종류</div><div class="pq-tys">${Object.keys(TY).map(k => `<button type="button" data-ty="${k}" class="${ty === k ? 'on' : ''}">${TY[k][0]} ${TY[k][1]}</button>`).join('')}</div></div>
+      <div class="pq-two"><label>제목<input class="tx" id="eT" value="${E(x.t === '(제목 없음)' ? '' : x.t)}" placeholder="티스토리에 쓸 제목"></label><label style="flex:none;width:100px">작중 날짜<input class="tx" id="eD" value="${x.d ? x.d[0] + '/' + x.d[1] : ''}" placeholder="2/4"></label></div>
+      <div class="pq-hint">💡 제목의 {02/04} · 뉴스 [날짜] · 블로그 날짜: · 상태창 2014.02.04 에서 작중 날짜를 읽어요</div>`;
+    const q$ = s => box.querySelector(s);
+    const sync = () => box.querySelectorAll('[data-ty]').forEach(b => b.classList.toggle('on', b.dataset.ty === ty));
+    q$('#eC').oninput = () => { const c = q$('#eC').value; ty = PQ.guess(c); sync(); if (!q$('#eT').value) q$('#eT').value = PQ.title(c, ty); const d = PQ.date(q$('#eT').value, c); if (d && !q$('#eD').value) q$('#eD').value = d[0] + '/' + d[1]; };
+    q$('#eT').oninput = () => { const d = PQ.date(q$('#eT').value, ''); if (d) q$('#eD').value = d[0] + '/' + d[1]; };
+    box.addEventListener('click', e => { const b = e.target.closest('[data-ty]'); if (b) { ty = b.dataset.ty; sync(); } });
+    dlg({ title: ed ? '✏️ 고치기' : '📮 글 넣기', body: box,
+      buttons: [...(ed ? [{ label: '🗑 지우기', cls: 'white', onClick: async () => { if (!(await Modal.confirm(`「${E(x.t)}」 을(를) 대기함에서 지울까요?`, { ok: '지울래요' }))) return false; L = L.filter(y => y !== x); save(); render(); toast('지웠어요'); } }] : []),
+        { label: '취소', cls: 'white' },
+        { label: ed ? '저장' : '📮 넣기', cls: 'pink', onClick: () => {
+          const c = q$('#eC').value; if (!c.trim()) { toast('내용을 붙여 넣어 주세요'); return false; }
+          const m = q$('#eD').value.match(/(\d{1,2})\D+(\d{1,2})/); if (!m) { toast('작중 날짜를 적어 주세요 (예: 2/4)'); return false; }
+          const o = ed ? x : { id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), up: 0, at: Date.now() };
+          o.ty = ty; o.c = c; o.t = q$('#eT').value.trim() || '(제목 없음)'; o.d = [+m[1], +m[2]];
+          if (!ed) L.push(o); save(); render(); toast(ed ? '✏️ 고쳤어요' : `📮 ${o.d[0]}/${o.d[1]} 에 넣었어요`);
+        } }] });
+    setTimeout(() => q$('#eC').focus(), 40);
+  }
+
+  /* 👀 블로그처럼 미리보기: 블로그 스킨 파일(kyonya/*.css · *.js)로 그 글 상자만 그려요 */
+  const CAT = { log: 'アーカイブ', news: 'にゃにゃニュース', kyo: 'ブログ/恭平の日記', sei: 'ブログ/せいの日記', jn: '研究室/観察日記', lab: '研究室/機密文書', ch: '401ch', cal: 'カレンダー', club: '同好会', etc: '' };
+  function pvDoc(x) {
+    const base = new URL('kyonya/', location.href).href, v = '?t=' + Math.floor(Date.now() / 600000);
+    const isHtml = /<(p|div|span|br|h\d|table|style)\b/i.test(x.c);
+    const inner = isHtml ? x.c : x.c.replace(/\r/g, '').split('\n').map(l => `<p>${l.trim() ? E(l) : '&nbsp;'}</p>`).join('');
+    const css = ['kyonya.css', 'kyonya-status.css', 'kyonya-news.css', 'kyonya-2ch.css', 'kyonya-lab.css', 'kyonya-blog.css'].map(f => `<link rel="stylesheet" href="${base}${f}${v}">`).join('');
+    const js = ['kyonya-status.js', 'kyonya-news.js', 'kyonya-2ch.js', 'kyonya-lab.js', 'kyonya-blog.js'].map(f => `<script src="${base}${f}${v}"><\/script>`).join('');
+    const arc = x.ty === 'log' || x.ty === 'etc';
+    // 블로그 kyonya.js 처럼: 첫 줄 표시를 보고 <pre class="…"> 로 (뉴스는 글 중간의 [뉴스] 부분만)
+    const kinds = `(function(){var KINDS=[[/^동호회\\s*(결성|활동)/,'club'],[/^(쿄헤이\\s*)?주간\\s*일정/,'cal-wk'],[/^기밀\\s*문서$/,'lab-kim'],[/^\\[뉴스\\]$/,'kyn'],[/^\\[2ch\\]$/i,'ch2'],[/^(쿄헤이\\s*)?학회\\s*논문/,'lab-pap'],[/^(쿄헤이\\s*)?실험\\s*보고서/,'lab-exp'],[/^(세이\\s*)?관찰\\s*일지/,'jn-raw']];
+      var b=document.querySelector('.la-body'), h=document.querySelector('.contents_style'); if(!b||!h) return;
+      var c=h.cloneNode(true); [].forEach.call(c.querySelectorAll('br'),function(x){x.replaceWith('\\n');}); [].forEach.call(c.querySelectorAll('p,div,li,h1,h2,h3,h4,pre'),function(x){x.append('\\n');});
+      var t=c.textContent.replace(/\\u00a0/g,' ').split('\\n').map(function(x){return x.replace(/\\s+$/,'');}).join('\\n'), first='';
+      t.split('\\n').some(function(l){ l=l.trim(); if(l&&!/^\`\`\`/.test(l)){ first=l; return true; } });
+      if(!/^\\[뉴스\\]$/.test(first)&&/^\\s*\\[뉴스\\]\\s*$/m.test(t)&&/^\\s*\\[제목\\]/m.test(t)){ var seg=[],on=false; t.split('\\n').forEach(function(x){ var y=x.trim(); if(/^\\[뉴스\\]$/.test(y)){on=true;seg.push(x);return;} if(on&&(/^\`\`\`/.test(y)||/^\\(?\\s*OOC\\s*:/i.test(y))){on=false;return;} if(on)seg.push(x); }); t=seg.join('\\n'); first='[뉴스]'; }
+      for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){ var pre=document.createElement('pre'); pre.className=KINDS[k][1]; pre.style.whiteSpace='pre-wrap'; pre.textContent=t.replace(/\\n{3,}/g,'\\n\\n').trim(); h.innerHTML=''; h.appendChild(pre); break; }
+      KY.PLAIN=function(el){ var c=el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'),function(x){x.replaceWith('\\n');}); [].forEach.call(c.querySelectorAll('p,div,li'),function(x){x.append('\\n');}); return c.textContent.replace(/\\u00a0/g,' '); };
+    })();`;
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base}">${css}
+      <style>body{margin:0;background:#fff}.not-home{max-width:760px;margin:0 auto}.pqv-t{text-align:center;margin:0 0 6px;font:15px entergal,Mona12,sans-serif}.pqv-c{text-align:center;margin:0 0 18px;font:10.5px Mona12;color:#5b84a8}
+      body.ky-arc .not-home>.la-post{border:0!important;border-radius:0!important;min-height:100vh;display:flex;flex-direction:column;--px:22px}body.ky-arc .not-home>.la-post>.ar-btm{margin-top:auto!important}</style></head>
+      <body id="tt-body-page" class="${arc ? 'ky-arc ar-post ar-full' : ''}"><div class="not-home"><article class="la-post la-tw">${arc ? '<div class="ar-awn"></div>' : ''}
+      <h2 class="tt pqv-t">${E(x.t)}</h2><div class="la-cat pqv-c">${E(CAT[x.ty] || '')}</div>
+      <div class="la-body"><div class="contents_style">${inner}</div></div>${arc ? '<div class="ar-btm"></div>' : ''}</article></div>
+      <script src="${base}kyonya-data.js${v}"><\/script><script>window.KY=window.KY||{};${kinds}<\/script>${js}</body></html>`;
+  }
+  function preview(x) {
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="pq-pvbar"><button class="btn mini" data-c="t">📋 제목 복사</button><button class="btn mini" data-c="c">📋 내용 복사</button><button class="btn mini white" data-c="up">${x.up ? '↩ 안 올린 걸로' : '✅ 올렸어요'}</button><button class="btn mini white" data-c="ed">✏️ 고치기</button></div><iframe class="pq-pvf" title="미리보기"></iframe>`;
+    const m = dlg({ title: `👀 ${(TY[x.ty] || TY.etc)[0]} ${E(x.t)}`, body: box, cls: 'pq-pv', buttons: [{ label: '닫기', cls: 'white' }] });
+    box.querySelector('iframe').srcdoc = pvDoc(x);
+    box.addEventListener('click', async e => { const b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === 't') toast(await copyText(x.t) ? '📋 제목 복사했어요' : '⚠️ 복사 실패');
+      else if (b.dataset.c === 'c') toast(await copyText(x.c) ? '📋 내용 복사했어요' : '⚠️ 복사 실패');
+      else if (b.dataset.c === 'up') { mark(x); closeModal(m); }
+      else if (b.dataset.c === 'ed') { closeModal(m); editor(x); } });
+  }
+  const closeModal = m => m.close();
+  function mark(x) { x.up = x.up ? 0 : 1; x.upAt = x.up ? Date.now() : 0; save(); render(); if (x.up) { const n = today(); toast(n >= 10 ? `✅ 올렸어요! 오늘 ${n}개째 — 내일 올려요 (ㅠㅠ)` : n >= 8 ? `✅ 올렸어요! 오늘 ${n}/10 · 조금만 더 조심 ♡` : '✅ 올렸어요!'); } }
+
+  $('pqAdd').onclick = () => editor();
+  $('pqQ').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+  $('pqF').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; $('pqF').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+  $('pqList').onclick = async e => {
+    const dh = e.target.closest('[data-day]'); if (dh) { const k = dh.dataset.day; shut[k] = !shut[k]; if (!shut[k]) delete shut[k]; store.setJson('pq.shut', shut); render(); return; }
+    const it = e.target.closest('.pq-it'); if (!it) return; const x = L.find(y => y.id === it.dataset.id); if (!x) return;
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'up') mark(x);
+    else if (a.dataset.a === 'ct') toast(await copyText(x.t) ? `📋 「${x.t}」 복사했어요` : '⚠️ 복사 실패');
+    else if (a.dataset.a === 'cc') toast(await copyText(x.c) ? '📋 내용 복사했어요 · 티스토리에 붙여 넣으세요 ♪' : '⚠️ 복사 실패');
+    else if (a.dataset.a === 'ed') editor(x);
+    else if (a.dataset.a === 'pv') preview(x);
+  };
+
+  render();
+  LabSync.create(PQ.FILE, [PQ.KEY], { onPulled: () => { L = PQ.list(); render(); } }).sync($('pqSync'));
+  window.addEventListener('storage', e => { if (e.key === PQ.KEY) { L = PQ.list(); render(); } });
+})();
+</script>
+<script src="js/widget.js?v=1220b"></script>
+</body>
+</html>

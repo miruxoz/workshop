@@ -521,6 +521,15 @@ const Steps = (() => {
   // 📸 메뉴의 「발췌하기」로 들어오면 바로 발췌 단계
   if (location.hash === '#excerpt') setTimeout(() => go(5), 0);
   window.addEventListener('hashchange', () => { if (location.hash === '#excerpt') go(5); });
+  // 📮 발행 대기함에 넣기 (post-queue.html · 작중 날짜별로 모아 두기)
+  if ($('cpQueue')) $('cpQueue').onclick = async () => {
+    const it = cur(); if (!it || typeof PQ === 'undefined') return;
+    const TYM = { main: 'log', journal: 'jn', exp: 'lab', pap: 'lab', kim: 'lab', cal: 'cal', club: 'club', news: 'news', ch2: 'ch', ooc: 'etc' };
+    const pt = Drawer.postTitle(it), name = (Drawer.fullTitle(it) || '').replace(/^\s*[{【｛][^}】｝]*[}】｝]\s*/, '').trim();
+    let t = pt && !pt.miss ? pt.t : '';
+    if (it.type === 'main' || !t.replace(/^\s*\{[^}]*\}\s*/, '').trim()) t = (t + ' ' + name).replace(/\s+/g, ' ').trim();
+    await PQ.quick({ ty: TYM[it.type], t, c: LogConverter.renderItem(it, Drawer.fullTitle(it)).html });
+  };
   $('cpCopy').onclick = async () => { const it = cur(); if (!it) return; toast(await copyText(LogConverter.renderItem(it, Drawer.fullTitle(it)).html) ? '📋 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사 실패'); };
   $('cpDone').onclick = () => { const it = cur(); if (!it) return; it.done = !it.done; Drawer.persist(); renderCopy(); toast(it.done ? '✓ UP♡ 도장 꾹!' : '↺ 안 올림으로 바꿨어요'); };
   $('cpVault').onclick = async () => {
