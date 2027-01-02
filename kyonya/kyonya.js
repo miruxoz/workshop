@@ -25,6 +25,13 @@
       if(b.querySelector('pre.kyn,pre.ch2,pre.jn-raw,pre.lab-exp,pre.lab-pap,pre.lab-kim,pre.cal-wk,pre.club')) continue;
       var t=plain(b), first='', ls=t.split('\n');
       for(var j=0;j<ls.length;j++){ var l=ls[j].trim(); if(l && !/^```/.test(l)){ first=l; break; } }
+      // 📰 로그를 통째로 붙여도: 글 중간에 [뉴스] 줄 + [제목] 줄이 있으면 그 [뉴스] 부분만 기사로 (01/02)
+      if(!/^\[뉴스\]$/.test(first) && /^\s*\[뉴스\]\s*$/m.test(t) && /^\s*\[제목\]/m.test(t)){
+        var seg=[], on=false; t.split('\n').forEach(function(x){ var y=x.trim();
+          if(/^\[뉴스\]$/.test(y)){ on=true; seg.push(x); return; }
+          if(on && (/^```/.test(y) || /^\(?\s*OOC\s*:/i.test(y))){ on=false; return; }
+          if(on) seg.push(x); });
+        if(seg.length){ t=seg.join('\n'); first='[뉴스]'; } }
       for(var k=0;k<KINDS.length;k++) if(KINDS[k][0].test(first)){
         var pre=document.createElement('pre'); pre.className=KINDS[k][1];
         if(KINDS[k][1]==='club') pre.style.cssText='white-space:pre-wrap;font:12px/1.9 Umdot12,sans-serif;background:none;border:0;padding:0;margin:0';
