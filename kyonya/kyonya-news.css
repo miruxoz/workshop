@@ -58,6 +58,11 @@
 body.nz-on .cols{grid-template-columns:minmax(0,1fr)}
 body.nz-on aside.right{display:none}
 body.nz-on .not-home{max-width:none}
+/* 뒤 체크 배경이 안 보이게 꽉: 본문 칸 양옆(16px · 폰 10px) · 위 · 푸터 위 틈까지 */
+body.nz-on .cols{margin-top:0}
+body.nz-on .nz{margin:0 -16px;border-width:0 0 1px}
+body.nz-on .ft{margin-top:0}
+@media (max-width:780px){body.nz-on .nz{margin:0 -10px}}
 body.nz-on .la-list{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0!important}
 body.nz-on .nz-main>.la-post{margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none}
 body.nz-on .nz-main>.la-post .la-tb{display:none}

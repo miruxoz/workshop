@@ -126,6 +126,7 @@
   if (window.__kynOnce2) return; window.__kynOnce2 = 1;
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var CAT = { 'スポーツ': ['スポーツ', 'sp'], 'エンター': ['エンタメ', 'en'], '生活': ['生活', 'lf'] };
+  var CATA = { 'エンタメ': 'エンター', 'エンタ': 'エンター', '芸能': 'エンター', '연예': 'エンター', '스포츠': 'スポーツ', '생활': '生活' };   // 분야 다른 이름
   var HD = { '속보': '', '비보': ' bi', '낭보': ' na', '速報': '', '悲報': ' bi', '朗報': ' na' };
   var YK = '日月火水木金土';
   var KY = window.KY || {}, NAME = (KY.CAT && KY.CAT.news) || 'にゃにゃニュース', BASE = '/category/' + encodeURIComponent(NAME);
@@ -142,10 +143,10 @@
     return [].map.call(root.querySelectorAll('.la-list li'), function (li) {
       var a = li.querySelector('a'); if (!a) return null;
       var sum = (li.querySelector('.sum') || {}).textContent || '';
-      var t = a.textContent.replace(/^🔒\s*/, '').trim(), hm = t.match(/^【([^】]+)】\s*/);
+      var t = a.textContent.replace(/^🔒\s*/, '').trim().replace(/^[{｛]\s*\d{1,2}\s*\/\s*\d{1,2}\s*[}｝]\s*/, ''), hm = t.match(/^【([^】]+)】\s*/);   // 글 제목 앞 {2/3} 는 떼요
       var dt = when(field(sum, '날짜')) || when((li.querySelector('.d') || {}).textContent);
       return { href: a.getAttribute('href'), title: hm ? t.slice(hm[0].length) : t, hd: hm ? hm[1] : '', lock: li.classList.contains('lock'),
-        cat: field(sum, '분야'), paper: field(sum, '신문사'), body: field(sum, '본문'), d: dt };
+        cat: CATA[field(sum, '분야')] || field(sum, '분야'), paper: field(sum, '신문사'), body: field(sum, '본문'), d: dt };
     }).filter(Boolean);
   }
   var newest = function (L) { return L.reduce(function (a, x) { return x.d && (!a || dkey(x.d) > dkey(a)) ? x.d : a; }, null); };
@@ -202,9 +203,9 @@
 
   /* ---------- 📰 기사 한 편 ---------- */
   function artHtml(x, sub) {
-    var c = CAT[x.cat] || [x.cat || '', ''], hm = String(x.title).match(/^【([^】]+)】\s*/), o = { hd: hm ? hm[1] : '', title: hm ? x.title.slice(hm[0].length) : x.title };
+    var ck = CATA[x.cat] || x.cat, c = CAT[ck] || [x.cat || '', ''], hm = String(x.title).match(/^【([^】]+)】\s*/), o = { hd: hm ? hm[1] : '', title: hm ? x.title.slice(hm[0].length) : x.title };
     var srch = function (t) { return '/search/' + encodeURIComponent(String(t).replace(/^【[^】]*】\s*/, '').trim()); };
-    return '<div class="nz-at"><div class="nz-bc"><a href="' + BASE + '">' + esc(NAME) + '</a>' + (c[0] ? ' › <a href="' + BASE + '/' + encodeURIComponent(x.cat) + '">' + esc(c[0]) + '</a>' : '') + ' › 기사</div>' +
+    return '<div class="nz-at"><div class="nz-bc"><a href="' + BASE + '">' + esc(NAME) + '</a>' + (c[0] ? ' › <a href="' + BASE + '/' + encodeURIComponent(ck) + '">' + esc(c[0]) + '</a>' : '') + ' › 기사</div>' +
       (c[1] ? '<span class="nz-cat ' + c[1] + '">' + esc(c[0]) + '</span>' : '') +
       '<h1>' + hdT(o) + esc(o.title) + '</h1>' + (x.ko ? '<p class="ko">' + esc(x.ko) + '</p>' : '') +
       '<div class="mt">' + (x.paper ? '<b>' + esc(x.paper) + '</b>' : '') + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + '</div>' +
