@@ -258,6 +258,7 @@ const Steps = (() => {
     if (mode === 'pen') paint();
     else if (mode === 'xp') markXp();
     else if (mode === 'erase') erase();
+    else if (mode === 'fav') favQuick();
   };
   body.addEventListener('mouseup', () => setTimeout(afterSelect, 0));
   body.addEventListener('touchend', () => setTimeout(afterSelect, 450));
@@ -275,11 +276,27 @@ const Steps = (() => {
     c.querySelectorAll('p, div, li, tr, h1, h2, h3, h4').forEach(x => x.append('\n'));
     return c.textContent;
   }
-  // 👆 보기 · ⭐ 즐겨찾기 모드에서 드래그하면 ⭐ 담기 버튼 (담으면 걸친 칸에 ⭐ 표시)
-  if (window.Fav) Fav.attach(body, favCtx, { when: () => mode === 'read' || mode === 'fav', done: (it, p) => {
-    const bs = blockList().filter(b => p.range.intersectsNode(b));
+  const markFav = range => {   // 걸친 칸에 ⭐ 표시 (그림만 있는 칸은 빼요)
+    const bs = blockList().filter(b => range.intersectsNode(b) && blockText(b).trim());
     if (bs.length) { bs.forEach(b => b.classList.add('fav')); save(true); }
-  } });
+  };
+  // 👆 보기 모드에서 드래그하면 ⭐ 담기 버튼 (담기 창이 떠요)
+  if (window.Fav) Fav.attach(body, favCtx, { when: () => mode === 'read', done: (it, p) => markFav(p.range) });
+  // ⭐ 즐겨찾기 모드: 드래그하면 창 없이 바로 담겨요 · 중간에 그림(이미지·GIF)이 있으면 빼고 글자만
+  function favQuick() {
+    if (!window.Fav) return;
+    const s = window.getSelection(); if (!s.rangeCount || s.isCollapsed) return;
+    const r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return;
+    const c = document.createElement('div'); c.appendChild(r.cloneContents());
+    c.querySelectorAll('img, picture, figure, svg, video, canvas, iframe').forEach(x => x.remove());
+    const text = Fav.clean(blockText(c));
+    if (!text) { toast('🖼 그림만 골랐어요 · 글자를 드래그해 주세요'); s.removeAllRanges(); return; }
+    const rc = r.cloneRange(); s.removeAllRanges();
+    if (Fav.has(text)) { markFav(rc); toast('⭐ 이미 담긴 글이에요'); return; }
+    Fav.add({ body: text, ...favCtx(), who: Fav.guessWho(text) });
+    markFav(rc);
+    toast(`⭐ 담았어요! (${Fav.all().length}개) · 고치기는 ⭐ 즐겨찾기 페이지에서`);
+  }
 
   /* ---------- 누르기 (코멘트·지우개·책갈피) ---------- */
   body.addEventListener('click', async e => {
@@ -291,14 +308,10 @@ const Steps = (() => {
       if (t) { unwrap(t); save(); }
       return;
     }
-    if (mode === 'fav') {   // ⭐ 즐겨찾기: 덩어리를 누르면 담기 창 · ⭐ 표시된 곳을 누르면 표시만 빼기
-      const b = blockOf(e.target); if (!b) return;
-      if (b.classList.contains('fav')) {
-        if (!await Modal.confirm('여기 ⭐ 표시를 뺄까요?<br><small>즐겨찾기에 담은 건 그대로 남아요 (지우려면 ⭐ 즐겨찾기 페이지에서)</small>', { ok: '표시 빼기' })) return;
-        b.classList.remove('fav'); save(true); toast('☆ 표시를 뺐어요'); return;
-      }
-      const it = await Fav.dialog({ body: blockText(b), ...favCtx() });
-      if (it) { b.classList.add('fav'); save(true); }
+    if (mode === 'fav') {   // ⭐ 즐겨찾기: 담기는 드래그로 · ⭐ 표시된 곳을 누르면 표시만 빼기
+      const b = blockOf(e.target); if (!b || !b.classList.contains('fav')) return;
+      if (!await Modal.confirm('여기 ⭐ 표시를 뺄까요?<br><small>즐겨찾기에 담은 건 그대로 남아요 (지우려면 ⭐ 즐겨찾기 페이지에서)</small>', { ok: '표시 빼기' })) return;
+      b.classList.remove('fav'); save(true); toast('☆ 표시를 뺐어요');
       return;
     }
     if (mode === 'bm') {
