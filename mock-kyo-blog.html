@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 · 쿄헤이 블로그 카테고리</title>
+<link rel="stylesheet" href="kyonya/kyonya-blog.css">
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+.kbm-bar{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.kbm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kbm-row b{font-weight:normal;color:#999;width:62px}
+.kbm-bar button{font:12px Mona12;padding:5px 10px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer;color:#000}
+.kbm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.kbm-stage{padding:24px 12px 30px}
+.kbm-stage .bb{max-width:860px}
+.kbm-stage.m .bb{max-width:390px}
+.kbm-note{max-width:760px;margin:0 auto 50px;padding:0 14px;color:#888;line-height:1.9}
+
+/* ---------- 위 메뉴 줄: ひとりごと · 百問百答 탭 ---------- */
+.bb-nav a{cursor:pointer;transition:color .15s}
+.bb-nav a:hover{color:var(--a)}
+.bb-nav a small{margin-left:3px;font-size:9.5px;color:#aaa}
+
+/* ---------- 옆 칸 카테고리: 마우스 올리면 ---------- */
+.bb-cat li{position:relative;border-radius:2px;transition:background .18s}
+.bb-cat li a{cursor:pointer;display:inline-block;transition:transform .18s,color .18s}
+.bb-cat li.on a{color:var(--a)}
+/* A 살짝 밀기: 하늘 띠가 깔리고 글자가 오른쪽으로 톡 */
+.hvA .bb-cat li:hover{background:var(--a3)}
+.hvA .bb-cat li:hover a{transform:translateX(4px);color:var(--a)}
+.hvA .bb-cat li:hover:before{content:"♡"}
+/* B 반짝 밑줄: 점 대신 ★, 밑줄이 스르륵 */
+.hvB .bb-cat li a{background:linear-gradient(var(--a),var(--a)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .18s}
+.hvB .bb-cat li:hover a{background-size:100% 1px;color:var(--a)}
+.hvB .bb-cat li:hover:before{content:"★";color:#f0b400}
+/* C 레트로 반전: 2000년대 메뉴처럼 색이 확 뒤집혀요 */
+.hvC .bb-cat li:hover{background:var(--a)}
+.hvC .bb-cat li:hover a,.hvC .bb-cat li:hover small,.hvC .bb-cat li:hover:before{color:#fff}
+.hvC .bb-cat li:hover:before{content:"▶";font-size:8px;padding:0 3px 0 2px;vertical-align:1px}
+
+/* ---------- 글 목록 (카테고리 눌렀을 때) ---------- */
+.kbl-h{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;padding:0 0 8px;border-bottom:2px solid var(--a2);font-size:13px}
+.kbl-h small{font-size:10.5px;color:#999}
+.kbl-h button{margin-left:auto;border:0;background:none;font:10.5px Mona12;color:var(--a);cursor:pointer}
+/* 표 모양 */
+.kbl-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.kbl-t th{font-weight:normal;text-align:left;padding:5px 8px;background:var(--a3);border-bottom:1px solid var(--ln);color:#777;font-size:10.5px}
+.kbl-t td{padding:9px 8px;border-bottom:1px dotted var(--ln);vertical-align:top}
+.kbl-t td.d{width:84px;color:var(--a);white-space:nowrap}
+.kbl-t td.c{width:66px;text-align:right;color:#999;font-size:10.5px;white-space:nowrap}
+.kbl-t a{color:#000;text-decoration:none}
+.kbl-t tr:hover td{background:var(--a3)}
+.kbl-t tr:hover a{color:var(--a);text-decoration:underline}
+/* 미리보기 모양 */
+.kbl-p{display:flex;flex-direction:column}
+.kbl-p a{display:block;padding:12px 4px 12px;border-bottom:1px dotted var(--ln);color:#000;text-decoration:none}
+.kbl-p a:hover{background:var(--a3)}
+.kbl-p .tp{display:flex;align-items:baseline;gap:8px}
+.kbl-p .tp b{font-weight:normal;font-size:13px}
+.kbl-p .tp small{margin-left:auto;color:var(--a);font-size:10.5px;white-space:nowrap}
+.kbl-p .ex{margin-top:5px;color:#777;font-size:11px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kbl-p .qa{display:inline-block;margin-right:5px;padding:0 5px;border:1px solid var(--a);color:var(--a);font-size:9.5px;line-height:14px;vertical-align:1px}
+/* 아카이브: 달마다 */
+.kbl-mo{margin:0 0 18px}
+.kbl-mo h5{margin:0 0 4px;font:normal 11.5px Mona12;color:var(--a)}
+</style>
+</head>
+<body>
+<div class="kbm-bar">
+  <div class="kbm-row"><b>마우스</b><button data-g="hv" data-v="A">A 살짝 밀기</button><button data-g="hv" data-v="B">B 반짝 밑줄</button><button data-g="hv" data-v="C">C 레트로 반전</button></div>
+  <div class="kbm-row"><b>목록</b><button data-g="ls" data-v="t">표 (날짜 · 제목)</button><button data-g="ls" data-v="p">미리보기 (첫 줄까지)</button></div>
+  <div class="kbm-row"><b>화면</b><button data-g="d" data-v="pc">🖥 PC</button><button data-g="d" data-v="m">📱 폰</button></div>
+</div>
+<div class="kbm-stage" id="stage"></div>
+<div class="kbm-note">
+  · 오른쪽 <b>カテゴリ</b>에 마우스를 올려 보세요 · 누르면 가운데에 그 카테고리 글 목록이 떠요 (페이지 안 바뀌고 바로)<br>
+  · 위 메뉴 줄에도 <b>ひとりごと</b>(혼잣말 = 보통 일기) · <b>百問百答</b>(백문백답) 탭이 생겨요 · 📱 폰은 ☰ 서랍 속 カテゴリ에서<br>
+  · 글 본문에 <b>[백문백답]</b> 이 들어 있으면 자동으로 百問百答 으로, 나머지는 전부 ひとりごと 로 가요<br>
+  · 목록 줄을 누르면 그 글로 · 「TOP」 을 누르면 지금처럼 최근 글 5개 · 시안 속 글은 예시예요
+</div>
+<script>
+(function(){
+  var POSTS=[ // 예시
+    {d:[2014,2,3],t:'キャンプ3日目',x:'朝から雨。室内練習場でひたすら素振り。タケルがまた転んでた。',qa:0},
+    {d:[2014,2,1],t:'[백문백답] 百問百答やってみた',x:'Q1. 名前は？ A. 桜庭恭平。 Q2. 誕生日は？ A. 秘密。',qa:1},
+    {d:[2014,1,30],t:'バスの一番後ろ',x:'隣で寝られると動けないんだよな。肩が痛い。でも、まあ、悪くはない。',qa:0},
+    {d:[2014,1,28],t:'ロッカールームの空気',x:'新聞の一面を見て、ため息しか出なかった。売却とか、冗談だろ。',qa:0},
+    {d:[2014,1,12],t:'自主トレ終わり',x:'走って、投げて、食べて寝る。それだけの毎日。',qa:0}
+  ];
+  var st={hv:'A',ls:'t',d:'pc',view:'top'};
+  var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var YJ='日月火水木金土';
+  var ds=function(d){ return d[0]+'/'+('0'+d[1]).slice(-2)+'/'+('0'+d[2]).slice(-2); };
+  var title=function(p){ return p.t.replace(/^\[백문백답\]\s*/,''); };
+  var lock='<svg class="bb-ic" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  var menu='<svg class="bb-ic" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>';
+  var xic='<svg class="bb-ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  var HI=POSTS.filter(function(p){ return !p.qa; }), QA=POSTS.filter(function(p){ return p.qa; });
+
+  function rows(L){
+    if(st.ls==='t') return '<table class="kbl-t"><tr><th>日付</th><th>タイトル</th><th></th></tr>'+L.map(function(p){
+      return '<tr><td class="d">'+ds(p.d)+'</td><td><a href="#">'+E(title(p))+'</a></td><td class="c">コメント(0)</td></tr>'; }).join('')+'</table>';
+    return '<div class="kbl-p">'+L.map(function(p){ return '<a href="#"><div class="tp"><b>'+(p.qa?'<span class="qa">百問百答</span>':'')+E(title(p))+'</b><small>'+ds(p.d)+'</small></div><div class="ex">'+E(p.x)+'</div></a>'; }).join('')+'</div>';
+  }
+  function main(){
+    if(st.view==='hi') return '<div class="kbl-h">カテゴリ：ひとりごと<small>'+HI.length+'件</small><button data-view="top">« TOP</button></div>'+rows(HI);
+    if(st.view==='qa') return '<div class="kbl-h">カテゴリ：百問百答<small>'+QA.length+'件</small><button data-view="top">« TOP</button></div>'+rows(QA);
+    if(st.view==='ar'){ var mo={}, keys=[]; POSTS.forEach(function(p){ var k=p.d[0]+'年'+p.d[1]+'月'; if(!mo[k]){ mo[k]=[]; keys.push(k); } mo[k].push(p); });
+      return '<div class="kbl-h">アーカイブ<small>'+POSTS.length+'件</small><button data-view="top">« TOP</button></div>'+keys.map(function(k){ return '<div class="kbl-mo"><h5>'+k+' ('+mo[k].length+')</h5>'+rows(mo[k])+'</div>'; }).join(''); }
+    var p=POSTS[0];
+    return '<article class="bb-ent"><div class="bb-dbar">'+p.d[0]+'年'+p.d[1]+'月'+p.d[2]+'日 <i>('+YJ.charAt(new Date(p.d[0],p.d[1]-1,p.d[2]).getDay())+')</i></div><h3 class="bb-et"><a href="#">'+E(p.t)+'</a></h3>'+
+      '<div class="bb-body"><p>'+E(p.x)+'</p><p>（TOP 은 지금처럼 최근 글 5개가 본문까지 나와요）</p></div>'+
+      '<div class="bb-ef"><span>カテゴリ：<a href="#" data-view="hi">ひとりごと</a></span><span>'+lock+' 自分だけ</span><a href="#">コメント(0)</a></div></article>';
+  }
+  function draw(){
+    var on=function(v){ return st.view===v?' class="on"':''; };
+    document.getElementById('stage').className='kbm-stage'+(st.d==='m'?' m':'');
+    document.getElementById('stage').innerHTML='<div class="bb bb-kyo hv'+st.hv+'">'+
+      '<div class="bb-fc"><b>ブログ</b>新着記事 | ブログランキング<span><a href="#">管理画面</a><a href="#">ログアウト</a></span></div>'+
+      '<div class="bb-hd"><span class="bb-lock">'+lock+'非公開</span><h2><a href="#" data-view="top">kyo41のブログ</a></h2></div>'+
+      '<div class="bb-nav"><a data-view="top"'+on('top')+'>TOP</a><a data-prof>プロフィール</a><a data-view="hi"'+on('hi')+'>ひとりごと</a><a data-view="qa"'+on('qa')+'>百問百答</a><a data-view="ar"'+on('ar')+'>アーカイブ</a><button class="bb-hm" aria-label="メニュー">'+menu+'</button></div><div class="bb-mbg"></div>'+
+      '<div class="bb-wrap"><div class="bb-main">'+main()+'</div><aside class="bb-side"><div class="bb-sx">MENU<button aria-label="닫기">'+xic+'</button></div>'+
+        '<div class="bb-box"><h4>プロフィール</h4><div class="bb-prof"><span class="bb-pav">恭</span><span>恭平<br><span class="bb-pt">プロフィールを入力してください</span></span></div></div>'+
+        '<div class="bb-box"><h4>最近の記事</h4><ul>'+POSTS.map(function(p){ return '<li><a href="#">'+E(title(p))+'</a><small>'+p.d[1]+'/'+p.d[2]+'</small></li>'; }).join('')+'</ul></div>'+
+        '<div class="bb-box"><h4>カテゴリ</h4><ul class="bb-cat"><li'+on('hi')+'><a data-view="hi">ひとりごと</a><small>('+HI.length+')</small></li><li'+on('qa')+'><a data-view="qa">百問百答</a><small>('+QA.length+')</small></li></ul></div>'+
+        '<div class="bb-box bb-cnt"><h4>アクセス</h4>今まで来た人<br><b>000003</b></div>'+
+      '</aside></div><div class="bb-ft">Copyright © kyo41のブログ All Rights Reserved.</div></div>';
+    [].forEach.call(document.querySelectorAll('.kbm-bar button'),function(b){ b.classList.toggle('on', st[b.dataset.g]===b.dataset.v); });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.kbm-bar button'); if(b){ st[b.dataset.g]=b.dataset.v; draw(); return; }
+    var v=e.target.closest('[data-view]'); if(v){ e.preventDefault(); st.view=v.dataset.view; draw(); scrollTo({top:0,behavior:'smooth'}); return; }
+    var bb=document.querySelector('.bb');
+    if(e.target.closest('.bb-hm')) bb.classList.add('open');
+    else if(e.target.closest('.bb-sx button,.bb-mbg')) bb.classList.remove('open');
+    if(e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
