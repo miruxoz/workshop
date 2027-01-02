@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 · 📰 にゃにゃニュース 새 디자인</title>
+<style>
+@font-face{font-family:Mona12;src:url(https://cdn.jsdelivr.net/gh/MonadABXY/mona-font@main/web/Mona12.woff2) format("woff2")}
+.text-emoji{display:inline-block!important;float:none!important;clear:none!important;height:1.2em;width:auto;vertical-align:middle;margin:0 2px}
+html,body{margin:0;background:#fff;color:#000;font:12px Mona12,sans-serif}
+button{font:12px Mona12,sans-serif;color:#000}
+/* 시안 스위치 */
+.nsm-bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.nsm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nsm-row b{font-weight:normal;color:#999;width:62px}
+.nsm-bar button{padding:5px 11px;border-radius:99px;border:1px solid #d9e6f2;background:#fff;cursor:pointer}
+.nsm-bar button.on{background:#ddecf8;border-color:#b9d6ef}
+.nsm-stage{display:flex;gap:16px;justify-content:center;padding:22px 12px 40px}
+.nsm-nav{flex:none;width:250px;border:1px dashed #ddd;border-radius:10px;color:#bbb;display:flex;align-items:flex-start;justify-content:center;padding-top:30px;font-size:11px;line-height:1.8;text-align:center}
+.nsm-dev{flex:1;max-width:1200px;min-width:0}
+.nsm-stage.m .nsm-nav{display:none}
+.nsm-stage.m .nsm-dev{max-width:390px;border:1px solid #eee;border-radius:18px;overflow:hidden}
+.nsm-note{max-width:1200px;margin:0 auto 60px;padding:0 14px;color:#888;line-height:1.9}
+
+/* ================= 뉴스 (nz-) ================= */
+.nz{--a:#1f4e9c;--a2:#e8eef8;--a3:#f5f8fd;--ln:#d5dde9;--hot:#d63b3b;--mu:#7b8594;--tag:#eef3fa;--tagc:#1f4e9c;--bg:#fff;--ttl:#000;
+  background:var(--bg);border:1px solid var(--ln);font:12px/1.6 Mona12,sans-serif;color:#000}
+.nz.k{--a:#c8588d;--a2:#fbe9f1;--a3:#fff6fa;--ln:#ecd3df;--hot:#e0407a;--mu:#9a8a93;--tag:#eaf3fb;--tagc:#4f86b8}
+/* 머리 */
+.nz-hd{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:3px solid var(--a)}
+.nz-logo{font-size:21px;letter-spacing:1px;color:var(--a);white-space:nowrap}
+.nz-logo small{font-size:10px;color:var(--mu);letter-spacing:0;margin-left:6px}
+.nz-dt{font-size:11px;color:var(--mu);white-space:nowrap}
+.nz-sr{margin-left:auto;display:flex;border:1px solid var(--ln)}
+.nz-sr span{padding:4px 10px;color:#aaa;font-size:11px;width:150px}
+.nz-sr b{font-weight:normal;padding:4px 10px;background:var(--a);color:#fff;font-size:11px}
+.nz-tabs{display:flex;gap:0;background:var(--a3);border-bottom:1px solid var(--ln);padding:0 12px;overflow-x:auto}
+.nz-tabs a{padding:8px 16px;font-size:12px;color:#333;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.nz-tabs a.on{color:var(--a);border-color:var(--a)}
+.nz-tabs a.ch{margin-left:auto;color:#2a8a3c}
+/* 몸통 = 본문 + 오른쪽 */
+.nz-bd{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;padding:18px}
+.nz-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--a)}
+.nz-h small{font-size:10.5px;color:var(--mu)}
+.nz-h a{margin-left:auto;font-size:10.5px;color:var(--mu)}
+.nz-new{display:inline-block;font-size:9px;line-height:1;padding:2px 3px;color:#fff;background:var(--hot);vertical-align:2px;margin-left:4px}
+.nz-cat{display:inline-block;font-size:10px;padding:1px 7px;background:var(--tag);color:var(--tagc);border:1px solid var(--ln)}
+.nz-cat.en{background:#fff1e6;color:#c2642a;border-color:#f3d6bf}.nz-cat.lf{background:#eaf6ec;color:#3f8a4f;border-color:#cfe7d3}
+.nz-ph{background:repeating-linear-gradient(45deg,#f1f1f1 0 8px,#e8e8e8 8px 16px);color:#aaa;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;letter-spacing:2px}
+/* 목록 A = 토픽스 */
+.nz-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
+.nz-top .nz-ph{aspect-ratio:4/3}
+.nz-top .cap{margin-top:8px;font-size:15px;line-height:1.5}
+.nz-top .cap small{display:block;font-size:10.5px;color:var(--mu);margin-top:3px}
+.nz-tp{list-style:none;margin:0;padding:0}
+.nz-tp li{padding:8px 2px;border-bottom:1px dotted var(--ln);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.nz-tp li:before{content:"・";color:var(--a)}
+.nz-tp li:hover{color:var(--a);text-decoration:underline}
+.nz-ls{display:flex;flex-direction:column}
+.nz-it{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.nz-it .nz-ph{height:84px;font-size:9px}
+.nz-it b{display:block;font-weight:normal;font-size:14px;line-height:1.5;margin:3px 0}
+.nz-it:hover b{color:var(--a);text-decoration:underline}
+.nz-it p{margin:0;color:#555;font-size:11.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nz-it small{color:var(--mu);font-size:10.5px}
+/* 목록 B = 분야별 칸 */
+.nz-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.nz-3 .nz-ph{aspect-ratio:16/10;margin-bottom:8px}
+.nz-3 .cap{font-size:13.5px;line-height:1.5;margin-bottom:6px}
+.nz-3 ul{list-style:none;margin:0;padding:0}
+.nz-3 li{padding:5px 0;border-top:1px dotted var(--ln);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 오른쪽 칸 */
+.nz-sd{display:flex;flex-direction:column;gap:18px}
+.nz-bx{border:1px solid var(--ln)}
+.nz-bx h4{margin:0;padding:7px 10px;font:normal 12.5px Mona12;background:var(--a3);border-bottom:1px solid var(--ln);color:var(--a)}
+.nz-bx h4 small{color:var(--mu);font-size:10px;margin-left:5px}
+.nz-rk{list-style:none;margin:0;padding:4px 10px}
+.nz-rk li{display:flex;gap:8px;padding:7px 0;border-bottom:1px dotted var(--ln);font-size:12px;line-height:1.5;cursor:pointer}
+.nz-rk li:last-child{border:0}
+.nz-rk i{flex:none;font-style:normal;width:18px;height:18px;line-height:18px;text-align:center;font-size:11px;background:#ddd;color:#fff}
+.nz-rk li:nth-child(1) i{background:#e6b422}.nz-rk li:nth-child(2) i{background:#a9b0b8}.nz-rk li:nth-child(3) i{background:#c08a5a}
+.nz-rk span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nz-rk li:hover span{color:var(--a);text-decoration:underline}
+.nz-cal{padding:8px 10px 10px}
+.nz-cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px}
+.nz-cal .mh a{color:var(--mu);cursor:pointer;padding:0 4px}
+.nz-cal table{width:100%;border-collapse:collapse;table-layout:fixed}
+.nz-cal th{font:normal 10px Mona12;color:var(--mu);padding:2px 0}
+.nz-cal th:first-child{color:#d05050}.nz-cal th:last-child{color:#4f7fc0}
+.nz-cal td{text-align:center;padding:3px 0;font-size:11px;color:#bbb}
+.nz-cal td.y{color:#000;cursor:pointer}
+.nz-cal td.y span{display:inline-block;min-width:20px;line-height:20px;background:var(--a2);color:var(--a)}
+.nz-cal td.y:hover span{background:var(--a);color:#fff}
+.nz-cal td.on span{background:var(--a);color:#fff}
+.nz-old{list-style:none;margin:0;padding:0 10px 8px}
+.nz-old li{padding:5px 0;border-top:1px dotted var(--ln);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nz-old li em{font-style:normal;color:var(--mu);margin-right:6px}
+/* 상세 */
+.nz-bc{font-size:10.5px;color:var(--mu);margin:0 0 10px}
+.nz-bc a{color:var(--a)}
+.nz-at h1{font:normal 22px/1.45 Mona12,sans-serif;margin:8px 0 4px;color:var(--ttl)}
+.nz-at .ko{font-size:13px;color:#555;margin:0 0 10px}
+.nz-at .mt{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--mu);padding:0 0 12px;border-bottom:1px solid var(--ln);margin-bottom:18px}
+.nz-at .mt b{font-weight:normal;color:var(--a)}
+.nz-at .mt .sh{margin-left:auto;display:flex;gap:5px}
+.nz-at .mt .sh span{padding:2px 8px;border:1px solid var(--ln);font-size:10px;color:#666}
+.nz-fig{margin:0 0 18px}
+.nz-fig .nz-ph{height:330px}
+.nz-fig figcaption{font-size:11px;color:#666;margin-top:6px}
+.nz-at .tx p{margin:0 0 16px;font-size:13.5px;line-height:2;text-align:justify;word-break:break-word;overflow-wrap:anywhere;text-indent:1em}
+.nz-at .src{text-align:right;color:var(--mu);font-size:11px;margin:0 0 22px}
+.nz-rel{border:1px solid var(--ln);background:var(--a3);padding:10px 14px;margin:0 0 22px}
+.nz-rel b{font-weight:normal;color:var(--a);font-size:12px}
+.nz-rel ul{margin:6px 0 0;padding:0;list-style:none}
+.nz-rel li{padding:3px 0;font-size:12px}
+.nz-rel li:before{content:"▸ ";color:var(--a)}
+.nz-cm h3{font:normal 13px Mona12;color:var(--a);margin:0 0 6px;border-bottom:2px solid var(--a);padding-bottom:5px}
+.nz-cm h3 small{color:var(--mu);font-size:10.5px}
+.nz-cmi{padding:10px 0;border-bottom:1px dotted var(--ln)}
+.nz-cmi .w{display:flex;font-size:10.5px;color:#2a8a3c}
+.nz-cmi .w span{margin-left:auto;color:var(--mu)}
+.nz-cmi p{margin:4px 0 6px;font-size:12.5px;line-height:1.7}
+.nz-cmi .g{font-size:10px;color:#666;border:1px solid var(--ln);padding:1px 7px;display:inline-block}
+.nz-ch{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:10px 14px;border:1px solid #bfe0c5;background:#f2faf3;font-size:12px;color:#2a7a3a;cursor:pointer}
+.nz-ch b{font-weight:normal;margin-left:auto}
+/* 폰 */
+.m .nz-hd{flex-wrap:wrap;gap:4px 10px;padding:10px 12px}
+.m .nz-sr{display:none}
+.m .nz-bd{grid-template-columns:minmax(0,1fr);padding:12px}
+.m .nz-top{grid-template-columns:minmax(0,1fr)}
+.m .nz-3{grid-template-columns:minmax(0,1fr)}
+.m .nz-it{grid-template-columns:90px minmax(0,1fr);gap:10px}
+.m .nz-it .nz-ph{height:66px}
+.m .nz-fig .nz-ph{height:200px}
+.m .nz-at h1{font-size:18px}
+.m .nz-at .tx p{font-size:13px}
+.m .nz-at .mt .sh{display:none}
+</style>
+</head>
+<body>
+<div class="nsm-bar">
+  <div class="nsm-row"><b>분위기</b><button data-g="k" data-v="y">① 야후풍 (흰색 · 파란 줄)</button><button data-g="k" data-v="k">③ 쿄냐통신 색 (쿨핑크 · 하늘)</button></div>
+  <div class="nsm-row"><b>화면</b><button data-g="v" data-v="list">📋 목록 (카테고리)</button><button data-g="v" data-v="art">📰 상세글</button></div>
+  <div class="nsm-row"><b>목록 모양</b><button data-g="l" data-v="a">A 토픽스 (큰 기사 + 헤드라인)</button><button data-g="l" data-v="b">B 분야별 3칸</button></div>
+  <div class="nsm-row"><b>기기</b><button data-g="d" data-v="pc">🖥 PC</button><button data-g="d" data-v="m">📱 폰</button></div>
+</div>
+<div class="nsm-stage" id="stage"><div class="nsm-nav">← 왼쪽 메뉴 칸<br>(지금 블로그 그대로)</div><div class="nsm-dev" id="dev"></div></div>
+<div class="nsm-note">
+  · 뉴스 화면이 <b>가운데 본문 칸 + 오른쪽 3단 칸</b>을 합친 폭을 다 써요 (왼쪽 메뉴 · 위 로고 · 시계는 그대로) · 오른쪽 3단의 고객센터 · 광고는 뉴스 페이지에서만 빠지고 <b>많이 본 기사 · 지난 기사</b>가 들어가요<br>
+  · <b>상세글</b>: 예전 제목/日付/分類 표 없앰 · 기사가 본문 칸 폭을 꽉 채워요 (가운데에 갇힌 상자 없음) · 사진은 가로로 넓게 · 댓글 · 관련 기사 · 401ch 반응 아래에<br>
+  · <b>지난 기사</b> = 작중 날짜 달력 · 기사 있는 날만 색칠 · 누르면 그날 기사 · <b>많이 본 기사</b> = 블로그 조회수 대신 댓글 · そう思う 많은 순 (진짜로 만들 때 정해요)<br>
+  · 글 · 사진은 예시 · 폰은 한 줄로 쭉 (오른쪽 칸은 맨 아래로)
+</div>
+<script>
+(function(){
+  var A=[
+    {c:'sp',n:'東都スポーツ',d:'2/3',t:'【속보】 블루윙스 주력 타자들, 밤의 나하 시내에 집결! 스폰서와 비밀 회동인가',p:'구단 매각 위기설로 뒤숭숭한 요코하마 블루윙스의 주축 선수들이 3일 밤, 오키나와 나하 시내의 한 유명 전통 요리점에 모습을 드러냈다. 이날 자리에는 주장 사쿠라바 쿄헤이를 필두로 니시카와 레이, 하야마 료 등 팀 내 핵심 전력들이 총출동했다.',nw:1},
+    {c:'sp',n:'浜風日報',d:'2/3',t:'【낭보】 블루윙스 아오야마·하야마, 불펜 첫 합동 피칭서 완벽 호흡',p:'오키나와 구시카와 구장에서 진행 중인 요코하마 블루윙스 스프링캠프 사흘째인 3일, 마무리 투수 하야마 료(21)와 포수 아오야마가 첫 합동 피칭에 나섰다.',nw:1},
+    {c:'en',n:'ぴよぴよニュース',d:'2/1',t:'【낭보】 블루윙스 시노자키 타케루, 오키나와 명물 과자 \'친스코\' 홍보대사에',p:'험악한 인상과 달리 예의 바른 태도로 팬들의 사랑을 받고 있는 요코하마 블루윙스의 내야수 시노자키 타케루(20)가 오키나와 명물 과자의 얼굴이 됐다.',nw:1},
+    {c:'sp',n:'東都スポーツ',d:'2/1',t:'【속보】 블루윙스 사쿠라바 쿄헤이, 캠프 첫날부터 \'특대 아치\'',p:'요코하마 블루윙스의 캡틴 사쿠라바 쿄헤이(27)가 온나손 스프링캠프 첫날부터 매서운 방망이를 휘두르며 건재함을 과시했다.'},
+    {c:'lf',n:'琉球タイムス',d:'1/31',t:'오키나와 캠프 시즌 개막, 나하 공항 \'팬 마중\' 인파 북적',p:'프로야구 각 구단의 스프링캠프가 일제히 시작되면서 나하 공항이 선수들을 마중 나온 팬들로 북적였다.'},
+    {c:'en',n:'芸能タイムズ',d:'1/30',t:'인기 아이돌, 블루윙스 시구 확정… "사쿠라바 선수 팬이에요"',p:'올 시즌 블루윙스 홈 개막전 시구자로 인기 아이돌 그룹 멤버가 확정됐다.'}
+  ];
+  var CN={sp:'スポーツ',en:'エンタメ',lf:'生活'};
+  var st={k:'y',v:'list',l:'a',d:'pc'};
+  var E=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var cat=function(c){ return '<span class="nz-cat '+c+'">'+CN[c]+'</span>'; };
+  var ph=function(h){ return '<div class="nz-ph"'+(h?' style="height:'+h+'"':'')+'>📷<br>PHOTO</div>'; };
+  function side(){
+    var days={1:1,3:1,30:1,31:1}, cells='', first=new Date(2014,1,1).getDay(), i;
+    for(i=0;i<first;i++) cells+='<td></td>';
+    for(i=1;i<=28;i++){ if((i+first-1)%7===0&&i>1) cells+='</tr><tr>'; cells+='<td class="'+(days[i]&&i<29?'y':'')+(i===3?' on':'')+'">'+(days[i]?'<span>'+i+'</span>':i)+'</td>'; }
+    return '<div class="nz-sd"><div class="nz-bx"><h4>📊 많이 본 기사<small>アクセスランキング</small></h4><ol class="nz-rk">'+
+      [A[0],A[3],A[2],A[1],A[5]].map(function(x,k){ return '<li data-go="art"><i>'+(k+1)+'</i><span>'+E(x.t)+'</span></li>'; }).join('')+'</ol></div>'+
+      '<div class="nz-bx"><h4>🗓 지난 기사<small>バックナンバー</small></h4><div class="nz-cal"><div class="mh"><a>‹ 1月</a><span>2014年 2月</span><a style="opacity:.3">3月 ›</a></div>'+
+      '<table><tr>'+'日月火水木金土'.split('').map(function(w){ return '<th>'+w+'</th>'; }).join('')+'</tr><tr>'+cells+'</tr></table></div>'+
+      '<ul class="nz-old"><li><em>2/3</em>블루윙스 주력 타자들, 밤의 나하 시내에…</li><li><em>2/3</em>아오야마·하야마, 불펜 첫 합동 피칭…</li></ul></div></div>';
+  }
+  function head(){
+    return '<div class="nz-hd"><span class="nz-logo">📰 にゃにゃニュース<small>since 2014</small></span><span class="nz-dt">2014年 2月 3日 (月) 更新</span><span class="nz-sr"><span>キーワード</span><b>検索</b></span></div>'+
+      '<div class="nz-tabs"><a class="on">トップ</a><a>スポーツ</a><a>エンタメ</a><a>生活</a><a class="ch">💬 401ch 반응</a></div>';
+  }
+  function list(){
+    var h='';
+    if(st.l==='a'){
+      h+='<div class="nz-h">トピックス<small>주요 뉴스</small></div><div class="nz-top"><div data-go="art" style="cursor:pointer">'+ph()+'<div class="cap">'+E(A[0].t)+'<small>'+A[0].n+' · '+A[0].d+'</small></div></div>'+
+        '<ul class="nz-tp">'+A.slice(1).concat(A.slice(0,3)).map(function(x,k){ return '<li data-go="art">'+E(x.t.replace(/^【[^】]*】\s*/,''))+(k<3?'<span class="nz-new">NEW</span>':'')+'</li>'; }).join('')+'</ul></div>';
+    } else {
+      h+='<div class="nz-3">'+['sp','en','lf'].map(function(c){ var L=A.filter(function(x){ return x.c===c; });
+        return '<div><div class="nz-h">'+CN[c]+'</div><div data-go="art" style="cursor:pointer">'+ph()+'<div class="cap">'+E(L[0].t)+'</div></div><ul>'+L.slice(1).concat(A.slice(3,5)).slice(0,3).map(function(x){ return '<li>・'+E(x.t.replace(/^【[^】]*】\s*/,''))+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
+    }
+    h+='<div class="nz-h">最新記事<small>새 기사</small><a>기사 '+A.length+'건</a></div><div class="nz-ls">'+A.map(function(x){ return '<div class="nz-it" data-go="art">'+ph()+'<div>'+cat(x.c)+(x.nw?'<span class="nz-new">NEW</span>':'')+'<b>'+E(x.t)+'</b><p>'+E(x.p)+'</p><small>'+x.n+' · 2014.'+x.d.replace('/','.')+'</small></div></div>'; }).join('')+'</div>';
+    return h;
+  }
+  function art(){
+    var x=A[0];
+    return '<div class="nz-at"><div class="nz-bc"><a data-go="list">にゃにゃニュース</a> › <a>スポーツ</a> › 기사</div>'+cat(x.c)+'<span class="nz-new">NEW</span>'+
+      '<h1>'+E(x.t)+'</h1><p class="ko">블루윙스 주력 선수들, 나하의 밤에 모이다</p>'+
+      '<div class="mt"><b>東都スポーツ</b><span>2014/02/03 (月) 21:10</span><span class="sh"><span>♡ 좋아요</span><span>✉ 보내기</span><span>🖨 인쇄</span></span></div>'+
+      '<figure class="nz-fig">'+ph()+'<figcaption>나하 시내의 한 고급 전통 요리점 입구로 들어서는 사쿠라바 쿄헤이 외 선수들 (사진=東都スポーツ)</figcaption></figure>'+
+      '<div class="tx"><p>'+E(x.p)+'</p><p>관계자에 따르면 이날 회동은 약 세 시간가량 이어졌으며, 자리를 마친 선수들은 취재진의 질문에 별다른 답을 하지 않은 채 택시에 올랐다. 일각에서는 매각설과 관련해 선수단이 직접 스폰서 측과 의견을 나눈 것이 아니냐는 관측도 나온다.</p><p>한편 사쿠라바는 가게를 나서며 「맛있는 거 먹었을 뿐이에요」라며 특유의 능청스러운 미소를 지어 보였다.</p></div>'+
+      '<p class="src">（東都スポーツ）</p>'+
+      '<div class="nz-rel"><b>관련 기사</b><ul><li>블루윙스 매각설, 구단 측 「사실무근」</li><li>사쿠라바 쿄헤이, 캠프 첫날부터 \'특대 아치\'</li></ul></div>'+
+      '<div class="nz-cm"><h3>コメント <small>(3件)</small></h3>'+
+        [['名無しさん','스폰서 회동이면 좋은 소식이길…','12'],['浜っ子','쿄헤이 웃는 얼굴 보니까 괜찮은 듯ㅋㅋ','8'],['名無しさん','레이도 왔네 레어하다','3']].map(function(c,k){ return '<div class="nz-cmi"><div class="w">'+c[0]+'<span>'+(k+1)+'</span></div><p>'+c[1]+'</p><span class="g">👍 そう思う '+c[2]+'</span></div>'; }).join('')+'</div>'+
+      '<div class="nz-ch">💬 401ch 반응 · 【悲報】桜庭、また何か企んでる<b>보러 가기 ›</b></div></div>';
+  }
+  function draw(){
+    document.getElementById('stage').className='nsm-stage'+(st.d==='m'?' m':'');
+    var dev=document.getElementById('dev'); dev.className='nsm-dev'+(st.d==='m'?' m':'');
+    dev.innerHTML='<div class="nz'+(st.k==='k'?' k':'')+'">'+head()+'<div class="nz-bd"><div>'+(st.v==='list'?list():art())+'</div>'+side()+'</div></div>';
+    [].forEach.call(document.querySelectorAll('.nsm-bar button'),function(b){ b.classList.toggle('on',st[b.dataset.g]===b.dataset.v); });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.nsm-bar button'); if(b){ st[b.dataset.g]=b.dataset.v; draw(); return; }
+    var g=e.target.closest('[data-go]'); if(g){ st.v=g.dataset.go; draw(); scrollTo(0,0); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
