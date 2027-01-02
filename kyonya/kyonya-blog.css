@@ -124,8 +124,9 @@ body.bb-mode>:not(#bbScreen):not(script):not(style):not(link){display:none!impor
 .bb-nav a{cursor:pointer;transition:color .15s}
 .bb-nav a:hover{color:var(--a)}
 .bb-cat li{position:relative}
-.bb-cat li a{display:inline-block;cursor:pointer;background:linear-gradient(var(--a),var(--a)) 0 100%/0 1px no-repeat;line-height:1.5;transition:background-size .25s,color .18s,transform .18s}
-.bb-cat li:hover a{background-size:100% 1px;color:var(--a);transform:translateX(3px)}
+.bb-cat li a{display:inline;position:relative;left:0;cursor:pointer;background:linear-gradient(var(--a),var(--a)) 0 100%/0 1px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .25s,color .18s,left .18s}   /* 긴 제목도 줄바꿈 자연스럽게 (01/02) */
+.bb-cat li:hover a{background-size:100% 1px;color:var(--a);left:3px}
+.bb-rc li{line-height:1.7;padding:2px 0}
 .bb-cat li:hover:before{content:"★";color:#f0b400}
 .bb-cat li.on a{color:var(--a)}
 /* 글 목록 (표) */
