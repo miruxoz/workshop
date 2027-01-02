@@ -57,7 +57,7 @@ const Steps = (() => {
     .ed-body .hl-comment { padding: 1px 3px; border-radius: 2px; cursor: pointer; position: relative; }
     .ed-body .hl-popup { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--c--palepink); border: 1px solid #cdcdcd; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: var(--c-gray); box-shadow: 2px 2px 0 rgba(0,0,0,.1); display: none; z-index: 100; font-weight: normal; white-space: pre-wrap; word-break: keep-all; width: max-content; min-width: 120px; max-width: 300px; line-height: 1.5; }
     .ed-body .hl-comment:hover .hl-popup { display: block; }
-    .ed-body .cl-bm { box-shadow: inset 0 -2px 0 #e8a0bb; }
+    .ed-body .cl-bm, .ed-body .cl-bmp { box-shadow: inset 0 -2px 0 #e8a0bb; }   /* cl-bmp = 같은 묶음의 나머지 조각 (01/02) */
     .ed-body .cl-bm::before { content: '📑'; font-size: 10px; margin-right: 2px; }
     .ed-body .fav { position: relative; background: #fffbe0; box-shadow: -8px 0 0 #fffbe0, 8px 0 0 #fffbe0; outline: 1px solid #f2c94c; outline-offset: 4px; }
     .ed-body .fav::before { content: '⭐'; position: absolute; left: -22px; top: 0; font-size: 12px; }
@@ -206,6 +206,7 @@ const Steps = (() => {
       if ($b.checked) { target.classList.add('cl-bm'); if (t) target.setAttribute('data-bm', t); else target.removeAttribute('data-bm'); target.setAttribute('data-bmc', cat); }
       else { target.classList.remove('cl-bm'); target.removeAttribute('data-bm'); target.removeAttribute('data-bmc'); }
       if (!target.className) target.removeAttribute('class');
+      spans.forEach(x => { if (x === target) return; x.classList.toggle('cl-bmp', $b.checked); if (!x.className) x.removeAttribute('class'); });   // 묶음 전체에 밑줄
       clearTimeout(tm); tm = setTimeout(() => save(), 300);
     };
     $c.oninput = $t.oninput = apply;
@@ -232,6 +233,7 @@ const Steps = (() => {
     const made = [];
     const n = wrap(r, () => { const s = document.createElement('span'); s.setAttribute('style', `background-color: ${color};`); made.push(s); return s; });
     if (n && made[0]) made[0].classList.add('cl-bm');   // 📑 목록에 넣기는 기본으로 체크 (01/01)
+    made.slice(1).forEach(x => x.classList.add('cl-bmp'));
     if (made.length > 1) { const g = 'g' + Date.now().toString(36); made.forEach(x => x.setAttribute('data-hg', g)); }   // 한 번에 칠한 조각끼리 한 묶음 (목록엔 전체 문장이 들어가요 · 01/02)
     if (n) { save(); if (made[0]) hlMenu(made[0], made); }
     return n > 0;
