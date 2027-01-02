@@ -144,12 +144,17 @@
     const first = (t.split('\n').find(l => l.trim()) || '').trim(), R = rooms();
     const byTitle = Object.keys(R).find(k => R[k].title && R[k].title === first);   // 첫 줄 이름으로 방 찾기
     if (byTitle && $('phRoom').value !== byTitle) $('phRoom').value = byTitle;
-    const room = $('phRoom').value || 'bw';
+    // 💌 첫 줄 「이름 갠톡」 = 쿄헤이 ↔ 그 사람 1:1 방 (dm:이름)
+    const dmM = !byTitle && first.match(/^(.+?)\s*갠톡$/), dm = dmM ? dmM[1].replace(/^쿄헤이\s*[↔&와과,·]?\s*/, '').trim() : '';
+    const room = dm ? 'dm:' + dm : ($('phRoom').value && !/^dm:/.test($('phRoom').value) ? $('phRoom').value : 'bw');
+    $('phRoom').querySelectorAll('option[data-dm]').forEach(o => o.remove());
+    if (dm) { const o = document.createElement('option'); o.value = room; o.dataset.dm = 1; o.textContent = `💌 ${dm} 갠톡`; $('phRoom').appendChild(o); $('phRoom').value = room; }
+    else if ($('phRoom').value !== room) $('phRoom').value = room;
     const n = k => p.msgs.filter(m => m.k === k).length;
     cur = { id: room + '-' + d.replace(/-/g, ''), room, d, txt: t };
     const dup = LIST.some(x => x.id === cur.id);
     sum.className = 'ph-sum' + (p.msgs.length ? '' : ' bad');
-    sum.innerHTML = `💬 <b>${esc((R[room] || {}).name || room)}</b> · 📅 <b>${nice(d)}</b> · 💬 메시지 ${n('t')}개${n('ph') ? ` · 📷 사진 ${n('ph')}` : ''}${n('stk') ? ` · 🧸 스티커 ${n('stk')}` : ''}${n('sys') ? ` · ※ ${n('sys')}` : ''}<br>👥 ${who.map(esc).join(', ') || '(아무도 없음)'}${dup ? '<br>🔁 이 방에 이 날짜 단톡이 이미 있어요 — 저장하면 바꿔요' : ''}`;
+    sum.innerHTML = `${dm ? '💌' : '💬'} <b>${esc(dm ? dm + ' 갠톡' : (R[room] || {}).name || room)}</b> · 📅 <b>${nice(d)}</b> · 💬 메시지 ${n('t')}개${n('ph') ? ` · 📷 사진 ${n('ph')}` : ''}${n('stk') ? ` · 🧸 스티커 ${n('stk')}` : ''}${n('sys') ? ` · ※ ${n('sys')}` : ''}<br>👥 ${who.map(esc).join(', ') || '(아무도 없음)'}${dup ? '<br>🔁 이 방에 이 날짜 단톡이 이미 있어요 — 저장하면 바꿔요' : ''}`;
     preview(d);
   }
   let tm; $('phIn').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(check, 250); });
@@ -159,7 +164,7 @@
     const L = [...LIST].sort((a, b) => a.d < b.d ? 1 : -1);
     $('phList').innerHTML = L.length ? L.map(x => {
       const p = KyPhone.parse(x.txt), last = p.msgs.filter(m => m.k === 't').pop();
-      return `<div class="ph-it" data-id="${esc(x.id)}"><span class="d">${nice(x.d)}</span><span class="d" style="font-size:10.5px;color:var(--ink-soft)">${esc((rooms()[x.room] || {}).name || x.room)}</span><span class="s">💬 ${p.msgs.length} · ${esc(last ? last.x : '')}</span>
+      return `<div class="ph-it" data-id="${esc(x.id)}"><span class="d">${nice(x.d)}</span><span class="d" style="font-size:10.5px;color:var(--ink-soft)">${esc(/^dm:/.test(x.room) ? '💌 ' + x.room.slice(3) + ' 갠톡' : (rooms()[x.room] || {}).name || x.room)}</span><span class="s">💬 ${p.msgs.length} · ${esc(last ? last.x : '')}</span>
         <button class="btn white mini" data-act="see">👀 보기</button><button class="btn white mini" data-act="edit">✏ 고치기</button><button class="btn white mini" data-act="del">🗑</button></div>`;
     }).join('') : '<div class="ph-empty">아직 저장된 단톡이 없어요</div>';
   }
@@ -185,7 +190,7 @@
     try {
       state('phState', '저장하는 중…');
       LIST = await pull();
-      if (LIST.some(x => x.id === cur.id) && !confirm(`${nice(cur.d)} 단톡이 이미 있어요. 새 걸로 바꿀까요?`)) { state('phState', ''); return; }
+      if (LIST.some(x => x.id === cur.id) && !confirm(`${nice(cur.d)} ${/^dm:/.test(cur.room) ? cur.room.slice(3) + ' 갠톡' : '단톡'}이 이미 있어요. 새 걸로 바꿀까요?`)) { state('phState', ''); return; }
       LIST = LIST.filter(x => x.id !== cur.id).concat([{ ...cur }]);
       await push(LIST, `📱 쿄헤이 폰: ${cur.d} 단톡 저장`);
       render(); state('phState', '💾 저장했어요 ♡ 1~2분 뒤 블로그에 나와요'); toast('📱 쿄헤이 폰에 저장했어요');

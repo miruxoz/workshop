@@ -15,7 +15,9 @@
   var ROOMS=DEF_ROOMS, AV=DEF_AV;
   function cfg(){ var S=KY.LINE_SET||{}; ROOMS=S.rooms&&Object.keys(S.rooms).length?S.rooms:DEF_ROOMS; AV={}; var k; for(k in DEF_AV) AV[k]=DEF_AV[k]; for(k in (S.av||{})) if(S.av[k]) AV[k]=S.av[k]; }
   /* 방 멤버 이름만 (괄호 설명 빼고) */
-  function members(r){ var R=ROOMS[r]||{}; return String(R.who||'').replace(/[(（][^)）]*[)）]/g,'').split(/[,，、]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+  // 💌 갠톡 = 방 이름 'dm:이름' (작업대가 첫 줄 「이름 갠톡」 을 보고 정해요)
+  function dmOf(r){ var m=/^dm:(.+)$/.exec(r||''); return m?m[1]:''; }
+  function members(r){ if(dmOf(r)) return [dmOf(r)]; var R=ROOMS[r]||{}; return String(R.who||'').replace(/[(（][^)）]*[)）]/g,'').split(/[,，、]/).map(function(x){ return x.trim(); }).filter(Boolean); }
   var KO_KEY='kpKoOnly';
   var IC={
     back:'<path d="m15 18-6-6 6-6"/>',
@@ -85,7 +87,7 @@
     Object.keys(rooms).forEach(function(r){ rooms[r].sort(function(a,b){ return a.day<b.day?-1:a.day>b.day?1:0; }); });
     return rooms;
   }
-  function roomName(r,chats){ var n=(ROOMS[r]||{}).name||r; if(!chats.length) return n; chats.forEach(function(c){ c.msgs.forEach(function(m){ var x; if(m.k==='sys' && (x=m.x.match(/방\s*이름을\s*「(.+)」/))) n=x[1]; }); }); return n; }
+  function roomName(r,chats){ var n=dmOf(r)||(ROOMS[r]||{}).name||r; if(!chats.length) return n; chats.forEach(function(c){ c.msgs.forEach(function(m){ var x; if(m.k==='sys' && (x=m.x.match(/방\s*이름을\s*「(.+)」/))) n=x[1]; }); }); return n; }
   function lastMsg(chats){ for(var i=chats.length-1;i>=0;i--){ var ms=chats[i].msgs; for(var j=ms.length-1;j>=0;j--) if(ms[j].k!=='sys') return ms[j]; } return {}; }
 
   /* ---------- 말풍선 ---------- */
@@ -119,9 +121,11 @@
     ids.forEach(function(r){ all=all.concat(rooms[r]); }); all.sort(function(a,b){ return a.day<b.day?-1:1; });
     var lastC=all[all.length-1], lastM=lastC?lastMsg([lastC]):{}, clock=lastM.t||'21:00', today=lastC?lastC.date:[2014,1,1];
     var unread=lastC?lastC.msgs.length:0, cur=opt.room||ids[0];
-    var roomRow=function(r){ var cs=rooms[r], lm=lastMsg(cs), who=members(r), n=who.length;
+    ids.sort(function(a,b){ var x=rooms[a], y=rooms[b], A=x.length?x[x.length-1].day:'', B=y.length?y[y.length-1].day:''; return A<B?1:A>B?-1:0; });   // 최근 대화한 방이 위
+    cur=opt.room||ids[0];
+    var roomRow=function(r){ var cs=rooms[r], lm=lastMsg(cs), who=members(r), n=dmOf(r)?0:who.length;
       if(!who.length) who=Object.keys(AV);
-      return '<button class="kp-room" data-room="'+esc(r)+'"><span class="kp-gav">'+who.slice(0,4).map(function(w){ return '<i>'+avIn(w)+'</i>'; }).join('')+'</span>'+
+      return '<button class="kp-room" data-room="'+esc(r)+'"><span class="kp-gav'+(who.length===1?' one':'')+'">'+who.slice(0,4).map(function(w){ return '<i>'+avIn(w)+'</i>'; }).join('')+'</span>'+
         '<span class="kp-rt"><b>'+esc(roomName(r,cs))+(n?' ('+n+')':'')+'</b><span>'+esc(lm.k==='t'?lm.x:lm.k==='ph'?'写真を送信しました':lm.k==='stk'?'スタンプを送信しました':'')+'</span></span>'+
         '<span class="kp-rm">'+(cs.length?cs[cs.length-1].date[1]+'/'+cs[cs.length-1].date[2]:'')+'<br>'+esc(lm.t||'')+'</span></button>'; };
     scr.className='kp-scr'+(koOnly()?' ko-only':'');
@@ -141,7 +145,7 @@
         '<button class="kp-top" title="맨 위로">'+ic('up')+'</button><div class="kp-chat"></div><div class="kp-in">'+ic('plus')+'<span>メッセージを入力</span>'+ic('smile')+'</div></div></div>';
     var $=function(q){ return scr.querySelector(q); }, menu=$('.kp-menu'), chat=$('.kp-chat');
     function openRoom(r,day){
-      cur=r; var cs=rooms[r]||[], n=members(r).length;
+      cur=r; var cs=rooms[r]||[], n=dmOf(r)?0:members(r).length;
       $('.kp-rn').innerHTML=esc(roomName(r,cs))+(n?'<small>('+n+')</small>':'');
       chat.innerHTML=chatHtml(cs);
       $('.kp-dl').innerHTML=cs.map(function(c){ var d=c.date, n=c.msgs.filter(function(m){ return m.k!=='sys'; }).length;

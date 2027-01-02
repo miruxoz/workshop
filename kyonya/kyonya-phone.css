@@ -105,6 +105,8 @@
 .kp-gav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:44px;height:44px;border-radius:15px;overflow:hidden;background:#eef2f6}
 .kp-gav i{display:flex;align-items:center;justify-content:center;font:10px Mona12,sans-serif;font-style:normal;background:#fff;overflow:hidden}
 .kp-gav i img{width:100%;height:100%;object-fit:cover;display:block}
+.kp-gav.one{grid-template-columns:1fr;border-radius:50%}   /* 💌 갠톡 = 그 사람 프사 하나 (동그랗게) */
+.kp-gav.one i{font-size:15px}
 .kp-rt{flex:1;min-width:0}
 .kp-rt b{display:block;font-weight:normal;font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kp-rt span{display:block;color:#8e8e8e;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
