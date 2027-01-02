@@ -138,11 +138,13 @@
   host.className = 'kym ' + (id === 'sei' ? 'kym-pk' : 'kym-sky');
 
   function frame(inner) {
-    var me = id ? esc(id) + '@kyonya.com 님' : '로그인 전';
-    host.innerHTML = '<div class="kym-win"><div class="kym-mh"><a class="kym-logo" href="/" title="쿄냐통신 홈으로">📮 <b>kyonya</b>mail<small>쿄냐통신 메일 서비스</small></a>' +
-      '<div class="kym-quota">사용량 <i></i> 12MB / 100MB</div><div class="kym-who">' + me + '</div><a class="kym-home" href="/">🏠 쿄냐통신</a><span class="kym-x" title="닫고 홈으로">✕</span></div>' +
-      '<div class="kym-tb"><button data-act="get">📥 받기</button><button data-act="fake">✏ 쓰기</button><button data-act="del">🗑 삭제</button><button data-act="fake">🚫 스팸 신고</button><button data-act="star">⭐ 중요 표시</button><span class="sp"></span><input id="kymQ" placeholder="🔍 메일 검색"></div>' +
-      '<div class="kym-body"><div class="kym-fold"><span class="kym-wr" data-act="fake">✏ 메일 쓰기</span><ul id="kymFold"></ul>' +
+    var me = id ? esc(id) + '<span class="kym-lg">@kyonya.com</span> 님' : '로그인 전', qt = '<div class="kym-quota">사용량 <i></i> 12MB / 100MB</div>';
+    host.innerHTML = '<div class="kym-win"><div class="kym-mh"><span class="kym-menu" data-open title="폴더">☰</span><a class="kym-logo" href="/" title="쿄냐통신 홈으로">📮 <b>kyonya</b>mail<small>쿄냐통신 메일 서비스</small></a>' +
+      qt + '<div class="kym-who">' + me + '</div><a class="kym-home" href="/">🏠 쿄냐통신</a><span class="kym-x" title="닫고 홈으로">✕</span></div>' +
+      '<div class="kym-tb"><button data-act="get"><i>📥</i> 받기</button><button data-act="fake"><i>✏</i> 쓰기</button><button data-act="del"><i>🗑</i> 삭제</button><button data-act="fake"><i>🚫</i> 스팸<span class="kym-lg"> 신고</span></button><button data-act="star"><i>⭐</i> 중요<span class="kym-lg"> 표시</span></button><span class="sp"></span><input id="kymQ" placeholder="🔍 메일 검색"></div>' +
+      '<div class="kym-body"><div class="kym-dim" data-close></div><div class="kym-fold">' +
+      '<div class="kym-dh"><div>📮 kyonyamail<small>' + (id ? esc(id) + '@kyonya.com 님' : '로그인 전') + '</small></div><span class="kym-dx" data-close>✕</span></div>' +   // 📱 폰 서랍 머리
+      '<span class="kym-wr" data-act="fake">✏ 메일 쓰기</span><ul id="kymFold"></ul>' + qt.replace('kym-quota', 'kym-quota kym-dq') +
       '<div class="kym-ad"><b>♡ 쿄냐메일 프리미엄</b>용량 무제한 · 쿄헤이 이모티콘 300종<br>지금 가입하면 첫 달 무료!</div></div>' +
       '<div class="kym-view" id="kymView">' + (inner || '') + '</div></div></div>';
   }
@@ -166,16 +168,24 @@
     }).join('');
   }
   var sel = {};
+  function line1(m) { if (m.lock) return '🔒 비밀 메일이에요'; var d = document.createElement('div'); d.innerHTML = String(m.body || '').replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, ' $&'); return d.textContent.replace(/\s+/g, ' ').trim().slice(0, 60); }
   function drawList() {
     var st = getSt(id), l = L(), pages = Math.max(1, Math.ceil(l.length / PER)); pg = Math.min(pg, pages);
     var nm = F.filter(function (f) { return f[0] === fo; })[0];
-    document.getElementById('kymView').innerHTML = '<div class="kym-vt">' + nm[1] + ' ' + nm[2] + ' <small>전체 ' + l.length + '통 · 안 읽음 ' + l.filter(function (m) { return !st.read[m.id]; }).length + '통</small></div>' +
+    var cur = l.slice((pg - 1) * PER, pg * PER);
+    document.getElementById('kymView').innerHTML = '<div class="kym-vt" data-open><b>' + nm[1] + ' ' + nm[2] + '</b> <small>전체 ' + l.length + '통 · 안 읽음 ' + l.filter(function (m) { return !st.read[m.id]; }).length + '통</small></div>' +
       '<table class="kym-list"><thead><tr><th class="c0"></th><th class="c1">☆</th><th class="c2">' + (fo === 'sent' ? '받는 사람' : '보낸 사람') + '</th><th class="c3">제목</th><th class="c4">날짜</th></tr></thead><tbody>' +
       l.slice((pg - 1) * PER, pg * PER).map(function (m) {
         var nw = !st.read[m.id], tg = TAG[m.fo];
         return '<tr class="' + (nw ? 'new' : '') + '" data-id="' + esc(m.id) + '"><td class="c0"><input type="checkbox" data-sel="' + esc(m.id) + '"' + (sel[m.id] ? ' checked' : '') + '></td><td class="c1">' + (m.star || st.star[m.id] ? '★' : '☆') + '</td>' +
           '<td class="c2">' + esc(fo === 'sent' ? m.to.join(', ') : m.from) + '</td><td class="c3">' + (tg ? '<span class="kym-tag ' + tg[0] + '">' + tg[1] + '</span>' : '') + esc(m.sub) + '</td><td class="c4">' + esc(dShort(m)) + '</td></tr>';
       }).join('') + '</tbody></table>' +
+      '<ul class="kym-cards">' + cur.map(function (m) {   // 📱 폰: 표 대신 두 줄 카드
+        var nw = !st.read[m.id], tg = TAG[m.fo], pv = line1(m);
+        return '<li class="' + (nw ? 'new' : '') + '" data-id="' + esc(m.id) + '"><input type="checkbox" data-sel="' + esc(m.id) + '"' + (sel[m.id] ? ' checked' : '') + '><span class="st">' + (m.star || st.star[m.id] ? '★' : '☆') + '</span>' +
+          '<span class="fr">' + esc(fo === 'sent' ? m.to.join(', ') : m.from) + '</span><time>' + esc(dShort(m)) + '</time>' +
+          '<span class="sj">' + (tg ? '<span class="kym-tag ' + tg[0] + '">' + tg[1] + '</span>' : '') + esc(m.sub) + '</span>' + (pv ? '<span class="pv">' + esc(pv) + '</span>' : '') + '</li>';
+      }).join('') + '</ul>' +
       (l.length ? '' : '<p class="kym-empty">메일이 없어요 ✉</p>') +
       (pages > 1 ? '<div class="kym-pager"><button data-p="' + (pg - 1) + '"' + (pg < 2 ? ' disabled' : '') + '>‹ 이전</button>' + Array.apply(null, { length: pages }).map(function (_, i) { return '<button data-p="' + (i + 1) + '" class="' + (i + 1 === pg ? 'on' : '') + '">' + (i + 1) + '</button>'; }).join('') + '<button data-p="' + (pg + 1) + '"' + (pg >= pages ? ' disabled' : '') + '>다음 ›</button></div>' : '');
   }
@@ -205,7 +215,7 @@
     else if (m.fo === 'mag') body = magHtml(m.body);
     else body = '<div class="kym-rb">' + m.body + '</div>';
     document.getElementById('kymView').innerHTML =
-      '<div class="kym-nav"><button data-back>◀ 목록으로</button><button' + (prev ? ' data-go="' + esc(prev.id) + '"' : ' disabled') + '>▲ 이전 메일</button><button' + (next ? ' data-go="' + esc(next.id) + '"' : ' disabled') + '>▼ 다음 메일</button><span class="sp"></span><button data-act="fake">↩ 답장</button><button data-act="star1" data-id="' + esc(m.id) + '">' + (m.star || st.star[m.id] ? '★' : '☆') + ' 중요</button><button data-act="del1" data-id="' + esc(m.id) + '">🗑 삭제</button></div>' +
+      '<div class="kym-nav"><button data-back>◀ 목록<span class="kym-lg">으로</span></button><button' + (prev ? ' data-go="' + esc(prev.id) + '"' : ' disabled') + '>▲ 이전<span class="kym-lg"> 메일</span></button><button' + (next ? ' data-go="' + esc(next.id) + '"' : ' disabled') + '>▼ 다음<span class="kym-lg"> 메일</span></button><span class="sp"></span><button data-act="fake">↩ 답장</button><button data-act="star1" data-id="' + esc(m.id) + '">' + (m.star || st.star[m.id] ? '★' : '☆') + ' 중요</button><button data-act="del1" data-id="' + esc(m.id) + '">🗑 삭제</button></div>' +
       (m.draft ? '<div class="kym-draft">💾 보내지 않은 메일 · 임시보관함에 저장됨</div>' : '') +
       '<div class="kym-rh"><h2>' + (tg ? '<span class="kym-tag ' + tg[0] + '">' + tg[1] + '</span>' : '') + esc(m.sub) + '</h2><dl><dt>보낸 사람</dt><dd>' + esc(m.from) + '</dd><dt>받는 사람</dt><dd>' +
         m.to.map(function (t) { return /^(all|전체)$/i.test(t) ? '쿄냐통신 회원 전체' : esc(t) + '@kyonya.com'; }).join(', ') + '</dd><dt>날짜</dt><dd>' + esc(dLong(m)) + '</dd></dl></div>' +
@@ -218,8 +228,11 @@
   host.addEventListener('click', function (e) {
     var t = e.target, b;
     if (t.closest('[data-sel]')) { sel[t.dataset.sel] = t.checked; e.stopPropagation(); return; }
+    if (t.closest('[data-open]')) { host.classList.add('kym-on'); return; }     // 📱 서랍 열기 (PC에선 보이는 것 없음)
+    if (t.closest('[data-close]')) { host.classList.remove('kym-on'); return; }
+    if (t.closest('[data-f]')) host.classList.remove('kym-on');
     if ((b = t.closest('[data-f]'))) { fo = b.dataset.f; pg = 1; sel = {}; if (location.hash) location.hash = ''; else route(); return; }
-    if ((b = t.closest('tr[data-id]'))) { location.hash = 'mail=' + b.dataset.id; return; }
+    if ((b = t.closest('tr[data-id], li[data-id]'))) { location.hash = 'mail=' + b.dataset.id; return; }
     if ((b = t.closest('[data-go]'))) { location.hash = 'mail=' + b.dataset.go; return; }
     if (t.closest('[data-back]')) { location.hash = ''; return; }
     if ((b = t.closest('[data-p]'))) { if (!b.disabled) { pg = +b.dataset.p; drawList(); } return; }

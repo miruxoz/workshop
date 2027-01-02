@@ -123,4 +123,76 @@ body.mail-mode>:not(#kyMail):not(script):not(style):not(link):not(.kym-toast){di
 .kym-pop-btn{display:block;margin:10px 12px 12px;padding:3px 0;text-align:center;font-size:12px;color:var(--kd)!important;background:var(--k5);text-decoration:none;border:2px solid;border-color:#fff #cbc5c2 #cbc5c2 #fff}
 .kym-pop-btn:active{border-color:#cbc5c2 #fff #fff #cbc5c2}
 
-@media(max-width:700px){#kyMail{padding:8px}#kyMail .kym-body,.kym-body{grid-template-columns:1fr}.kym-home{display:none}.kym-fold ul{display:flex;flex-wrap:wrap}.kym-ad,.kym-quota{display:none}.kym-list .c2{width:80px}.kym-cols{grid-template-columns:1fr}.kym-sec:nth-child(odd):not(.full){border-right:0}}
+/* 📱 폰 전용 조각 (PC에선 숨김) */
+.kym-menu,.kym-dim,.kym-dh,.kym-dq,.kym-cards{display:none}
+.kym-tb button i{font-style:normal}
+
+/* =========================================================
+   📱 폰 메일함 (01/02 · 시안 mock-mail-mobile.html · 폴더 = ☰ 왼쪽 서랍 · 폴더 표시 B)
+   ========================================================= */
+@media(max-width:700px){
+  #kyMail{padding:6px}
+  #kyMail .kym-win{min-height:calc(100vh - 12px)}
+  #kyMail .kym-body,.kym-body{display:flex;flex-direction:column;min-height:0;gap:0}
+  .kym-view{flex:1;padding:12px 12px 18px;border-width:1px}
+  .kym-lg,.kym-logo small,.kym-mh>.kym-quota,.kym-home{display:none}
+  /* 제목줄 한 줄: ☰ · 로고 · 누구 · ✕ */
+  .kym-mh{gap:8px;padding:6px}
+  .kym-who{white-space:nowrap}
+  .kym-menu{display:block;flex:none;width:24px;height:22px;color:var(--kd);background:var(--k5);cursor:pointer;text-shadow:none;font-size:13px;line-height:16px;text-align:center;
+    border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl)}
+  .kym-menu:active{border-color:var(--sh) var(--hl) var(--hl) var(--sh)}
+  /* 버튼 5개 같은 폭 한 줄 · 검색은 아래 한 줄 */
+  .kym-tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:2px 0 6px}
+  .kym-tb button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;font-size:10px;line-height:1.3;white-space:nowrap}
+  .kym-tb button i{font-size:13px}
+  .kym-tb .sp{display:none}
+  .kym-tb input{grid-column:1/-1;width:133.34%;height:36px;margin-bottom:-9px;padding:0 12px;font-size:16px;transform:scale(.75);transform-origin:0 0}   /* 글자 16px(아이폰 확대 ㄴㄴ) → 칸째로 75% = 보이는 글씨 12px */
+  /* 폴더 제목 = 눌러도 서랍 */
+  .kym-vt{display:flex;align-items:baseline;gap:6px;margin-bottom:8px;cursor:pointer}
+  .kym-vt b{font-weight:normal;font-size:14px}
+  .kym-vt b:after{content:" ▾";font-size:10px;color:#999}
+  .kym-vt small{margin-left:auto}
+  .kym-empty{padding:40px 0}
+  /* 📋 표 대신 두 줄 카드 */
+  .kym-list{display:none}
+  .kym-cards{display:block;list-style:none;margin:0;padding:0;border-top:1px solid var(--kl)}
+  .kym-cards li{display:grid;grid-template-columns:18px 16px minmax(0,1fr) auto;column-gap:6px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--kl);cursor:pointer}
+  .kym-cards li:active{background:var(--k5)}
+  .kym-cards input{margin:0;accent-color:var(--kd)}
+  .kym-cards .st{color:#d6a400;font-size:12px;text-align:center}
+  .kym-cards .fr{font-size:11.5px;color:var(--kd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kym-cards time{font-size:10px;color:#999}
+  .kym-cards .sj{grid-column:3/5;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .kym-cards .pv{grid-column:3/5;font-size:10.5px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kym-cards li.new .fr:before{content:"● ";color:var(--kd)}
+  .kym-pk .kym-cards li.new .fr:before{content:"♥ "}
+  .kym-cards li.new .sj{font-weight:bold}
+  /* 📖 읽기 */
+  .kym-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+  .kym-nav .sp{display:none}
+  .kym-nav button{padding:3px 0;font-size:10.5px;white-space:nowrap}
+  .kym-rh{padding:10px 12px}
+  .kym-rh h2{font-size:14.5px;line-height:1.5}
+  .kym-rh dl{grid-template-columns:52px minmax(0,1fr);font-size:10.5px}
+  .kym-rh dd{overflow-wrap:anywhere}
+  .kym-cols{grid-template-columns:1fr}.kym-sec:nth-child(odd):not(.full){border-right:0}
+  /* 🗂 서랍 (메일창 왼쪽 · 움직임 3번 スライドイン) */
+  .kym-dim{display:block;position:fixed;inset:0;z-index:1000;background:rgba(40,60,80,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+  .kym-on .kym-dim{opacity:1;pointer-events:auto}
+  .kym-fold{position:fixed;top:0;bottom:0;left:0;z-index:1001;width:76%;max-width:300px;padding:0;overflow-y:auto;border-right:2px solid var(--sh);box-shadow:3px 0 0 rgba(0,0,0,.05);
+    transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+  .kym-on .kym-fold{transform:none}
+  .kym-dh{display:flex;align-items:center;gap:8px;padding:12px 12px 10px;color:var(--kd);font-size:14px;letter-spacing:1px;border-bottom:2px solid #ddd8d6;background:rgba(255,255,255,.55);
+    text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff}
+  .kym-dh small{display:block;font-size:10px;letter-spacing:0;opacity:.75}
+  .kym-dx{margin-left:auto;display:block;width:18px;height:18px;font-size:9px;line-height:14px;text-align:center;color:var(--kd);background:var(--k5);cursor:pointer;text-shadow:none;border:2px solid;border-color:var(--hl) var(--sh) var(--sh) var(--hl)}
+  .kym-fold .kym-wr{margin:12px 12px 8px;padding:6px 0;font-size:12.5px}
+  .kym-fold ul{display:block;padding:0 0 6px}
+  .kym-fold li{margin:1px 10px;padding:8px 12px;font-size:12.5px;border-radius:99px;border:1px solid transparent}
+  .kym-fold li:hover{background:none}
+  .kym-fold li.on{background:#fff;border-color:var(--kl);color:var(--kd);text-decoration:none}
+  .kym-fold li em{padding:0 7px;font-size:10px;line-height:16px;border-radius:99px;color:var(--kd);background:var(--kl);text-shadow:none}
+  .kym-dq{display:flex;margin:6px 16px 0;text-shadow:none}
+  .kym-ad{display:block;margin:14px 12px}
+}
