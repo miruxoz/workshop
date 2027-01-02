@@ -528,6 +528,8 @@ const Steps = (() => {
     const pt = Drawer.postTitle(it), name = (Drawer.fullTitle(it) || '').replace(/^\s*[{【｛][^}】｝]*[}】｝]\s*/, '').trim();
     let t = pt && !pt.miss ? pt.t : '';
     if (it.type === 'main' || !t.replace(/^\s*\{[^}]*\}\s*/, '').trim()) t = (t + ' ' + name).replace(/\s+/g, ' ').trim();
+    const ot = PQ.title(it.text || '', TYM[it.type]);   // 내용에 「제목:」 줄이 있으면 그걸로
+    if (ot) t = (pt && !pt.miss ? pt.t : '') + ' ' + ot;
     await PQ.quick({ ty: TYM[it.type], t, c: LogConverter.renderItem(it, Drawer.fullTitle(it)).html });
   };
   $('cpCopy').onclick = async () => { const it = cur(); if (!it) return; toast(await copyText(LogConverter.renderItem(it, Drawer.fullTitle(it)).html) ? '📋 복사 완료! 티스토리 HTML 모드에 붙여넣으세요 ♪' : '⚠️ 복사 실패'); };

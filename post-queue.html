@@ -70,6 +70,8 @@
 .md-box.pq-pv{max-width:760px!important;width:calc(100vw - 24px)!important}
 .md-box .pq-ed{min-width:min(520px,calc(100vw - 60px))}
 .pq-pvbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pq-full{position:fixed;inset:0;z-index:9999;width:100%;height:100%;border:0;background:#fff}
+html.pq-pvon,html.pq-pvon body{overflow:hidden}
 .pq-pvf{display:block;width:100%;height:min(70vh,760px);border:1px solid var(--sky-line);border-radius:12px;background:#fff}
 </style>
 </head>
@@ -97,7 +99,7 @@
 <script src="js/vault.js?v=1221a"></script>
 <script src="js/meta.js"></script>
 <script src="js/labsync.js?v=1221a"></script>
-<script src="js/post-queue-lib.js?v=0102a"></script>
+<script src="js/post-queue-lib.js?v=0102b"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -123,7 +125,7 @@
       const d = it[0].d, wd = d ? new Date(2014, d[0] - 1, d[1]).getDay() : -1;
       return `<div class="pq-day${shut[k] ? ' shut' : ''}${all ? ' done' : ''}"><div class="pq-dh" data-day="${k}"><span class="ar">▾</span><span class="d">${k === '?' ? '날짜 없음' : k}</span>${wd >= 0 ? `<span class="w">(${YJ.charAt(wd)})</span>` : ''}<span class="n${all ? ' all' : ''}">${all ? '✅ 다 올림' : dn + ' / ' + it.length + ' 올림'}</span></div><div class="pq-list">` +
         it.map(x => { const t = TY[x.ty] || TY.etc; return `<div class="pq-it${x.up ? ' up' : ''}" data-id="${x.id}"><button class="pq-ck" data-a="up" title="올렸어요">${x.up ? '✓' : ''}</button><span class="pq-ty ${x.ty}">${t[0]}</span>` +
-          `<div class="pq-mn" data-a="pv"><b>${E(x.t)}</b><small>${t[1]}</small></div>` +
+          `<div class="pq-mn" data-a="pv"><b>${E(PQ.full(x))}</b><small>${t[1]}</small></div>` +
           `<div class="pq-bt"><button class="cp" data-a="ct">제목 복사</button><button class="cp" data-a="cc">내용 복사</button><button data-a="ed" title="고치기">✏️</button></div></div>`; }).join('') + '</div></div>';
     }).join('') : `<div class="pq-empty">${L.length ? '찾는 글이 없어요' : '대기 중인 글이 없어요 ♡<br>「＋ 글 넣기」 또는 작업대 · 뉴스 · 관찰일지의 「📮 넣기」 로 넣어 주세요'}</div>`;
   }
@@ -149,20 +151,20 @@
     box.innerHTML = `<label>내용 <span class="pq-hint">AI 답변 · 작업대에서 복사한 글 그대로 (HTML 도 돼요)</span><textarea class="tx" id="eC" placeholder="붙여 넣으면 종류 · 제목 · 날짜를 알아서 채워요">${E(x.c)}</textarea></label>
       <div><div class="pq-hint" style="margin-bottom:5px">종류</div><div class="pq-tys">${Object.keys(TY).map(k => `<button type="button" data-ty="${k}" class="${ty === k ? 'on' : ''}">${TY[k][0]} ${TY[k][1]}</button>`).join('')}</div></div>
       <div class="pq-two"><label>제목<input class="tx" id="eT" value="${E(x.t === '(제목 없음)' ? '' : x.t)}" placeholder="티스토리에 쓸 제목"></label><label style="flex:none;width:100px">작중 날짜<input class="tx" id="eD" value="${x.d ? x.d[0] + '/' + x.d[1] : ''}" placeholder="2/4"></label></div>
-      <div class="pq-hint">💡 제목의 {02/04} · 뉴스 [날짜] · 블로그 날짜: · 상태창 2014.02.04 에서 작중 날짜를 읽어요</div>`;
+      <div class="pq-hint">💡 티스토리 제목 앞에 {2/4} 는 알아서 붙어요 · 내용에 「제목:」 줄이 있으면 그걸 제목으로 써요<br>💡 제목의 {02/04} · 뉴스 [날짜] · 블로그 날짜: · 상태창 2014.02.04 에서 작중 날짜를 읽어요</div>`;
     const q$ = s => box.querySelector(s);
     const sync = () => box.querySelectorAll('[data-ty]').forEach(b => b.classList.toggle('on', b.dataset.ty === ty));
     q$('#eC').oninput = () => { const c = q$('#eC').value; ty = PQ.guess(c); sync(); if (!q$('#eT').value) q$('#eT').value = PQ.title(c, ty); const d = PQ.date(q$('#eT').value, c); if (d && !q$('#eD').value) q$('#eD').value = d[0] + '/' + d[1]; };
     q$('#eT').oninput = () => { const d = PQ.date(q$('#eT').value, ''); if (d) q$('#eD').value = d[0] + '/' + d[1]; };
     box.addEventListener('click', e => { const b = e.target.closest('[data-ty]'); if (b) { ty = b.dataset.ty; sync(); } });
     dlg({ title: ed ? '✏️ 고치기' : '📮 글 넣기', body: box,
-      buttons: [...(ed ? [{ label: '🗑 지우기', cls: 'white', onClick: async () => { if (!(await Modal.confirm(`「${E(x.t)}」 을(를) 대기함에서 지울까요?`, { ok: '지울래요' }))) return false; L = L.filter(y => y !== x); save(); render(); toast('지웠어요'); } }] : []),
+      buttons: [...(ed ? [{ label: '🗑 지우기', cls: 'white', onClick: async () => { if (!(await Modal.confirm(`「${E(PQ.full(x))}」 을(를) 대기함에서 지울까요?`, { ok: '지울래요' }))) return false; L = L.filter(y => y !== x); save(); render(); toast('지웠어요'); } }] : []),
         { label: '취소', cls: 'white' },
         { label: ed ? '저장' : '📮 넣기', cls: 'pink', onClick: () => {
           const c = q$('#eC').value; if (!c.trim()) { toast('내용을 붙여 넣어 주세요'); return false; }
           const m = q$('#eD').value.match(/(\d{1,2})\D+(\d{1,2})/); if (!m) { toast('작중 날짜를 적어 주세요 (예: 2/4)'); return false; }
           const o = ed ? x : { id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), up: 0, at: Date.now() };
-          o.ty = ty; o.c = c; o.t = q$('#eT').value.trim() || '(제목 없음)'; o.d = [+m[1], +m[2]];
+          o.ty = ty; o.c = c; o.t = PQ.md0(q$('#eT').value.trim()) || '(제목 없음)'; o.d = [+m[1], +m[2]];
           if (!ed) L.push(o); save(); render(); toast(ed ? '✏️ 고쳤어요' : `📮 ${o.d[0]}/${o.d[1]} 에 넣었어요`);
         } }] });
     setTimeout(() => q$('#eC').focus(), 40);
@@ -191,22 +193,25 @@
       <style>body{margin:0;background:#fff}.not-home{max-width:760px;margin:0 auto}.pqv-t{text-align:center;margin:0 0 6px;font:15px entergal,Mona12,sans-serif}.pqv-c{text-align:center;margin:0 0 18px;font:10.5px Mona12;color:#5b84a8}
       body.ky-arc .not-home>.la-post{border:0!important;border-radius:0!important;min-height:100vh;display:flex;flex-direction:column;--px:22px}body.ky-arc .not-home>.la-post>.ar-btm{margin-top:auto!important}</style></head>
       <body id="tt-body-page" class="${arc ? 'ky-arc ar-post ar-full' : ''}"><div class="not-home"><article class="la-post la-tw">${arc ? '<div class="ar-awn"></div>' : ''}
-      <h2 class="tt pqv-t">${E(x.t)}</h2><div class="la-cat pqv-c">${E(CAT[x.ty] || '')}</div>
+      <h2 class="tt pqv-t">${E(PQ.full(x))}</h2><div class="la-cat pqv-c">${E(CAT[x.ty] || '')}</div>
       <div class="la-body"><div class="contents_style">${inner}</div></div>${arc ? '<div class="ar-btm"></div>' : ''}</article></div>
       <script src="${base}kyonya-data.js${v}"><\/script><script>window.KY=window.KY||{};${kinds}<\/script>${js}</body></html>`;
   }
+  /* 👀 화면 전체를 그 글로 (진짜 블로그 글 페이지처럼 · 폰 뒤로 가기 / Esc 로 돌아와요) */
+  let pvEl = null;
+  function pvClose() { if (!pvEl) return; pvEl.remove(); pvEl = null; document.documentElement.classList.remove('pq-pvon'); document.removeEventListener('keydown', pvKey); }
+  const pvKey = e => { if (e.key === 'Escape') history.back(); };
   function preview(x) {
-    const box = document.createElement('div');
-    box.innerHTML = `<div class="pq-pvbar"><button class="btn mini" data-c="t">📋 제목 복사</button><button class="btn mini" data-c="c">📋 내용 복사</button><button class="btn mini white" data-c="up">${x.up ? '↩ 안 올린 걸로' : '✅ 올렸어요'}</button><button class="btn mini white" data-c="ed">✏️ 고치기</button></div><iframe class="pq-pvf" title="미리보기"></iframe>`;
-    const m = dlg({ title: `👀 ${(TY[x.ty] || TY.etc)[0]} ${E(x.t)}`, body: box, cls: 'pq-pv', buttons: [{ label: '닫기', cls: 'white' }] });
-    box.querySelector('iframe').srcdoc = pvDoc(x);
-    box.addEventListener('click', async e => { const b = e.target.closest('[data-c]'); if (!b) return;
-      if (b.dataset.c === 't') toast(await copyText(x.t) ? '📋 제목 복사했어요' : '⚠️ 복사 실패');
-      else if (b.dataset.c === 'c') toast(await copyText(x.c) ? '📋 내용 복사했어요' : '⚠️ 복사 실패');
-      else if (b.dataset.c === 'up') { mark(x); closeModal(m); }
-      else if (b.dataset.c === 'ed') { closeModal(m); editor(x); } });
+    pvClose();
+    pvEl = document.createElement('iframe'); pvEl.className = 'pq-full'; pvEl.title = '미리보기';
+    pvEl.srcdoc = pvDoc(x); document.body.appendChild(pvEl);
+    document.documentElement.classList.add('pq-pvon');
+    pvEl.onload = () => { try { pvEl.contentDocument.addEventListener('keydown', pvKey); } catch (e) {} };
+    document.addEventListener('keydown', pvKey);
+    history.pushState({ pqPv: x.id }, '', '#pv');
   }
-  const closeModal = m => m.close();
+  window.addEventListener('popstate', () => { if (pvEl) pvClose(); });
+  if (location.hash === '#pv') history.replaceState(null, '', location.pathname);
   function mark(x) { x.up = x.up ? 0 : 1; x.upAt = x.up ? Date.now() : 0; save(); render(); if (x.up) { const n = today(); toast(n >= 10 ? `✅ 올렸어요! 오늘 ${n}개째 — 내일 올려요 (ㅠㅠ)` : n >= 8 ? `✅ 올렸어요! 오늘 ${n}/10 · 조금만 더 조심 ♡` : '✅ 올렸어요!'); } }
 
   $('pqAdd').onclick = () => editor();
@@ -217,7 +222,7 @@
     const it = e.target.closest('.pq-it'); if (!it) return; const x = L.find(y => y.id === it.dataset.id); if (!x) return;
     const a = e.target.closest('[data-a]'); if (!a) return;
     if (a.dataset.a === 'up') mark(x);
-    else if (a.dataset.a === 'ct') toast(await copyText(x.t) ? `📋 「${x.t}」 복사했어요` : '⚠️ 복사 실패');
+    else if (a.dataset.a === 'ct') toast(await copyText(PQ.full(x)) ? `📋 「${PQ.full(x)}」 복사했어요` : '⚠️ 복사 실패');
     else if (a.dataset.a === 'cc') toast(await copyText(x.c) ? '📋 내용 복사했어요 · 티스토리에 붙여 넣으세요 ♪' : '⚠️ 복사 실패');
     else if (a.dataset.a === 'ed') editor(x);
     else if (a.dataset.a === 'pv') preview(x);
