@@ -115,7 +115,7 @@
     function sgk(){ if(!base || window.KySg) return; var b=document.querySelectorAll('.la-post .la-body'), hit=false;
       for(var i=0;i<b.length;i++) if(/\[\s*T\d+\s*\|/.test(b[i].textContent)) { hit=true; break; }
       if(!hit) return;
-      var v='?v=0102a', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-status.css'+v; document.head.appendChild(l);
+      var v='?v=0102b', l=document.createElement('link'); l.rel='stylesheet'; l.href=base+'kyonya-status.css'+v; document.head.appendChild(l);
       var sc=document.createElement('script'); sc.src=base+'kyonya-status.js'+v; document.body.appendChild(sc); return true; }
     soon(sgk);
     /* 🧪 시안 미리보기: 주소 뒤에 ?mock=이름 → kyonya/mock/이름.js 를 불러요 (그 주소로 들어온 사람한테만 보여요) */

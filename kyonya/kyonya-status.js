@@ -146,6 +146,9 @@
     for(i=0;i<x.length;i++) x[i].appendChild(document.createTextNode('\n'));
     return c.textContent.replace(/\u00a0/g,' ').replace(/\r/g,'').split('\n');
   }
+  // 🖼 글자 없이 사진만 있는 칸
+  var MEDIA='figure,img,video,iframe,picture';
+  function isMedia(nd){ return nd.nodeType===1 && (nd.matches(MEDIA)||!!nd.querySelector(MEDIA)) && !nd.textContent.trim(); }
   // 상태창 줄인지 (ivMode: 💌 뒤)
   function isSt(l, st){
     if(!l || /^```/.test(l) || /^[─━—–-]+$/.test(l)) return true;
@@ -165,6 +168,7 @@
       if(si<0) break;
       var got=[], st={}, left=[], eat=[], stop=false, first=true;
       for(i=si;i<kids.length && !stop;i++){
+        if(!first && isMedia(kids[i])){ stop=true; break; }   // 🖼 상태창 바로 밑 사진 = 상태창 끝 (사진은 그대로 둬요)
         var ls=linesOf(kids[i]), keep=[];
         for(var j=0;j<ls.length;j++){ var l=ls[j].trim();
           if(first){ if(!HEAD.test(l)){ left.push(ls[j]); continue; } first=false; got.push(l); continue; }
@@ -180,6 +184,7 @@
         var rest=x.keep.join('\n').replace(/^\s+|\s+$/g,'');
         if(k===eat.length-1 && rest && x.keep.length===linesOf(x.n).length){ return; }   // 한 줄도 안 먹은 칸은 그대로
         if(rest){ var p=document.createElement('p'); p.style.whiteSpace='pre-wrap'; p.textContent=rest; x.n.parentNode.insertBefore(p, x.n); }
+        [].forEach.call(x.n.nodeType===1?x.n.querySelectorAll(MEDIA):[],function(m){ if(!m.parentNode.closest||!m.parentNode.closest(MEDIA)) x.n.parentNode.insertBefore(m, x.n); });   // 칸 안에 같이 있던 사진은 살려요
         x.n.parentNode.removeChild(x.n); });
       try{ build(got, sg); }catch(e){ wrap.textContent='⚠ 상태창을 못 그렸어요: '+e.message; }
       done++;
