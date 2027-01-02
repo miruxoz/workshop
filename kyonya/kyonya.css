@@ -1594,3 +1594,5 @@ body.ar-full .la-list>.la-hb{align-self:center}
 /* 로그 글 맨 아래: 目次 버튼 · 하늘색 점선 없애기 (01/01 · 이전/다음 글 링크가 있으면 그대로) */
 body.ky-arc .la-post .la-nav{border-top:0!important}
 body.ky-arc .la-post .la-nav .toc{display:none!important}
+/* 로그 글 맨 아래 이전 글 · 다음 글 줄 통째로 없애기 (01/02) */
+body.ky-arc .la-post .la-nav{display:none!important}
