@@ -119,3 +119,29 @@ body.bb-mode>:not(#bbScreen):not(script):not(style):not(link){display:none!impor
 .bb-body .qa-a:before{content:"A";position:absolute;left:8px;top:2px;color:var(--a);font-size:11px}
 .bb-body .qa-pass .qa-a{color:#999}
 
+
+/* 📂 카테고리 · 최근 글: 마우스 올리면 반짝 밀기 (★ + 밑줄 스르륵 + 톡 밀림 · 01/02) */
+.bb-nav a{cursor:pointer;transition:color .15s}
+.bb-nav a:hover{color:var(--a)}
+.bb-cat li{position:relative}
+.bb-cat li a{display:inline-block;cursor:pointer;background:linear-gradient(var(--a),var(--a)) 0 100%/0 1px no-repeat;line-height:1.5;transition:background-size .25s,color .18s,transform .18s}
+.bb-cat li:hover a{background-size:100% 1px;color:var(--a);transform:translateX(3px)}
+.bb-cat li:hover:before{content:"★";color:#f0b400}
+.bb-cat li.on a{color:var(--a)}
+/* 글 목록 (표) */
+.kbl-h{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;padding:0 0 8px;border-bottom:2px solid var(--a2);font-size:13px}
+.kbl-h small{font-size:10.5px;color:#999}
+.kbl-h button{margin-left:auto;border:0;background:none;font:10.5px Mona12;color:var(--a);cursor:pointer}
+.kbl-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.kbl-t th{font-weight:normal;text-align:left;padding:5px 8px;background:var(--a3);border-bottom:1px solid var(--ln);color:#777;font-size:10.5px}
+.kbl-t td{padding:9px 8px;border-bottom:1px dotted var(--ln);vertical-align:top}
+.kbl-t td.d{width:84px;color:var(--a);white-space:nowrap}
+.kbl-t td.c{width:66px;text-align:right;font-size:10.5px;white-space:nowrap}
+.kbl-t td.c a{color:#999}
+.kbl-t a{color:#000;text-decoration:none}
+.kbl-t tr:hover td{background:var(--a3)}
+.kbl-t tr:hover td:nth-child(2) a{color:var(--a);text-decoration:underline}
+.kbl-t .bb-ic{width:11px;height:11px;vertical-align:-1px;color:#999}
+.kbl-mo{margin:0 0 18px}
+.kbl-mo h5{margin:0 0 4px;font:normal 11.5px Mona12;color:var(--a)}
+@media(max-width:700px){.kbl-t td.d{width:74px}.kbl-t td.c{display:none}.kbl-t th:last-child{display:none}}
