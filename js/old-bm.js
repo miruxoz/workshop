@@ -15,7 +15,10 @@
   .obm-row .obm-tx{flex:1;min-width:0;word-break:break-all}
   .obm-row .obm-n{flex:none;color:#c79ab0;font-size:11px;margin-top:2px}
   .obm-row input.tx{width:100%;box-sizing:border-box;font-size:12px;padding:6px 10px}
-  .obm-row:not(.on) input.tx{display:none}
+  .obm-row:not(.on) input.tx,.obm-row:not(.on) .obm-cat{display:none}
+  .obm-cat{display:flex;align-items:center;gap:6px;font-size:11px;color:#999}
+  .obm-cat button{min-width:34px;padding:3px 8px;border:1px solid #e3e3e8;border-radius:99px;background:#fff;font-size:13px;cursor:pointer;color:#000}
+  .obm-cat button.on{background:#fbe3f0;border-color:#e9bcd4;color:#c2558f}
   .obm-list{max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}
   .obm-help{font-size:11.5px;color:#888;line-height:1.6;margin:0 0 10px}
   .obm-sum{font-size:12px;margin:0 0 10px}
@@ -27,14 +30,15 @@
   const unq = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
   // 여는 태그 하나 고치기: cl-bm 넣기/빼기 · data-bm 넣기/빼기
-  function fixTag(tag, on, title) {
-    let t = tag.replace(/\s+data-bm\s*=\s*("[^"]*"|'[^']*')/i, '');
+  function fixTag(tag, on, title, cat) {
+    let t = tag.replace(/\s+data-bm\s*=\s*("[^"]*"|'[^']*')/i, '').replace(/\s+data-bmc\s*=\s*("[^"]*"|'[^']*')/i, '');
     const m = t.match(/\s+class\s*=\s*("([^"]*)"|'([^']*)')/i);
     let cls = m ? (m[2] ?? m[3]).split(/\s+/).filter(c => c && c !== 'cl-bm') : [];
     if (on) cls.push('cl-bm');
     if (m) t = t.replace(m[0], '');
     let add = cls.length ? ` class="${cls.join(' ')}"` : '';
     if (on && title) add += ` data-bm="${esc(title)}"`;
+    if (on) add += ` data-bmc="${esc(cat || '☆')}"`;   // ♡ ☆ ♪ 분류 (01/02)
     return t.replace(/^<span/i, '<span' + add);
   }
 
@@ -50,7 +54,7 @@
       if (!isHL(s)) return;
       const c = s.cloneNode(true); c.querySelectorAll('.hl-popup').forEach(x => x.remove());
       const text = c.textContent.replace(/\s+/g, ' ').trim(); if (!text) return;
-      out.push({ i, text, on: s.classList.contains('cl-bm'), title: s.getAttribute('data-bm') || '' });
+      out.push({ i, text, on: s.classList.contains('cl-bm'), title: s.getAttribute('data-bm') || '', cat: s.getAttribute('data-bmc') || '☆' });
     });
     return out;
   }
@@ -58,7 +62,7 @@
   function build() {
     let k = -1;
     const idx = new Map(items.map(it => [it.i, it]));
-    return src.replace(TAG, tag => { k++; const it = idx.get(k); return it ? fixTag(tag, it.on, it.title.trim()) : tag; });
+    return src.replace(TAG, tag => { k++; const it = idx.get(k); return it ? fixTag(tag, it.on, it.title.trim(), it.cat) : tag; });
   }
 
   function open() {
@@ -93,12 +97,14 @@
         <p class="obm-help">넣을 곳만 체크 · 제목은 비우면 칠한 문장 그대로 보여요</p>
         <div class="obm-list">${items.map((it, k) => `<div class="obm-row${it.on ? ' on' : ''}" data-k="${k}">
           <label><input type="checkbox"${it.on ? ' checked' : ''}><span class="obm-n">${String(k + 1).padStart(2, '0')}</span><span class="obm-tx">${esc(it.text)}</span></label>
-          <input class="tx" type="text" placeholder="목록에 보일 제목 (비워도 돼요)" value="${esc(it.title)}"></div>`).join('')}</div>`;
+          <input class="tx" type="text" placeholder="목록에 보일 제목 (비워도 돼요)" value="${esc(it.title)}">
+          <div class="obm-cat"><span>분류</span>${['♡', '☆', '♪'].map(c => `<button type="button" data-c="${c}" class="${it.cat === c ? 'on' : ''}">${c}</button>`).join('')}</div></div>`).join('')}</div>`;
       f.innerHTML = `<button class="btn" data-a="back">↩ 다시 붙여넣기</button><button class="btn pink" data-a="copy">📋 고친 HTML 복사</button>`;
       b.querySelectorAll('.obm-row').forEach(row => {
         const it = items[+row.dataset.k];
         row.querySelector('input[type=checkbox]').onchange = e => { it.on = e.target.checked; row.classList.toggle('on', it.on); b.querySelector('.obm-cnt').textContent = n(); };
         row.querySelector('input.tx').oninput = e => { it.title = e.target.value; };
+        row.querySelectorAll('.obm-cat button').forEach(bt => bt.onclick = () => { it.cat = bt.dataset.c; row.querySelectorAll('.obm-cat button').forEach(x => x.classList.toggle('on', x === bt)); });
       });
       f.querySelector('[data-a=back]').onclick = step1;
       f.querySelector('[data-a=copy]').onclick = async () => {
